@@ -29,7 +29,7 @@ Uniqueness for Theorem 9 (Section 4 lines 824–825), coninvolutory
 specialization (Section 4 lines 827–831), skew-coninvolutory specialization (Section 5 lines
 893–894), and concrete non-normal non-vacuity witnesses, from Heike Faßbender and Martin Halwaß,
 *"A note on the singular value decomposition of (skew-)involutory and (skew-)coninvolutory
-matrices"* (`arXiv:1905.11106v1`), formalized under standard Lean axioms (with canonical
+matrices"* (`arXiv:1905.11106v2`), formalized under standard Lean axioms (with canonical
 direct-sum carrier Eq. (4.3), classification theorem, and block-swap symmetry re-exported
 from `HornSergeichukConjBlocks`).
 
@@ -59,7 +59,7 @@ from `HornSergeichukConjBlocks`).
 
 ## Source correspondence
 
-- `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v1`), Section 4
+- `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v2`), Section 4
   lines 818–831 (Theorem 9, Eq. (4.3), coninvolutory specialization)
   and Section 5 lines 893–894 (skew-coninvolutory specialization).
 -/

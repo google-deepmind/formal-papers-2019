@@ -21,11 +21,11 @@ import Mathlib.Analysis.Calculus.MeanValue
 
 This module formalizes the composite slow-scale Lyapunov potential `slowPotential`, its
 trajectory time derivative along multiscale closed-loop trajectories, the eventual `-η ϒ + K η²`
-Bregman dissipation differential inequality (`\eqref{derivataGamma2}`), eventual compact sublevel
+Bregman dissipation differential inequality (Section IV.1, Eq. (55)), eventual compact sublevel
 trapping of the optimality gap, and the explicit monotone vanishing tracking bound `deltaBar`
 establishing `limsup_{t → ∞} ‖flowVec φ (x t) - perturbedEqFlow φ ωLink h‖ ≤ deltaBar ... η`
 for every `η > 0`, from Giacomo Como and Rosario Maggistro, *Distributed Dynamic Pricing of
-Multiscale Transportation Networks* (`arXiv:1902.00946v1`), under standard Lean axioms.
+Multiscale Transportation Networks* (`arXiv:1902.00946v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -51,19 +51,18 @@ Multiscale Transportation Networks* (`arXiv:1902.00946v1`), under standard Lean 
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 4.1 (`\Psi(t) = \Theta(z(t)) + h(z(t))`, `\eqref{derivataGamma}`, `\eqref{secondaddend}`,
-  `\eqref{firstaddend}`, `\eqref{derivataGamma2}`, lines 1587–1644):
+* Section IV.1 (`\Psi(t) = \Theta(z(t)) + h(z(t))`, Eqs. (51), (53)–(55), lines 1587–1644):
   `slowPotential`, `hasDerivAt_slowPotential_traj`, `exists_slowPotential_dissip_const`.
-* Section 4.1 (`\bar\delta(r)`, `\eqref{limsupnorma}`, lines 1645–1660):
+* Section IV.1 (`\bar\delta(r)`, Eq. (56), lines 1645–1660):
   `eventually_slowPotential_gap_le`, `deltaBar`, `deltaBar_nonneg`, `monotone_deltaBar`,
   `tendsto_deltaBar_nhds_zero`, `eventually_norm_flowVec_sub_perturbedEqFlow_le`,
   `limsup_norm_flowVec_sub_perturbedEqFlow_le`.
 
 ## Formalization Notes
 
-In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`, Section 4.1, line 1659), the
+In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`, Section 4.1, line 1659), the
 asymptotic bound in the regime `η ≥ η*` claims `y(t) ∈ [0, \tilde{C}]^{\mathcal{E}}` for all
 `η > 0`, whereas Lemma 5 only gives `y(t) ≤ \tilde{C}` for `η < η*`.
 Here `deltaBar` uses `Real.sqrt (Fintype.card (Link Q) : ℝ) * flowUpperBound φ o d lam` on
@@ -141,7 +140,7 @@ theorem quadratic_growth_slowPotential [IsTrafficNetwork Q o d]
       (subCapacity (linkCapacity (φ e))))
     (h : AdmissiblePerturbation Q (netCap φ) o d lam)
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)} (hz : z ∈ h.dom) :
-    (h.strongConvex_modulus / 2) * ‖z - perturbedEqPref φ ωLink h‖ ^ 2 ≤
+    (h.strongConvexModulus / 2) * ‖z - perturbedEqPref φ ωLink h‖ ^ 2 ≤
       slowPotential Q φ ωLink o d h z -
         slowPotential Q φ ωLink o d h (perturbedEqPref φ ωLink h) :=
   quadratic_growth_perturbedEqPref hcont hmono h hz
@@ -201,7 +200,7 @@ theorem hasDerivAt_slowPotential_traj {o d : V} [IsTrafficNetwork Q o d]
   refine (hdΘ.add hdh).congr_deriv ?_
   rw [real_inner_smul_right, real_inner_smul_right, ← mul_add, ← inner_add_left]
 
-/-- **Eventual slow-scale Bregman dissipation inequality (`\eqref{derivataGamma2}`)**: for
+/-- **Eventual slow-scale Bregman dissipation inequality (Section IV.1, Eq. (55))**: for
 `0 ≤ lam` and locally Lipschitz link tolls `ωLink`, there exist a compact subset `K₁ ⊆ h.intDom`
 and positive constants `η_star`, `M_flow`, `K_slow` (all independent of `η`, `x₀`, `z₀`) such that
 for every `0 < η < η_star` and every closed-loop trajectory `(x, z)`, after some `t₃ ≥ 1` one has
@@ -234,7 +233,7 @@ theorem exists_slowPotential_dissip_const {o d : V} [IsTrafficNetwork Q o d]
   let S_tilde : ℝ := ‖latencyVec φ 0‖ + ‖decentralizedPolicy ωLink 0‖ +
     ((K_lat : ℝ) + (K_ω : ℝ)) * Y_tilde
   let K_psi : ℝ := ‖pathCost Q o d‖ * S_tilde + K_grad
-  let C_BR : ℝ := ‖pathCost Q o d‖ / h.strongConvex_modulus
+  let C_BR : ℝ := ‖pathCost Q o d‖ / h.strongConvexModulus
   let K_slow : ℝ := max (K_psi * (C_BR * ((K_lat : ℝ) + (K_ω : ℝ)) * M_flow)) 1
   have hK_slow_pos : 0 < K_slow := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
   refine ⟨K₁, hK₁_int, hK₁_comp, η_star, hη_pos, M_flow, hM_pos, K_slow, hK_slow_pos,
@@ -440,7 +439,7 @@ variable {V : Type*} {Q : V → V → Type*} [Fintype V]
   [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)]
 
 /-- Explicit nonnegative, monotone, vanishing asymptotic tracking envelope `\bar{\delta}(r)` from
-`\eqref{limsupnorma}` (extended by `0` on `r ≤ 0` and by the global Euclidean flow bound on
+Section IV.1, Eq. (56) (extended by `0` on `r ≤ 0` and by the global Euclidean flow bound on
 `η_star ≤ r`). -/
 noncomputable def deltaBar (φ ωLink : Link Q → ℝ → ℝ) {o d : V} [IsTrafficNetwork Q o d]
     {lam : ℝ} (h : AdmissiblePerturbation Q (netCap φ) o d lam)
@@ -449,12 +448,12 @@ noncomputable def deltaBar (φ ωLink : Link Q → ℝ → ℝ) {o d : V} [IsTra
   if r ≤ 0 then 0
   else if r < η_star then
     ‖eqFlow Q o d‖ *
-        Real.sqrt ((2 / h.strongConvex_modulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * r)) +
+        Real.sqrt ((2 / h.strongConvexModulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * r)) +
       M_flow * r
   else
     max
       (‖eqFlow Q o d‖ *
-          Real.sqrt ((2 / h.strongConvex_modulus) *
+          Real.sqrt ((2 / h.strongConvexModulus) *
             sublevelGap φ ωLink h K₁ (2 * K_slow * η_star)) +
         M_flow * η_star)
       (Real.sqrt (Fintype.card (Link Q) : ℝ) * flowUpperBound φ o d lam)
@@ -468,13 +467,13 @@ theorem deltaBar_def (φ ωLink : Link Q → ℝ → ℝ) {o d : V} [IsTrafficNe
       if r ≤ 0 then 0
       else if r < η_star then
         ‖eqFlow Q o d‖ *
-            Real.sqrt ((2 / h.strongConvex_modulus) *
+            Real.sqrt ((2 / h.strongConvexModulus) *
               sublevelGap φ ωLink h K₁ (2 * K_slow * r)) +
           M_flow * r
       else
         max
           (‖eqFlow Q o d‖ *
-              Real.sqrt ((2 / h.strongConvex_modulus) *
+              Real.sqrt ((2 / h.strongConvexModulus) *
                 sublevelGap φ ωLink h K₁ (2 * K_slow * η_star)) +
             M_flow * η_star)
           (Real.sqrt (Fintype.card (Link Q) : ℝ) * flowUpperBound φ o d lam) := by rfl
@@ -485,7 +484,7 @@ theorem deltaBar_eq_zero_of_nonpos (φ ωLink : Link Q → ℝ → ℝ) {o d : V
     (K₁ : Set (EuclideanSpace ℝ (TauCeti.SimplePath Q o d)))
     (η_star K_slow M_flow : ℝ) {r : ℝ} (hr : r ≤ 0) :
     deltaBar φ ωLink h K₁ η_star K_slow M_flow r = 0 := by
-  rw [deltaBar_def]
+  rw [deltaBar_def φ ωLink h K₁ η_star K_slow M_flow r]
   exact ite_eq_left_iff.mpr fun hnot ↦ (hnot hr).elim
 
 /-- `deltaBar` vanishes at `0`. -/
@@ -503,7 +502,7 @@ theorem deltaBar_nonneg (φ ωLink : Link Q → ℝ → ℝ) {o d : V} [IsTraffi
     (K₁ : Set (EuclideanSpace ℝ (TauCeti.SimplePath Q o d)))
     (η_star K_slow : ℝ) {M_flow : ℝ} (hM : 0 ≤ M_flow) (r : ℝ) :
     0 ≤ deltaBar φ ωLink h K₁ η_star K_slow M_flow r := by
-  rw [deltaBar_def]
+  rw [deltaBar_def φ ωLink h K₁ η_star K_slow M_flow r]
   split_ifs with hr0 hrη
   · exact le_rfl
   · exact add_nonneg (mul_nonneg (norm_nonneg _) (Real.sqrt_nonneg _))
@@ -523,10 +522,10 @@ theorem monotone_deltaBar {φ ωLink : Link Q → ℝ → ℝ} [∀ e, IsFlowDen
   intro r₁ r₂ hr
   have hbranch : ∀ a b : ℝ, a ≤ b →
       ‖eqFlow Q o d‖ *
-          Real.sqrt ((2 / h.strongConvex_modulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * a)) +
+          Real.sqrt ((2 / h.strongConvexModulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * a)) +
         M_flow * a ≤
       ‖eqFlow Q o d‖ *
-          Real.sqrt ((2 / h.strongConvex_modulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * b)) +
+          Real.sqrt ((2 / h.strongConvexModulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * b)) +
         M_flow * b := fun a b hab ↦ by
     refine add_le_add (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt ?_) (norm_nonneg _))
       (mul_le_mul_of_nonneg_left hab hM)
@@ -565,7 +564,7 @@ theorem tendsto_deltaBar_nhds_zero {φ ωLink : Link Q → ℝ → ℝ} [∀ e, 
     Filter.Tendsto (deltaBar φ ωLink h K₁ η_star K_slow M_flow) (𝓝 0) (𝓝 0) := by
   let g : ℝ → ℝ := fun r ↦
     ‖eqFlow Q o d‖ *
-        Real.sqrt ((2 / h.strongConvex_modulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * r)) +
+        Real.sqrt ((2 / h.strongConvexModulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * r)) +
       M_flow * max r 0
   have hsub_tend : Filter.Tendsto (fun r ↦ sublevelGap φ ωLink h K₁ (2 * K_slow * r))
       (𝓝 0) (𝓝 0) := by
@@ -575,10 +574,10 @@ theorem tendsto_deltaBar_nhds_zero {φ ωLink : Link Q → ℝ → ℝ} [∀ e, 
     exact (tendsto_sublevelGap_nhds_zero hcont hmono h hK₁_comp hK₁_int).comp hlin
   have hsqrt_tend : Filter.Tendsto
       (fun r ↦ ‖eqFlow Q o d‖ *
-        Real.sqrt ((2 / h.strongConvex_modulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * r)))
+        Real.sqrt ((2 / h.strongConvexModulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * r)))
       (𝓝 0) (𝓝 0) := by
     have h0 := (Real.continuous_sqrt.continuousAt.tendsto.comp
-      ((tendsto_const_nhds (x := 2 / h.strongConvex_modulus)).mul hsub_tend)).const_mul
+      ((tendsto_const_nhds (x := 2 / h.strongConvexModulus)).mul hsub_tend)).const_mul
       ‖eqFlow Q o d‖
     simpa [mul_zero, Real.sqrt_zero] using h0
   have hmax_tend : Filter.Tendsto (fun r : ℝ ↦ M_flow * max r 0) (𝓝 0) (𝓝 0) := by
@@ -654,26 +653,26 @@ theorem eventually_norm_flowVec_sub_perturbedEqFlow_le [DecidableEq V] {o d : V}
     have hquad := quadratic_growth_slowPotential hcont hmono h
       (h.intDom_subset_dom (hK₁_int (hstep t ht_ge_t₃).1))
     have hsq : ‖z t - perturbedEqPref φ ωLink h‖ ^ 2 ≤
-        (2 / h.strongConvex_modulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * η) := by
+        (2 / h.strongConvexModulus) * sublevelGap φ ωLink h K₁ (2 * K_slow * η) := by
       have hle := hquad.trans (hgap t ht)
       have hmul := mul_le_mul_of_nonneg_left hle
         (div_nonneg zero_le_two h.strongConvex_pos.le)
-      have heq : (2 / h.strongConvex_modulus) *
-          (h.strongConvex_modulus / 2 * ‖z t - perturbedEqPref φ ωLink h‖ ^ 2) =
+      have heq : (2 / h.strongConvexModulus) *
+          (h.strongConvexModulus / 2 * ‖z t - perturbedEqPref φ ωLink h‖ ^ 2) =
           ‖z t - perturbedEqPref φ ωLink h‖ ^ 2 := by
         field_simp [h.strongConvex_pos.ne']
       rwa [heq] at hmul
     have hz_norm : ‖z t - perturbedEqPref φ ωLink h‖ ≤
-        Real.sqrt ((2 / h.strongConvex_modulus) *
+        Real.sqrt ((2 / h.strongConvexModulus) *
           sublevelGap φ ωLink h K₁ (2 * K_slow * η)) := by
       calc ‖z t - perturbedEqPref φ ωLink h‖
           = Real.sqrt (‖z t - perturbedEqPref φ ωLink h‖ ^ 2) :=
               (Real.sqrt_sq (norm_nonneg _)).symm
-        _ ≤ Real.sqrt ((2 / h.strongConvex_modulus) *
+        _ ≤ Real.sqrt ((2 / h.strongConvexModulus) *
               sublevelGap φ ωLink h K₁ (2 * K_slow * η)) := Real.sqrt_le_sqrt hsq
     have heq_flow : ‖eqFlow Q o d (z t) - perturbedEqFlow φ ωLink h‖ ≤
         ‖eqFlow Q o d‖ *
-          Real.sqrt ((2 / h.strongConvex_modulus) *
+          Real.sqrt ((2 / h.strongConvexModulus) *
             sublevelGap φ ωLink h K₁ (2 * K_slow * η)) := by
       rw [perturbedEqFlow_def, ← map_sub]
       exact ((eqFlow Q o d).le_opNorm _).trans

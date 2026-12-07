@@ -1,5 +1,7 @@
 # Unique Differences in Symmetric Subsets of $\mathbb{F}_p$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tai Do Duc and Bernhard Schmidt, *Unique Differences in Symmetric Subsets of $\mathbb{F}_p$* (`arXiv:1902.05195v1`; *Combinatorica* 37 (2017), 167–182).
 
 ## Formalization Notes

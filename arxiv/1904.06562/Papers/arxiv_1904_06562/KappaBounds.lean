@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Cao, Jianfeng Lu, "Tensorization of the
-   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v1),
-   https://arxiv.org/abs/1904.06562v1, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
+   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v2),
+   https://arxiv.org/abs/1904.06562v2, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 Proofs of the benchmark weight-function memberships in $\mathcal{K}$, ordering relations, and
 sharp Hiai–Ruskai extremal bounds from Sections 2.1, 2.2, and 5.1 of Yu Cao and Jianfeng Lu,
 *Tensorization of the strong data processing inequality for quantum chi-square divergences*
-(`arXiv:1904.06562v1`):
+(`arXiv:1904.06562v2`):
 
 - Membership of $\kappa_{1/2}$, mean $\alpha$-divergence weights $\kappa_{\alpha}$ ($\alpha \in
   [0, 1]$), $\kappa_{\max}$, and $\kappa_{\min}$ in $\mathcal{K}$.
@@ -48,7 +48,7 @@ sharp Hiai–Ruskai extremal bounds from Sections 2.1, 2.2, and 5.1 of Yu Cao an
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1904.06562v1`):
+Cites `main.tex` (`arXiv:1904.06562v2`):
 -  (lines 484–490): `isOperatorKappa_kappaHalf`.
 - ,  (lines 531–545): `kappaAlpha_one_sub`,
   `isOperatorKappa_kappaAlpha`, `kappaAlpha_antitoneOn`, `kappaHalf_le_kappaAlpha`.

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nikolay Gromov, Amit Sever, "The
-   Holographic Fishchain", arXiv:1903.10508 (v1), https://arxiv.org/abs/1903.10508, DOI:
+   Holographic Fishchain", arXiv:1903.10508 (v3), https://arxiv.org/abs/1903.10508, DOI:
    https://doi.org/10.1103/PhysRevLett.123.081602. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -22,7 +22,7 @@ Exact `so(1,5)` Lie algebra dimension `dim so(1,5) = 15`, infinitesimal conforma
 for `J = 2` (4 points in `ℝ⁴`, `SO(2)` stabilizer of dimension `1`) and generic `2J`-point null
 configurations for `J > 2` (trivial stabilizer of dimension `0`), and the resulting independent
 conformal cross-ratio counts `2` (`J = 2`) and `8J - 15` (`J > 2`) (`main.tex:299`) for Gromov
-and Sever's holographic fishchain (`arXiv:1903.10508v1`). All results use standard Lean axioms
+and Sever's holographic fishchain (`arXiv:1903.10508v3`). All results use standard Lean axioms
 only.
 
 ## Main declarations

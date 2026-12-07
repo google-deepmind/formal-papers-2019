@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pamela Fleischmann, Mitja Kulczynski, Dirk
-   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v1),
+   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v2),
    https://arxiv.org/abs/1905.11847. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,10 +18,10 @@ public import Mathlib.InformationTheory.Hamming
 import Mathlib.Data.List.Lex
 
 /-!
-# Definitions and Basic API for Collapsing Prefix Normal Words (`arXiv:1905.11847v1`)
+# Definitions and Basic API for Collapsing Prefix Normal Words (`arXiv:1905.11847v2`)
 
 This module introduces the paper-specific definitions and elementary lemmas from Sections 2–4 of
-Fleischmann, Kulczynski, Nowotka, and Poulsen (`arXiv:1905.11847v1`): parity of binary words,
+Fleischmann, Kulczynski, Nowotka, and Poulsen (`arXiv:1905.11847v2`): parity of binary words,
 prefix-normal equivalence classes, least representatives (`isLeastRep`), the maximal-one sum
 `maxOnesSum`, palindromic and prefix-normal palindromic word sets, quotient cardinality
 `pnQuotientCard`, serialized function reversal `revFun`, backward progress difference sequence

@@ -24,7 +24,7 @@ import TauCeti.Analysis.Matrix.Normal
 Canonical direct-sum carrier (Eq. (4.3)), existence/equivalence proof, and parameter-swap
 symmetry for Theorem 9 (complex square matrices `A` with normal
 `A.map star * A`), from Heike Faßbender and Martin Halwaß, *"A note on the singular value
-decomposition of (skew-)involutory and (skew-)coninvolutory matrices"* (`arXiv:1905.11106v1`),
+decomposition of (skew-)involutory and (skew-)coninvolutory matrices"* (`arXiv:1905.11106v2`),
 formalized under standard Lean axioms. Uniqueness up to block permutation and
 `(τ, μ) ↔ (τ * ‖μ‖, μ⁻¹)` together with coninvolutory and skew-coninvolutory specializations are
 in `HornSergeichukConj`.
@@ -45,7 +45,7 @@ in `HornSergeichukConj`.
 
 ## Source correspondence
 
-- `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v1`), Section 4
+- `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v2`), Section 4
   lines 818–826 (Theorem 9 and Eq. (4.3)).
 -/
 

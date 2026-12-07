@@ -1,5 +1,7 @@
 # Two Deformed Pascal's Triangles and Their Properties (`arXiv:1909.00611`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jishe Feng, Cunqin Shi, and Huani Zhao, *Two deformed Pascal's triangles and its new properties* (`arXiv:1909.00611`, submitted 2019-09-02, revised 2020-09-26).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Jishe Feng, Cunqin Shi, and Huani Zhao, *Two deformed Pa
 - **Title**: *Two deformed Pascal's triangles and its new properties*
 - **Author(s)**: Jishe Feng, Cunqin Shi, Huani Zhao (Department of Mathematics, Longdong University, Qingyang, Gansu, China)
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: [https://arxiv.org/abs/1909.00611](https://arxiv.org/abs/1909.00611) (`arXiv:1909.00611`, `math.CO`, submitted `2019-09-02`, revised `2020-09-26`; `main.tex`)
+- **Source**: [https://arxiv.org/abs/1909.00611](https://arxiv.org/abs/1909.00611) (`arXiv:1909.00611v2`, `math.CO`, submitted `2019-09-02`, revised `2020-09-26`; `main.tex`)
 - **Source Paper License / Dedication**: Creative Commons CC0 1.0 Universal Public Domain Dedication (CC0 1.0) — [https://creativecommons.org/publicdomain/zero/1.0/](https://creativecommons.org/publicdomain/zero/1.0/) (legal code: [https://creativecommons.org/publicdomain/zero/1.0/legalcode](https://creativecommons.org/publicdomain/zero/1.0/legalcode))
 - **Disclaimer of Warranties**: The original preprint and this adaptation are provided as-is and without warranties of any kind (see Section 4(b) of CC0 1.0).
 - **Modifications / Adaptation Notice**: The Lean 4 modules (`Papers/arxiv_1909_00611/*.lean`), together with this `README.md`, are an AI-generated formalization adapted from `main.tex`.

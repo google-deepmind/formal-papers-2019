@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1911.02956v1`: On Contact Screen Conformal Null Submanifolds
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Samuel Ssekajja, *On contact screen conformal null submanifolds*
 (`arXiv:1911.02956v1`, `math.DG`, 6 Nov 2019). Every compiled definition, identity, example,
 theorem, and corollary in `main.tex` is formalized in `namespace Papers.arxiv_1911_02956` and

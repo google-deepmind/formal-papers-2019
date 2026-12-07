@@ -18,7 +18,7 @@ public import Papers.arxiv_1902_02359.PauliTransitivity
 
 This module proves the exact 1-gate and 2-gate Clifford extent theorems of Qassim, Wallman, and
 Emerson (`main.tex:436, 485-516`), together with the strict submultiplicativity witness and the
-exact 2-gate Clifford membership characterization (including a Case-1 counterexample and sharp
+exact 2-gate Clifford membership characterization (including a formal counterexample and sharp
 repair for the signed `$PQ = -I$` case of `main.tex:511`):
 
 - `pauliExp_optimal_decomp`, `pauliExp_neg_optimal_decomp`
@@ -26,7 +26,7 @@ repair for the signed `$PQ = -I$` case of `main.tex:511`):
 - `cliffordExtent_pauliExp_eq`: $\Omega(e^{i\theta P}) = \cos\theta + (\sqrt{2}-1)\sin\theta$
   for every $n \ge 1$, non-scalar Hermitian Pauli $P$, and $\theta \in [0, \pi/4]$
 - `cliffordExtent_mul_strict_witness`: strict inequality in
-  `\label{eq: product submultiplicativity}` at $A = B = e^{i\frac{\pi}{8} Z_0}$
+  Eq. (17) (`main.tex:428, 436`) at $A = B = e^{i\frac{\pi}{8} Z_0}$
 - `cliffordExtent_two_pauliExp_mul`: $\Omega(e^{i\theta_1 P} e^{i\theta_2 Q}) =
   \Omega(e^{i\theta_1 P})\Omega(e^{i\theta_2 Q})$ for all distinct non-scalar Hermitian $P, Q$
 - `two_pauliExp_clifford_literal_counterexample` & `two_pauliExp_mem_cliffordGroup_iff`
@@ -45,7 +45,7 @@ open InformationTheory.Coding
 
 /-! ### 1. Optimal Single-Gate Pauli-Exponential Decompositions (`main.tex:485-493`) -/
 
-/-- Eq. `\label{eq: optimal pauli exp decoms}` (`main.tex:487`, `+` sign):
+/-- Eq. (21) (`main.tex:487`, `+` sign):
 $e^{i\theta P} = (\cos\theta - \sin\theta) I + (\sqrt{2}\sin\theta) e^{i\frac{\pi}{4} P}$. -/
 theorem pauliExp_optimal_decomp {n : ℕ} (θ : ℝ) {P : PauliOp (Fin n)} (hP : IsHermitianPauli P) :
     pauliExp θ P =
@@ -63,7 +63,7 @@ theorem pauliExp_optimal_decomp {n : ℕ} (θ : ℝ) {P : PauliOp (Fin n)} (hP :
   linear_combination
     -((Real.sin θ : ℂ) * ((1 : QubitMatrix n) u v + Complex.I * P.toMatrix u v)) * hsq
 
-/-- Eq. `\label{eq: optimal pauli exp decoms}` (`main.tex:487`, `-` sign):
+/-- Eq. (21) (`main.tex:487`, `-` sign):
 $e^{-i\theta P} = (\cos\theta - \sin\theta) I + (\sqrt{2}\sin\theta) e^{-i\frac{\pi}{4} P}$. -/
 theorem pauliExp_neg_optimal_decomp {n : ℕ} (θ : ℝ) {P : PauliOp (Fin n)}
     (hP : IsHermitianPauli P) :
@@ -497,7 +497,7 @@ private lemma pauliXAt0_eq_kron_one (m : ℕ) :
       simp [h1, h2]
     · simp [h1]
 
-/-- **Eq. `\label{eq: optimal pauli exp norm}` (`main.tex:489-493`)**:
+/-- **Eq. (22) (`main.tex:489-493`)**:
 For every $n \ge 1$, every non-scalar Hermitian $n$-qubit Pauli $P$, and every
 $\theta \in [0, \pi/4]$,
 $$\Omega(e^{i\theta P}) = \cos\theta + (\sqrt{2} - 1)\sin\theta.$$ -/
@@ -524,7 +524,7 @@ theorem cliffordExtent_pauliExp_eq {n : ℕ} (θ : ℝ) {P : PauliOp (Fin n)}
 /-- **Strict Submultiplicativity Witness (`main.tex:436`)**:
 Two non-Clifford gates ($A = B = e^{i\frac{\pi}{8} Z_0}$) multiply to a Clifford gate
 ($e^{i\frac{\pi}{4} Z_0}$), yielding strict inequality $\Omega(AB) < \Omega(A)\Omega(B)$
-in `\label{eq: product submultiplicativity}`. -/
+in Eq. (17) (`main.tex:428`). -/
 theorem cliffordExtent_mul_strict_witness :
     let A := pauliExp (Real.pi / 8) (pauliZAt (0 : Fin 1))
     cliffordExtent 1 (A * A) < cliffordExtent 1 A * cliffordExtent 1 A := by
@@ -1344,9 +1344,9 @@ theorem cliffordExtent_two_pauliExp_mul {n : ℕ} (θ₁ θ₂ : ℝ) {P Q : Pau
       hZ0, hX0, qubitKron_mul_one, cliffordExtent_kron_one_right,
       cliffordExtent_two_anticomm_one h10 h11 h20 h21]
 
-/-! ### 5. Exact 2-Gate Clifford Criterion (`main.tex:511` Case-1 Disproof & Repair) -/
+/-! ### 5. Exact 2-Gate Clifford Criterion (`main.tex:511` Counterexample & Repair) -/
 
-/-- **Case-1 Disproof of the literal `main.tex:511` two-gate Clifford equivalence**:
+/-- **Counterexample to the literal `main.tex:511` two-gate Clifford equivalence**:
 For $P = Z_0$ and $Q = -Z_0$ (so $PQ = -I$, satisfying $PQ = \pm I$), both directions of
 $e^{i\theta P} e^{i\phi Q} \in \mathcal{C}_1 \iff PQ = \pm I \land \theta+\phi \in
 (\pi/4)\mathbb{Z}$'' fail on $(0, \pi/4)$:

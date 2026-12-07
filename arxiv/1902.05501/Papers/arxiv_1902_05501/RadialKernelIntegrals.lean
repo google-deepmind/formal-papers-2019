@@ -43,8 +43,18 @@ in the Boundary Element Method*, `arXiv:1902.05501v1`.
 
 ## Source correspondence
 
-* `Manuscript.tex`, Section 3.1 (Eqs. (11a)–(19)), Section 3.2 (Eq. (20)), and Appendix A
-  (Eqs. (36)–(39) and (41)–(43)).
+* `Manuscript.tex`, Section 3.1 (`sec:analysis:basic`, Eqs. (11a)–(19), lines 496–775), Section 3.2
+  (`sec:analysis:hyper`, Eq. (20), lines 776–820), and Appendix A (`sec:basic:integrals`,
+  Eqs. (36)–(39) and (41)–(43), lines 1240–1294):
+  - Eqs. (11a)–(11c) (`equ:analysis:k:1`, `equ:analysis:k0:1`, lines 603–623) and Eqs. (16a)–(16c)
+    (lines 682–723): `kernelK0`, `kernelKx`, `kernelKy`, `kernelK0_eq`, `kernelKx_eq`,
+    `kernelKy_eq`.
+  - Eqs. (12)–(15) (lines 627–678): `innerRadialK0`, `innerRadialKxy`, `innerJ`,
+    `innerJ_eq_t_integral`, `innerJ_succ_eq`, `innerJ_zero_eq`, `innerJ_zero_polar_eq`.
+  - Eqs. (17)–(19) (`equ:analysis:dk:0`, `equ:analysis:dk:x`, `equ:terms:dz:1`, lines 727–769):
+    `hasDerivAt_kernelK0_of_pos`/`_neg`, `hasDerivAt_kernelKx_of_pos`/`_neg`,
+    `hasDerivAt_kernelKy_of_pos`/`_neg`.
+  - Eq. (20) (`equ:analysis:d2k:0`, lines 799–820): `hasDerivAt_deriv_kernelK0_of_pos`/`_neg`.
 
 ## Formalization notes
 
@@ -54,7 +64,7 @@ in the Boundary Element Method*, `arXiv:1902.05501v1`.
   `RDist rbar z`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Real Set
 open scoped Real Interval Topology
@@ -85,17 +95,17 @@ def innerJ (k z rbar : ℝ) (q : ℕ) : ℝ :=
 /-- Definitional unfolding of `innerRadialK0`. -/
 theorem innerRadialK0_def (k z rbar : ℝ) (q : ℕ) :
     innerRadialK0 k z rbar q =
-      k ^ q * ∫ r in (0 : ℝ)..rbar, (RDist r z - |z|) ^ q * (r / RDist r z) := rfl
+      k ^ q * ∫ r in (0 : ℝ)..rbar, (RDist r z - |z|) ^ q * (r / RDist r z) := by rfl
 
 /-- Definitional unfolding of `innerRadialKxy`. -/
 theorem innerRadialKxy_def (k z rbar : ℝ) (q : ℕ) :
     innerRadialKxy k z rbar q =
-      k ^ q * ∫ r in (0 : ℝ)..rbar, (RDist r z - |z|) ^ q * (r ^ 2 / RDist r z) := rfl
+      k ^ q * ∫ r in (0 : ℝ)..rbar, (RDist r z - |z|) ^ q * (r ^ 2 / RDist r z) := by rfl
 
 /-- Definitional unfolding of `innerJ`. -/
 theorem innerJ_def (k z rbar : ℝ) (q : ℕ) :
     innerJ k z rbar q =
-      (k ^ q / 2) * ∫ r in (0 : ℝ)..rbar, (RDist r z - |z|) ^ (q + 1) / RDist r z := rfl
+      (k ^ q / 2) * ∫ r in (0 : ℝ)..rbar, (RDist r z - |z|) ^ (q + 1) / RDist r z := by rfl
 
 @[simp, grind =] lemma innerRadialK0_neg_z (k z rbar : ℝ) (q : ℕ) :
     innerRadialK0 k (-z) rbar q = innerRadialK0 k z rbar q := by
@@ -114,9 +124,11 @@ private lemma hasDerivAt_RDist_fst {z : ℝ} (hz : z ≠ 0) (r : ℝ) :
   have hpos : 0 < r ^ 2 + z ^ 2 := by positivity
   have hd : HasDerivAt (fun x ↦ x ^ 2 + z ^ 2) ((2 : ℕ) * r ^ (2 - 1)) r :=
     (hasDerivAt_pow 2 r).add_const (z ^ 2)
-  refine (hd.sqrt hpos.ne').congr_deriv ?_
   have hR : RDist r z ≠ 0 := (RDist_pos_of_ne_zero (Or.inr hz)).ne'
-  simp only [RDist_def] at hR ⊢; field_simp [hR]; ring
+  rw [RDist_def] at hR
+  simp only [RDist_def]
+  refine (hd.sqrt hpos.ne').congr_deriv ?_
+  field_simp [hR]; ring
 
 private lemma continuous_RDist_fst (z : ℝ) : Continuous (fun r ↦ RDist r z) := by
   simp only [RDist_def]; fun_prop
@@ -276,7 +288,7 @@ theorem innerJ_zero_polar_eq {s z θ : ℝ} (hs : 0 < s) (hz : z ≠ 0)
           ((deltaFactor (alphaParam s z) θ - alphaPrime (alphaParam s z)) /
             (deltaFactor (alphaParam s z) θ + alphaPrime (alphaParam s z))) := by
   have hcos := Real.cos_pos_of_mem_Ioo hθ
-  have hrbar_nn : 0 ≤ rBarPolar s θ := div_nonneg hs.le hcos.le
+  have hrbar_nn : 0 ≤ rBarPolar s θ := by rw [rBarPolar_def]; exact div_nonneg hs.le hcos.le
   have hα0 := alphaParam_pos hs hz
   have hα1 := alphaParam_lt_one hs z
   have hS := slantHeightS_pos hs z
@@ -317,6 +329,72 @@ theorem innerJ_zero_polar_eq {s z θ : ℝ} (hs : 0 < s) (hz : z ≠ 0)
   push_cast
   ring
 
+/-- Change-of-variables equivalence connecting `innerJ` to the $t = \sqrt{R + |z|}$ integral of
+Section 3.1 (`sec:analysis:basic`, `Manuscript.tex:653-656`):
+$J_q = k^q \int_{\sqrt{2|z|}}^{\sqrt{\overline{R} + |z|}} (t^2 - 2|z|)^{q + 1/2}\,\mathrm{d}t$. -/
+theorem innerJ_eq_t_integral {z rbar : ℝ} (hz : z ≠ 0) (hrbar : 0 ≤ rbar) (k : ℝ) (q : ℕ) :
+    innerJ k z rbar q =
+      k ^ q * ∫ t in Real.sqrt (2 * |z|)..Real.sqrt (RDist rbar z + |z|),
+        (t ^ 2 - 2 * |z|) ^ ((q : ℝ) + 1 / 2) := by
+  let φ : ℝ → ℝ := fun r ↦ Real.sqrt (RDist r z + |z|)
+  let φ' : ℝ → ℝ := fun r ↦ r / (2 * RDist r z * φ r)
+  let f : ℝ → ℝ := fun t ↦ (t ^ 2 - 2 * |z|) ^ ((q : ℝ) + 1 / 2)
+  have hR_pos : ∀ r : ℝ, 0 < RDist r z := fun _ ↦ RDist_pos_of_ne_zero (Or.inr hz)
+  have hφ_arg_pos : ∀ r : ℝ, 0 < RDist r z + |z| := fun r ↦
+    add_pos (hR_pos r) (abs_pos.mpr hz)
+  have hφ_pos : ∀ r : ℝ, 0 < φ r := fun r ↦ Real.sqrt_pos.mpr (hφ_arg_pos r)
+  have hφ_cont : Continuous φ := ((continuous_RDist_fst z).add continuous_const).sqrt
+  have hφ'_cont : Continuous φ' :=
+    continuous_id.div ((continuous_const.mul (continuous_RDist_fst z)).mul hφ_cont)
+      fun r ↦ mul_ne_zero (mul_ne_zero two_ne_zero (hR_pos r).ne') (hφ_pos r).ne'
+  have hf_cont : Continuous f :=
+    ((continuous_pow 2).sub continuous_const).rpow_const fun _ ↦ Or.inr (by positivity)
+  have hderiv : ∀ r ∈ [[(0 : ℝ), rbar]], HasDerivAt φ (φ' r) r := fun r _ ↦ by
+    refine (((hasDerivAt_RDist_fst hz r).add_const |z|).sqrt
+      (hφ_arg_pos r).ne').congr_deriv ?_
+    dsimp only [φ', φ]; ring
+  have hsub := intervalIntegral.integral_comp_mul_deriv' (a := 0) (b := rbar)
+    hderiv hφ'_cont.continuousOn hf_cont.continuousOn
+  have hφ0 : φ 0 = Real.sqrt (2 * |z|) := by
+    simp [φ, RDist_def, Real.sqrt_sq_eq_abs, two_mul]
+  have hcongr : ∫ r in (0 : ℝ)..rbar, f (φ r) * φ' r =
+      (1 / 2 : ℝ) * ∫ r in (0 : ℝ)..rbar, (RDist r z - |z|) ^ (q + 1) / RDist r z := by
+    rw [← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_congr fun r hr ↦ ?_
+    rw [Set.uIcc_of_le hrbar] at hr
+    have hR_ge : |z| ≤ RDist r z := by
+      rw [RDist_def, ← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt (by nlinarith)
+    have hd_nn : 0 ≤ RDist r z - |z| := sub_nonneg.mpr hR_ge
+    have hφ_sq : φ r ^ 2 - 2 * |z| = RDist r z - |z| := by
+      dsimp only [φ]; rw [Real.sq_sqrt (hφ_arg_pos r).le]; ring
+    have hr_sq : r ^ 2 = (RDist r z - |z|) * (RDist r z + |z|) := by
+      have h1 := RDist_sq r z; have h2 : |z| ^ 2 = z ^ 2 := sq_abs z; linarith
+    have hr_eq : r = Real.sqrt (RDist r z - |z|) * φ r := by
+      calc r = Real.sqrt (r ^ 2) := (Real.sqrt_sq hr.1).symm
+        _ = Real.sqrt ((RDist r z - |z|) * (RDist r z + |z|)) := by rw [hr_sq]
+        _ = Real.sqrt (RDist r z - |z|) * φ r := Real.sqrt_mul hd_nn _
+    have hrpow : (RDist r z - |z|) ^ ((q : ℝ) + 1 / 2) * Real.sqrt (RDist r z - |z|) =
+        (RDist r z - |z|) ^ (q + 1) := by
+      rw [Real.sqrt_eq_rpow]
+      rcases eq_or_lt_of_le hd_nn with hzero | hpos
+      · rw [← hzero, Real.zero_rpow (by positivity), zero_mul, zero_pow (Nat.succ_ne_zero q)]
+      · rw [← Real.rpow_add hpos, show ((q : ℝ) + 1 / 2) + 1 / 2 = ((q + 1 : ℕ) : ℝ) by
+          push_cast; ring, Real.rpow_natCast]
+    dsimp only [f, φ']
+    rw [hφ_sq]
+    have hφr_ne : φ r ≠ 0 := (hφ_pos r).ne'
+    have hRr_ne : RDist r z ≠ 0 := (hR_pos r).ne'
+    calc (RDist r z - |z|) ^ ((q : ℝ) + 1 / 2) * (r / (2 * RDist r z * φ r))
+        = (RDist r z - |z|) ^ ((q : ℝ) + 1 / 2) *
+            ((Real.sqrt (RDist r z - |z|) * φ r) / (2 * RDist r z * φ r)) :=
+            congrArg (fun u ↦
+              (RDist r z - |z|) ^ ((q : ℝ) + 1 / 2) * (u / (2 * RDist r z * φ r))) hr_eq
+      _ = ((RDist r z - |z|) ^ ((q : ℝ) + 1 / 2) * Real.sqrt (RDist r z - |z|)) /
+            (2 * RDist r z) := by field_simp [hφr_ne, hRr_ne]
+      _ = 1 / 2 * ((RDist r z - |z|) ^ (q + 1) / RDist r z) := by rw [hrpow]; ring
+  change ∫ r in (0 : ℝ)..rbar, f (φ r) * φ' r = _ at hsub
+  rw [innerJ_def, ← hφ0, ← hsub, hcongr]; ring
+
 /-! ### 2. 2D angular kernel integrals K_{q,0}, K_{q,x}, K_{q,y} and I_{q,c}, I_{q,s} -/
 
 /-- Angular kernel integral $K_{q,0} = k^q \int_a^b \int_0^{\overline{r}(\theta)}
@@ -346,15 +424,23 @@ def angularISin (k s z a b : ℝ) (q : ℕ) : ℝ :=
 
 /-- Definitional unfolding of `kernelK0`. -/
 theorem kernelK0_def (k s z a b : ℝ) (q : ℕ) :
-    kernelK0 k s z a b q = ∫ θ in a..b, innerRadialK0 k z (rBarPolar s θ) q := rfl
+    kernelK0 k s z a b q = ∫ θ in a..b, innerRadialK0 k z (rBarPolar s θ) q := by rfl
 
 /-- Definitional unfolding of `kernelKx`. -/
 theorem kernelKx_def (k s z a b : ℝ) (q : ℕ) :
-    kernelKx k s z a b q = ∫ θ in a..b, innerRadialKxy k z (rBarPolar s θ) q * Real.cos θ := rfl
+    kernelKx k s z a b q = ∫ θ in a..b, innerRadialKxy k z (rBarPolar s θ) q * Real.cos θ := by rfl
 
 /-- Definitional unfolding of `kernelKy`. -/
 theorem kernelKy_def (k s z a b : ℝ) (q : ℕ) :
-    kernelKy k s z a b q = ∫ θ in a..b, innerRadialKxy k z (rBarPolar s θ) q * Real.sin θ := rfl
+    kernelKy k s z a b q = ∫ θ in a..b, innerRadialKxy k z (rBarPolar s θ) q * Real.sin θ := by rfl
+
+/-- Definitional unfolding of `angularICos`. -/
+theorem angularICos_def (k s z a b : ℝ) (q : ℕ) :
+    angularICos k s z a b q = ∫ θ in a..b, innerJ k z (rBarPolar s θ) q * Real.cos θ := by rfl
+
+/-- Definitional unfolding of `angularISin`. -/
+theorem angularISin_def (k s z a b : ℝ) (q : ℕ) :
+    angularISin k s z a b q = ∫ θ in a..b, innerJ k z (rBarPolar s θ) q * Real.sin θ := by rfl
 
 @[simp, grind =] lemma kernelK0_neg_z (k s z a b : ℝ) (q : ℕ) :
     kernelK0 k s (-z) a b q = kernelK0 k s z a b q := by
@@ -380,6 +466,7 @@ private lemma continuousOn_secDeltaRatio_sub_alpha {s z a b : ℝ}
     (ha : a ∈ Ioo (-(π / 2)) (π / 2)) (hb : b ∈ Ioo (-(π / 2)) (π / 2)) :
     ContinuousOn (fun θ ↦ secDeltaRatio (alphaParam s z) θ - alphaParam s z) [[a, b]] := by
   have hsub := uIcc_subset_Ioo_pi_div_two ha hb
+  simp only [secDeltaRatio_def]
   exact ((continuous_deltaFactor _).continuousOn.div Real.continuous_cos.continuousOn
     fun θ hθ ↦ (Real.cos_pos_of_mem_Ioo (hsub hθ)).ne').sub continuousOn_const
 
@@ -387,16 +474,17 @@ private lemma continuousOn_innerJ {s z a b : ℝ} (hs : 0 < s)
     (ha : a ∈ Ioo (-(π / 2)) (π / 2)) (hb : b ∈ Ioo (-(π / 2)) (π / 2)) (k : ℝ) (q : ℕ) :
     ContinuousOn (fun θ ↦ innerJ k z (rBarPolar s θ) q) [[a, b]] := by
   have hsub := uIcc_subset_Ioo_pi_div_two ha hb
-  have hrbar_cont : ContinuousOn (rBarPolar s) [[a, b]] :=
-    continuousOn_const.div Real.continuous_cos.continuousOn fun θ hθ ↦
+  have hrbar_cont : ContinuousOn (rBarPolar s) [[a, b]] := by
+    rw [show rBarPolar s = fun θ ↦ s / Real.cos θ from funext (rBarPolar_def s)]
+    exact continuousOn_const.div Real.continuous_cos.continuousOn fun θ hθ ↦
       (Real.cos_pos_of_mem_Ioo (hsub hθ)).ne'
   by_cases hz : z = 0
   · subst hz
     have hfun : ∀ θ ∈ [[a, b]], innerJ k 0 (rBarPolar s θ) q =
         (k ^ q / (2 * (q + 1 : ℝ))) * rBarPolar s θ ^ (q + 1) := by
       intro θ hθ
-      have hpos : 0 < rBarPolar s θ :=
-        div_pos hs (Real.cos_pos_of_mem_Ioo (hsub hθ))
+      have hpos : 0 < rBarPolar s θ := by
+        rw [rBarPolar_def]; exact div_pos hs (Real.cos_pos_of_mem_Ioo (hsub hθ))
       have hR0 : ∀ r : ℝ, 0 ≤ r → RDist r 0 = r := fun r hr ↦ by
         rw [RDist_def, zero_pow two_ne_zero, add_zero, Real.sqrt_sq hr]
       have hcongr : ∫ r in (0 : ℝ)..(rBarPolar s θ),
@@ -411,11 +499,12 @@ private lemma continuousOn_innerJ {s z a b : ℝ} (hs : 0 < s)
   · induction q with
     | zero =>
       refine ContinuousOn.congr ?_ fun θ hθ ↦ innerJ_zero_eq hz
-        (div_nonneg hs.le (Real.cos_pos_of_mem_Ioo (hsub hθ)).le) k
+        (by rw [rBarPolar_def]; exact div_nonneg hs.le (Real.cos_pos_of_mem_Ioo (hsub hθ)).le) k
       refine (hrbar_cont.div_const 2).sub (continuousOn_const.mul (ContinuousOn.log ?_ ?_))
       · refine (((continuous_RDist_fst z).comp_continuousOn hrbar_cont).add hrbar_cont).div_const _
       · intro θ hθ
-        have hpos := div_pos hs (Real.cos_pos_of_mem_Ioo (hsub hθ))
+        have hpos : 0 < rBarPolar s θ := by
+          rw [rBarPolar_def]; exact div_pos hs (Real.cos_pos_of_mem_Ioo (hsub hθ))
         exact (div_pos (add_pos (RDist_pos_of_ne_zero (Or.inr hz)) hpos) (abs_pos.mpr hz)).ne'
     | succ q ih =>
       refine ContinuousOn.congr ?_ fun θ _ ↦ innerJ_succ_eq hz k (rBarPolar s θ) q
@@ -719,8 +808,9 @@ private lemma hasDerivAt_RBarPolar_snd {s : ℝ} (hs : 0 < s) {θ : ℝ}
   simp_rw [hfun]
   have hd : HasDerivAt (fun w ↦ rBarPolar s θ ^ 2 + w ^ 2) (0 + 2 * z ^ (2 - 1)) z :=
     (hasDerivAt_const z _).add (hasDerivAt_pow 2 z)
-  have hpos : 0 < rBarPolar s θ ^ 2 + z ^ 2 :=
-    add_pos_of_pos_of_nonneg (sq_pos_of_pos (div_pos hs hcos)) (sq_nonneg z)
+  have hpos : 0 < rBarPolar s θ ^ 2 + z ^ 2 := by
+    rw [rBarPolar_def]
+    exact add_pos_of_pos_of_nonneg (sq_pos_of_pos (div_pos hs hcos)) (sq_nonneg z)
   refine (hd.sqrt hpos.ne').congr_deriv ?_
   have hR_eq : Real.sqrt (rBarPolar s θ ^ 2 + z ^ 2) = RBarPolar s z θ := (hfun z).symm
   rw [hR_eq]; field_simp [hR_pos.ne']; ring
@@ -733,8 +823,9 @@ private lemma continuousOn_RBarPolar_prod {s a b : ℝ} (hs : 0 < s)
       (fun p : ℝ × ℝ ↦ Real.sqrt (rBarPolar s p.2 ^ 2 + p.1 ^ 2)) (univ ×ˢ [[a, b]]) :=
     fun p hp ↦ by dsimp only; rw [RBarPolar_eq_RDist hs p.1 (hsub hp.2), RDist_def]
   refine ContinuousOn.congr ?_ heq
-  have hrbar : ContinuousOn (fun p : ℝ × ℝ ↦ rBarPolar s p.2) (univ ×ˢ [[a, b]]) :=
-    continuousOn_const.div (Real.continuous_cos.comp continuous_snd).continuousOn
+  have hrbar : ContinuousOn (fun p : ℝ × ℝ ↦ rBarPolar s p.2) (univ ×ˢ [[a, b]]) := by
+    simp only [rBarPolar_def]
+    exact continuousOn_const.div (Real.continuous_cos.comp continuous_snd).continuousOn
       fun p hp ↦ (Real.cos_pos_of_mem_Ioo (hsub hp.2)).ne'
   exact ((hrbar.pow 2).add (continuous_fst.pow 2).continuousOn).sqrt
 
@@ -1093,6 +1184,20 @@ private lemma hasDerivAt_angPowTan_of_pos {s z a b : ℝ} (hs : 0 < s) (hz : 0 <
   rw [hi, intervalIntegral.integral_const_mul]
   ring
 
+private lemma differentiableAt_abs_ne {z : ℝ} (hz : z ≠ 0) :
+    DifferentiableAt ℝ (fun w : ℝ ↦ |w|) z := by
+  rcases lt_or_gt_of_ne hz with hneg | hpos
+  · exact (differentiableAt_id.neg).congr_of_eventuallyEq
+      (by filter_upwards [gt_mem_nhds hneg] with w hw; exact abs_of_neg hw)
+  · exact differentiableAt_id.congr_of_eventuallyEq
+      (by filter_upwards [lt_mem_nhds hpos] with w hw; exact abs_of_pos hw)
+
+private lemma deriv_neg_of_even {f : ℝ → ℝ} (heven : ∀ w, f (-w) = f w) (z : ℝ) :
+    deriv f (-z) = -deriv f z := by
+  have hcomp := deriv_comp_neg f z
+  have hev : (fun w ↦ f (-w)) = f := funext heven
+  rw [hev] at hcomp; linarith
+
 /-- Differentiability of $z \mapsto I_{q,c}(z)$ for $z \neq 0$, $s > 0$, and
 $a, b \in (-\pi/2, \pi/2)$. -/
 theorem differentiableAt_angularICos {s z a b : ℝ} (hs : 0 < s) (hz : z ≠ 0)
@@ -1104,9 +1209,8 @@ theorem differentiableAt_angularICos {s z a b : ℝ} (hs : 0 < s) (hz : z ≠ 0)
       filter_upwards [isOpen_ne.mem_nhds hz] with w hw
       exact angularICos_zero_eq hs hw ha hb k
     have hdiff0 : DifferentiableAt ℝ (fun w ↦ baseICos s w a b) z := by
-      rcases lt_trichotomy z 0 with hneg | rfl | hpos
+      rcases lt_or_gt_of_ne hz with hneg | hpos
       · exact (hasDerivAt_baseICos_of_neg hs hneg ha hb).differentiableAt
-      · exact absurd rfl hz
       · exact (hasDerivAt_baseICos_of_pos hs hpos ha hb).differentiableAt
     exact hdiff0.congr_of_eventuallyEq hev
   | succ q ih =>
@@ -1119,31 +1223,17 @@ theorem differentiableAt_angularICos {s z a b : ℝ} (hs : 0 < s) (hz : z ≠ 0)
       rw [angularICos_succ_eq hs hw ha hb k q, mul_pow]
       set I := ∫ θ in a..b, (secDeltaRatio (alphaParam s w) θ - alphaParam s w) ^ (q + 1)
       ring
-    have hdiff_abs : DifferentiableAt ℝ (fun w : ℝ ↦ |w|) z := by
-      rcases lt_trichotomy z 0 with hneg | rfl | hpos
-      · exact (differentiableAt_id.neg).congr_of_eventuallyEq
-          (by filter_upwards [gt_mem_nhds hneg] with w hw; exact abs_of_neg hw)
-      · exact absurd rfl hz
-      · exact differentiableAt_id.congr_of_eventuallyEq
-          (by filter_upwards [lt_mem_nhds hpos] with w hw; exact abs_of_pos hw)
     have hdiff_pow : DifferentiableAt ℝ
         (fun w ↦ slantHeightS s w ^ (q + 1) *
           ∫ θ in a..b, (secDeltaRatio (alphaParam s w) θ - alphaParam s w) ^ (q + 1)) z := by
-      rcases lt_trichotomy z 0 with hneg | rfl | hpos
+      rcases lt_or_gt_of_ne hz with hneg | hpos
       · have hd := ((hasDerivAt_angPow_of_pos hs (neg_pos.mpr hneg) ha hb q).comp z
           (hasDerivAt_neg z)).differentiableAt
-        have hfun : (fun w ↦ slantHeightS s (-w) ^ (q + 1) *
-            ∫ θ in a..b, (secDeltaRatio (alphaParam s (-w)) θ - alphaParam s (-w)) ^ (q + 1)) =
-            fun w ↦ slantHeightS s w ^ (q + 1) *
-              ∫ θ in a..b, (secDeltaRatio (alphaParam s w) θ - alphaParam s w) ^ (q + 1) := by
-          ext w; simp [slantHeightS_def, alphaParam_def]
-        change DifferentiableAt ℝ (fun w ↦ slantHeightS s (-w) ^ (q + 1) *
-          ∫ θ in a..b, (secDeltaRatio (alphaParam s (-w)) θ - alphaParam s (-w)) ^ (q + 1)) z at hd
-        rwa [hfun] at hd
-      · exact absurd rfl hz
+        exact hd.congr_of_eventuallyEq
+          (Filter.Eventually.of_forall fun w ↦ by simp [slantHeightS_def, alphaParam_def])
       · exact (hasDerivAt_angPow_of_pos hs hpos ha hb q).differentiableAt
     exact ((hdiff_pow.const_mul _).sub
-      ((hdiff_abs.mul (ih hz)).const_mul _)).congr_of_eventuallyEq hev
+      (((differentiableAt_abs_ne hz).mul (ih hz)).const_mul _)).congr_of_eventuallyEq hev
 
 /-- Differentiability of $z \mapsto I_{q,s}(z)$ for $z \neq 0$, $s > 0$, and
 $a, b \in (-\pi/2, \pi/2)$. -/
@@ -1156,9 +1246,8 @@ theorem differentiableAt_angularISin {s z a b : ℝ} (hs : 0 < s) (hz : z ≠ 0)
       filter_upwards [isOpen_ne.mem_nhds hz] with w hw
       exact angularISin_zero_eq hs hw ha hb k
     have hdiff0 : DifferentiableAt ℝ (fun w ↦ baseISin s w a b) z := by
-      rcases lt_trichotomy z 0 with hneg | rfl | hpos
+      rcases lt_or_gt_of_ne hz with hneg | hpos
       · exact (hasDerivAt_baseISin_of_neg hs hneg ha hb).differentiableAt
-      · exact absurd rfl hz
       · exact (hasDerivAt_baseISin_of_pos hs hpos ha hb).differentiableAt
     exact hdiff0.congr_of_eventuallyEq hev
   | succ q ih =>
@@ -1173,35 +1262,18 @@ theorem differentiableAt_angularISin {s z a b : ℝ} (hs : 0 < s) (hz : z ≠ 0)
       set I := ∫ θ in a..b, (secDeltaRatio (alphaParam s w) θ - alphaParam s w) ^ (q + 1) *
         (Real.sin θ / Real.cos θ)
       ring
-    have hdiff_abs : DifferentiableAt ℝ (fun w : ℝ ↦ |w|) z := by
-      rcases lt_trichotomy z 0 with hneg | rfl | hpos
-      · exact (differentiableAt_id.neg).congr_of_eventuallyEq
-          (by filter_upwards [gt_mem_nhds hneg] with w hw; exact abs_of_neg hw)
-      · exact absurd rfl hz
-      · exact differentiableAt_id.congr_of_eventuallyEq
-          (by filter_upwards [lt_mem_nhds hpos] with w hw; exact abs_of_pos hw)
     have hdiff_pow : DifferentiableAt ℝ
         (fun w ↦ slantHeightS s w ^ (q + 1) *
           ∫ θ in a..b, (secDeltaRatio (alphaParam s w) θ - alphaParam s w) ^ (q + 1) *
             (Real.sin θ / Real.cos θ)) z := by
-      rcases lt_trichotomy z 0 with hneg | rfl | hpos
+      rcases lt_or_gt_of_ne hz with hneg | hpos
       · have hd := ((hasDerivAt_angPowTan_of_pos hs (neg_pos.mpr hneg) ha hb q).comp z
           (hasDerivAt_neg z)).differentiableAt
-        have hfun : (fun w ↦ slantHeightS s (-w) ^ (q + 1) *
-            ∫ θ in a..b, (secDeltaRatio (alphaParam s (-w)) θ - alphaParam s (-w)) ^ (q + 1) *
-              (Real.sin θ / Real.cos θ)) =
-            fun w ↦ slantHeightS s w ^ (q + 1) *
-              ∫ θ in a..b, (secDeltaRatio (alphaParam s w) θ - alphaParam s w) ^ (q + 1) *
-                (Real.sin θ / Real.cos θ) := by
-          ext w; simp [slantHeightS_def, alphaParam_def]
-        change DifferentiableAt ℝ (fun w ↦ slantHeightS s (-w) ^ (q + 1) *
-          ∫ θ in a..b, (secDeltaRatio (alphaParam s (-w)) θ - alphaParam s (-w)) ^ (q + 1) *
-            (Real.sin θ / Real.cos θ)) z at hd
-        rwa [hfun] at hd
-      · exact absurd rfl hz
+        exact hd.congr_of_eventuallyEq
+          (Filter.Eventually.of_forall fun w ↦ by simp [slantHeightS_def, alphaParam_def])
       · exact (hasDerivAt_angPowTan_of_pos hs hpos ha hb q).differentiableAt
     exact ((hdiff_pow.const_mul _).sub
-      ((hdiff_abs.mul (ih hz)).const_mul _)).congr_of_eventuallyEq hev
+      (((differentiableAt_abs_ne hz).mul (ih hz)).const_mul _)).congr_of_eventuallyEq hev
 
 /-- Normal $z$-derivative recursion $\partial I_{q+1,c}/\partial z$ for $z > 0$ (line 1246):
 $\frac{\partial I_{q+1,c}}{\partial z} =
@@ -1253,21 +1325,12 @@ theorem hasDerivAt_angularICos_succ_of_neg {s z a b : ℝ} (hs : 0 < s) (hz : z 
   have hd := (hasDerivAt_angularICos_succ_of_pos hs (neg_pos.mpr hz) ha hb k q).comp z
     (hasDerivAt_neg z)
   have hfun : (fun w ↦ angularICos k s (-w) a b (q + 1)) =
-      fun w ↦ angularICos k s w a b (q + 1) := by
-    ext w; exact angularICos_neg_z k s w a b (q + 1)
-  have hderiv_neg : deriv (fun w ↦ angularICos k s w a b q) (-z) =
-      -deriv (fun w ↦ angularICos k s w a b q) z := by
-    have hcomp := deriv_comp_neg (fun w ↦ angularICos k s w a b q) z
-    have hev : (fun w ↦ angularICos k s (-w) a b q) = fun w ↦ angularICos k s w a b q := by
-      ext w; exact angularICos_neg_z k s w a b q
-    rw [hev] at hcomp
-    linarith
+      fun w ↦ angularICos k s w a b (q + 1) := funext fun w ↦ angularICos_neg_z k s w a b (q + 1)
   change HasDerivAt (fun w ↦ angularICos k s (-w) a b (q + 1)) _ z at hd
   rw [hfun] at hd
   convert hd using 1
-  rw [hderiv_neg, abs_of_neg hz]
-  simp only [slantHeightS_def, alphaParam_def, angularICos_neg_z, neg_sq, abs_neg]
-  ring
+  rw [deriv_neg_of_even (fun w ↦ angularICos_neg_z k s w a b q) z, abs_of_neg hz]
+  simp only [slantHeightS_def, alphaParam_def, angularICos_neg_z, neg_sq, abs_neg]; ring
 
 /-- Normal $z$-derivative recursion $\partial I_{q+1,s}/\partial z$ for $z > 0$ (line 1275):
 $\frac{\partial I_{q+1,s}}{\partial z} =
@@ -1321,21 +1384,12 @@ theorem hasDerivAt_angularISin_succ_of_neg {s z a b : ℝ} (hs : 0 < s) (hz : z 
   have hd := (hasDerivAt_angularISin_succ_of_pos hs (neg_pos.mpr hz) ha hb k q).comp z
     (hasDerivAt_neg z)
   have hfun : (fun w ↦ angularISin k s (-w) a b (q + 1)) =
-      fun w ↦ angularISin k s w a b (q + 1) := by
-    ext w; exact angularISin_neg_z k s w a b (q + 1)
-  have hderiv_neg : deriv (fun w ↦ angularISin k s w a b q) (-z) =
-      -deriv (fun w ↦ angularISin k s w a b q) z := by
-    have hcomp := deriv_comp_neg (fun w ↦ angularISin k s w a b q) z
-    have hev : (fun w ↦ angularISin k s (-w) a b q) = fun w ↦ angularISin k s w a b q := by
-      ext w; exact angularISin_neg_z k s w a b q
-    rw [hev] at hcomp
-    linarith
+      fun w ↦ angularISin k s w a b (q + 1) := funext fun w ↦ angularISin_neg_z k s w a b (q + 1)
   change HasDerivAt (fun w ↦ angularISin k s (-w) a b (q + 1)) _ z at hd
   rw [hfun] at hd
   convert hd using 1
-  rw [hderiv_neg, abs_of_neg hz]
-  simp only [slantHeightS_def, alphaParam_def, angularISin_neg_z, neg_sq, abs_neg]
-  ring
+  rw [deriv_neg_of_even (fun w ↦ angularISin_neg_z k s w a b q) z, abs_of_neg hz]
+  simp only [slantHeightS_def, alphaParam_def, angularISin_neg_z, neg_sq, abs_neg]; ring
 
 /-- Normal $z$-derivative of $K_{q,x}$ for $z > 0$ (Eq. (18)):
 $\frac{\partial K_{q,x}}{\partial z} =
@@ -1378,20 +1432,13 @@ theorem hasDerivAt_kernelKx_of_neg {s z a b : ℝ} (hs : 0 < s) (hz : z < 0)
         (2 / (q + 2 : ℝ)) * angularICos k s z a b q +
         (2 * |z| / (q + 2 : ℝ)) * deriv (fun w ↦ angularICos k s w a b q) z) z := by
   have hd := (hasDerivAt_kernelKx_of_pos hs (neg_pos.mpr hz) ha hb k q).comp z (hasDerivAt_neg z)
-  have hfun : (fun w ↦ kernelKx k s (-w) a b q) = fun w ↦ kernelKx k s w a b q := by
-    ext w; exact kernelKx_neg_z k s w a b q
-  have hderiv_neg : deriv (fun w ↦ angularICos k s w a b q) (-z) =
-      -deriv (fun w ↦ angularICos k s w a b q) z := by
-    have hcomp := deriv_comp_neg (fun w ↦ angularICos k s w a b q) z
-    have hev : (fun w ↦ angularICos k s (-w) a b q) = fun w ↦ angularICos k s w a b q := by
-      ext w; exact angularICos_neg_z k s w a b q
-    rw [hev] at hcomp; linarith
+  have hfun : (fun w ↦ kernelKx k s (-w) a b q) = fun w ↦ kernelKx k s w a b q :=
+    funext fun w ↦ kernelKx_neg_z k s w a b q
   change HasDerivAt (fun w ↦ kernelKx k s (-w) a b q) _ z at hd
   rw [hfun] at hd
   convert hd using 1
-  rw [hderiv_neg, abs_of_neg hz]
-  simp only [slantHeightS_def, alphaParam_def, angularICos_neg_z, neg_sq, abs_neg]
-  ring
+  rw [deriv_neg_of_even (fun w ↦ angularICos_neg_z k s w a b q) z, abs_of_neg hz]
+  simp only [slantHeightS_def, alphaParam_def, angularICos_neg_z, neg_sq, abs_neg]; ring
 
 /-- Normal $z$-derivative of $K_{q,y}$ for $z > 0$ (Eq. (19)):
 $\frac{\partial K_{q,y}}{\partial z} =
@@ -1436,20 +1483,13 @@ theorem hasDerivAt_kernelKy_of_neg {s z a b : ℝ} (hs : 0 < s) (hz : z < 0)
         (2 / (q + 2 : ℝ)) * angularISin k s z a b q +
         (2 * |z| / (q + 2 : ℝ)) * deriv (fun w ↦ angularISin k s w a b q) z) z := by
   have hd := (hasDerivAt_kernelKy_of_pos hs (neg_pos.mpr hz) ha hb k q).comp z (hasDerivAt_neg z)
-  have hfun : (fun w ↦ kernelKy k s (-w) a b q) = fun w ↦ kernelKy k s w a b q := by
-    ext w; exact kernelKy_neg_z k s w a b q
-  have hderiv_neg : deriv (fun w ↦ angularISin k s w a b q) (-z) =
-      -deriv (fun w ↦ angularISin k s w a b q) z := by
-    have hcomp := deriv_comp_neg (fun w ↦ angularISin k s w a b q) z
-    have hev : (fun w ↦ angularISin k s (-w) a b q) = fun w ↦ angularISin k s w a b q := by
-      ext w; exact angularISin_neg_z k s w a b q
-    rw [hev] at hcomp; linarith
+  have hfun : (fun w ↦ kernelKy k s (-w) a b q) = fun w ↦ kernelKy k s w a b q :=
+    funext fun w ↦ kernelKy_neg_z k s w a b q
   change HasDerivAt (fun w ↦ kernelKy k s (-w) a b q) _ z at hd
   rw [hfun] at hd
   convert hd using 1
-  rw [hderiv_neg, abs_of_neg hz]
-  simp only [slantHeightS_def, alphaParam_def, angularISin_neg_z, neg_sq, abs_neg]
-  ring
+  rw [deriv_neg_of_even (fun w ↦ angularISin_neg_z k s w a b q) z, abs_of_neg hz]
+  simp only [slantHeightS_def, alphaParam_def, angularISin_neg_z, neg_sq, abs_neg]; ring
 
 end
 

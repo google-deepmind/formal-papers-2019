@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1911.03401`: *An Energy Bound in the Affine Group*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) of Giorgis Petridis, Oliver Roche-Newton, Misha Rudnev, and
 Audie Warren, *An Energy Bound in the Affine Group* (`main.tex`).
@@ -150,7 +152,7 @@ amended statement proved in the formalization.
 - **Title**: *An Energy Bound in the Affine Group*
 - **Author(s)**: Giorgis Petridis, Oliver Roche-Newton, Misha Rudnev, Audie Warren
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1911.03401 (`arXiv:1911.03401`); DOI: https://doi.org/10.1093/imrn/rnaa130; International Mathematics Research Notices
+- **Source**: https://arxiv.org/abs/1911.03401 (`arXiv:1911.03401v2`); DOI: https://doi.org/10.1093/imrn/rnaa130; International Mathematics Research Notices
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

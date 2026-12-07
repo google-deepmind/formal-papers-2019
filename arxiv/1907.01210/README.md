@@ -1,5 +1,7 @@
 # Paired Domination and 2-Distance Paired Domination of the Flower Graph $f_{n \times m}$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Tanveer Iqbal and Syed Ahtsham Ul Haq Bokhary**, *"Paired domination and 2- distance Paired domination of the flower graph $f_{n\times m}$"*, `arXiv:1907.01210v1` (2019).
 
 ## Formalization Notes

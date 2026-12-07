@@ -1,14 +1,16 @@
 # Further Results for a Subclass of Univalent Functions Related with Differential Equation
 
-Lean 4 formalization of **Hesam Mahzoon and Rahim Kargar**, *"Further results for a subclass of univalent functions related with differential equation"*, `arXiv:1901.02408v1` (2019).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Hesam Mahzoon and Rahim Kargar**, *"Further results for a subclass of univalent functions related with differential equation"*, `arXiv:1901.02408v2` (2019).
 
 ## Formalization Notes
 
-All citations below refer to the compiled LaTeX source `HM-RK.tex` of **Hesam Mahzoon and Rahim Kargar**, *"Further results for a subclass of univalent functions related with differential equation"*, `arXiv:1901.02408v1` (where `amsart` numbers `theorem`, `lemma`, `corollary`, and `example` independently within each section).
+All citations below refer to the compiled LaTeX source `HM-RK.tex` of **Hesam Mahzoon and Rahim Kargar**, *"Further results for a subclass of univalent functions related with differential equation"*, `arXiv:1901.02408v2` (where `amsart` numbers `theorem`, `lemma`, `corollary`, and `example` independently within each section).
 
 ---
 
-### 1. Inclusion Claim $\Omega \subset \mathcal{U}$ Before Example 2.2 (`HM-RK.tex`, Section 2, line 136, `arXiv:1901.02408v1`)
+### 1. Inclusion Claim $\Omega \subset \mathcal{U}$ Before Example 2.2 (`HM-RK.tex`, Section 2, line 136, `arXiv:1901.02408v2`)
 
 - **Source text**: Immediately before Example 2.2, line 136 states: *"This is an open question whether $\mathcal{U}\subset \Omega$ or $\Omega\subset\mathcal{U}$? We solve this question partially. The following Example 2.2 shows that $\Omega\subset\mathcal{U}$ and $\mathcal{U}\not\subset\Omega$."*
 - **Mathematical note**: Inside Example 2.2 itself, the authors verify that $\widetilde{f}_2, \widetilde{f}_3 \in \Omega$ also belong to $\mathcal{U}$ (showing $\Omega \cap \mathcal{U} \ne \emptyset$) and construct $f_1 \in \mathcal{U} \setminus \Omega$ (showing $\mathcal{U} \not\subset \Omega$). The full inclusion $\Omega \subset \mathcal{U}$ written in line 136 does not hold: taking $a = 20/21 \in (0, 1)$, the function
@@ -23,7 +25,7 @@ All citations below refer to the compiled LaTeX source `HM-RK.tex` of **Hesam Ma
 
 ---
 
-### 2. Quotient-Rule Denominator in $z f_1'(z) - f_1(z)$ (`HM-RK.tex`, Section 2, Example 2.2, lines 162 & 166, `arXiv:1901.02408v1`)
+### 2. Quotient-Rule Denominator in $z f_1'(z) - f_1(z)$ (`HM-RK.tex`, Section 2, Example 2.2, lines 162 & 166, `arXiv:1901.02408v2`)
 
 - **Source text**: For $f_1(z) = z / (1 + z/2 + z^3/2) = 2z / (2 + z + z^3)$, lines 162 and 166 write
   \[
@@ -41,7 +43,7 @@ All citations below refer to the compiled LaTeX source `HM-RK.tex` of **Hesam Ma
 
 ---
 
-### 3. Normalization of $\varphi$ in the Integral Representation (`HM-RK.tex`, Section 3, Proof of Lemma 3.1, lines 210–214, `arXiv:1901.02408v1`)
+### 3. Normalization of $\varphi$ in the Integral Representation (`HM-RK.tex`, Section 3, Proof of Lemma 3.1, lines 210–214, `arXiv:1901.02408v2`)
 
 - **Source text**: In the proof of Lemma 3.1, Eq. (3.1) cites Peng and Zhong (2017, Eq. (3.4)) as stating that $f \in \Omega$ if and only if $f(z) = z + \frac{1}{2} z \int_0^z \varphi(\zeta)\, d\zeta$ *"where $\varphi \in \mathcal{A}$ and $|\varphi(z)| \le 1$ ($z \in \Delta$)"*.
 - **Mathematical note**: Membership $\varphi \in \mathcal{A}$ imposes $\varphi(0) = 0$ and $\varphi'(0) = 1$, which together with $|\varphi(z)| \le 1$ on $\Delta$ forces $\varphi(z) = z$ by the Schwarz lemma and thus restricts the formula to $\widetilde{f}_3(z) = z + \frac{1}{4} z^3$, excluding e.g. $\widetilde{f}_2(z) = z + \frac{1}{2} z^2 \in \Omega$ (for which $\varphi(\zeta) = 1$). In Peng and Zhong (2017, Eq. (3.4)), $\varphi$ ranges over all functions **analytic on $\Delta$** satisfying $|\varphi(z)| \le 1$ on $\Delta$ without the normalization $\varphi \in \mathcal{A}$. With unnormalized analytic $\varphi$, the integral characterization holds and the remainder of the proof of Lemma 3.1 ($\Omega \subseteq \mathcal{S}^*$) remains valid as stated.
@@ -51,7 +53,7 @@ All citations below refer to the compiled LaTeX source `HM-RK.tex` of **Hesam Ma
 
 ---
 
-### 4. Sharpness of $|b_4| \le 19/24$ for Inverse Coefficients (`HM-RK.tex`, Section 6, Corollary 6.1, lines 511–518, `arXiv:1901.02408v1`)
+### 4. Sharpness of $|b_4| \le 19/24$ for Inverse Coefficients (`HM-RK.tex`, Section 6, Corollary 6.1, lines 511–518, `arXiv:1901.02408v2`)
 
 - **Source text**: Corollary 6.1 states for $f \in \Omega$ with inverse $f^{-1}(w) = w + \sum_{n=2}^\infty b_n w^n$: *"Then we have the following sharp inequalities $|b_i| \le \frac{1}{2}$ ($i = 2, 3$) and $|b_4| \le 19/24$."*
 - **Mathematical note**: All three upper bounds $|b_2| \le 1/2$, $|b_3| \le 1/2$, and $|b_4| \le 19/24$ hold for every $f \in \Omega$, and $1/2$ is sharp for $b_2$ and $b_3$ (attained by $\widetilde{f}_2$). However, $19/24$ is not attained or approached on $\Omega$: applying the Schur–Carlson inequality to $\psi(z) = 2(f(z)/z)'$ shows that every $f \in \Omega$ satisfies $|b_4| \le 5/8 < 19/24$, and $5/8$ is the exact sharp upper bound on $\Omega$ (attained by $\widetilde{f}_2(z) = z + \frac{1}{2} z^2$).
@@ -61,7 +63,7 @@ All citations below refer to the compiled LaTeX source `HM-RK.tex` of **Hesam Ma
 
 ---
 
-### 5. Sharpness Claims for Symmetric Toeplitz Determinants (`HM-RK.tex`, Section 6, Theorem 6.3, lines 551–602, `arXiv:1901.02408v1`)
+### 5. Sharpness Claims for Symmetric Toeplitz Determinants (`HM-RK.tex`, Section 6, Theorem 6.3, lines 551–602, `arXiv:1901.02408v2`)
 
 - **Source text**: Theorem 6.3 states for $f \in \Omega$: (1) $|T_2(n)| \le \frac{1}{4(n-1)^2} + \frac{1}{4n^2}$ ($n \ge 2$), (2) $|T_3(1)| \le \frac{13}{8}$, and (3) $|T_3(2)| \le \frac{329}{549}$, followed at line 559 by *"All the inequalities are sharp."* (In addition, the proof of (3) at lines 591, 595, and 599 writes $\frac{1}{3} p_1^3$ in place of $\frac{1}{4} p_1^3$ in $3 a_4$, $\frac{1}{8}(p_2 - \frac{1}{2} p_1^2)^2$ in place of $\frac{1}{32}(p_2 - \frac{1}{2} p_1^2)^2$ for $2 a_3^2$, and $\frac{329}{366}$ in place of $\frac{17}{18}$ for $\frac{4}{16} + \frac{4}{8} + \frac{4}{48} + \frac{16}{144}$.)
 - **Mathematical note**: All three stated upper bounds (1), (2), and (3) hold as valid upper bounds on $\Omega$, because the exact sharp maxima on $\Omega$ are strictly smaller in each case:
@@ -78,23 +80,23 @@ All citations below refer to the compiled LaTeX source `HM-RK.tex` of **Hesam Ma
 - **Title**: *Further results for a subclass of univalent functions related with differential equation*
 - **Authors**: Hesam Mahzoon and Rahim Kargar
 - **Copyright**: Copyright © 2019 Hesam Mahzoon and Rahim Kargar (retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/1901.02408 (`arXiv:1901.02408v1`, `HM-RK.tex`)
+- **Source**: https://arxiv.org/abs/1901.02408 (`arXiv:1901.02408v2`, `HM-RK.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), https://creativecommons.org/licenses/by/4.0/ (legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The original paper is provided without warranties of any kind, as set forth in Section 5 of CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_1901_02408/` and `README.md` constitute an AI-generated formalization adapted from `arXiv:1901.02408v1`, translating the paper's definitions, examples, lemmas, theorems, corollaries, and proofs into Lean 4 and supplying verified refinements where sharpness or intermediate formulas differ (documented in `## Formalization Notes`). No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_1901_02408/` and `README.md` constitute an AI-generated formalization adapted from `arXiv:1901.02408v2`, translating the paper's definitions, examples, lemmas, theorems, corollaries, and proofs into Lean 4 and supplying verified refinements where sharpness or intermediate formulas differ (documented in `## Formalization Notes`). No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-Every compiled definition, example, lemma, theorem, and corollary in Sections 1–6 of `arXiv:1901.02408v1` (`HM-RK.tex`) is formalized on genuine complex-analytic functions `ℂ → ℂ` over the open unit disc `Metric.ball (0 : ℂ) 1` in **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms or conditional hypotheses:
+Every compiled definition, example, lemma, theorem, and corollary in Sections 1–6 of `arXiv:1901.02408v2` (`HM-RK.tex`) is formalized on genuine complex-analytic functions `ℂ → ℂ` over the open unit disc `Metric.ball (0 : ℂ) 1` in **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with no additional axioms or conditional hypotheses:
 
 - **Geometric function theory prerequisites** (`PaperLib.Analysis.UnivalentFunctions` and `PaperLib.Analysis.SchlichtSubclasses`): normalized analytic class $\mathcal{A}$ (`Complex.IsNormalizedAnalytic`), schlicht class $\mathcal{S}$ (`Complex.IsSchlicht`), geometric and analytic starlike class $\mathcal{S}^*$ (`Complex.IsStarlikeUnivalent`, `Complex.isStarlikeUnivalent_iff_re_mul_deriv_div_pos`), convex class $\mathcal{K}$ (`Complex.IsConvexAnalytic`, `Complex.isConvexAnalytic_iff_isSchlicht_convex_image_ball`), close-to-convex class (`Complex.IsCloseToConvexAnalytic`, `Complex.IsCloseToConvexAnalytic.isSchlicht`), Aksentiev–Ozaki–Nunokawa class $\mathcal{U}$ (`Complex.IsAksentievClassU`, `Complex.IsAksentievClassU.isSchlicht`), Lindelöf subordination (`Complex.IsSubordinate`), Rogosinski's convex subordination coefficient bound (`Complex.IsSubordinate.rogosinski_norm_taylorCoeffZero_le`), Keogh–Merkes Fekete–Szegő bound on $\mathcal{P}$ (`Complex.IsNormalizedCaratheodory.norm_feketeSzego_le`), holomorphic $k$-th root transforms (`Complex.rootTransformDisc`), inverse Taylor coefficients (`Complex.IsNormalizedAnalytic.localInverse_taylorCoeffZero_four`), and symmetric Toeplitz matrices and determinants (`Matrix.symmToeplitzSubmatrix`, `Complex.taylorSymmToeplitzDet`).
 - **The Peng–Zhong class $\Omega$**: normalized analytic functions $f \in \mathcal{A}$ satisfying $|z f'(z) - f(z)| < 1/2$ for all $|z| < 1$ (`Papers.arxiv_1901_02408.IsPengZhong`), together with its extremal family $\widetilde{f}_n(z) = z + \frac{1}{2(n - 1)} z^n$ (`Papers.arxiv_1901_02408.pengZhongExtremal`), inclusion analysis relative to $\mathcal{U}$, convexity radius $1/2$, starlikeness, close-to-convexity, derivative and power-series membership criteria, sharp Taylor coefficient bounds, sharp $k$-th root and classical Fekete–Szegő bounds, inverse coefficient bounds, and symmetric Toeplitz determinant bounds.
 
-Five mathematical discrepancies in `arXiv:1901.02408v1` (the prose claim $\Omega \subset \mathcal{U}$ before Example 2.2, the denominator exponent in $z f_1'(z) - f_1(z)$ in Example 2.2, the normalization of $\varphi$ in the integral representation inside the proof of Lemma 3.1, the sharpness of $19/24$ for $|b_4|$ in Corollary 6.1, and the sharpness claims for $|T_2(n)|$, $|T_3(1)|$, and $|T_3(2)|$ in Theorem 6.3) are documented in `## Formalization Notes` alongside compiling counterexamples and exact sharp formulas and bounds.
+Five mathematical discrepancies in `arXiv:1901.02408v2` (the prose claim $\Omega \subset \mathcal{U}$ before Example 2.2, the denominator exponent in $z f_1'(z) - f_1(z)$ in Example 2.2, the normalization of $\varphi$ in the integral representation inside the proof of Lemma 3.1, the sharpness of $19/24$ for $|b_4|$ in Corollary 6.1, and the sharpness claims for $|T_2(n)|$, $|T_3(1)|$, and $|T_3(2)|$ in Theorem 6.3) are documented in `## Formalization Notes` alongside compiling counterexamples and exact sharp formulas and bounds.
 
 ## Section-to-Module Mapping
 
-| Source section (`HM-RK.tex`, `arXiv:1901.02408v1`) | Lean module | Main formalized results |
+| Source section (`HM-RK.tex`, `arXiv:1901.02408v2`) | Lean module | Main formalized results |
 |:--- |:--- |:--- |
 | Section 1 (Introduction) & concrete test functions | `Papers.arxiv_1901_02408.Defs` | `Papers.arxiv_1901_02408.IsPengZhong` ($\Omega$), derivative/difference-quotient bounds, Noshiro–Warschawski and schlicht membership, bounded analytic integral representation (`Papers.arxiv_1901_02408.isPengZhong_iff_exists_bounded_integral_repr`), $\widetilde{f}_n$ (`Papers.arxiv_1901_02408.pengZhongExtremal`), $f_1$ (`Papers.arxiv_1901_02408.classUCounterexample`), $\widehat{f}_\lambda$ (`Papers.arxiv_1901_02408.quadMonomial`), $f_{\gamma,\beta}$ (`Papers.arxiv_1901_02408.quadCubicPoly`), $\ell$ (`Papers.arxiv_1901_02408.ellPoly`), and $\phi_1$ (`Papers.arxiv_1901_02408.phiOnePoly`). |
 | Section 2 & Section 3 | `Papers.arxiv_1901_02408.InclusionAndRadius` | Example 2.1 ($\widetilde{f}_n \in \Omega \cap \mathcal{S}$), Example 2.2 ($\widetilde{f}_2, \widetilde{f}_3 \in \Omega \cap \mathcal{U}$, $f_1 \in \mathcal{U} \setminus \Omega$, $\mathcal{U} \not\subseteq \Omega$, plus $\Omega \not\subseteq \mathcal{U}$ via `Papers.arxiv_1901_02408.omegaNotClassUWitness`), Peng–Zhong convexity radius $1/2$ and Example 3.1 sharpness (`Papers.arxiv_1901_02408.extremalConvexityRadius`), Lemma 3.1 (`Papers.arxiv_1901_02408.IsPengZhong.isStarlikeUnivalent`), and Lemma 3.2 (`Papers.arxiv_1901_02408.IsPengZhong.isCloseToConvexAnalytic`). |

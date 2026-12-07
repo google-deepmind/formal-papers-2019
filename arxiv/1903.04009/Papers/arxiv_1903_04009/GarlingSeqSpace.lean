@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ben Wallis, "Subrearrangement-invariant
-   function spaces", arXiv:1903.04009, https://arxiv.org/abs/1903.04009. Original paper
-   copyright (c) 2019 the author(s), licensed under CC BY 4.0
+   function spaces", arXiv:1903.04009v2, https://arxiv.org/abs/1903.04009v2. Original paper
+   copyright (c) 2019-2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -25,7 +25,7 @@ import Mathlib.Order.OrderIsoNat
 
 Formalization of the Garling sequence spaces `g(w, p)`, their `MO`-characterization
 (`Proposition 3.1`), completeness, and subrearrangement-invariance from Section 3 of Ben Wallis,
-*"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009`), proved under standard Lean
+*"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009v2`), proved under standard Lean
 axioms:
 
 - **Garling sequence weights**: `IsGarlingSeqWeight`, `garlingWeightSum`, and `harmonicWeight`.

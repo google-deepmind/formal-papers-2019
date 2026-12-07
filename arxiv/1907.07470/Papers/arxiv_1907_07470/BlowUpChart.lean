@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lars Siemer, Ivan Ovsyannikov, Jens D. M.
    Rademacher, "Inhomogeneous domain walls in spintronic nanowires", arXiv:1907.07470,
-   https://arxiv.org/abs/1907.07470v1, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
+   https://arxiv.org/abs/1907.07470v2, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 /-!
 # Blow-Up Chart Complex Riccati Fibers, Equilibria, and Zero-Speed Conditions
 
-This module formalizes §§2.1.1(1)–(3) (`main.tex` lines 332–426) of `arXiv:1907.07470v1`,
+This module formalizes §§2.1.1(1)–(3) (`main.tex` lines 332–426) of `arXiv:1907.07470v2`,
 proved under standard Lean axioms:
 1. Complex Riccati fiber ODE, quadratic factorization, and explicit solutions (Lemma 1).
 2. Constant equilibrium trajectories `Z0Plus`, `Z0Minus`, `ZPiPlus`, `ZPiMinus` (Remark 3).
@@ -59,11 +59,11 @@ proved under standard Lean axioms:
 
 * `main.tex`, Section 2.1.1 (`sec:blow-up`, `lem:explicit`,
   `rem:equilibria`, `lem:chartconnections`, `eq:frequenzyzerospeedleft`,
-  `eq:frequenzyzerospeedright`, lines 332–426) of `arXiv:1907.07470v1`.
+  `eq:frequenzyzerospeedright`, lines 332–426) of `arXiv:1907.07470v2`.
 
 ## Source notes
 
-* `main.tex:384-386` (`lem:chartconnections`, `arXiv:1907.07470v1`) states that in the center case
+* `main.tex:384-386` (`lem:chartconnections`, `arXiv:1907.07470v2`) states that in the center case
   ($\mathrm{Im}\,\gamma^\theta = 0$, $\mathrm{Re}\,\gamma^\theta \neq 0$) the period of periodic
   orbits close to the invariant line $\{q = s / (2 A(\theta))\}$ tends to infinity. In fact every
   non-equilibrium periodic orbit on the fixed-$\theta$ fiber is isochronous with constant minimal

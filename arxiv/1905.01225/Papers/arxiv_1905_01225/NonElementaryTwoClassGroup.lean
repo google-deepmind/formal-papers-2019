@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ import TauCeti.RingTheory.ClassGroup.ElementaryTwoQuotient
 # Section 5.3 Non-Elementary Cases (Propositions 5.8, 5.9, and 5.10)
 
 Formalizes Propositions 5.8, 5.9, and 5.10 of Azizi–Chems-Eddin–Zekhnini
-(`arXiv:1905.01225v1`, Section 5.3), under standard Lean axioms:
+(`arXiv:1905.01225v4`, Section 5.3), under standard Lean axioms:
 
 - Proposition 5.8: for prime
   $p \equiv 1 \pmod 8$, $h_2(L_p) = h_2(-2p)$ iff
@@ -49,7 +49,7 @@ Formalizes Propositions 5.8, 5.9, and 5.10 of Azizi–Chems-Eddin–Zekhnini
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`):
+- `main.tex` (`arXiv:1905.01225v4`):
   - Section 5.3, Proposition 5.8 (, lines 629–724).
   - Section 5.3, Proposition 5.9 (, lines 733–769).
   - Section 5.3, Proposition 5.10 (, lines 771–784).

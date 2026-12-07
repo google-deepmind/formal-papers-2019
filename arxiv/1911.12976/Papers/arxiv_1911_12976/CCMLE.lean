@@ -17,7 +17,7 @@ import Mathlib.Topology.Order.Compact
 # Change-Conscious Maximum Likelihood Estimation: Attainment, Time-Invariant Case, and Exact Drift
 
 Properties of Change-Conscious Maximum Likelihood Estimation (CCMLE) for *Learning and Planning for
-Time-Varying MDPs Using Maximum Likelihood Estimation* (`arXiv:1911.12976v1`), proved under
+Time-Varying MDPs Using Maximum Likelihood Estimation* (`arXiv:1911.12976v2`), proved under
 standard Lean axioms.
 
 ## Main declarations

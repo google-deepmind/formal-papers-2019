@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Justin Eilertsen, Santiago Schnell, "The
    Quasi-Steady-State Approximations revisited: Timescales, small parameters, singularities, and
-   normal forms in enzyme kinetic", arXiv:1911.03445 (v1), https://arxiv.org/abs/1911.03445, DOI:
+   normal forms in enzyme kinetic", arXiv:1911.03445 (v3), https://arxiv.org/abs/1911.03445, DOI:
    https://doi.org/10.1016/j.mbs.2020.108339. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -28,35 +28,35 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 /-!
 # Scaling Analysis, Critical Manifolds, Fenichel Persistence, and Extended QSSA
 
-Formalization of Sections 2.1--2.5 and 3.1--3.3 of Eilertsen and Schnell (`arXiv:1911.03445v1`):
+Formalization of Sections 2.1--2.5 and 3.1--3.3 of Eilertsen and Schnell (`arXiv:1911.03445v3`):
 
 1. **Initial-layer ODE and rapid-equilibrium solutions
-   (`MMParams.initialLayerC`, `MMParams.rQSSAP`)**: exact solutions to (\ref{eq:fcdot})--
-   (\ref{eq:fsol}) and (\ref{eq:REA}).
+   (`MMParams.initialLayerC`, `MMParams.rQSSAP`)**: exact solutions to Eqs. (9)--
+   (10) and Eq. (23).
 2. **Dimensionless systems (`MMParams.isMMTrajectory_iff_sbar_cbar_fast`,
    `MMParams.isMMTrajectory_sbar_cbar_slow`, `MMParams.isMMTrajectory_sbar_cbar_tD`)**: exact
    equivalences between `IsMMTrajectory` and the scaled $(\bar{s}, \bar{c})$ systems
-   (\ref{eq:sfast})--(\ref{eq:cfast}), (\ref{eq:sslow})--(\ref{eq:cslow}), and
-   (\ref{eq:sslowAA})--(\ref{eq:cslowAA}), together with the $k_2 = 0$ $s$-nullcline
-   (\ref{eq:snull}).
+   Eqs. (16a)--(16b), Eqs. (17a)--(17b), and
+   Eqs. (18a)--(18b), together with the $k_2 = 0$ $s$-nullcline
+   Eq. (19).
 3. **Standard QSSA GSPT and Fenichel local persistence (`MMParams.sQSSAFastSlowField`,
    `MMParams.isNormallyHyperbolicEquilSet_sQSSACritSet`,
    `MMParams.fenichel_localPersistence_sQSSACritSet`)**: normal hyperbolicity of the critical
-   manifold (\ref{eq:criticalnull}), first-order invariance expansion (\ref{eq:invariance}), and
+   manifold Eq. (44), first-order invariance expansion Eq. (43), and
    persistence of compact segments (such as $\bar{s} \in [0, 1]$) via
    `Dynamics.fenichel_criticalManifold_localPersistence_linearPerturb`.
 4. **Extended QSSA invariance equation and fast-fiber Riccati equation
    (`MMParams.extendedQSSASlowDrift`, `MMParams.extendedQSSASlowDrift_eq_dimless`,
    `MMParams.riccatiBase_at_sigma_one`)**: exact first-order slow-manifold approximation
-   (\ref{eq:kappa}) (and repaired (\ref{eq:skappa})), pointwise comparison with Segel--Slemrod's
-   (\ref{eq:eQSSA}), and fast-fiber Riccati base points
-   $(\bar{s}^*, \bar{c}^*) = (\sqrt{2} - 1, 2 - \sqrt{2})$ at $\sigma = 1$ (\ref{eq:riccati}).
+   Eq. (51) (and repaired Eq. (50)), pointwise comparison with Segel--Slemrod's
+   Eq. (21), and fast-fiber Riccati base points
+   $(\bar{s}^*, \bar{c}^*) = (\sqrt{2} - 1, 2 - \sqrt{2})$ at $\sigma = 1$ Eq. (54).
 
 ## Main declarations
 
 * `Papers.arxiv_1911_03445.MMParams.initialLayerC`,
   `Papers.arxiv_1911_03445.MMParams.hasDerivAt_initialLayerC`:
-  initial-layer complex transient (\ref{eq:fsol}).
+  initial-layer complex transient Eq. (10).
 * `Papers.arxiv_1911_03445.MMParams.isMMTrajectory_iff_sbar_cbar_fast`,
   `Papers.arxiv_1911_03445.MMParams.isMMTrajectory_sbar_cbar_slow`:
   dimensionless fast/slow ODEs.
@@ -70,21 +70,21 @@ Formalization of Sections 2.1--2.5 and 3.1--3.3 of Eilertsen and Schnell (`arXiv
 
 ## Source correspondence
 
-* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v1`).
-* Section 2.1--2.5 (`\label{eq:fcdot}`, `\label{eq:fsol}`, `\label{eq:sfast}`--`\label{eq:cslow}`,
-  `\label{eq:sslowAA}`--`\label{eq:snull}`, `\label{eq:REA}`): initial-layer, dimensionless, and
+* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v3`).
+* Section 2.1--2.5 (Eq. (9), Eq. (10), Eqs. (16a)--(17b),
+  Eqs. (18a)--(19), Eq. (23)): initial-layer, dimensionless, and
   rQSSA exponential solutions.
-* Section 3.1--3.3 (`\label{eq:invariance}`, `\label{eq:criticalnull}`, `\label{eq:snull-zeroth}`,
-  `\label{eq:kappa}`, `\label{eq:total}`, `\label{eq:riccati}`): sQSSA/extended-QSSA GSPT.
+* Section 3.1--3.3 (Eq. (43), Eq. (44), Eq. (47),
+  Eq. (51), Eq. (53), Eq. (54)): sQSSA/extended-QSSA GSPT.
 
 ## Formalization notes
 
-* Line 881 (`\label{eq:skappa}` context), line 885 (`\label{eq:skappa}`), and line 936 contain
+* Line 881 (Eq. (50) context), line 885 (Eq. (50)), and line 936 contain
   discrepancies treated in `Papers/arxiv_1911_03445/Errata.lean` and
   `README.md#formalization-notes`. Here we formalize the algebraically consistent statements.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1911_03445
 
@@ -96,6 +96,7 @@ section PlanarGraphHelper
 
 /-- Explicit $1$-dimensional $C^r$ submanifold chart for a graph $\{(x, h(x)) \mid x \in U_0\}$
 over an open set $U_0 \subseteq \mathbb{R}$, centered at $(x_0, h(x_0))$. -/
+@[expose]
 noncomputable def graphOnOpenSubmanifoldChart {r : ℕ∞} {U₀ : Set ℝ} (hU₀ : IsOpen U₀)
     {h : ℝ → ℝ} (hh : ContDiffOn ℝ r h U₀) {x₀ : ℝ} (hx₀ : x₀ ∈ U₀) :
     SubmanifoldChart r Set.univ {q : ℝ × ℝ | q.1 ∈ U₀ ∧ q.2 = h q.1} 1 (x₀, h x₀) :=
@@ -318,8 +319,9 @@ section InitialLayerAndScaled
 
 variable (P : MMParams)
 
-/-- Initial-layer linear approximation (\ref{eq:fsol}) to complex accumulation:
+/-- Initial-layer linear approximation Eq. (10) to complex accumulation:
 $c_{\mathrm{init}}(t) = \varepsilon_{SS} s_0 (1 - e^{-t/t_C})$. -/
+@[expose]
 noncomputable def initialLayerC (t : ℝ) : ℝ :=
   P.epsSS * P.s₀ * (1 - Real.exp (-t / P.tC))
 
@@ -331,7 +333,7 @@ lemma initialLayerC_def (t : ℝ) :
 theorem initialLayerC_zero : P.initialLayerC 0 = 0 := by
   simp [initialLayerC]
 
-/-- Exact initial-layer linear ODE (\ref{eq:fcdot})--(\ref{eq:fsol}):
+/-- Exact initial-layer linear ODE Eqs. (9)--(10):
 $\dot{c}_{\mathrm{init}} = k_1 (e_0 - c_{\mathrm{init}}) s_0 - (k_{-1} + k_2) c_{\mathrm{init}}$. -/
 theorem hasDerivAt_initialLayerC (t : ℝ) :
     HasDerivAt P.initialLayerC
@@ -356,8 +358,9 @@ theorem hasDerivAt_initialLayerC (t : ℝ) :
     linear_combination -(P.e₀ * P.s₀ * (1 - E)) * hk1KM
   exact heq
 
-/-- Rapid-equilibrium / rQSSA exponential product accumulation (\ref{eq:REA}, line 589):
+/-- Rapid-equilibrium / rQSSA exponential product accumulation (Eq. (23), line 589):
 $p_{\mathrm{rQ}}(t) = s_0 (1 - e^{-k_2 t})$. -/
+@[expose]
 noncomputable def rQSSAP (t : ℝ) : ℝ :=
   P.s₀ * (1 - Real.exp (-P.k₂ * t))
 
@@ -378,8 +381,8 @@ theorem hasDerivAt_rQSSAP (t : ℝ) :
   rw [rQSSAP_def]
   ring
 
-/-- Equivalence between the dimensional $(s, c)$ equations (\ref{eq:1a})--(\ref{eq:1b}) and the
-dimensionless fast-time $(\bar{s}, \bar{c})$ equations (\ref{eq:sfast})--(\ref{eq:cfast}) with
+/-- Equivalence between the dimensional $(s, c)$ equations Eqs. (5a)--(5b) and the
+dimensionless fast-time $(\bar{s}, \bar{c})$ equations Eqs. (16a)--(16b) with
 $\tau = t / t_C$, $\bar{s}(\tau) = s(t_C \tau)/s_0$, and
 $\bar{c}(\tau) = c(t_C \tau)/(\varepsilon_{SS} s_0)$. -/
 theorem isMMTrajectory_iff_sbar_cbar_fast (s c p : ℝ → ℝ)
@@ -454,7 +457,7 @@ theorem isMMTrajectory_iff_sbar_cbar_fast (s c p : ℝ → ℝ)
         smul_eq_mul]
       field_simp [P.k₁_pos.ne', P.KM_pos.ne', P.e₀_pos.ne', hs0, hsum]
 
-/-- Slow-time system (\ref{eq:sslow})--(\ref{eq:cslow}) with $T = \varepsilon_{SS} \tau$:
+/-- Slow-time system Eqs. (17a)--(17b) with $T = \varepsilon_{SS} \tau$:
 $\mathrm{d}\bar{s}/\mathrm{d}T = \mu \bar{c}\bar{s} - \bar{s} + \alpha\beta\bar{c}$ and
 $\varepsilon_{SS}\,\mathrm{d}\bar{c}/\mathrm{d}T = \bar{s} - \mu \bar{c}\bar{s} - \beta\bar{c}$. -/
 theorem isMMTrajectory_sbar_cbar_slow {s c p : ℝ → ℝ} (h : IsMMTrajectory P s c p) {T : ℝ}
@@ -475,7 +478,7 @@ theorem isMMTrajectory_sbar_cbar_slow {s c p : ℝ → ℝ} (h : IsMMTrajectory 
   · dsimp only [Function.comp_def]; rw [smul_eq_mul]; field_simp [heps]
   · dsimp only [Function.comp_def]; rw [smul_eq_mul]; field_simp [heps]
 
-/-- Depletion-timescale system (\ref{eq:sslowAA})--(\ref{eq:cslowAA}) with
+/-- Depletion-timescale system Eqs. (18a)--(18b) with
 $\bar{T} = t / t_{\mathcal{D}}$:
 $\nu\beta\,\mathrm{d}\bar{s}/\mathrm{d}\bar{T} = \mu\bar{c}\bar{s} - \bar{s} + \alpha\beta\bar{c}$
 and $\nu\beta\varepsilon_{SS}\,\mathrm{d}\bar{c}/\mathrm{d}\bar{T} =
@@ -525,7 +528,7 @@ theorem isMMTrajectory_sbar_cbar_tD {s c p : ℝ → ℝ} (h : IsMMTrajectory P 
   · dsimp only [Function.comp_def]; rw [smul_eq_mul, heq_t Tbar, ← mul_assoc,
       mul_one_div_cancel hnb_pos.ne', one_mul]
 
-/-- Dimensional $s$-nullcline (\ref{eq:snull}): when $k_2 = 0$ ($\nu = 0$, $\alpha = 1$), setting
+/-- Dimensional $s$-nullcline Eq. (19): when $k_2 = 0$ ($\nu = 0$, $\alpha = 1$), setting
 the substrate drift to zero gives $c = e_0 s / (K_S + s)$. -/
 theorem sNullcline_eq_iff {k₁ km₁ e₀ s c : ℝ} (hk₁ : 0 < k₁) (hden : 0 < km₁ / k₁ + s) :
     -k₁ * (e₀ - c) * s + km₁ * c = 0 ↔ c = e₀ * s / (km₁ / k₁ + s) := by
@@ -548,27 +551,30 @@ theorem sNullcline_eq_iff {k₁ km₁ e₀ s c : ℝ} (hk₁ : 0 < k₁) (hden :
 
 end InitialLayerAndScaled
 
-/-! ### 3. Standard QSSA GSPT: Critical Manifold (\ref{eq:criticalnull}) & Fenichel Persistence -/
+/-! ### 3. Standard QSSA GSPT: Critical Manifold Eq. (44) & Fenichel Persistence -/
 
 section StandardQSSAGSPT
 
 variable (P : MMParams)
 
-/-- Fast-slow vector field (\ref{eq:sfast})--(\ref{eq:cfast}) in $(\bar{s}, \bar{c})$ coordinates
+/-- Fast-slow vector field Eqs. (16a)--(16b) in $(\bar{s}, \bar{c})$ coordinates
 parameterized by $\varepsilon$. -/
+@[expose]
 noncomputable def sQSSAFastSlowField (eps : ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
   (eps * (P.mu * q.2 * q.1 - q.1 + P.alpha * P.beta * q.2),
     q.1 - P.mu * q.2 * q.1 - P.beta * q.2)
 
-/-- Zeroth-order sQSSA critical nullcline function (\ref{eq:criticalnull}):
+/-- Zeroth-order sQSSA critical nullcline function Eq. (44):
 $\bar{c}_0(\bar{s}) = \frac{\bar{s}(1 + \sigma)}{1 + \bar{s}\sigma}$. -/
+@[expose]
 noncomputable def sQSSACritFn (sBar : ℝ) : ℝ :=
   sBar * (1 + P.sigma) / (1 + sBar * P.sigma)
 
 /-- Critical manifold $\mathcal{M}_0^{\varepsilon_{SS}} = \{(\bar{s}, \bar{c}) \in
 (-1/\sigma, \infty) \times \mathbb{R} \mid
 \bar{c} = \frac{\bar{s}(1 + \sigma)}{1 + \bar{s}\sigma}\}$
-from (\ref{eq:criticalnull}). -/
+from Eq. (44). -/
+@[expose]
 def sQSSACritSet : Set (ℝ × ℝ) :=
   {q : ℝ × ℝ | -1 / P.sigma < q.1 ∧ q.2 = P.sQSSACritFn q.1}
 
@@ -611,12 +617,13 @@ theorem contDiffOn_sQSSACritFn :
   intro x hx
   exact (P.one_add_mul_sigma_pos hx).ne'
 
-/-- First-order invariance equation solution (\ref{eq:invariance}, lines 836--840) for the
+/-- First-order invariance equation solution (Eq. (43), lines 836--840) for the
 sQSSA slow manifold $\bar{c} = \bar{c}_0(\bar{s}) + \varepsilon \bar{c}_1(\bar{s}) + \dots$:
 gives the exact first-order correction $\bar{c}_1(\bar{s}) =
 \frac{\bar{c}_0'(\bar{s}) \, f(\bar{c}_0(\bar{s}), \bar{s})}{-(\mu\bar{s} + \beta)}$ satisfying
 $\frac{\partial g}{\partial \bar{c}}(\bar{c}_0(\bar{s}), \bar{s})\,\bar{c}_1(\bar{s}) =
 \bar{c}_0'(\bar{s})\,f(\bar{c}_0(\bar{s}), \bar{s})$. -/
+@[expose]
 noncomputable def sQSSAFirstOrderCorr (sBar : ℝ) : ℝ :=
   (P.beta * P.nu * (1 + P.sigma) * sBar) / ((1 + sBar * P.sigma) ^ 2 * (P.mu * sBar + P.beta) ^ 2)
 
@@ -655,7 +662,7 @@ theorem sQSSA_invariance_first_order {sBar : ℝ} (hs : -1 / P.sigma < sBar) :
     rw [hlhs, hrhs_inner]
     field_simp [hden]
 
-/-- **Normal hyperbolicity of the sQSSA critical manifold (\ref{eq:criticalnull})**:
+/-- **Normal hyperbolicity of the sQSSA critical manifold Eq. (44)**:
 $\mathcal{M}_0^{\varepsilon_{SS}}$ is a $1$-dimensional $C^2$ normally hyperbolic equilibrium
 submanifold for `P.sQSSAFastSlowField 0`, with strictly negative transverse eigenvalue
 $-(\bar{s}\sigma + 1) / (1 + \sigma) < 0$. -/
@@ -785,8 +792,9 @@ section ExtendedQSSAGSPT
 
 variable (P : MMParams)
 
-/-- Dimensionless zeroth-order $s$-nullcline (\ref{eq:snull-zeroth}):
+/-- Dimensionless zeroth-order $s$-nullcline Eq. (47):
 $\bar{c} = \frac{\bar{s}}{\alpha\beta + \mu\bar{s}}$. -/
+@[expose]
 noncomputable def sNullDimless (sBar : ℝ) : ℝ :=
   sBar / (P.alpha * P.beta + P.mu * sBar)
 
@@ -822,8 +830,9 @@ theorem sNullDimless_zero_drift {sBar : ℝ} (hden : P.alpha * P.beta + P.mu * s
       _ = sBar * P.beta * (-P.nu) := by rw [hα]
       _ = -(P.nu * P.beta * sBar) := by ring
 
-/-- Dimensional extended-QSSA slow-manifold drift (\ref{eq:kappa}, line 893):
+/-- Dimensional extended-QSSA slow-manifold drift (Eq. (51), line 893):
 $\frac{\mathrm{d}s}{\mathrm{d}t} = -\frac{V s (s + K_S)}{e_0 K_S + (s + K_S)^2}$. -/
+@[expose]
 noncomputable def extendedQSSASlowDrift (s : ℝ) : ℝ :=
   -P.Vmax * s * (s + P.KS) / (P.e₀ * P.KS + (s + P.KS) ^ 2)
 
@@ -831,17 +840,18 @@ lemma extendedQSSASlowDrift_def (s : ℝ) :
     P.extendedQSSASlowDrift s = -P.Vmax * s * (s + P.KS) / (P.e₀ * P.KS + (s + P.KS) ^ 2) :=
   rfl
 
-/-- Repaired dimensionless extended-QSSA drift (\ref{eq:skappa}, line 885) in slow time
+/-- Repaired dimensionless extended-QSSA drift (Eq. (50), line 885) in slow time
 $T = \varepsilon_{SS} \tau = k_1 e_0 t$ (fixing the printed `2ε` to `ε` and including the
 exact $\frac{e_0}{s_0}\theta$ coefficient $\frac{e_0}{K_S + s_0}$). -/
+@[expose]
 noncomputable def extendedQSSADimlessDrift (sBar : ℝ) : ℝ :=
   P.nuTilde *
     (((sBar - 1) * P.thetaExt + 1) * (P.thetaExt - 1) * sBar) /
     ((sBar - 1) ^ 2 * P.thetaExt ^ 2 +
       (2 * sBar - (P.e₀ / (P.KS + P.s₀)) - 2) * P.thetaExt + (P.e₀ / (P.KS + P.s₀)) + 1)
 
-/-- Exact identity between the dimensionless extended-QSSA drift (repaired (\ref{eq:skappa})) and
-the dimensional slow-manifold equation (\ref{eq:kappa}) when $k_{-1} > 0$:
+/-- Exact identity between the dimensionless extended-QSSA drift (repaired Eq. (50)) and
+the dimensional slow-manifold equation (51) when $k_{-1} > 0$:
 $\frac{1}{k_1 e_0 s_0} \dot{s}_{\kappa}(s_0 \bar{s}) =
 \mathrm{extendedQSSADimlessDrift}(\bar{s})$. -/
 theorem extendedQSSASlowDrift_eq_dimless (hkm₁ : 0 < P.km₁) (sBar : ℝ) :
@@ -893,7 +903,7 @@ theorem extendedQSSASlowDrift_eq_dimless (hkm₁ : 0 < P.km₁) (sBar : ℝ) :
     ← div_div, hnum_lhs, div_div_eq_mul_div, hnum_rhs]
 
 /-- Exact pointwise characterization of when the first-order extended-QSSA slow-manifold drift
-(\ref{eq:kappa}) coincides with the sQSSA Michaelis--Menten drift $-V s / (K_M + s)$ for
+Eq. (51) coincides with the sQSSA Michaelis--Menten drift $-V s / (K_M + s)$ for
 $s > 0$: equality holds at most at the unique positive value where
 $(s + K_S)(k_2/k_1) = e_0 K_S$. -/
 theorem extendedQSSASlowDrift_eq_neg_michaelisMentenRate_iff {s : ℝ} (hs : 0 < s) :
@@ -926,8 +936,8 @@ theorem extendedQSSASlowDrift_eq_neg_michaelisMentenRate_iff {s : ℝ} (hs : 0 <
       _ = -(P.Vmax * s) * (P.e₀ * P.KS + (s + P.KS) ^ 2) := by rw [hpoly]
       _ = (-P.Vmax * s) * (P.e₀ * P.KS + (s + P.KS) ^ 2) := by ring
 
-/-- **Extended QSSA vs Segel--Slemrod (\ref{eq:eQSSA}) discrepancy** (Section 3.3): the first-order
-slow-manifold drift (\ref{eq:kappa}) is never identically equal on $(0, \infty)$ to the sQSSA /
+/-- **Extended QSSA vs Segel--Slemrod Eq. (21) discrepancy** (Section 3.3): the first-order
+slow-manifold drift Eq. (51) is never identically equal on $(0, \infty)$ to the sQSSA /
 Segel--Slemrod Michaelis--Menten drift $-V s / (K_M + s)$. In fact, they can agree at most at a
 single positive substrate concentration. -/
 theorem extendedQSSASlowDrift_ne_of_ne {s : ℝ} (hs : 0 < s)
@@ -953,8 +963,8 @@ theorem extendedQSSASlowDrift_ne_neg_michaelisMentenRate :
     nlinarith [P.KS_nonneg]
   linarith
 
-/-- Fast-fiber Riccati equation (\ref{eq:riccati}, line 918) under total-substrate conservation
-$\bar{s} + \bar{c} = 1$ (\ref{eq:total}, line 913) at $\nu = 0$ ($\alpha = 1$). -/
+/-- Fast-fiber Riccati equation (Eq. (54), line 918) under total-substrate conservation
+$\bar{s} + \bar{c} = 1$ (Eq. (53), line 913) at $\nu = 0$ ($\alpha = 1$). -/
 theorem fastFiber_riccati_drift {sBar cBar : ℝ} (htot : sBar + cBar = 1) :
     sBar - P.mu * cBar * sBar - P.beta * cBar = 1 - 2 * cBar + P.mu * cBar ^ 2 := by
   have hs : sBar = 1 - cBar := by linarith
@@ -963,12 +973,14 @@ theorem fastFiber_riccati_drift {sBar cBar : ℝ} (htot : sBar + cBar = 1) :
   ring
 
 /-- Base point $\bar{c}^* = \frac{2 - \sqrt{4(1 - \mu)}}{2\mu}$ of the zeroth-order fast
-fiber (\ref{eq:riccati}, line 931). -/
+fiber (Eq. (54), line 931). -/
+@[expose]
 noncomputable def riccatiBaseC : ℝ :=
   (2 - Real.sqrt (4 * (1 - P.mu))) / (2 * P.mu)
 
 /-- Slow-variable coordinate $\bar{s}^* = 1 - \bar{c}^*$ of the zeroth-order fast-fiber base
-point (\ref{eq:riccati}, line 931). -/
+point (Eq. (54), line 931). -/
+@[expose]
 noncomputable def riccatiBaseS : ℝ :=
   1 - P.riccatiBaseC
 
@@ -1000,7 +1012,7 @@ theorem riccatiBaseC_eq_root :
     linarith
   exact ⟨hroot, hpos_c, hlt1, by rw [riccatiBaseS]; linarith⟩
 
-/-- At $\sigma = 1$ ($\beta = \mu = 1/2$), the Riccati base point (\ref{eq:riccati}, lines
+/-- At $\sigma = 1$ ($\beta = \mu = 1/2$), the Riccati base point (Eq. (54), lines
 933--935) equals $(\bar{s}^*, \bar{c}^*) = (\sqrt{2} - 1, 2 - \sqrt{2})$. -/
 theorem riccatiBase_at_sigma_one (hσ : P.sigma = 1) :
     P.riccatiBaseC = 2 - Real.sqrt 2 ∧ P.riccatiBaseS = Real.sqrt 2 - 1 := by

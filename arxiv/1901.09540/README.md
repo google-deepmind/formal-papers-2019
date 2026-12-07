@@ -1,10 +1,12 @@
-# Proof of a Conjecture of Wiegold for nilpotent Lie algebras (`arXiv:1901.09540v1`)
+# Proof of a Conjecture of Wiegold for nilpotent Lie algebras (`arXiv:1901.09540v2`)
 
-Complete Lean 4 formalization of Alexander Skutin's paper *Proof of a Conjecture of Wiegold for nilpotent Lie algebras* (`arXiv:1901.09540v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Complete Lean 4 formalization of Alexander Skutin's paper *Proof of a Conjecture of Wiegold for nilpotent Lie algebras* (`arXiv:1901.09540v2`).
 
 ## Overview & Scope
 
-Every definition, lemma, theorem, remark, and conjecture in `main.tex` (`arXiv:1901.09540v1`) is formalized inside `namespace Papers.arxiv_1901_09540` and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+Every definition, lemma, theorem, remark, and conjecture in `main.tex` (`arXiv:1901.09540v2`) is formalized inside `namespace Papers.arxiv_1901_09540` and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Breadth & derived dimension** (`Papers/arxiv_1901_09540/Defs.lean`): relative breadth $b_{\mathfrak{h}}(x) = \dim \mathfrak{h} - \dim C_{\mathfrak{h}}(x)$, global breadth $b(x) = b_{\mathfrak{g}}(x)$, their $\mathbb{N}_\infty$-valued extensions to arbitrary-dimensional Lie algebras, and $\dim [\mathfrak{g}, \mathfrak{g}]$.
 - **Structural properties of nilpotent Lie algebras** (`Papers/arxiv_1901_09540/Nilpotent.lean`): finite-dimensionality of finitely generated subalgebras, existence of codimension-$1$ ideals containing any proper subalgebra, $\dim (\mathfrak{g}/[\mathfrak{g},\mathfrak{g}]) \ge 2$ when $\mathfrak{g}$ is non-abelian, avoidance over infinite fields, and codimension-$1$ ideal pencils over finite fields.
@@ -27,7 +29,7 @@ Every definition, lemma, theorem, remark, and conjecture in `main.tex` (`arXiv:1
 
 ## Formalization Notes
 
-Mathematical discrepancies identified in `main.tex` (*Proof of a Conjecture of Wiegold for nilpotent Lie algebras*, Alexander Skutin, `arXiv:1901.09540v1`) during formalization:
+Mathematical discrepancies identified in `main.tex` (*Proof of a Conjecture of Wiegold for nilpotent Lie algebras*, Alexander Skutin, `arXiv:1901.09540v2`) during formalization:
 
 ### 1. Omitted codimension-`1` hypothesis in Lemma 2.3 (`main.tex`, Section 2, lines 101–116)
 
@@ -48,7 +50,7 @@ Mathematical discrepancies identified in `main.tex` (*Proof of a Conjecture of W
 - **Title**: Proof of a Conjecture of Wiegold for nilpotent Lie algebras
 - **Author / Creator**: Alexander Skutin
 - **Retained Copyright Notice**: Copyright © 2019 Alexander Skutin
-- **Source Identifier & URL**: `arXiv:1901.09540v1` — https://arxiv.org/abs/1901.09540
+- **Source Identifier & URL**: `arXiv:1901.09540v2` — https://arxiv.org/abs/1901.09540
 - **License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/ (legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Warranty Disclaimer**: The source work and this adaptation are provided as-is without warranties of any kind (see CC BY 4.0 Section 5, https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Adaptation / Modification Notice**: This directory contains an AI-generated Lean 4 formalization and documentation adapted from the original preprint (`main.tex`).

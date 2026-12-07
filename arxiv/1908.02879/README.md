@@ -1,5 +1,7 @@
 # Learning Model Predictive Control for Connected Autonomous Vehicles
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Hassan Jafarzadeh and Cody Fleming, *"Learning Model Predictive Control for Connected Autonomous Vehicles"*, `arXiv:1908.02879v1` (submitted 2019-08-07).
 
 ## Formalization Notes

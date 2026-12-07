@@ -12,7 +12,10 @@ statements and proofs translated and formalized in Lean 4; no endorsement by the
 is implied. See README.md. -/
 
 
-public import Papers.arxiv_1912_13154.VelocityGradient
+public import PaperLib.Analysis.FormalizedPaper.BregmanDivergence
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -20,6 +23,9 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Papers.arxiv_1912_13154.BregmanAdaptation
+import Papers.arxiv_1912_13154.SlidingFilter
+import Papers.arxiv_1912_13154.VelocityGradient
 
 /-!
 # Euclidean and Non-Euclidean Velocity Gradient Algorithms with Momentum
@@ -63,7 +69,7 @@ All references are to `arXiv:1912.13154v7`:
   `integral_velocityGradient_naturalMomentum_convergence`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -532,7 +538,8 @@ section EuclideanMomentumVelocityGradient
 
 variable {n p : ℕ}
 
-/-- **Local velocity gradient algorithm with momentum (Euclidean)**:
+/-- **Local velocity gradient algorithm with momentum (Euclidean)** (Proposition 6.1,
+label: `prop:local_ho_sg`, under Assumption 6.1 label: `assmp:local_ho_cond`):
 for nonnegative radially unbounded ball-uniformly continuous `Q(x, t)` with convex `Qdot(x, ·, t)`,
 locally bounded `x'`, momentum law `v_hat' = -γ g`, `a_hat' = β (1 + μ N) • (v_hat - a_hat)`, and
 completion-of-squares condition
@@ -628,7 +635,8 @@ theorem local_velocityGradient_momentum_convergence
       linarith [show 0 ≤ (1 / (2 * γ)) * ‖v_hat t - a‖ ^ 2 by positivity]))
     hdisc_int
 
-/-- **Maximal-interval bound for the Euclidean integral velocity gradient algorithm with momentum**:
+/-- **Maximal-interval bound for the Euclidean integral velocity gradient algorithm with momentum**
+(Proposition 6.2, label: `prop:int_ho`, under Assumption 6.2 label: `assmp:int_ho_cond`):
 on `[0, T_x)` (without assuming `x` is bounded), for convex nonnegative `R(x, ·, t)` obeying the
 momentum completion-of-squares condition with `k > 0`: `v_hat` and `a_hat` remain uniformly bounded
 on `[0, T_x)`, and both `∫₀ᵗ ‖a_hat - v_hat‖^2` and `∫₀ᵗ R(x, a_hat, τ)` are uniformly bounded over
@@ -695,7 +703,8 @@ theorem integral_velocityGradient_momentum_bound
         linarith [show 0 ≤ (1 / (2 * γ)) * ‖v_hat t - a‖ ^ 2 by positivity])⟩,
     hdiff_le, hR_le⟩
 
-/-- **Global convergence for the Euclidean integral velocity gradient algorithm with momentum**:
+/-- **Global convergence for the Euclidean integral velocity gradient algorithm with momentum**
+(Proposition 6.2, label: `prop:int_ho`):
 on `[0, ∞)`, for nonnegative ball-uniformly continuous `R(x, θ, t)` convex in `θ` with locally
 bounded gradient `g = ∇_θ R`, bounded state `x` with locally bounded `x'`, and momentum
 completion-of-squares dissipation: `(v_hat, a_hat)` remain bounded, `a_hat - v_hat ∈ L²`,
@@ -797,7 +806,8 @@ section NonEuclideanMomentumVelocityGradient
 
 variable {n p : ℕ}
 
-/-- **Non-Euclidean local velocity gradient algorithm with momentum**:
+/-- **Non-Euclidean local velocity gradient algorithm with momentum (Proposition 8.1,
+label: `prop:local_ho_sg_rie`; Assumption 8.1, label: `assmp:local_ho_cond_rie`)**:
 with convex potential `ψ` whose Bregman divergence `v ↦ D_ψ(a, v)` is radially unbounded
 (`Bornology.cobounded`), mirror law `d/dt ∇ψ(v_hat) = -γ g(x, a_hat, t)`,
 `a_hat' = β (1 + μ N) • (v_hat - a_hat)`, nonnegative radially unbounded ball-uniformly continuous
@@ -905,7 +915,9 @@ theorem local_velocityGradient_naturalMomentum_convergence
     hdisc_int
 
 /-- **Maximal-interval bound for the non-Euclidean integral velocity gradient algorithm with
-momentum**: on `[0, T_x)` (without assuming `x` is bounded), for convex potential `ψ` with radially
+momentum (Proposition 8.2, label: `prop:int_ho_rie`; Assumption 8.2,
+label: `assmp:int_ho_cond_rie`)**:
+on `[0, T_x)` (without assuming `x` is bounded), for convex potential `ψ` with radially
 unbounded Bregman divergence `v ↦ D_ψ(a, v)` and convex nonnegative `R(x, ·, t)` obeying the
 non-Euclidean momentum completion-of-squares condition: `V(t) ≤ V(0)`, `(v_hat, a_hat)` remain
 uniformly bounded on `[0, T_x)`, and both `∫₀ᵗ ‖a_hat - v_hat‖^2` and `∫₀ᵗ R(x, a_hat, τ)` are
@@ -989,7 +1001,8 @@ theorem integral_velocityGradient_naturalMomentum_bound
         linarith [show 0 ≤ (1 / γ) * bregmanDivergence ψ a (v_hat t) by positivity])).trans
         (le_max_right _ _)⟩⟩, hdiff_le, hR_le⟩
 
-/-- **Global convergence for the non-Euclidean integral velocity gradient algorithm with momentum**:
+/-- **Global convergence for the non-Euclidean integral velocity gradient algorithm with
+momentum (Proposition 8.2, label: `prop:int_ho_rie`)**:
 on `[0, ∞)`, for convex potential `ψ` with radially unbounded Bregman divergence `v ↦ D_ψ(a, v)`,
 nonnegative ball-uniformly continuous `R(x, θ, t)` convex in `θ` with locally bounded gradient
 `g = ∇_θ R`, locally bounded inverse Hessian multiplier (`‖v_hat'‖ ≤ K ‖g‖` on bounded `v_hat`),

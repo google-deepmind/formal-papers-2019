@@ -1,10 +1,12 @@
 # A Dynamic Sampling Adaptive-SGD Method for Machine Learning
 
-Formalization in Lean 4 (`v4.36.0`) of **Achraf Bahamou and Donald Goldfarb**, *"A Dynamic Sampling Adaptive-SGD Method for Machine Learning"*, [`arXiv:1912.13357v1`](https://arxiv.org/abs/1912.13357).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Formalization in Lean 4 (`v4.36.0`) of **Achraf Bahamou and Donald Goldfarb**, *"A Dynamic Sampling Adaptive-SGD Method for Machine Learning"*, [`arXiv:1912.13357v2`](https://arxiv.org/abs/1912.13357).
 
 ## Formalization Notes
 
-The notes below record minor statement typos, parameter-regime clarifications, and filtration formulations identified while formalizing Achraf Bahamou and Donald Goldfarb, *"A Dynamic Sampling Adaptive-SGD Method for Machine Learning"* (`arXiv:1912.13357v1`, `main.tex`). All amended statements are proved in the main formalization modules, and concrete illustrations of the printed-formula subtleties are verified in [`Errata.lean`](Papers/arxiv_1912_13357/Errata.lean).
+The notes below record minor statement typos, parameter-regime clarifications, and filtration formulations identified while formalizing Achraf Bahamou and Donald Goldfarb, *"A Dynamic Sampling Adaptive-SGD Method for Machine Learning"* (`arXiv:1912.13357v2`, `main.tex`). All amended statements are proved in the main formalization modules, and concrete illustrations of the printed-formula subtleties are verified in [`Errata.lean`](Papers/arxiv_1912_13357/Errata.lean).
 
 ### 1. Normalization Factor in the Exact Acute-Angle Test (Section 4.5, Equation `(6)`)
 
@@ -43,15 +45,15 @@ The notes below record minor statement typos, parameter-regime clarifications, a
 
 - **Title**: *A Dynamic Sampling Adaptive-SGD Method for Machine Learning*
 - **Authors**: Achraf Bahamou, Donald Goldfarb
-- **Source**: <https://arxiv.org/abs/1912.13357> (`arXiv:1912.13357v1`)
+- **Source**: <https://arxiv.org/abs/1912.13357> (`arXiv:1912.13357v2`)
 - **Copyright**: Copyright © 2019 Achraf Bahamou and Donald Goldfarb (retained by the authors under CC BY 4.0)
 - **Source Paper License**: Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); full legal text at <https://creativecommons.org/licenses/by/4.0/legalcode>)
 - **Disclaimer of Warranties**: The original work and this adapted work are provided as-is without representations or warranties of any kind (see Section 5 of the [CC BY 4.0 Legal Code](https://creativecommons.org/licenses/by/4.0/legalcode)).
-- **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_1912_13357/*.lean` and `README.md`) is an AI-generated mathematical formalization adapted from `arXiv:1912.13357v1`. Mathematical definitions, algorithms, lemmas, theorems, and proofs have been translated and verified in Lean 4, with statement clarifications documented in `## Formalization Notes`. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: This Lean 4 formalization (`Papers/arxiv_1912_13357/*.lean` and `README.md`) is an AI-generated mathematical formalization adapted from `arXiv:1912.13357v2`. Mathematical definitions, algorithms, lemmas, theorems, and proofs have been translated and verified in Lean 4, with statement clarifications documented in `## Formalization Notes`. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
-This formalization covers all mathematical definitions, standing regularity assumptions, adaptive batch-size update tests, optimization algorithms, concentration inequalities, high-probability convergence theorems, and asymptotic failure-probability schedule calculations in `main.tex` (`arXiv:1912.13357v1`), verified entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+This formalization covers all mathematical definitions, standing regularity assumptions, adaptive batch-size update tests, optimization algorithms, concentration inequalities, high-probability convergence theorems, and asymptotic failure-probability schedule calculations in `main.tex` (`arXiv:1912.13357v2`), verified entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 - **Standing Assumptions (Section 4.2, Assumptions 1–4)**: Uniform Hessian eigenvalue bounds $m I \preceq \nabla^2 F(x) \preceq M I$ (`HasHessianRegularity`), uniform sub-sampled Hessian bounds $0 \preceq \nabla^2 F_S(x) \preceq M I$ (`HasSampledHessianRegularity`), bounded iterate gradient norms $\|\nabla F(x_k)\| \le \gamma$ (`HasGradientBound`), and standard self-concordance (`Optimization.IsSelfConcordant F 1`).
 - **Adaptive Step Sizes and Algorithms (Sections 4.1, 4.5–4.7, 6.1, Appendix J)**: Sub-sampled local curvature $\hat{\delta}_k = \sqrt{g_k^T H_k g_k}$, penalized curvature $\hat{\delta}_{k,\varepsilon} = \hat{\delta}_k / \sqrt{1 - \varepsilon}$, adaptive step size $t_{k,\varepsilon} = \rho_k / ((\rho_k + \hat{\delta}_{k,\varepsilon}) \hat{\delta}_{k,\varepsilon})$ (Equation `(3)`), exact and approximate acute-angle gradient tests (Equations `(6)`–`(8)`), Hessian sub-sampling batch updates (Equations `(9)`–`(11)`, Algorithm 1), Dynamic Sampling Adaptive-SGD (Algorithm 2), Ada-ADAM (Appendix J.1, Algorithm 3), Ada-SGD with momentum (Appendix J.2, Algorithm 4), and Pearlmutter's Hessian-vector product identity $\partial/\partial r\,\nabla F(w + r v)\big|_{r=0} = \nabla^2 F(w) v$ (Section 6.1).
@@ -67,4 +69,4 @@ This formalization covers all mathematical definitions, standing regularity assu
 | [`SelfConcordantStep.lean`](Papers/arxiv_1912_13357/SelfConcordantStep.lean) | Standard self-concordant line upper bound (Lemma 1), Gao–Goldfarb step-decrease surrogate `Δ(δ, ρ, t)` (Equation `(4)`), Nesterov `ω` quadratic lower bound, spectral and quadratic-form curvature ratio sandwiches, gradient alignment bounds, and deterministic one-step optimality-gap contractions. |
 | [`Concentration.lean`](Papers/arxiv_1912_13357/Concentration.lean) | Markov tail inequalities for exact gradient and Hessian batch tests, Matrix Bernstein Hessian sub-sampling concentration (Lemma 2, Equation `(5)`), and Hilbert-space vector Bernstein gradient sub-sampling concentration (Lemma 3). |
 | [`Convergence.lean`](Papers/arxiv_1912_13357/Convergence.lean) | Multi-step trajectories (Algorithms 1–4), contraction rate bounds, one-step and filtration-adapted multi-step Theorem 1, Lemma 4, and Theorem 2, decreasing failure-probability schedule products (`p_k = 1 / (k + 1)²`), and a 2D finite-sum quadratic non-vacuity witness. |
-| [`Errata.lean`](Papers/arxiv_1912_13357/Errata.lean) | Compiling counterexample for the literal Equation `(6)` normalization typo and realization-dependence illustration for the printed Lemma 3 denominator in `arXiv:1912.13357v1`. |
+| [`Errata.lean`](Papers/arxiv_1912_13357/Errata.lean) | Compiling counterexample for the literal Equation `(6)` normalization typo and realization-dependence illustration for the printed Lemma 3 denominator in `arXiv:1912.13357v2`. |

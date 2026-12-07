@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Justin Eilertsen, Santiago Schnell, "The
    Quasi-Steady-State Approximations revisited: Timescales, small parameters, singularities, and
-   normal forms in enzyme kinetic", arXiv:1911.03445 (v1), https://arxiv.org/abs/1911.03445, DOI:
+   normal forms in enzyme kinetic", arXiv:1911.03445 (v3), https://arxiv.org/abs/1911.03445, DOI:
    https://doi.org/10.1016/j.mbs.2020.108339. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 /-!
 # Irreversible Michaelis--Menten Mass-Action Dynamics, Conservation Laws, and Invariant Box
 
-Connects the irreversible Michaelis--Menten reaction mechanism (\ref{eq:mm1}, lines 169, 283–286,
+Connects the irreversible Michaelis--Menten reaction mechanism (Eq. (1), lines 169, 283–286,
 638–640) to the canonical Feinberg--Horn--Jackson reaction network
 `ODE.michaelisMentenNetwork` ($k_{-2} = 0$), proving exact conservation laws, reduced $(s, c, p)$
 and $(p, c)$ ODE equivalence, global forward well-posedness, forward invariance of the nonnegative
@@ -37,10 +37,10 @@ in $[0, s_0] \times [0, \lambda]$):
 1. **Canonical reaction network (`MMParams.network`)**: instantiates
    `ODE.michaelisMentenNetwork P.k₁ P.km₁ P.k₂ 0` on `Fin 4` species $(E, S, C, P)$, verifies
    Feinberg deficiency zero, and bridges the full $4$-species drift to the reduced $3$-species
-   system (\ref{eq:1a})--(\ref{eq:1c}) via total-enzyme conservation $e + c = e_0$.
+   system Eqs. (5a)--(5c) via total-enzyme conservation $e + c = e_0$.
 2. **Reduced trajectory predicates (`IsMMTrajectory`, `IsStandardAssayTrajectory`,
    `IsPCTrajectory`)**: exact ODE solutions on $[0, \infty)$ for $(s, c, p)$ and $(p, c)$,
-   equivalence via $s = s_0 - c - p$ (\ref{eq:tQSSA10})--(\ref{eq:tQSSA20}), nonnegativity
+   equivalence via $s = s_0 - c - p$ Eqs. (27a)--(27b), nonnegativity
    $s, c, p \ge 0$, monotonicity of $p$, and bounds $s + c + p = s_0$, $0 \le p \le s_0$,
    $s + c \le s_0$.
 3. **Global forward existence and uniqueness (`MMParams.existsUnique_standardAssay`)**: instantiates
@@ -71,10 +71,10 @@ in $[0, s_0] \times [0, \lambda]$):
 
 ## Source correspondence
 
-* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v1`).
-* Section 1 (`\label{eq:mm1}`), Section 2.1 (`\label{eq:1a}`–`\label{eq:1c}`): `MMParams.network`,
+* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v3`).
+* Section 1 (Eq. (1)), Section 2.1 (Eqs. (5a)–(5c)): `MMParams.network`,
   `IsMMTrajectory`, `isMMTrajectory_of_full_network`.
-* Section 2.5 (`\label{eq:tQSSA10}`–`\label{eq:tQSSA20}`, line 711) & Appendix A.4 (lines 1925,
+* Section 2.5 (Eqs. (27a)–(27b), line 711) & Appendix A.4 (lines 1925,
   1949): `IsPCTrajectory`, `IsStandardAssayTrajectory.isPCTrajectory`,
   `IsStandardAssayTrajectory.c_le_lam`, `IsStandardAssayTrajectory.two_mul_c_add_p_le`,
   `MMParams.existsUnique_standardAssay`.
@@ -84,7 +84,7 @@ in $[0, s_0] \times [0, \lambda]$):
 None.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1911_03445
 
@@ -99,7 +99,8 @@ variable (P : MMParams)
 
 /-- The canonical 4-species Feinberg--Horn--Jackson mass-action network
 `ODE.michaelisMentenNetwork P.k₁ P.km₁ P.k₂ 0` representing the irreversible Michaelis--Menten
-mechanism $S + E \xrightleftharpoons[k_{-1}]{k_1} C \xrightarrow{k_2} E + P$ (`\label{eq:mm1}`). -/
+mechanism $S + E \xrightleftharpoons[k_{-1}]{k_1} C \xrightarrow{k_2} E + P$ (Eq. (1)). -/
+@[expose]
 def network : ODE.MassActionNetwork (Fin 4) (Fin 3) (Fin 4) ℝ :=
   ODE.michaelisMentenNetwork P.k₁ P.km₁ P.k₂ 0
 
@@ -134,15 +135,15 @@ end MMParams
 /-! ### 2. Reduced $(s, c, p)$ and $(p, c)$ Mass-Action Trajectory Predicates -/
 
 /-- Predicate that $(s, c, p) \colon \mathbb{R} \to \mathbb{R}$ solves the reduced 3-species
-Michaelis--Menten ODE system (\ref{eq:1a})--(\ref{eq:1c}) on $[0, \infty)$:
+Michaelis--Menten ODE system Eqs. (5a)--(5c) on $[0, \infty)$:
 $\dot{s} = -k_1 (e_0 - c) s + k_{-1} c$, $\dot{c} = k_1 (e_0 - c) s - (k_{-1} + k_2) c$,
 $\dot{p} = k_2 c$. -/
 structure IsMMTrajectory (P : MMParams) (s c p : ℝ → ℝ) : Prop where
-  /-- Right-hand derivative of $s$ on $[0, \infty)$ (`\label{eq:1a}`). -/
+  /-- Right-hand derivative of $s$ on $[0, \infty)$ (Eq. (5a)). -/
   deriv_s : ∀ t ≥ 0, HasDerivAt s (-P.k₁ * (P.e₀ - c t) * s t + P.km₁ * c t) t
-  /-- Right-hand derivative of $c$ on $[0, \infty)$ (`\label{eq:1b}`). -/
+  /-- Right-hand derivative of $c$ on $[0, \infty)$ (Eq. (5b)). -/
   deriv_c : ∀ t ≥ 0, HasDerivAt c (P.k₁ * (P.e₀ - c t) * s t - (P.km₁ + P.k₂) * c t) t
-  /-- Right-hand derivative of $p$ on $[0, \infty)$ (`\label{eq:1c}`). -/
+  /-- Right-hand derivative of $p$ on $[0, \infty)$ (Eq. (5c)). -/
   deriv_p : ∀ t ≥ 0, HasDerivAt p (P.k₂ * c t) t
 
 /-- Standard enzyme-assay trajectory starting from $(s(0), c(0), p(0)) = (s_0, 0, 0)$ (Section 2.1
@@ -156,13 +157,13 @@ structure IsStandardAssayTrajectory (P : MMParams) (s c p : ℝ → ℝ) : Prop
   /-- Zero initial product concentration $p(0) = 0$. -/
   p_zero : p 0 = 0
 
-/-- Reduced $(p, c)$ planar ODE trajectory solving (\ref{eq:tQSSA10})--(\ref{eq:tQSSA20}):
+/-- Reduced $(p, c)$ planar ODE trajectory solving Eqs. (27a)--(27b):
 $\dot{c} = k_1 (e_0 - c)(s_0 - c - p) - k_1 K_M c$, $\dot{p} = k_2 c$ on $[0, \infty)$. -/
 structure IsPCTrajectory (P : MMParams) (p c : ℝ → ℝ) : Prop where
-  /-- Derivative of $c$ in $(p, c)$ coordinates (`\label{eq:tQSSA10}`). -/
+  /-- Derivative of $c$ in $(p, c)$ coordinates (Eq. (27a)). -/
   deriv_c : ∀ t ≥ 0,
     HasDerivAt c (P.k₁ * (P.e₀ - c t) * (P.s₀ - c t - p t) - P.k₁ * P.KM * c t) t
-  /-- Derivative of $p$ in $(p, c)$ coordinates (`\label{eq:tQSSA20}`). -/
+  /-- Derivative of $p$ in $(p, c)$ coordinates (Eq. (27b)). -/
   deriv_p : ∀ t ≥ 0, HasDerivAt p (P.k₂ * c t) t
 
 /-- Every 4-species trajectory $x \colon \mathbb{R} \to (\mathrm{Fin}\,4 \to \mathbb{R})$ of
@@ -273,7 +274,7 @@ theorem nonneg_and_c_le_e0 (h : IsMMTrajectory P s c p)
   exact ⟨hnn 1, hnn 2, hnn 3, sub_nonneg.mp (hnn 0)⟩
 
 /-- Equivalence between `IsMMTrajectory` with total substrate $s(0) + c(0) + p(0) = s_0$ and
-the planar $(p, c)$ system `IsPCTrajectory` (`\label{eq:tQSSA10}`--`\label{eq:tQSSA20}`). -/
+the planar $(p, c)$ system `IsPCTrajectory` (Eqs. (27a)--(27b)). -/
 theorem to_isPCTrajectory (h : IsMMTrajectory P s c p) (hsum0 : s 0 + c 0 + p 0 = P.s₀) :
     IsPCTrajectory P p c := by
   refine ⟨fun t ht ↦ ?_, h.deriv_p⟩
@@ -399,6 +400,7 @@ namespace MMParams
 variable (P : MMParams)
 
 /-- Reduced 3-species autonomous drift on `EuclideanSpace ℝ (Fin 3)` (`0: s, 1: c, 2: p`). -/
+@[expose]
 noncomputable def reducedSimplexDrift (x : EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 fun i : Fin 3 ↦

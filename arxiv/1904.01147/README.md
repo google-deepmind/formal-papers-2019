@@ -1,22 +1,24 @@
-# Maximal Information Leakage based Privacy Preserving Data Disclosure Mechanisms (`arXiv:1904.01147v1`)
+# Maximal Information Leakage based Privacy Preserving Data Disclosure Mechanisms (`arXiv:1904.01147v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the mathematical results of Tianrui Xiao and Ashish Khisti,
 *Maximal Information Leakage based Privacy Preserving Data Disclosure Mechanisms*
-(`arXiv:1904.01147v1`), verified under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:1904.01147v2`), verified under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) with zero custom axioms or open-conjecture hypotheses.
 
 ## Formalization Notes
 
 The notes below record algebraic and sign discrepancies observed in the compiled LaTeX source of
 Tianrui Xiao and Ashish Khisti, *Maximal Information Leakage based Privacy Preserving Data
-Disclosure Mechanisms* (`arXiv:1904.01147v1`), together with the amended formulations and
+Disclosure Mechanisms* (`arXiv:1904.01147v2`), together with the amended formulations and
 machine-checked counterexamples in `namespace Papers.arxiv_1904_01147`.
 
 ---
 
 ### 1. Regime 2 Optimal Shift Weights and Optimal Segment Endpoints
 
-- **Source location (`arXiv:1904.01147v1`)**:
+- **Source location (`arXiv:1904.01147v2`)**:
   - `Sections/ClassicDetectionv1.1.tex:100-101` and
     `Sections/Extras.tex:42-43` (Appendix 1, Section A).
   - `Sections/Extras.tex:47-48` (Appendix 1, Section A).
@@ -54,7 +56,7 @@ machine-checked counterexamples in `namespace Papers.arxiv_1904_01147`.
 
 ### 2. Sign Convention in the Closed-Form MAP Accuracy Expression and Derivative Factor
 
-- **Source location (`arXiv:1904.01147v1`)**:
+- **Source location (`arXiv:1904.01147v2`)**:
   - `Sections/ClassicDetectionv1.1.tex:120-122` (, Theorem
     `thm:MAPacc affine`).
   - `Sections/Extras.tex:67-69` and `Sections/Extras.tex:96` (Appendix 1, Section B).
@@ -95,7 +97,7 @@ machine-checked counterexamples in `namespace Papers.arxiv_1904_01147`.
 
 ### 3. Omitted $1/\alpha$ Exponent on $(1 - \tilde{p})$ in the Sibson Approximation Formula
 
-- **Source location (`arXiv:1904.01147v1`)**:
+- **Source location (`arXiv:1904.01147v2`)**:
   - `Sections/MaximalInfoLeakage.tex:65-66` (proof of Theorem `thm:SibMI affine`) and
     `Sections/Extras.tex:105-106` (Appendix 1, Section C).
 - **Source statement**:
@@ -121,7 +123,7 @@ machine-checked counterexamples in `namespace Papers.arxiv_1904_01147`.
 
 ### 4. Mean-Ordering Constraint $\mu_0' \le \mu_1'$ in the Noisy Affine Reduction
 
-- **Source location (`arXiv:1904.01147v1`)**:
+- **Source location (`arXiv:1904.01147v2`)**:
   - `Sections/MaximalInfoLeakage.tex:110-116` (Section 4.F.2 theorem statement).
 - **Source statement**:
   The noisy affine theorem states that minimizing $I_\alpha(C; Z)$ subject to
@@ -154,7 +156,7 @@ machine-checked counterexamples in `namespace Papers.arxiv_1904_01147`.
 
 ### 5. Prior Weights in Expected $L^2$ Reconstruction Distortion
 
-- **Source location (`arXiv:1904.01147v1`)**:
+- **Source location (`arXiv:1904.01147v2`)**:
   - `Sections/DataDrivenv1.1.tex:22-30` and
     `Sections/DataDrivenv1.1.tex:165-170`.
 - **Source statement**:
@@ -181,7 +183,7 @@ machine-checked counterexamples in `namespace Papers.arxiv_1904_01147`.
 
 ### 6. Minor Note on MAP Guessing Accuracy in the Section 2 Binary Example
 
-- **Source location (`arXiv:1904.01147v1`)**: `Sections/Intro.tex:50`.
+- **Source location (`arXiv:1904.01147v2`)**: `Sections/Intro.tex:50`.
 - **Note**: For $C$ uniform on $\{0, \dots, 2^{2k} - 1\}$ and $Z_1 = C$ when $C$ is even and $Z_1 = 1$
   otherwise, `Intro.tex:50` summarizes the MAP adversary's accuracy as $1/2$. Conditioning on
   $Z_1 = 1$, the posterior is uniform over the $2^{2k - 1}$ odd inputs, so predicting any odd label
@@ -195,7 +197,7 @@ machine-checked counterexamples in `namespace Papers.arxiv_1904_01147`.
 - **Title**: *Maximal Information Leakage based Privacy Preserving Data Disclosure Mechanisms*
 - **Author(s)**: Tianrui Xiao, Ashish Khisti
 - **Copyright**: Copyright © 2019 Tianrui Xiao, Ashish Khisti (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1904.01147 (`arXiv:1904.01147v1`); arXiv cs.IT (2019)
+- **Source**: https://arxiv.org/abs/1904.01147 (`arXiv:1904.01147v2`); arXiv cs.IT (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -204,7 +206,7 @@ machine-checked counterexamples in `namespace Papers.arxiv_1904_01147`.
 
 This formalization covers all mathematical definitions, propositions, theorems, corollaries,
 appendix proofs, illustrative analytical examples, and variational / Bayes-rule identities in
-`arXiv:1904.01147v1` under standard Lean axioms:
+`arXiv:1904.01147v2` under standard Lean axioms:
 
 - **Section 2 (`Sections/Intro.tex:17-56`)**: Sibson mutual information, maximal information
   leakage ($I_\infty$), and the $2k$-bit uniform binary example (`k ≥ 2`) comparing Shannon mutual
@@ -266,7 +268,7 @@ All paper declarations reside in `namespace Papers.arxiv_1904_01147` and are re-
 (data processing inequality, finite-input dominated $I_\infty$ closed form, and continuous-output
 Sibson–Pythagorean identity) live in `PaperLib/InformationTheory/Renyi/SibsonLeakage.lean`.
 
-| Module | Source Reference (`arXiv:1904.01147v1`) | Principal Lean Declarations |
+| Module | Source Reference (`arXiv:1904.01147v2`) | Principal Lean Declarations |
 |:--- |:--- |:--- |
 | `BinaryGaussianSetup.lean` | `Sections/ClassicDetectionv1.1.tex:5-28, 81-89`, `Sections/MaximalInfoLeakage.tex:92-109` | `binaryClassPMF`, `binaryClassMeasure`, `gaussianBinaryKernel`, `gaussianBinaryPDF`, `affineTransform`, `affineTransform_pushforward`, `noisyAffineTransform_law`, `distortionSet`, `feasibleShifts`, `noisyDistortionSet`, `normGap`, `binaryGaussian_synthetic_witness` |
 | `AffineOptimization.lean` | `Sections/ClassicDetectionv1.1.tex:81-106`, `Sections/Extras.tex:2-50` | `affineObj`, `optShift₀`, `optShift₁`, `add_le_optShift_sum_of_mem_distortionSet`, `regime1_optimal`, `optMidpoint₀`, `optMidpoint₁`, `segLow`, `segHigh`, `regime2_optimal`, `isMinOn_comp_normGap_iff_isMaxOn_affineObj`, `erratum_eq_affine_solution_2_counterexample`, `erratum_extras_segment_endpoint_counterexample` |

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Chandan Kumar Mondal,
    "Extension property of continuous functions in a Riemannain manifold with a pole",
-   arXiv:1907.02682, https://arxiv.org/abs/1907.02682v1. Original paper copyright (c) 2019 the
+   arXiv:1907.02682, https://arxiv.org/abs/1907.02682v3. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -22,7 +22,7 @@ import Papers.arxiv_1907_02682.PoleGeometry
 This module formalizes the boundary-to-domain extension theory for star-shaped and convex subsets
 of Euclidean spaces from Section 1 and Section 2 of Absos Ali Shaikh and Chandan Kumar Mondal,
 *"Extension property of continuous functions in a Riemannain manifold with a pole"*
-(`arXiv:1907.02682v1`), under standard Lean axioms:
+(`arXiv:1907.02682v3`), under standard Lean axioms:
 
 1. **Star-Body Extensions in General Real Inner Product Spaces**:
    Combining `starBodyAmbientHomeomorph` with `brown_greene_closedBall_interior`, every continuous
@@ -74,7 +74,7 @@ of Euclidean spaces from Section 1 and Section 2 of Absos Ali Shaikh and Chandan
 
 ## Formalization Notes
 
-- In `arXiv:1907.02682v1` (`fixedpoint.tex`, lines 55–60), Theorem 1.2 and Corollary 1.1 state
+- In `arXiv:1907.02682v3` (`fixedpoint.tex`, lines 55–60), Theorem 1.2 and Corollary 1.1 state
   codomains $\partial C$ and $\partial T$ instead of $C$ and $T$ without interior fixed points
   (`thm1_2_codomain_frontier_counterexample`, `cor1_1_codomain_frontier_counterexample`).
 - Theorem 1.2 omits `IsClosed C` (`thm1_2_nonclosed_convex_counterexample`), whereas `IsClosed C`

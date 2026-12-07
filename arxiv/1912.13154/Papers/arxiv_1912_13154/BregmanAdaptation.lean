@@ -16,12 +16,12 @@ public import PaperLib.Analysis.FormalizedPaper.BregmanDivergence
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.LinearAlgebra.Matrix.PosDef
-public import Papers.arxiv_1912_13154.SlidingFilter
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Bregman Divergence Trajectory Calculus, Quadratic Forms, and Nonlinear Parameterizations
@@ -64,7 +64,7 @@ All references are to `arXiv:1912.13154v7`:
 - Appendix E (Assumption E.1): `IsTyukinLowerBounded`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -264,6 +264,7 @@ section QuadForm
 variable {p : Type*} [Fintype p]
 
 /-- The quadratic form `xᵀ A x` on `EuclideanSpace ℝ p` for a matrix `A : Matrix p p ℝ`. -/
+@[expose]
 noncomputable def quadForm (A : Matrix p p ℝ) (x : EuclideanSpace ℝ p) : ℝ :=
   ⟪x, (EuclideanSpace.equiv p ℝ).symm (A.mulVec x.ofLp)⟫
 
@@ -491,12 +492,13 @@ section NonlinearParameterization
 
 variable {n p : ℕ}
 
-/-- **Tyukin monotonicity condition**:
+/-- **Tyukin monotonicity condition** (Assumption 2.2, label: `assmp:tyukin`):
 for a dynamics `f : (EuclideanSpace ℝ (Fin n)) → (EuclideanSpace ℝ (Fin p)) → ℝ → ℝ`,
 feature vector `α : (EuclideanSpace ℝ (Fin n)) → ℝ → EuclideanSpace ℝ (Fin p)`, true parameters
 `a`, and Lipschitz constant `D₁ > 0`, the pair satisfies
 `(1) ⟪a_hat - a, α(x, t)⟫ * (f(x, a_hat, t) - f(x, a, t)) ≥ 0` and
 `(2) |⟪α(x, t), a_hat - a⟫| ≥ (1 / D₁) * |f(x, a_hat, t) - f(x, a, t)|`. -/
+@[expose]
 def IsTyukinMonotone
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → ℝ)
     (α : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p))
@@ -515,7 +517,6 @@ theorem isTyukinMonotone_def
         (∀ x a_hat t, (1 / D₁) * |f x a_hat t - f x a t| ≤ |⟪α x t, a_hat - a⟫|)) :=
   rfl
 
-@[simp]
 theorem isTyukinMonotone_iff
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → ℝ}
     {α : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p)}
@@ -544,10 +545,10 @@ theorem IsTyukinMonotone.sq_div_le_mul_inner
   rw [mul_assoc, ← sq, sq_abs, ← abs_mul, abs_of_nonneg h1] at hmul
   exact hmul
 
-/-- **Single-layer generalized linear model monotonicity**: any dynamics of the form
-`f(x, a, t) = λ(x, t) * f_m(x, ⟪φ(x, t), a⟫, t)` with `f_m` monotone nondecreasing and
-`L`-Lipschitz in its second argument (`L > 0`) satisfies `IsTyukinMonotone` with
-`α(x, t) = λ(x, t) • φ(x, t)` and `D₁ = L`. -/
+/-- **Single-layer generalized linear model monotonicity** (Section 2.2, label: `assmp:tyukin`):
+any dynamics of the form `f(x, a, t) = λ(x, t) * f_m(x, ⟪φ(x, t), a⟫, t)` with `f_m` monotone
+nondecreasing and `L`-Lipschitz in its second argument (`L > 0`) satisfies `IsTyukinMonotone`
+with `α(x, t) = λ(x, t) • φ(x, t)` and `D₁ = L`. -/
 theorem isTyukinMonotone_of_singleLayer
     {lam : EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {φ : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p)}
@@ -581,8 +582,10 @@ theorem isTyukinMonotone_of_singleLayer
         ≤ (1 / L) * (|lam x t| * (L * |⟪φ x t, a_hat⟫ - ⟪φ x t, a⟫|)) := h2
       _ = |lam x t| * |⟪φ x t, a_hat⟫ - ⟪φ x t, a⟫| := by field_simp [hL.ne']
 
-/-- **Lower bound assumption for bounded gain forgetting**:
+/-- **Lower bound assumption for bounded gain forgetting** (Assumption E.1,
+label: `assmp:lower_bound`):
 `|f(x, a_hat, t) - f(x, a, t)| ≥ D₂ * |⟪α(x, t), a_hat - a⟫|` with `D₂ > 0`. -/
+@[expose]
 def IsTyukinLowerBounded
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → ℝ)
     (α : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p))
@@ -597,7 +600,6 @@ theorem isTyukinLowerBounded_def
       (0 < D₂ ∧ ∀ x a_hat t, D₂ * |⟪α x t, a_hat - a⟫| ≤ |f x a_hat t - f x a t|) :=
   rfl
 
-@[simp]
 theorem isTyukinLowerBounded_iff
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → ℝ}
     {α : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p)}
@@ -627,9 +629,10 @@ theorem IsTyukinMonotone.mul_inner_ge_of_lowerBounded
     rw [real_inner_comm, ← abs_mul, abs_of_nonneg h1]
   linarith
 
-/-- **Trajectory invertibility assumption**:
+/-- **Trajectory invertibility assumption (Assumption 3.1, label: `assmp:invert`)**:
 along a state trajectory `x : ℝ → ℝⁿ`, matching the dynamics at time `t` implies matching the
 linear projection `⟪α(x(t), t), θ⟫ = ⟪α(x(t), t), a⟫`. -/
+@[expose]
 def IsInvertibleOnTrajectory
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → ℝ)
     (α : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p))

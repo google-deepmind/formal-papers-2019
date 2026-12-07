@@ -1,5 +1,7 @@
 # Regular Model Checking with Regular Relations (`arXiv:1910.09072`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of **Vrunda Dave, Taylor Dohmen, Shankara Narayana Krishna, and Ashutosh Trivedi**, *"Regular Model Checking with Regular Relations"* (`arXiv:1910.09072`).
 
 All declarations live in `namespace Papers.arxiv_1910_09072`, exported via `Papers/arxiv_1910_09072.lean`, and every result is proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero megatheorem axioms.
@@ -66,7 +68,7 @@ During formalization against `main.tex` (`arXiv:1910.09072`), four source statem
 - **Title**: *Regular Model Checking with Regular Relations*
 - **Author(s)**: Vrunda Dave, Taylor Dohmen, Shankara Narayana Krishna, Ashutosh Trivedi
 - **Copyright**: Copyright © 2019 Vrunda Dave, Taylor Dohmen, Shankara Narayana Krishna, Ashutosh Trivedi (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1910.09072 (`arXiv:1910.09072`)
+- **Source**: https://arxiv.org/abs/1910.09072 (`arXiv:1910.09072v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -26,6 +26,7 @@ sources:
     url: "https://arxiv.org/abs/1903.01909"
     source_category: "arxiv"
     arxiv: "1903.01909"
+    arxiv_version: "v2"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
 

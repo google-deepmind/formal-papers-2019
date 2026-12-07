@@ -1,5 +1,7 @@
 # Arestov's Theorems on Bernstein's Inequality (`arXiv:1904.11887v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Tamás Erdélyi, *Arestov's theorems on Bernstein's inequality*
 (`arXiv:1904.11887v1`, April 26, 2019). Every definition, lemma, theorem, and proof in the
 compiled preprint is formalized inside `namespace Papers.arxiv_1904_11887` under standard Lean

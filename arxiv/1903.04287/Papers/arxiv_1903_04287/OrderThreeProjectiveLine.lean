@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 This module formalizes the projective-line partition, same-set / same-subset characterizations,
 and canonical submodule-containment equations over `3 × 3` lower-triangular matrices from
 Section 4 of Edyta Bartnicka and Metod Saniga, *Affine and Projective Planes Linked with
-Projective Lines over Certain Rings of Lower Triangular Matrices* (`arXiv:1903.04287v1`), under
+Projective Lines over Certain Rings of Lower Triangular Matrices* (`arXiv:1903.04287v2`), under
 standard Lean axioms.
 
 ## Main declarations

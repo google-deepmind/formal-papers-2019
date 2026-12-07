@@ -1,6 +1,6 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Changqing Xu, Kaijie Xu, "Random Tensors and their Normal Distributions", arXiv:1908.01131 (v1),
+Changqing Xu, Kaijie Xu, "Random Tensors and their Normal Distributions", arXiv:1908.01131 (v3),
 https://arxiv.org/abs/1908.01131. Original paper copyright (c) 2019 the author(s), licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -27,7 +27,7 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.DirectionList
 # Gaussian Matrix Moments and Characteristic-Function Derivatives
 
 Formalizes the second half of Section 3 of Changqing Xu and Kaijie Xu, *Random Tensors and their
-Normal Distributions* (`arXiv:1908.01131v1`), covering Gaussian vector and matrix moments, 8-order
+Normal Distributions* (`arXiv:1908.01131v3`), covering Gaussian vector and matrix moments, 8-order
 and $(p+q)$/cross tensor products, complex matrix calculus, all-order characteristic-function
 derivatives, and centered Wick / Isserlis moments under standard Lean axioms.
 

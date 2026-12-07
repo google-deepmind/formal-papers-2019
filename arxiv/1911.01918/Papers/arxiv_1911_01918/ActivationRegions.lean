@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hu Qiang, Gao Feifei, Zhang Hao, Jin Shi,
    Li Geoffrey Ye, "Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and
-   Comparison", arXiv:1911.01918 (v1), https://arxiv.org/abs/1911.01918. Original paper
+   Comparison", arXiv:1911.01918 (v3), https://arxiv.org/abs/1911.01918. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,11 +22,11 @@ public import Papers.arxiv_1911_01918.Defs
 This module formalizes Section 3.1–3.2 (`\eqref{network1}`–`\eqref{network}`, Remark
 `\ref{remark1}`), the approximation/generalization risk decompositions (`\eqref{decom}`–
 `\eqref{decomp1}`), and the region-partitioned empirical trace formula (`\eqref{empirical1}`) of
-`inference.tex` (`arXiv:1911.01918v1`).
+`inference.tex` (`arXiv:1911.01918v3`).
 
 ## Source correspondence
 
-From `inference.tex` (`arXiv:1911.01918v1`):
+From `inference.tex` (`arXiv:1911.01918v3`):
 
 - `\eqref{network1}`: `dnnFun`, `layerOut`, `preAct`, `preAct_eq_eval_layerOut`.
 - `\eqref{partition}`: `Pattern`, `hiddenSize`, `card_pattern_eq`, `linearRegion`, `activePatterns`,

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -36,7 +36,7 @@ import TauCeti.RingTheory.Norm.Quadratic
 
 Formalizes Section 3 (definition of the quadratic norm residue symbol and Properties 1–6) and
 Section 4 foundational norm-residue lemmas (Lemmas 4.1, 4.2, 4.3, and Remark 4.7) of
-Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`).
+Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v4`).
 
 ## Main declarations
 
@@ -61,7 +61,7 @@ Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`): Section 3 (,
+- `main.tex` (`arXiv:1905.01225v4`): Section 3 (,
   lines 230–264), Lemma 4.1 (lines 269–272), Lemma 4.2 (,
   lines 282–287), Lemma 4.3 (, lines 299–310), Remark 4.7
   (, lines 394–406).

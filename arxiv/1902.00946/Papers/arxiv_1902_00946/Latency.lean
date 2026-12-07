@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Giacomo Como, Rosario Maggistro,
-   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v1),
+   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v3),
    https://arxiv.org/abs/1902.00946. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.MeasureTheory.Constructions.UnitInterval
 This module formalizes the single-link flow-density relationship, link capacities, inverse
 flow-density functions, link latency functions, regularity and convexity properties, and the
 exponential flow-density family from Giacomo Como and Rosario Maggistro,
-*Distributed Dynamic Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v1`),
+*Distributed Dynamic Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v3`),
 under standard Lean axioms.
 
 ## Main declarations
@@ -84,26 +84,26 @@ under standard Lean axioms.
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 2, Assumption 1 (`\label{assumption:flow-function}`, lines 687–698):
+* Section II.2, Assumption 1 (lines 687–698):
   `IsFlowDensity`, `linkCapacity`, `subCapacity`, and derivative/monotonicity/Lipschitz APIs.
-* Section 2, `\eqref{delayfunction}` (lines 703–713): `latencyReal`, `latency`.
-* Section 2, Lemma 1 (`\label{lemma:convexity}`, `\eqref{tau'}`, lines 715–720) and Appendix A
-  (`\label{proof:lemma-convexity}`, lines 1852–1876): `strictMonoOn_latencyReal`,
-  `latencyReal_zero_pos`, `contDiffOn_one_latencyReal`, `contDiffOn_two_latencyReal_pos`,
-  `contDiffOn_two_latencyReal_of_contDiffOn_three`, `derivWithin_latencyReal_eq`,
-  `derivWithin_latencyReal_pos`, `derivWithin_latencyReal_zero`, `strictConvexOn_mul_latencyReal`,
-  `secondDeriv_mul_latencyReal_eq`, `secondDeriv_mul_latencyReal_pos`.
-* Section 2, Example (`\eqref{ex:phi}`, `\eqref{ex:tau}`, lines 769–783):
+* Section II.2, Eq. (5) (lines 703–713): `latencyReal`, `latency`.
+* Section II.2, Lemma 1 (Eq. (6), lines 715–720) and Appendix A (lines 1852–1876):
+  `strictMonoOn_latencyReal`, `latencyReal_zero_pos`, `contDiffOn_one_latencyReal`,
+  `contDiffOn_two_latencyReal_pos`, `contDiffOn_two_latencyReal_of_contDiffOn_three`,
+  `derivWithin_latencyReal_eq`, `derivWithin_latencyReal_pos`, `derivWithin_latencyReal_zero`,
+  `strictConvexOn_mul_latencyReal`, `secondDeriv_mul_latencyReal_eq`,
+  `secondDeriv_mul_latencyReal_pos`.
+* Section II.2, Example 1 (Eqs. (9)–(10), lines 769–783):
   `expFlowDensity`, `isFlowDensity_expFlowDensity`, `linkCapacity_expFlowDensity`,
   `invFlowDensity_expFlowDensity`, `latencyReal_expFlowDensity_zero`,
   `latencyReal_expFlowDensity_pos`.
 
 ## Formalization notes
 
-In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`, Section 2, Lemma 1
-`\label{lemma:convexity}` and Appendix A `\label{proof:lemma-convexity}`):
+In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`, Section II.2, Lemma 1 and
+Appendix A):
 
 1. Assumption 1 imposes `C^2` regularity on `[0, \infty)`, which implies
    `ContDiffOn ℝ 1 (latencyReal φ) (subCapacity (linkCapacity φ))` (`contDiffOn_one_latencyReal`)
@@ -111,7 +111,7 @@ In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`, Section 2, Lemma
    (`contDiffOn_two_latencyReal_pos`), whereas twice differentiability of `latencyReal φ` at `0`
    need not hold without higher regularity near `0`
    (`contDiffOn_two_latencyReal_of_contDiffOn_three`).
-2. Equation `\eqref{tau'}` applies to positive flows `0 < y < C_i`; at `y = 0`, the right-hand
+2. Equation (6) applies to positive flows `0 < y < C_i`; at `y = 0`, the right-hand
    derivative is `-φ''(0) / (2 * φ'(0)^3)` (`derivWithin_latencyReal_zero`), which is `≥ 0` in
    general and strictly positive whenever `φ''(0) < 0` (`derivWithin_latencyReal_zero_pos`).
 3. Strict concavity of a `C^2` function guarantees `φ''(x) ≤ 0` rather than `φ''(x) < 0`
@@ -130,9 +130,9 @@ namespace Papers.arxiv_1902_00946
 
 /-! ### 1. Flow-Density Functions and Link Capacities -/
 
-/-- A flow-density function `φ : ℝ → ℝ` on `[0, ∞)` is twice continuously differentiable on
-`[0, ∞)`, strictly increasing on `[0, ∞)`, strictly concave on `[0, ∞)`, and satisfies
-`φ 0 = 0`. -/
+/-- **Assumption 1 (label: `assumption:flow-function`, Section II.2)**: a flow-density
+function `φ : ℝ → ℝ` on `[0, ∞)` is twice continuously differentiable on `[0, ∞)`, strictly
+increasing on `[0, ∞)`, strictly concave on `[0, ∞)`, and satisfies `φ 0 = 0`. -/
 @[mk_iff]
 class IsFlowDensity (φ : ℝ → ℝ) : Prop where
   /-- `φ` is twice continuously differentiable on `[0, ∞)`. -/
@@ -652,8 +652,8 @@ section LatencyAPI
 
 variable {φ : ℝ → ℝ} [hφ : IsFlowDensity φ]
 
-/-- The zero-flow latency `latencyReal φ 0 = (derivWithin φ (Set.Ici 0) 0)⁻¹` is strictly
-positive. -/
+/-- **Lemma 1 (label: `lemma:convexity`)**: the zero-flow latency
+`latencyReal φ 0 = (derivWithin φ (Set.Ici 0) 0)⁻¹` is strictly positive. -/
 theorem latencyReal_zero_pos : 0 < latencyReal φ 0 := by
   rw [latencyReal_zero]
   exact inv_pos.mpr (derivWithin_pos_of_isFlowDensity le_rfl)
@@ -676,7 +676,8 @@ theorem latencyReal_pos {y : ℝ} (hy : y ∈ subCapacity (linkCapacity φ)) :
         strictMonoOn_invFlowDensity (zero_mem_subCapacity linkCapacity_pos) hy hy0
     exact div_pos hinv_pos hy0
 
-/-- `latencyReal φ` is strictly increasing on `subCapacity (linkCapacity φ)`. -/
+/-- **Lemma 1 (label: `lemma:convexity`, Section II.2)**: `latencyReal φ` is strictly increasing on
+`subCapacity (linkCapacity φ)`. -/
 theorem strictMonoOn_latencyReal :
     StrictMonoOn (latencyReal φ) (subCapacity (linkCapacity φ)) := by
   intro y₁ hy₁ y₂ hy₂ hy12
@@ -778,20 +779,23 @@ private lemma contDiffOn_latencyReal_of_contDiffOn {m : ℕ}
   rw [latencyReal_eq_integral hy, TauCeti.intervalIntegral_eq_integral_unitInterval]
   simp only [one_smul]
 
-/-- `latencyReal φ` is continuously differentiable on `subCapacity (linkCapacity φ)`. -/
+/-- **Lemma 1 (label: `lemma:convexity`, Section II.2)**: `latencyReal φ` is continuously
+differentiable on `subCapacity (linkCapacity φ)`. -/
 theorem contDiffOn_one_latencyReal :
     ContDiffOn ℝ 1 (latencyReal φ) (subCapacity (linkCapacity φ)) :=
   contDiffOn_latencyReal_of_contDiffOn (m := 1) hφ.contDiffOn
 
-/-- `latencyReal φ` is twice continuously differentiable on `subCapacity (linkCapacity φ) \ {0}`. -/
+/-- **Lemma 1 (label: `lemma:convexity`, Section II.2)**: `latencyReal φ` is twice
+continuously differentiable on `subCapacity (linkCapacity φ) \ {0}`. -/
 theorem contDiffOn_two_latencyReal_pos :
     ContDiffOn ℝ 2 (latencyReal φ) (subCapacity (linkCapacity φ) \ {0}) := by
   refine ContDiffOn.congr ?_ fun y hy ↦ latencyReal_of_ne_zero φ hy.2
   exact (contDiffOn_invFlowDensity.mono Set.sdiff_subset).div
     contDiffOn_id fun _ hy ↦ hy.2
 
-/-- If `φ` is additionally `C³` on `[0, ∞)`, then `latencyReal φ` is twice continuously
-differentiable on all of `subCapacity (linkCapacity φ)` (including at `0`). -/
+/-- **Lemma 1 (label: `lemma:convexity`, Section II.2)**: if `φ` is additionally `C³` on
+`[0, ∞)`, then `latencyReal φ` is twice continuously differentiable on all of
+`subCapacity (linkCapacity φ)` (including at `0`). -/
 theorem contDiffOn_two_latencyReal_of_contDiffOn_three
     (hφ3 : ContDiffOn ℝ 3 φ (Set.Ici 0)) :
     ContDiffOn ℝ 2 (latencyReal φ) (subCapacity (linkCapacity φ)) :=
@@ -829,7 +833,8 @@ private lemma hasDerivWithinAt_derivWithin_invFlowDensity {y : ℝ}
   exact hinv.congr (fun z hz ↦ derivWithin_invFlowDensity_eq hz)
     (derivWithin_invFlowDensity_eq hy)
 
-/-- First derivative formula for `latencyReal φ` at positive sub-capacity flows `0 < y < C_i`. -/
+/-- **Lemma 1 (label: `lemma:convexity`, label: `tau'`)**: first derivative formula for
+`latencyReal φ` at positive sub-capacity flows `0 < y < C_i`. -/
 theorem derivWithin_latencyReal_eq {y : ℝ} (hy : y ∈ subCapacity (linkCapacity φ)) (hy0 : 0 < y) :
     derivWithin (latencyReal φ) (subCapacity (linkCapacity φ)) y =
       (y - invFlowDensity φ y * derivWithin φ (Set.Ici 0) (invFlowDensity φ y)) /
@@ -1017,7 +1022,8 @@ theorem derivWithin_latencyReal_zero_pos
   have h0pos : 0 < derivWithin φ (Set.Ici 0) 0 := derivWithin_pos_of_isFlowDensity le_rfl
   exact div_pos (neg_pos.mpr h0) (by positivity)
 
-/-- The function `y ↦ y * latencyReal φ y` is strictly convex on `subCapacity (linkCapacity φ)`. -/
+/-- **Lemma 1 (label: `lemma:convexity`, Section II.2)**: the function `y ↦ y * latencyReal φ y`
+is strictly convex on `subCapacity (linkCapacity φ)`. -/
 theorem strictConvexOn_mul_latencyReal :
     StrictConvexOn ℝ (subCapacity (linkCapacity φ)) (fun y ↦ y * latencyReal φ y) := by
   refine StrictConvexOn.congr strictConvexOn_invFlowDensity fun y hy ↦ ?_
@@ -1075,7 +1081,8 @@ end LatencyAPI
 
 /-! ### 4. Concrete Exponential Flow-Density Example -/
 
-/-- Exponential flow-density function `φ(x) = C * (1 - exp (-x))` with capacity parameter `C`. -/
+/-- Exponential flow-density function `φ(x) = C * (1 - exp (-x))` (label: `ex:phi`, Eq. (9))
+with capacity parameter `C`. -/
 noncomputable def expFlowDensity (C x : ℝ) : ℝ :=
   C * (1 - Real.exp (-x))
 
@@ -1167,7 +1174,7 @@ theorem latencyReal_expFlowDensity_zero (C : ℝ) :
     hderivAt.hasDerivWithinAt.derivWithin (uniqueDiffWithinAt_Ici 0)
   rw [latencyReal_zero, hd, one_div]
 
-/-- Latency of `expFlowDensity C` at positive flow `0 < y < C` equals
+/-- Latency of `expFlowDensity C` at positive flow `0 < y < C` (label: `ex:tau`, Eq. (10)) equals
 `(1 / y) * Real.log (C / (C - y))`. -/
 theorem latencyReal_expFlowDensity_pos {C : ℝ} (hC : 0 < C) {y : ℝ} (hy0 : 0 < y) (hyC : y < C) :
     latencyReal (expFlowDensity C) y = (1 / y) * Real.log (C / (C - y)) := by

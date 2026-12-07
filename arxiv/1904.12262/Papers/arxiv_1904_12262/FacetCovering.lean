@@ -48,7 +48,7 @@ standard Lean axioms:
 
 ## Source correspondence
 Compiled `main.tex` (`arXiv:1904.12262v4`): Sections 5.5–5.7 (lines
-2023–2311, `\label{lemJ2.8}`, `\label{lemJ2.7}`, `\label{lemJ2.10}`).
+2023–2311, Lemmas 5.7–5.9).
 -/
 
 public section
@@ -269,11 +269,11 @@ private lemma preimage_slab_prism_eq {d : ℕ} {F : Set (EuclideanSpace ℝ (Fin
 
 end Helpers
 
-/-! ### 2. Neighborhood separation for opposite normal facets (Lemma 5.7, `\label{lemJ2.8}`) -/
+/-! ### 2. Neighborhood separation for opposite normal facets (Lemma 5.7) -/
 
 section Lemma57
 
-/-- **Lemma 5.7 (`\label{lemJ2.8}`)**: Suppose `A, B ⊆ ℝ^d` are convex polytopes with nonempty
+/-- **Lemma 5.7**: Suppose `A, B ⊆ ℝ^d` are convex polytopes with nonempty
 interiors, `L` is a facet of `B` with exterior unit normal `ξ`, `E ⊆ intrinsicInterior ℝ L` is
 compact, `F` is a facet of `A` with exterior unit normal `-ξ`, and `U` is an open neighborhood of
 `E - F`. Then there exists an open neighborhood `V` of `E` such that every translate `t +ᵥ A`
@@ -387,7 +387,7 @@ theorem exists_nhds_disjoint_vadd_of_opposite_normal {d : ℕ}
 
 end Lemma57
 
-/-! ### 3. Facet covering lower bound (Lemma 5.8, `\label{lemJ2.7}`) -/
+/-! ### 3. Facet covering lower bound (Lemma 5.8) -/
 
 section Lemma58
 
@@ -819,7 +819,7 @@ private lemma volumeReal_lt_theta_le_mul_of_compact_interior {d : ℕ}
     exact lt_of_mul_lt_mul_left hlt' hpos_dη.le
   exact hdiv.le
 
-/-- **Lemma 5.8 (`\label{lemJ2.7}`)**: Let `A, B ⊆ ℝ^d` be convex polytopes with nonempty,
+/-- **Lemma 5.8**: Let `A, B ⊆ ℝ^d` be convex polytopes with nonempty,
 disjoint interiors that share a common facet `F`, and let `μ` be a locally finite measure with
 `1 ≤ indicatorConv A μ` a.e. on `A` and `indicatorConv A μ = 0` a.e. on `B`. Letting `μ'` denote
 the restriction of `μ` to `intrinsicInterior ℝ (F - F)`, we have `1 ≤ indicatorConv F μ'` almost
@@ -990,7 +990,7 @@ theorem one_le_indicatorConv_facet_of_disjoint_interior {d : ℕ}
   rw [ae_restrict_iff' (hK_cpt n).isClosed.measurableSet, ae_iff] at hae_n
   simpa only [not_imp] using hae_n
 
-/-- Equivalent Borel-measure formulation of **Lemma 5.8 (`\label{lemJ2.7}`)**: if
+/-- Equivalent Borel-measure formulation of **Lemma 5.8**: if
 `σ_F := μH[(d - 1 : ℝ)].restrict F` and `μ' := μ.restrict (intrinsicInterior ℝ (F - F))`, then
 `σ_F E ≤ (σ_F ∗ μ') E` for every measurable (Borel) set `E`. -/
 theorem measure_le_conv_facet_of_disjoint_interior {d : ℕ}
@@ -1126,11 +1126,11 @@ theorem measure_le_conv_facet_of_disjoint_interior {d : ℕ}
 
 end Lemma58
 
-/-! ### 4. Subfacet dihedral wedge asymptotic (Lemma 5.9, `\label{lemJ2.10}`) -/
+/-! ### 4. Subfacet dihedral wedge asymptotic (Lemma 5.9) -/
 
 section Lemma59
 
-/-- **Lemma 5.9 (`\label{lemJ2.10}`)**: Let `A ⊆ ℝ^d` be a convex polytope with nonempty interior,
+/-- **Lemma 5.9**: Let `A ⊆ ℝ^d` be a convex polytope with nonempty interior,
 let `G = F₁ ∩ F₂` be a subfacet where two distinct facets `F₁, F₂` meet, and let `μ` be a finite
 measure supported in `G - G` satisfying `1 ≤ indicatorConv G μ` a.e. on `G` with respect to
 `(d - 2)`-dimensional Hausdorff measure. Then for any `η > 0`, as `δ → 0⁺`, the proportion of

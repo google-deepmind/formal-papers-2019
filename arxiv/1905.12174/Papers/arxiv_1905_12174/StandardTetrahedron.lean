@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
    Gennady Arshad Notowidigdo, "A rational trigonometric relationship between the dihedral angles of
-   a tetrahedron and its circumradius", arXiv:1905.12174v2, https://arxiv.org/abs/1905.12174 (also
+   a tetrahedron and its circumradius", arXiv:1905.12174v4, https://arxiv.org/abs/1905.12174 (also
    published in JGG, 24(2), 2020, 207-216). Original paper copyright (c) 2019-2020 the author,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -20,7 +20,7 @@ Standard-coordinate reduction for arbitrary $3$-dimensional tetrahedra equipped 
 bilinear form, evaluation of all tetrahedral invariants on the Standard tetrahedron, the
 Standard $B$-circumcentre and $B$-circumquadrance, and proofs of the main identities on the
 Standard tetrahedron following Gennady Arshad Notowidigdo, *A rational trigonometric relationship
-between the dihedral angles of a tetrahedron and its circumradius* (`arXiv:1905.12174v2`).
+between the dihedral angles of a tetrahedron and its circumradius* (`arXiv:1905.12174v4`).
 
 ## Main declarations
 
@@ -47,7 +47,7 @@ All declarations live in `namespace Papers.«arxiv-1905.12174»`:
 
 ## Source correspondence
 
-- `\subsection{Standard tetrahedron}` (`arXiv:1905.12174v2`):
+- `\subsection{Standard tetrahedron}` (`arXiv:1905.12174v4`):
   - Standard tetrahedron vertices $X_0, X_1, X_2, X_3$ and affine reduction: `stdPoints`,
     `stdTetrahedron`, `stdTetrahedronEquiv`.
 - `\subsubsection{Trigonometric quantities of the Standard tetrahedron}`:

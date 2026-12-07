@@ -25,7 +25,7 @@ sources:
     url: "https://arxiv.org/abs/1907.09563"
     source_category: "arxiv"
     arxiv: "1907.09563"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     doi: "10.23638/LMCS-16(1:14)2020"
     language: "en"
     note: "arXiv:1907.09563v2 (LMCS 16(1:14)2020 manuscript, dated Feb. 13, 2020); open-access under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)."

@@ -1,7 +1,0 @@
-✔ [8002/8010] Built Papers.arxiv_1903_10884.AffinePlane (5.0s)
-Build completed successfully (8010 jobs).
-duplicate-declarations: checked 5 local modules and 6415 dependency modules; no duplicate declarations.
-axioms: audited 548 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","MeasureTheory.eskin_planar_nonAbelianRadonTransform_gaugeUnique"]
-[«arxiv-1903-10884»/Papers_arxiv_1903_10884:default] Axiom audit: 1289 declarations checked; axioms used: [_private.PaperLib.Analysis.NonAbelianRadonTransform.EskinUniqueness.0.MeasureTheory.eskin_planar_nonAbelianRadonTransform_gaugeUnique.megatheoremAx, Quot.sound, Classical.choice, propext]
--- Linting passed for «arxiv-1903-10884»/Papers_arxiv_1903_10884:default.

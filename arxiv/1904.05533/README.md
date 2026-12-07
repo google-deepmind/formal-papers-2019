@@ -1,19 +1,21 @@
-# Formalization of *Prolific Compositions* (`arXiv:1904.05533v2`)
+# Formalization of *Prolific Compositions* (`arXiv:1904.05533v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) of
 Michael Albert and Murray Tannock, *Prolific Compositions*, Discrete Mathematics & Theoretical
 Computer Science, Vol. 21, no. 2 (Permutation Patterns 2018, December 13, 2019), article 10
-(`arXiv:1904.05533v2`).
+(`arXiv:1904.05533v4`).
 
 ## Formalization Notes
 
 This section records verified statement and proof-step notes found while formalizing
 the source archive (Michael Albert and Murray Tannock, *Prolific Compositions*,
-`arXiv:1904.05533v2`, *Discrete Mathematics & Theoretical Computer Science*, Vol. 21, no. 2, 2019).
+`arXiv:1904.05533v4`, *Discrete Mathematics & Theoretical Computer Science*, Vol. 21, no. 2, 2019).
 Each entry cites the exact compiled source location, states a verified counterexample satisfying all
 standing paper hypotheses, and points to the sharp repaired Lean theorem.
 
-### 1. Corollary to Theorem 3.3 (`prolific.tex:108-124`, `arXiv:1904.05533v2`)
+### 1. Corollary to Theorem 3.3 (`prolific.tex:108-124`, `arXiv:1904.05533v4`)
 
 - **Source statement**: After Theorem 3.3, the Corollary asserts
   without explicit endpoint assumptions on $u$ that $v$ is $u$-prolific if and only if (i) $v$ is
@@ -32,7 +34,7 @@ standing paper hypotheses, and points to the sharp repaired Lean theorem.
   (`isProlific_iff_covered_and_factor_of_endpoints`) and as an unconditional characterisation
   incorporating $u_1 = 1 \wedge u_k = 1$ (`isProlific_iff_endpoints_covered_and_factor`).
 
-### 2. Lemma 4.2 (`minimalprolific.tex:43-55`, `arXiv:1904.05533v2`)
+### 2. Lemma 4.2 (`minimalprolific.tex:43-55`, `arXiv:1904.05533v4`)
 
 - **Source statement**: Lemma 4.2 asserts for any composition $u$ that $u$ is the unique minimal
   $u$-prolific composition if and only if $u$ has a part of size $1$ between every pair of parts of
@@ -49,7 +51,7 @@ standing paper hypotheses, and points to the sharp repaired Lean theorem.
   (`unique_minimalProlific_self_iff_of_endpoints`) and unconditionally (`isSelfProlific_iff` and
   `unique_minimalProlific_self_iff`).
 
-### 3. Proof Step in Lemma 4.4 (`minimalprolific.tex:142-155`, `arXiv:1904.05533v2`)
+### 3. Proof Step in Lemma 4.4 (`minimalprolific.tex:142-155`, `arXiv:1904.05533v4`)
 
 - **Source statement and proof**: Lemma 4.4 states that if $v = 1\gamma 1$
   is minimally prolific for $u = 1\beta 1$, then for every part $v_i$ of $v$ there exists *some
@@ -81,7 +83,7 @@ standing paper hypotheses, and points to the sharp repaired Lean theorem.
 - **Title**: *Prolific Compositions*
 - **Author(s)**: Murray Tannock, Michael Albert
 - **Copyright**: Copyright © 2019 Murray Tannock, Michael Albert (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1904.05533 (`arXiv:1904.05533v2`); DOI:
+- **Source**: https://arxiv.org/abs/1904.05533 (`arXiv:1904.05533v4`); DOI:
   https://doi.org/10.23638/DMTCS-21-2-10; *Discrete Mathematics & Theoretical Computer Science*,
   Vol. 21, no. 2 (Permutation Patterns 2018, December 13, 2019).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
@@ -109,7 +111,7 @@ standing paper hypotheses, and points to the sharp repaired Lean theorem.
   predicate `Combinatorics.AlbertTannockProlificConjecture` (linked via
   `albertTannockProlificConjecture_iff`).
 - **Source Discrepancies**: Three missing-assumption or proof-step discrepancies in
-  `arXiv:1904.05533v2` are documented with verified counterexamples and sharp amended theorems in
+  `arXiv:1904.05533v4` are documented with verified counterexamples and sharp amended theorems in
   [Formalization Notes](#formalization-notes).
 
 ## Shared Upstream Modules

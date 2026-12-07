@@ -1,19 +1,21 @@
-# Linear-semiorders and their incomparability graphs (`arXiv:1907.07845v1`)
+# Linear-semiorders and their incomparability graphs (`arXiv:1907.07845v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Asahi Takaoka, *"Linear-semiorders and their incomparability graphs"*
-(`arXiv:1907.07845v1`), completed under standard Lean axioms (`propext`, `Classical.choice`,
+(`arXiv:1907.07845v2`), completed under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`) in `Papers.arxiv_1907_07845`.
 
 ## Formalization Notes
 
 The notes below record verified statement discrepancies between the compiled LaTeX source of Asahi
-Takaoka, *"Linear-semiorders and their incomparability graphs"* (`arXiv:1907.07845v1`,
+Takaoka, *"Linear-semiorders and their incomparability graphs"* (`arXiv:1907.07845v2`,
 `{draft.tex,main.tex,figs/...}`) and the Lean 4 formalization,
 together with compiling counterexamples on genuine poset carriers and amended theorems.
 
 ### 1. Lemma 10 (, `main.tex:798–803`, `figs/algo2.tex:50`)
 
-- **Compiled source statement (`arXiv:1907.07845v1`, `main.tex:798–803`)**:
+- **Compiled source statement (`arXiv:1907.07845v2`, `main.tex:798–803`)**:
   > *Lemma 10.* We can compute in $O(n \bar{m})$ time an orientation $F$ of $E_o$ such that
   > $P + F$ contains no forbidden configurations for $\mathbf{2+2}$, $\mathbf{3+1}$, or
   > $\mathbf{2+1}$.
@@ -48,7 +50,7 @@ together with compiling counterexamples on genuine poset carriers and amended th
 
 ### 2. Algorithm 3 (, `figs/algo3.tex:21`)
 
-- **Compiled source statement (`arXiv:1907.07845v1`, `figs/algo3.tex:19–27`)**: Phase 2 of
+- **Compiled source statement (`arXiv:1907.07845v2`, `figs/algo3.tex:19–27`)**: Phase 2 of
   Algorithm 3 searches for skewed obstructions with base `(u, v) ∈ P` via:
   - Line 21: `for each pair (v_4, v_3), (v_5, v_2) \in F do`
   - Line 22: `if (v, v_2), (v_4, v_5) \in P and (v_3, v_2), (v_5, v_3), (u, v_5) \in F then`
@@ -88,7 +90,7 @@ together with compiling counterexamples on genuine poset carriers and amended th
 - **Title**: *Linear-semiorders and their incomparability graphs*
 - **Author(s)**: Asahi Takaoka
 - **Copyright**: Copyright © 2019 Asahi Takaoka (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1907.07845 (`arXiv:1907.07845v1`); arXiv cs.DM (2019)
+- **Source**: https://arxiv.org/abs/1907.07845 (`arXiv:1907.07845v2`); arXiv cs.DM (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -96,7 +98,7 @@ together with compiling counterexamples on genuine poset carriers and amended th
 ## Scope & Foundational Notes
 
 - **Scope**: Formalizes all compiled mathematical definitions, propositions, lemmas, theorems,
-  claims, algorithms, and worked figure examples in Sections 1–6 of `arXiv:1907.07845v1` under
+  claims, algorithms, and worked figure examples in Sections 1–6 of `arXiv:1907.07845v2` under
   standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no `sorry`s and no
   custom axioms.
 - **Canonical carriers**: Built directly over `Digraph`, `Digraph.IsAcyclic`,

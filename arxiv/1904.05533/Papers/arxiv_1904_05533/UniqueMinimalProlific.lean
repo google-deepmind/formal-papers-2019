@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Murray Tannock, Michael Albert, "Prolific
-   Compositions", arXiv:1904.05533 (v2), https://arxiv.org/abs/1904.05533v2, DOI:
+   Compositions", arXiv:1904.05533 (v4), https://arxiv.org/abs/1904.05533v4, DOI:
    https://doi.org/10.23638/DMTCS-21-2-10. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,7 +17,7 @@ public import Papers.arxiv_1904_05533.Prolific
 
 Formalization under standard Lean axioms of Section 4
 (`minimalprolific.tex:1-6, 43-155`) of Michael Albert and Murray
-Tannock, *Prolific Compositions* (`arXiv:1904.05533v2`, `DMTCS 21(2):10, 2019`).
+Tannock, *Prolific Compositions* (`arXiv:1904.05533v4`, `DMTCS 21(2):10, 2019`).
 
 Main results: minimal/self-prolific basics (`minProlific`), Lemma 4.2 (`isSelfProlific_iff`,
 `unique_minimalProlific_self_iff_of_endpoints`, `lemma_selfProlific_counterexample`),
@@ -1053,7 +1053,7 @@ theorem exists_insertOne_new_occ_uses_part {β γ : List ℕ+}
         occ_lt_incPart_of_parts e e.strictMono i₀ hi₀ he
       | .insertOne gap_w => hins gap_w)
 /-- Counterexample (`README.md` (`## Formalization Notes`, Item 3)) to the `insertOne` proof step
-of Lemma 4.4 (`minimalprolific.tex:148`, `arXiv:1904.05533v2`) for all-ones `u = v = [1, 1]`
+of Lemma 4.4 (`minimalprolific.tex:148`, `arXiv:1904.05533v4`) for all-ones `u = v = [1, 1]`
 (`borderOnes []`). -/
 theorem lemma_partuse_insertOne_counterexample :
     let u := borderOnes []

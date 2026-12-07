@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -48,7 +48,7 @@ h_2(\mathbb{Q}(\sqrt{d}, i))$, under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`, Section 5.3, proofs of
+- `main.tex` (`arXiv:1905.01225v4`, Section 5.3, proofs of
   Propositions 5.9–5.10, lines 763–784, citing `\cite{lemmermeyer1994kuroda}`).
 -/
 

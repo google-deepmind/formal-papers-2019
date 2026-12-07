@@ -18,7 +18,7 @@ public import Papers.arxiv_1902_02359.Gates
 
 This module implements the $O(n)$ C-type stabilizer tableau right-multiplication updates and
 $O(n^2)$ Pauli conjugation $(U_C U_H)^\dagger P (U_C U_H)$ supporting Proposition 1
-(`\label{exponential Pauli updates}`, `main.tex:239-251`) and CH-form amplitude evaluation.
+(Section 2, `main.tex:239-251`) and CH-form amplitude evaluation.
 
 ## Main definitions
 
@@ -91,6 +91,151 @@ private lemma I_pow_three_mul_zmod2 (a : ZMod 2) :
   · simp [hv1, hv3, pow_three]
 
 private lemma zmod2_add_self (a : ZMod 2) : a + a = 0 := by revert a; decide
+
+/-! ### 0. Step-Counted Bit/Arithmetic Complexity Model -/
+
+/-- Computation returning a value of type `α` together with the exact count of elementary
+bit and arithmetic operations executed. -/
+@[ext]
+structure Timed (α : Type) where
+  /-- Computed result. -/
+  val : α
+  /-- Number of elementary bit/arithmetic operations executed. -/
+  ops : ℕ
+
+/-- Step-counted binary inner product $\sum_{q=0}^{n-1} a_q b_q \pmod 2$. -/
+def bitDotTimed {n : ℕ} (a b : Fin n → ZMod 2) : Timed (ZMod 2) :=
+  (List.finRange n).foldl
+    (fun (acc : Timed (ZMod 2)) q ↦ ⟨acc.val + a q * b q, acc.ops + 1⟩)
+    ⟨0, 0⟩
+
+theorem bitDotTimed_val {n : ℕ} (a b : Fin n → ZMod 2) :
+    (bitDotTimed a b).val = ∑ q : Fin n, a q * b q := by
+  have hgen : ∀ (l : List (Fin n)) (s : ZMod 2) (k : ℕ), l.Nodup →
+      (l.foldl (fun (acc : Timed (ZMod 2)) q ↦ ⟨acc.val + a q * b q, acc.ops + 1⟩)
+          ⟨s, k⟩).val =
+        s + ∑ q ∈ l.toFinset, a q * b q := by
+    intro l
+    induction l with
+    | nil => intro s k _; simp
+    | cons q l ih =>
+      intro s k hnd
+      rcases List.nodup_cons.mp hnd with ⟨hq, hl⟩
+      have hqfin : q ∉ l.toFinset := by simpa using hq
+      simp only [List.foldl_cons, List.toFinset_cons, Finset.sum_insert hqfin]
+      rw [ih _ _ hl]
+      ring
+  have h := hgen (List.finRange n) 0 0 (List.nodup_finRange n)
+  simpa [bitDotTimed, List.toFinset_finRange] using h
+
+theorem bitDotTimed_ops {n : ℕ} (a b : Fin n → ZMod 2) :
+    (bitDotTimed a b).ops = n := by
+  have hgen : ∀ (l : List (Fin n)) (s : ZMod 2) (k : ℕ),
+      (l.foldl (fun (acc : Timed (ZMod 2)) q ↦ ⟨acc.val + a q * b q, acc.ops + 1⟩)
+          ⟨s, k⟩).ops =
+        k + l.length := by
+    intro l
+    induction l with
+    | nil => intro s k; simp
+    | cons q l ih => intro s k; simp only [List.foldl_cons, List.length_cons, ih]; omega
+  simpa [bitDotTimed] using hgen (List.finRange n) 0 0
+
+/-- Step-counted bitwise XOR `a + b` over `Fin n`. -/
+def bitXorTimed {n : ℕ} (a b : Fin n → ZMod 2) : Timed (Fin n → ZMod 2) :=
+  (List.finRange n).foldl
+    (fun (acc : Timed (Fin n → ZMod 2)) q ↦ ⟨Function.update acc.val q (a q + b q), acc.ops + 1⟩)
+    ⟨a, 0⟩
+
+private lemma foldl_update_val {α : Type} {n : ℕ} (g : Fin n → α) (c : ℕ) :
+    ∀ (l : List (Fin n)) (f₀ : Fin n → α) (k : ℕ),
+      (∀ i, i ∈ l → (l.foldl (fun acc p ↦ ⟨Function.update acc.1 p (g p), acc.2 + c⟩)
+          (⟨f₀, k⟩ : Timed (Fin n → α))).val i = g i) ∧
+      (∀ i, i ∉ l → (l.foldl (fun acc p ↦ ⟨Function.update acc.1 p (g p), acc.2 + c⟩)
+          (⟨f₀, k⟩ : Timed (Fin n → α))).val i = f₀ i) ∧
+      (l.foldl (fun acc p ↦ ⟨Function.update acc.1 p (g p), acc.2 + c⟩)
+          (⟨f₀, k⟩ : Timed (Fin n → α))).ops = k + c * l.length := by
+  intro l
+  induction l with
+  | nil =>
+    intro f₀ k
+    refine ⟨fun _ h ↦ (List.not_mem_nil h).elim, fun _ _ ↦ rfl, by simp⟩
+  | cons p l ih =>
+    intro f₀ k
+    rcases ih (Function.update f₀ p (g p)) (k + c) with ⟨h1, h2, h3⟩
+    refine ⟨?_, ?_, ?_⟩
+    · intro i hi
+      rcases List.mem_cons.mp hi with rfl | hil
+      · by_cases hip : i ∈ l
+        · exact h1 i hip
+        · simp [h2 i hip]
+      · exact h1 i hil
+    · intro i hi
+      have hip : i ≠ p := fun h ↦ hi (h ▸ List.mem_cons_self)
+      have hil : i ∉ l := fun h ↦ hi (List.mem_cons_of_mem p h)
+      rw [List.foldl_cons, h2 i hil, Function.update_of_ne hip]
+    · simp only [List.foldl_cons, List.length_cons, h3]; ring
+
+theorem bitXorTimed_val {n : ℕ} (a b : Fin n → ZMod 2) :
+    (bitXorTimed a b).val = a + b := by
+  ext i
+  exact (foldl_update_val (fun q ↦ a q + b q) 1 (List.finRange n) a 0).1 i (List.mem_finRange i)
+
+theorem bitXorTimed_ops {n : ℕ} (a b : Fin n → ZMod 2) :
+    (bitXorTimed a b).ops = n := by
+  have h := (foldl_update_val (fun q ↦ a q + b q) 1 (List.finRange n) a 0).2.2
+  simpa [bitXorTimed] using h
+
+/-- Step-counted bitwise equality check `a = b` over `Fin n`. -/
+def bitEqTimed {n : ℕ} (a b : Fin n → ZMod 2) : Timed Bool :=
+  (List.finRange n).foldl
+    (fun (acc : Timed Bool) q ↦ ⟨acc.val && decide (a q = b q), acc.ops + 1⟩)
+    ⟨true, 0⟩
+
+theorem bitEqTimed_val {n : ℕ} (a b : Fin n → ZMod 2) :
+    (bitEqTimed a b).val = true ↔ a = b := by
+  have hgen : ∀ (l : List (Fin n)) (init : Bool) (k : ℕ),
+      (l.foldl (fun (acc : Timed Bool) q ↦ ⟨acc.val && decide (a q = b q), acc.ops + 1⟩)
+          ⟨init, k⟩).val = true ↔
+        init = true ∧ ∀ q ∈ l, a q = b q := by
+    intro l
+    induction l with
+    | nil => intro init k; simp
+    | cons q l ih =>
+      intro init k
+      rw [List.foldl_cons, ih]
+      simp [Bool.and_eq_true, decide_eq_true_eq, List.mem_cons]
+      tauto
+  rw [bitEqTimed, hgen]
+  simp [funext_iff]
+
+theorem bitEqTimed_ops {n : ℕ} (a b : Fin n → ZMod 2) :
+    (bitEqTimed a b).ops = n := by
+  have hgen : ∀ (l : List (Fin n)) (init : Bool) (k : ℕ),
+      (l.foldl (fun (acc : Timed Bool) q ↦ ⟨acc.val && decide (a q = b q), acc.ops + 1⟩)
+          ⟨init, k⟩).ops =
+        k + l.length := by
+    intro l
+    induction l with
+    | nil => intro init k; simp
+    | cons q l ih => intro init k; simp only [List.foldl_cons, List.length_cons, ih]; omega
+  simpa [bitEqTimed] using hgen (List.finRange n) true 0
+
+/-- Step-counted multi-qubit Pauli multiplication `P * Q`. -/
+def pauliMulTimed {n : ℕ} (P Q : PauliOp (Fin n)) : Timed (PauliOp (Fin n)) :=
+  let d := bitDotTimed P.zVec Q.xVec
+  let xv := bitXorTimed P.xVec Q.xVec
+  let zv := bitXorTimed P.zVec Q.zVec
+  ⟨⟨P.phase + Q.phase + 2 * (ZMod.val d.val : ZMod 4), xv.val, zv.val⟩,
+   d.ops + xv.ops + zv.ops + 1⟩
+
+theorem pauliMulTimed_val {n : ℕ} (P Q : PauliOp (Fin n)) :
+    (pauliMulTimed P Q).val = P * Q := by
+  ext i <;> simp [pauliMulTimed, bitDotTimed_val, bitXorTimed_val, PauliOp.phase_mul,
+    PauliOp.xVec_mul, PauliOp.zVec_mul]
+
+theorem pauliMulTimed_ops {n : ℕ} (P Q : PauliOp (Fin n)) :
+    (pauliMulTimed P Q).ops = 3 * n + 1 := by
+  simp [pauliMulTimed, bitDotTimed_ops, bitXorTimed_ops]; omega
 
 /-! ### 1. Basis Actions of Paulis and Elementary Gates -/
 
@@ -274,8 +419,7 @@ def CTypeTableau.rightMulS {n : ℕ} (T : CTypeTableau n) (q : Fin n) : CTypeTab
             (Function.update (T.mMat p) q (T.mMat p q + T.fMat p q))).toMatrix := rfl
 
 @[simp] theorem CTypeTableau.uC_rightMulS {n : ℕ} (T : CTypeTableau n) (q : Fin n) :
-    (T.rightMulS q).uC = T.uC * phaseGate q := by
-  rfl
+    (T.rightMulS q).uC = T.uC * phaseGate q := by rfl
 
 /-- Exact conjugation of a Pauli operator by $CZ_{q,r}^\dagger (\cdot) CZ_{q,r}$. -/
 def conjPauliByCZ {n : ℕ} (q r : Fin n) (P : PauliOp (Fin n)) : PauliOp (Fin n) where
@@ -396,8 +540,7 @@ def CTypeTableau.rightMulCZ {n : ℕ} (T : CTypeTableau n) {q r : Fin n} (hqr : 
               (T.mMat p r + T.fMat p q))).toMatrix := rfl
 
 @[simp] theorem CTypeTableau.uC_rightMulCZ {n : ℕ} (T : CTypeTableau n) {q r : Fin n}
-    (hqr : q ≠ r) : (T.rightMulCZ hqr).uC = T.uC * czGate hqr := by
-  rfl
+    (hqr : q ≠ r) : (T.rightMulCZ hqr).uC = T.uC * czGate hqr := by rfl
 
 /-- Exact conjugation of a Pauli operator by $CNOT_{q \to r}^\dagger (\cdot) CNOT_{q \to r}$. -/
 def conjPauliByCNOT {n : ℕ} (q r : Fin n) (P : PauliOp (Fin n)) : PauliOp (Fin n) where
@@ -499,8 +642,7 @@ def CTypeTableau.rightMulCNOT {n : ℕ} (T : CTypeTableau n) {q r : Fin n} (hqr 
             (Function.update (T.mMat p) q (T.mMat p q + T.mMat p r))).toMatrix := rfl
 
 @[simp] theorem CTypeTableau.uC_rightMulCNOT {n : ℕ} (T : CTypeTableau n) {q r : Fin n}
-    (hqr : q ≠ r) : (T.rightMulCNOT hqr).uC = T.uC * cnotGate hqr := by
-  rfl
+    (hqr : q ≠ r) : (T.rightMulCNOT hqr).uC = T.uC * cnotGate hqr := by rfl
 
 /-! ### 3. $O(n^2)$ Conjugation $(U_C U_H)^\dagger P (U_C U_H)$ -/
 
@@ -866,10 +1008,352 @@ theorem conjPauliByCH_correct {n : ℕ} (ch : CHForm n) (P : PauliOp (Fin n)) :
 theorem conjPauliByCH_hermitian {n : ℕ} (ch : CHForm n) {P : PauliOp (Fin n)}
     (hP : IsHermitianPauli P) :
     IsHermitianPauli (conjPauliByCH ch P) := by
-  rw [isHermitianPauli_iff_matrix_isHermitian, ← conjPauliByCH_correct]
+  rw [isHermitianPauli_iff_matrix_isHermitian, ← conjPauliByCH_correct ch P]
   have hPh := (isHermitianPauli_iff_matrix_isHermitian P).mp hP
   rw [Matrix.IsHermitian, Matrix.conjTranspose_mul, Matrix.conjTranspose_mul,
     Matrix.conjTranspose_conjTranspose, hPh, Matrix.mul_assoc]
 
+/-! ### 4. Step-Counted Tableau Updates and Pauli Conjugation -/
+
+/-- Step-counted `n`-row loop updating a vector/table `init` to `step` at `c` ops per row. -/
+private def rowLoop {α : Type} {n : ℕ} (init : Fin n → α) (step : Fin n → α) (c : ℕ) :
+    Timed (Fin n → α) :=
+  (List.finRange n).foldl (fun acc p ↦ ⟨Function.update acc.val p (step p), acc.ops + c⟩)
+    ⟨init, 0⟩
+
+private lemma rowLoop_val {α : Type} {n : ℕ} (init : Fin n → α) (step : Fin n → α) (c : ℕ) :
+    (rowLoop init step c).val = step := by
+  ext i
+  exact (foldl_update_val step c (List.finRange n) init 0).1 i (List.mem_finRange i)
+
+private lemma rowLoop_ops {α : Type} {n : ℕ} (init : Fin n → α) (step : Fin n → α) (c : ℕ) :
+    (rowLoop init step c).ops = c * n := by
+  have h := (foldl_update_val step c (List.finRange n) init 0).2.2
+  simpa [rowLoop] using h
+
+/-- Step-counted right-multiplication of a C-type stabilizer tableau by $S_q$ ($2n$ ops). -/
+def CTypeTableau.rightMulSTimed {n : ℕ} (T : CTypeTableau n) (q : Fin n) :
+    Timed (CTypeTableau n) :=
+  let m := rowLoop T.mMat (fun p ↦ Function.update (T.mMat p) q (T.mMat p q + T.fMat p q)) 1
+  let γ := rowLoop T.gamma (fun p ↦ T.gamma p + 3 * ((T.fMat p q).val : ZMod 4)) 1
+  ⟨{ fMat := T.fMat
+     gMat := T.gMat
+     mMat := m.val
+     gamma := γ.val
+     uC := T.uC * phaseGate q
+     isCType := (T.rightMulS q).isCType
+     conjZ := (T.rightMulS q).conjZ
+     conjX := fun p ↦ by
+       have hm : m.val = (T.rightMulS q).mMat := rowLoop_val _ _ _
+       have hγ : γ.val = (T.rightMulS q).gamma := rowLoop_val _ _ _
+       rw [hm, hγ]
+       exact (T.rightMulS q).conjX p },
+   m.ops + γ.ops⟩
+
+theorem CTypeTableau.rightMulSTimed_val {n : ℕ} (T : CTypeTableau n) (q : Fin n) :
+    (T.rightMulSTimed q).val = T.rightMulS q := by
+  ext p i
+  · rfl
+  · rfl
+  · dsimp only [CTypeTableau.rightMulSTimed, CTypeTableau.rightMulS]
+    rw [rowLoop_val T.mMat]
+  · dsimp only [CTypeTableau.rightMulSTimed, CTypeTableau.rightMulS]
+    rw [rowLoop_val T.gamma]
+  · rfl
+
+theorem CTypeTableau.rightMulSTimed_ops {n : ℕ} (T : CTypeTableau n) (q : Fin n) :
+    (T.rightMulSTimed q).ops = 2 * n := by
+  dsimp only [CTypeTableau.rightMulSTimed]
+  rw [rowLoop_ops T.mMat, rowLoop_ops T.gamma]
+  omega
+
+/-- Step-counted right-multiplication of a C-type stabilizer tableau by $CZ_{q,r}$ ($3n$ ops). -/
+def CTypeTableau.rightMulCZTimed {n : ℕ} (T : CTypeTableau n) {q r : Fin n} (hqr : q ≠ r) :
+    Timed (CTypeTableau n) :=
+  let m := rowLoop T.mMat
+    (fun p ↦ Function.update (Function.update (T.mMat p) q (T.mMat p q + T.fMat p r)) r
+      (T.mMat p r + T.fMat p q)) 2
+  let γ := rowLoop T.gamma (fun p ↦ T.gamma p + 2 * ((T.fMat p q * T.fMat p r).val : ZMod 4)) 1
+  ⟨{ fMat := T.fMat
+     gMat := T.gMat
+     mMat := m.val
+     gamma := γ.val
+     uC := T.uC * czGate hqr
+     isCType := (T.rightMulCZ hqr).isCType
+     conjZ := (T.rightMulCZ hqr).conjZ
+     conjX := fun p ↦ by
+       have hm : m.val = (T.rightMulCZ hqr).mMat := rowLoop_val _ _ _
+       have hγ : γ.val = (T.rightMulCZ hqr).gamma := rowLoop_val _ _ _
+       rw [hm, hγ]
+       exact (T.rightMulCZ hqr).conjX p },
+   m.ops + γ.ops⟩
+
+theorem CTypeTableau.rightMulCZTimed_val {n : ℕ} (T : CTypeTableau n) {q r : Fin n}
+    (hqr : q ≠ r) : (T.rightMulCZTimed hqr).val = T.rightMulCZ hqr := by
+  ext p i
+  · rfl
+  · rfl
+  · dsimp only [CTypeTableau.rightMulCZTimed, CTypeTableau.rightMulCZ]
+    rw [rowLoop_val T.mMat]
+  · dsimp only [CTypeTableau.rightMulCZTimed, CTypeTableau.rightMulCZ]
+    rw [rowLoop_val T.gamma]
+  · rfl
+
+theorem CTypeTableau.rightMulCZTimed_ops {n : ℕ} (T : CTypeTableau n) {q r : Fin n}
+    (hqr : q ≠ r) : (T.rightMulCZTimed hqr).ops = 3 * n := by
+  dsimp only [CTypeTableau.rightMulCZTimed]
+  rw [rowLoop_ops T.mMat, rowLoop_ops T.gamma]
+  omega
+
+/-- Step-counted right-multiplication of a C-type stabilizer tableau by $CNOT_{q \to r}$
+($3n$ ops). -/
+def CTypeTableau.rightMulCNOTTimed {n : ℕ} (T : CTypeTableau n) {q r : Fin n} (hqr : q ≠ r) :
+    Timed (CTypeTableau n) :=
+  let f := rowLoop T.fMat (fun p ↦ Function.update (T.fMat p) r (T.fMat p r + T.fMat p q)) 1
+  let g := rowLoop T.gMat (fun p ↦ Function.update (T.gMat p) q (T.gMat p q + T.gMat p r)) 1
+  let m := rowLoop T.mMat (fun p ↦ Function.update (T.mMat p) q (T.mMat p q + T.mMat p r)) 1
+  ⟨{ fMat := f.val
+     gMat := g.val
+     mMat := m.val
+     gamma := T.gamma
+     uC := T.uC * cnotGate hqr
+     isCType := (T.rightMulCNOT hqr).isCType
+     conjZ := fun p ↦ by
+       have hg : g.val = (T.rightMulCNOT hqr).gMat := rowLoop_val _ _ _
+       rw [hg]
+       exact (T.rightMulCNOT hqr).conjZ p
+     conjX := fun p ↦ by
+       have hf : f.val = (T.rightMulCNOT hqr).fMat := rowLoop_val _ _ _
+       have hm : m.val = (T.rightMulCNOT hqr).mMat := rowLoop_val _ _ _
+       rw [hf, hm]
+       exact (T.rightMulCNOT hqr).conjX p },
+   f.ops + g.ops + m.ops⟩
+
+theorem CTypeTableau.rightMulCNOTTimed_val {n : ℕ} (T : CTypeTableau n) {q r : Fin n}
+    (hqr : q ≠ r) : (T.rightMulCNOTTimed hqr).val = T.rightMulCNOT hqr := by
+  ext p i
+  · dsimp only [CTypeTableau.rightMulCNOTTimed, CTypeTableau.rightMulCNOT]
+    rw [rowLoop_val T.fMat]
+  · dsimp only [CTypeTableau.rightMulCNOTTimed, CTypeTableau.rightMulCNOT]
+    rw [rowLoop_val T.gMat]
+  · dsimp only [CTypeTableau.rightMulCNOTTimed, CTypeTableau.rightMulCNOT]
+    rw [rowLoop_val T.mMat]
+  · rfl
+  · rfl
+
+theorem CTypeTableau.rightMulCNOTTimed_ops {n : ℕ} (T : CTypeTableau n) {q r : Fin n}
+    (hqr : q ≠ r) : (T.rightMulCNOTTimed hqr).ops = 3 * n := by
+  dsimp only [CTypeTableau.rightMulCNOTTimed]
+  rw [rowLoop_ops T.fMat, rowLoop_ops T.gMat, rowLoop_ops T.mMat]
+  omega
+
+/-- Step-counted $O(n)$ conjugation $U_H(v)^\dagger P U_H(v)$. -/
+def conjPauliByHTimed {n : ℕ} (v : Fin n → ZMod 2) (P : PauliOp (Fin n)) :
+    Timed (PauliOp (Fin n)) :=
+  (List.finRange n).foldl
+    (fun (acc : Timed (PauliOp (Fin n))) q ↦
+      if v q = 0 then ⟨acc.val, acc.ops + 1⟩
+      else ⟨conjPauliBySingleH q acc.val, acc.ops + 3⟩)
+    ⟨P, 0⟩
+
+theorem conjPauliByHTimed_val {n : ℕ} (v : Fin n → ZMod 2) (P : PauliOp (Fin n)) :
+    (conjPauliByHTimed v P).val = conjPauliByH v P := by
+  let stepT : Timed (PauliOp (Fin n)) → Fin n → Timed (PauliOp (Fin n)) := fun acc q ↦
+    if v q = 0 then ⟨acc.val, acc.ops + 1⟩
+    else ⟨conjPauliBySingleH q acc.val, acc.ops + 3⟩
+  have hfold_val : ∀ (l : List (Fin n)) (m : Timed (PauliOp (Fin n))),
+      (l.foldl stepT m).val =
+      l.foldl (fun acc q ↦ if v q = 0 then acc else conjPauliBySingleH q acc) m.val := by
+    intro l
+    induction l with
+    | nil => intro m; rfl
+    | cons q l ih =>
+      intro m
+      simp only [List.foldl_cons]
+      rw [ih]
+      congr 1
+      dsimp [stepT]
+      by_cases hv : v q = 0 <;> simp [hv]
+  have h1 : (conjPauliByHTimed v P).val =
+      (List.finRange n).foldl (fun acc q ↦ if v q = 0 then acc else conjPauliBySingleH q acc)
+        P := hfold_val (List.finRange n) ⟨P, 0⟩
+  rw [h1]
+  have hmat : ((List.finRange n).foldl
+      (fun acc q ↦ if v q = 0 then acc else conjPauliBySingleH q acc) P).toMatrix =
+      (conjPauliByH v P).toMatrix := by
+    rw [← conjPauliBySingleH_fold v (List.finRange n) (List.nodup_finRange n) P,
+      ← hTypeUnitary_eq_foldr]
+    exact conjPauliByH_correct v P
+  exact PauliOp.toMatrix_injective hmat
+
+theorem conjPauliByHTimed_ops_le {n : ℕ} (v : Fin n → ZMod 2) (P : PauliOp (Fin n)) :
+    (conjPauliByHTimed v P).ops ≤ 3 * n := by
+  let stepT : Timed (PauliOp (Fin n)) → Fin n → Timed (PauliOp (Fin n)) := fun acc q ↦
+    if v q = 0 then ⟨acc.val, acc.ops + 1⟩
+    else ⟨conjPauliBySingleH q acc.val, acc.ops + 3⟩
+  have hstep : ∀ (m : Timed (PauliOp (Fin n))) (q : Fin n),
+      (stepT m q).ops ≤ m.ops + 3 := fun m q ↦ by
+    dsimp [stepT]
+    by_cases hv : v q = 0 <;> simp [hv]
+  have hfold_ops : ∀ (l : List (Fin n)) (m : Timed (PauliOp (Fin n))),
+      (l.foldl stepT m).ops ≤ m.ops + 3 * l.length := by
+    intro l
+    induction l with
+    | nil => intro m; simp
+    | cons q l ih =>
+      intro m
+      simp only [List.foldl_cons, List.length_cons]
+      have hrec := ih (stepT m q)
+      have hs := hstep m q
+      omega
+  have h := hfold_ops (List.finRange n) ⟨P, 0⟩
+  simpa [conjPauliByHTimed, stepT] using h
+
+private def pauliMulStep {n : ℕ} (P : PauliOp (Fin n)) (acc : Timed (PauliOp (Fin n))) :
+    Timed (PauliOp (Fin n)) :=
+  let m := pauliMulTimed P acc.val
+  ⟨m.val, acc.ops + 1 + m.ops⟩
+
+private lemma pauliMulStep_val {n : ℕ} (P : PauliOp (Fin n)) (acc : Timed (PauliOp (Fin n))) :
+    (pauliMulStep P acc).val = P * acc.val :=
+  pauliMulTimed_val P acc.val
+
+private lemma pauliMulStep_ops {n : ℕ} (P : PauliOp (Fin n)) (acc : Timed (PauliOp (Fin n))) :
+    (pauliMulStep P acc).ops = acc.ops + (3 * n + 2) := by
+  simp only [pauliMulStep, pauliMulTimed_ops]; omega
+
+/-- Step-counted $O(n^2)$ conjugation $U_C^\dagger P U_C$ by a C-type stabilizer tableau. -/
+def conjPauliByCTimed {n : ℕ} (T : CTypeTableau n) (P : PauliOp (Fin n)) :
+    Timed (PauliOp (Fin n)) :=
+  let xProd := (List.finRange n).foldr
+    (fun p (acc : Timed (PauliOp (Fin n))) ↦
+      if P.xVec p = 0 then ⟨acc.val, acc.ops + 1⟩
+      else pauliMulStep (PauliOp.mk (T.gamma p) (T.fMat p) (T.mMat p)) acc)
+    ⟨1, 0⟩
+  let zProd := (List.finRange n).foldr
+    (fun p (acc : Timed (PauliOp (Fin n))) ↦
+      if P.zVec p = 0 then ⟨acc.val, acc.ops + 1⟩
+      else pauliMulStep (PauliOp.pauliZ (T.gMat p)) acc)
+    ⟨1, 0⟩
+  let res := pauliMulTimed xProd.val zProd.val
+  ⟨⟨P.phase + res.val.phase, res.val.xVec, res.val.zVec⟩,
+   xProd.ops + zProd.ops + res.ops + 1⟩
+
+theorem conjPauliByCTimed_val {n : ℕ} (T : CTypeTableau n) (P : PauliOp (Fin n)) :
+    (conjPauliByCTimed T P).val = conjPauliByC T P := by
+  have hx : ∀ l : List (Fin n),
+      (l.foldr (fun p (acc : Timed (PauliOp (Fin n))) ↦
+        if P.xVec p = 0 then ⟨acc.val, acc.ops + 1⟩
+        else pauliMulStep (PauliOp.mk (T.gamma p) (T.fMat p) (T.mMat p)) acc) ⟨1, 0⟩).val =
+      l.foldr (fun p acc ↦ if P.xVec p = 0 then acc
+        else PauliOp.mk (T.gamma p) (T.fMat p) (T.mMat p) * acc) 1 := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons p l ih =>
+      rw [List.foldr_cons, List.foldr_cons]
+      by_cases hp : P.xVec p = 0
+      · simp [hp, ih]
+      · simp [hp, pauliMulStep_val, ih]
+  have hz : ∀ l : List (Fin n),
+      (l.foldr (fun p (acc : Timed (PauliOp (Fin n))) ↦
+        if P.zVec p = 0 then ⟨acc.val, acc.ops + 1⟩
+        else pauliMulStep (PauliOp.pauliZ (T.gMat p)) acc) ⟨1, 0⟩).val =
+      l.foldr (fun p acc ↦ if P.zVec p = 0 then acc else PauliOp.pauliZ (T.gMat p) * acc) 1 := by
+    intro l
+    induction l with
+    | nil => rfl
+    | cons p l ih =>
+      rw [List.foldr_cons, List.foldr_cons]
+      by_cases hp : P.zVec p = 0
+      · simp [hp, ih]
+      · simp [hp, pauliMulStep_val, ih]
+  dsimp only [conjPauliByCTimed, conjPauliByC]
+  rw [pauliMulTimed_val, hx, hz]
+  ext i <;> simp [PauliOp.phase_mul, PauliOp.xVec_mul, PauliOp.zVec_mul, add_assoc]
+
+theorem conjPauliByCTimed_ops_le {n : ℕ} (T : CTypeTableau n) (P : PauliOp (Fin n)) :
+    (conjPauliByCTimed T P).ops ≤ 6 * n ^ 2 + 7 * n + 2 := by
+  have hx : ∀ l : List (Fin n),
+      (l.foldr (fun p (acc : Timed (PauliOp (Fin n))) ↦
+        if P.xVec p = 0 then ⟨acc.val, acc.ops + 1⟩
+        else pauliMulStep (PauliOp.mk (T.gamma p) (T.fMat p) (T.mMat p)) acc) ⟨1, 0⟩).ops ≤
+        l.length * (3 * n + 2) := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons p l ih =>
+      rw [List.foldr_cons, List.length_cons]
+      by_cases hp : P.xVec p = 0
+      · rw [ite_eq_left_iff.mpr (fun h ↦ (h hp).elim)]; dsimp; nlinarith
+      · rw [ite_eq_right_iff.mpr (fun h ↦ (hp h).elim), pauliMulStep_ops]; nlinarith
+  have hz : ∀ l : List (Fin n),
+      (l.foldr (fun p (acc : Timed (PauliOp (Fin n))) ↦
+        if P.zVec p = 0 then ⟨acc.val, acc.ops + 1⟩
+        else pauliMulStep (PauliOp.pauliZ (T.gMat p)) acc) ⟨1, 0⟩).ops ≤
+        l.length * (3 * n + 2) := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons p l ih =>
+      rw [List.foldr_cons, List.length_cons]
+      by_cases hp : P.zVec p = 0
+      · rw [ite_eq_left_iff.mpr (fun h ↦ (h hp).elim)]; dsimp; nlinarith
+      · rw [ite_eq_right_iff.mpr (fun h ↦ (hp h).elim), pauliMulStep_ops]; nlinarith
+  have hx0 := hx (List.finRange n)
+  have hz0 := hz (List.finRange n)
+  simp only [List.length_finRange] at hx0 hz0
+  simp only [conjPauliByCTimed, pauliMulTimed_ops]
+  nlinarith
+
+theorem conjPauliByCTimed_pauliX_ops_le {n : ℕ} (T : CTypeTableau n) (x : Fin n → ZMod 2) :
+    (conjPauliByCTimed T (PauliOp.pauliX x)).ops ≤ 3 * n ^ 2 + 6 * n + 2 := by
+  have hx : ∀ l : List (Fin n),
+      (l.foldr (fun p (acc : Timed (PauliOp (Fin n))) ↦
+        if (PauliOp.pauliX x).xVec p = 0 then ⟨acc.val, acc.ops + 1⟩
+        else pauliMulStep (PauliOp.mk (T.gamma p) (T.fMat p) (T.mMat p)) acc) ⟨1, 0⟩).ops ≤
+        l.length * (3 * n + 2) := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons p l ih =>
+      rw [List.foldr_cons, List.length_cons]
+      by_cases hp : (PauliOp.pauliX x).xVec p = 0
+      · rw [ite_eq_left_iff.mpr (fun h ↦ (h hp).elim)]; dsimp; nlinarith
+      · rw [ite_eq_right_iff.mpr (fun h ↦ (hp h).elim), pauliMulStep_ops]; nlinarith
+  have hz : ∀ l : List (Fin n),
+      (l.foldr (fun p (acc : Timed (PauliOp (Fin n))) ↦
+        if (PauliOp.pauliX x).zVec p = 0 then ⟨acc.val, acc.ops + 1⟩
+        else pauliMulStep (PauliOp.pauliZ (T.gMat p)) acc) ⟨1, 0⟩).ops = l.length := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons p l ih =>
+      rw [List.foldr_cons, List.length_cons, ite_eq_left_iff.mpr (fun h ↦ by simp at h)]
+      dsimp; omega
+  have hx0 := hx (List.finRange n)
+  have hz0 := hz (List.finRange n)
+  simp only [List.length_finRange] at hx0 hz0
+  simp only [conjPauliByCTimed, pauliMulTimed_ops]
+  nlinarith
+
+/-- Step-counted $O(n^2)$ conjugation $(U_C U_H)^\dagger P (U_C U_H)$. -/
+def conjPauliByCHTimed {n : ℕ} (ch : CHForm n) (P : PauliOp (Fin n)) :
+    Timed (PauliOp (Fin n)) :=
+  let p1 := conjPauliByCTimed ch.tableau P
+  let p2 := conjPauliByHTimed ch.hMask p1.val
+  ⟨p2.val, p1.ops + p2.ops⟩
+
+theorem conjPauliByCHTimed_val {n : ℕ} (ch : CHForm n) (P : PauliOp (Fin n)) :
+    (conjPauliByCHTimed ch P).val = conjPauliByCH ch P := by
+  dsimp only [conjPauliByCHTimed, conjPauliByCH]
+  rw [conjPauliByCTimed_val ch.tableau P, conjPauliByHTimed_val ch.hMask]
+
+theorem conjPauliByCHTimed_ops_le {n : ℕ} (ch : CHForm n) (P : PauliOp (Fin n)) :
+    (conjPauliByCHTimed ch P).ops ≤ 6 * n ^ 2 + 10 * n + 2 := by
+  have hc := conjPauliByCTimed_ops_le ch.tableau P
+  have hh := conjPauliByHTimed_ops_le ch.hMask (conjPauliByCTimed ch.tableau P).val
+  simp only [conjPauliByCHTimed]
+  omega
 
 end Papers.arxiv_1902_02359

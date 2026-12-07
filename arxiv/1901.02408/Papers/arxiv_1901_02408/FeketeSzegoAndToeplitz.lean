@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Hesam Mahzoon and Rahim Kargar,
 "Further results for a subclass of univalent functions related with differential equation",
-arXiv:1901.02408 (v1), https://arxiv.org/abs/1901.02408. Original paper copyright (c) 2019
+arXiv:1901.02408 (v2), https://arxiv.org/abs/1901.02408. Original paper copyright (c) 2019
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -18,7 +18,7 @@ public import Papers.arxiv_1901_02408.Defs
 This module formalizes under standard Lean axioms the coefficient problems on the Peng–Zhong
 univalent class $\Omega$ (`IsPengZhong`) studied in Section 6 of Hesam Mahzoon and Rahim Kargar,
 *Further results for a subclass of univalent functions related with differential equation*
-(`arXiv:1901.02408v1`). All declarations in this module live in `namespace Papers.arxiv_1901_02408`:
+(`arXiv:1901.02408v2`). All declarations in this module live in `namespace Papers.arxiv_1901_02408`:
 
 1. **Carathéodory parameterization of initial Taylor coefficients**: expressing $a_2, a_3, a_4$ of
    $f \in \Omega$ in terms of a normalized Carathéodory function $p \in \mathcal{P}$ via the Schwarz
@@ -62,7 +62,7 @@ univalent class $\Omega$ (`IsPengZhong`) studied in Section 6 of Hesam Mahzoon a
 
 ## Source correspondence
 
-In `HM-RK.tex` (`arXiv:1901.02408v1`, Section 6, `lines 420–602`):
+In `HM-RK.tex` (`arXiv:1901.02408v2`, Section 6, `lines 420–602`):
 
 - $k$-th root transform expansion (Eqs. (6.1)–(6.3), `lines 421–435`): `Complex.rootTransformDisc`,
   `Complex.taylorCoeffZero_rootTransformDisc_add_one`,
@@ -100,7 +100,7 @@ In `HM-RK.tex` (`arXiv:1901.02408v1`, Section 6, `lines 420–602`):
 
 ## Formalization Notes
 
-Two localized statement discrepancies in Section 6 of `arXiv:1901.02408v1` are resolved in this
+Two localized statement discrepancies in Section 6 of `arXiv:1901.02408v2` are resolved in this
 module (documented in detail in `README.md` under `## Formalization Notes`):
 
 1. **Sharpness of the fourth inverse coefficient bound (Corollary 6.1, lines 511–536)**: Applying

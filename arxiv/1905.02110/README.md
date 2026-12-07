@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1905.02110`
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of **On the Entanglement Cost of One-Shot Compression** by Shima Bab Hadiashar and Ashwin Nayak.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 (`v4.36.0`) formalization of **On the Entanglement Cost of One-Shot Compr
 - **Title**: *On the Entanglement Cost of One-Shot Compression*
 - **Author(s)**: Shima Bab Hadiashar, Ashwin Nayak
 - **Copyright**: Copyright © 2019 Shima Bab Hadiashar, Ashwin Nayak (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1905.02110 (`arXiv:1905.02110`); DOI: https://doi.org/10.22331/q-2020-06-25-286; Quantum 4, 286 (2020)
+- **Source**: https://arxiv.org/abs/1905.02110 (`arXiv:1905.02110v4`); DOI: https://doi.org/10.22331/q-2020-06-25-286; Quantum 4, 286 (2020)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

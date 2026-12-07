@@ -16,6 +16,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.MeasureTheory.Function.AbsolutelyContinuous
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
@@ -24,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module formalizes scalar absolute-value trajectory integral helpers, discrete multi-step
 trapping lemmas, and the uniform eventual link-flow upper bound `flowUpperBound φ o d lam` across
 arbitrary positive slow time-scale parameters `η > 0` for Giacomo Como and Rosario Maggistro,
-*Distributed Dynamic Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v1`), under
+*Distributed Dynamic Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v3`), under
 standard Lean axioms.
 
 ## Main declarations
@@ -41,15 +42,15 @@ standard Lean axioms.
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 3, Theorem 1 (`\label{theorem:main}`, lines 1123–1137) and Section 4.1 (`η ≥ η*`
+* Section III, Theorem 1 (lines 1123–1137) and Section IV.1 (`η ≥ η*`
   asymptotic boundedness across arbitrary `η > 0`): `flowUpperBound`, `flowUpperBound_pos`,
   `le_flowUpperBound`, `eventually_flowVec_le_flowUpperBound`.
 
 ## Formalization Notes
 
-In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`, Section 4.1, line 1659), the
+In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`, Section 4.1, line 1659), the
 argument for `η ≥ η*` writes `y_i(t) ∈ [0, \tilde{C}_i]` for all `η > 0`, whereas Lemma 5 only
 bounds `y_i(t)` by `\tilde{C}_i < C_i` when `η < η*`. Establishing
 `eventually_flowVec_le_flowUpperBound` directly from mass conservation and outgoing routing lower
@@ -244,9 +245,20 @@ lemma mul_abs_sub_eq_integral {u t : ℝ} (hut : u ≤ t) {m m' g g' : ℝ → �
   · simp [IntervalIntegrable.refl]
   · have hac := (ac_of_lipschitz_pair hut hm_bdd hm_deriv hg_bdd hg_deriv).1
     let q : ℝ → ℝ := fun s ↦ m s * |g s|
-    have hderiv_Ioo : ∀ s ∈ Set.Ioo u t,
+    obtain ⟨p, q_pos, hp, hq_pos, hpq⟩ :=
+      hac.boundedVariationOn.locallyBoundedVariationOn.exists_monotoneOn_sub_monotoneOn
+    have hae_diff : ∀ᵐ s ∂volume, s ∈ Set.Ioo u t → DifferentiableAt ℝ q s := by
+      filter_upwards [hp.ae_differentiableWithinAt_of_mem,
+        hq_pos.ae_differentiableWithinAt_of_mem] with s hps hqs hs
+      have hmem : s ∈ Set.uIcc u t := by
+        rw [Set.uIcc_of_le hlt.le]; exact Set.Ioo_subset_Icc_self hs
+      have hnhds : Set.uIcc u t ∈ 𝓝 s := by
+        rw [Set.uIcc_of_le hlt.le]; exact Icc_mem_nhds hs.1 hs.2
+      dsimp only [q]
+      simpa [hpq] using ((hps hmem).differentiableAt hnhds).sub ((hqs hmem).differentiableAt hnhds)
+    have hderiv_Ioo : ∀ s ∈ Set.Ioo u t, DifferentiableAt ℝ q s →
         deriv q s = m' s * |g s| + m s * Real.sign (g s) * g' s := by
-      intro s hs
+      intro s hs hdiff
       have hnhds : Set.Icc u t ∈ 𝓝 s := Icc_mem_nhds hs.1 hs.2
       have hdm : HasDerivAt m (m' s) s := (hm_deriv s (Set.Ioo_subset_Icc_self hs)).hasDerivAt hnhds
       have hdg : HasDerivAt g (g' s) s := (hg_deriv s (Set.Ioo_subset_Icc_self hs)).hasDerivAt hnhds
@@ -258,13 +270,11 @@ lemma mul_abs_sub_eq_integral {u t : ℝ} (hut : u ≤ t) {m m' g g' : ℝ → �
           Real.sign_of_neg hneg]
         simp only [Pi.neg_apply]; ring
       · rw [hzero, abs_zero, Real.sign_zero, mul_zero, mul_zero, zero_mul, add_zero]
-        by_cases hdiff : DifferentiableAt ℝ q s
-        · have hmin : IsLocalMin q s := by
-            filter_upwards [hnhds] with r hr
-            dsimp [q]; rw [hzero, abs_zero, mul_zero]
-            exact mul_nonneg (hm_nn r hr) (abs_nonneg _)
-          exact hmin.deriv_eq_zero
-        · exact deriv_zero_of_not_differentiableAt hdiff
+        have hmin : IsLocalMin q s := by
+          filter_upwards [hnhds] with r hr
+          dsimp [q]; rw [hzero, abs_zero, mul_zero]
+          exact mul_nonneg (hm_nn r hr) (abs_nonneg _)
+        exact hdiff.hasDerivAt.deriv.trans (hmin.hasDerivAt_eq_zero hdiff.hasDerivAt)
       · have hev : q =ᶠ[𝓝 s] fun r ↦ m r * g r := by
           filter_upwards [hdg.continuousAt.eventually (lt_mem_nhds hpos)] with r hr
           dsimp [q]; rw [abs_of_pos hr]
@@ -274,9 +284,10 @@ lemma mul_abs_sub_eq_integral {u t : ℝ} (hut : u ≤ t) {m m' g g' : ℝ → �
     have hae_Ioc : ∀ᵐ s ∂volume, s ∈ Set.uIoc u t →
         deriv q s = m' s * |g s| + m s * Real.sign (g s) * g' s := by
       rw [Set.uIoc_of_le hlt.le]
-      filter_upwards [(Ioo_ae_eq_Ioc : (Set.Ioo u t : Set ℝ) =ᵐ[volume] Set.Ioc u t).symm] with
-        s hs hmem
-      exact hderiv_Ioo s (hs.mp hmem)
+      filter_upwards [(Ioo_ae_eq_Ioc : (Set.Ioo u t : Set ℝ) =ᵐ[volume] Set.Ioc u t).symm,
+        hae_diff] with s hs hdiff hmem
+      have hs_oo := hs.mp hmem
+      exact hderiv_Ioo s hs_oo (hdiff hs_oo)
     exact ⟨hac.integral_deriv_eq_sub.symm.trans (intervalIntegral.integral_congr_ae hae_Ioc),
       hac.intervalIntegrable_deriv.congr_ae ((ae_restrict_iff' measurableSet_uIoc).2 hae_Ioc)⟩
 

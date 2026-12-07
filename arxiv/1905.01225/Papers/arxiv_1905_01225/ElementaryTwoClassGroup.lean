@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -35,7 +35,7 @@ import TauCeti.NumberTheory.NumberField.ClassNumber.RingEquiv
 # Classification of $L_d$ with $\mathrm{Cl}_2(L_d) = (2, 2)$ and Biquadratic $2$-Class Numbers
 
 Formalizes the remaining theorems of Sections 5.3 and 5.4 of Azizi–Chems-Eddin–Zekhnini
-(`arXiv:1905.01225v1`), under standard Lean axioms:
+(`arXiv:1905.01225v4`), under standard Lean axioms:
 
 - Propositions 5.13–5.14:
   exact criteria for $\mathrm{Cl}_2(L_d) \cong (2, 2)$ versus $16 \mid h_2(L_d)$ for $d = pq$
@@ -71,7 +71,7 @@ Formalizes the remaining theorems of Sections 5.3 and 5.4 of Azizi–Chems-Eddin
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`):
+- `main.tex` (`arXiv:1905.01225v4`):
   - Section 5.3, Theorem 5.7 (Main Theorem, lines 611–620).
   - Section 5.3, Proposition 5.13 (, lines 834–877).
   - Section 5.3, Proposition 5.14 (, lines 888–895).

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: C. J. Jayawardene, J. N. Senadheera,
 K. A. S. N. Fernando, and W. C. W. Navaratna, "On Star-critical (K_{1,n},K_{1,m}+e) Ramsey
-numbers", arXiv:1905.11380 (v1), https://arxiv.org/abs/1905.11380.
+numbers", arXiv:1905.11380 (v3), https://arxiv.org/abs/1905.11380.
 Original paper copyright (c) 2019 the authors, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see Section 5 of https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -102,7 +102,7 @@ bounds for $(K_{1,n}, K_{1,m} + e)$ Ramsey numbers and star-critical Ramsey numb
 
 Source file:
 `Star_critical_Ramsey_numbers_related_to_stars_vs__K__1,n_+e_.tex`
-(`arXiv:1905.11380v1`):
+(`arXiv:1905.11380v3`):
 
 - Section 2 (`line 58`, $n - 1 = d_R(v) + d_B(v)$ for $K_n = H_R \oplus H_B$):
   `Papers.arxiv_1905_11380.degree_add_degree_compl`,

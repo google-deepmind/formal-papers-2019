@@ -1,5 +1,7 @@
 # A Composition Theorem for Randomized Query Complexity via Max-Conflict Complexity
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.ICALP.2019.64`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *A Composition Theorem for Randomized Query Complexity via Max-Conflict Complexity* (LIPIcs ICALP 2019, Art. 64), proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nikolay Gromov, Amit Sever, "The
-   Holographic Fishchain", arXiv:1903.10508 (v1), https://arxiv.org/abs/1903.10508, DOI:
+   Holographic Fishchain", arXiv:1903.10508 (v3), https://arxiv.org/abs/1903.10508, DOI:
    https://doi.org/10.1103/PhysRevLett.123.081602. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -28,7 +28,7 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 Derivation of the 4D classical fishchain Hamiltonian `\label{H1}`, the Polyakov-type
 Lagrangian `\label{Lpo}`, and the Nambu-Goto-type Lagrangian `\label{Sng}` from the
 graph-building integral operator `\label{gb}` of Gromov and Sever's holographic fishchain
-(`arXiv:1903.10508v1`, Section 2).
+(`arXiv:1903.10508v3`, Section 2).
 
 ## Main declarations
 

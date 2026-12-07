@@ -3,7 +3,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Alberto Del Pia, Dion Gijswijt, Jeff Linderoth,
-and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v2),
+and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v3),
 https://arxiv.org/abs/1911.12841. Original paper copyright (c) 2019 Alberto Del Pia, Dion Gijswijt,
 Jeff Linderoth, and Haoran Zhu, licensed under Creative Commons Attribution 4.0 International
 (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Papers.arxiv_1911_12841.PackingSetWQO
 
 This module formalizes the packing-polyhedrality theorems for finite and infinite aggregation
 closures from Sections 1, 4, and 5 of Alberto Del Pia, Dion Gijswijt, Jeff Linderoth, and Haoran
-Zhu, *Integer packing sets form a well-quasi-ordering* (`arXiv:1911.12841v2`), in Lean with
+Zhu, *Integer packing sets form a well-quasi-ordering* (`arXiv:1911.12841v3`), in Lean with
 standard axioms:
 
 1. **Polyhedrality of the $k$-aggregation closure of a packing polyhedron**: using the finite basis
@@ -76,7 +76,7 @@ All declarations in this module live in `namespace Papers.arxiv_1911_12841`:
 
 ## Source correspondence
 
-`IPS_WQO.tex` (`arXiv:1911.12841v2`), Section 1, Section 4, and Section 5:
+`IPS_WQO.tex` (`arXiv:1911.12841v3`), Section 1, Section 4, and Section 5:
 
 - Theorem 2 (lines 189–192; proof on lines 421–431):
   `isPackingPolyhedron_matrixAggregationClosure`,
@@ -99,7 +99,7 @@ All declarations in this module live in `namespace Papers.arxiv_1911_12841`:
 
 ## Formalization notes
 
-In `IPS_WQO.tex` (`arXiv:1911.12841v2`), Theorem 3 (lines 239–242) and Theorem 4 (lines 263–266)
+In `IPS_WQO.tex` (`arXiv:1911.12841v3`), Theorem 3 (lines 239–242) and Theorem 4 (lines 263–266)
 state that $\tilde{\mathcal{A}}_k(D)$ ($k \ge 1$) and $\tilde{\mathcal{A}}_\infty(D)$ are packing
 polyhedra for any downset $D$ of $\mathbb{R}_+^n$. These statements require `D.Nonempty`: under the
 standard convention $\sup \emptyset = -\infty$, the empty set $D = \emptyset$ is vacuously a

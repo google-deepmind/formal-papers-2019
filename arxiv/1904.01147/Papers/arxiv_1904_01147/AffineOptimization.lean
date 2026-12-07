@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tianrui Xiao, Ashish Khisti, "Maximal
    Information Leakage based Privacy Preserving Data Disclosure Mechanisms", arXiv:1904.01147
-   (v1), https://arxiv.org/abs/1904.01147v1. Original paper copyright (c) 2019 the author(s),
+   (v1), https://arxiv.org/abs/1904.01147v2. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -18,7 +18,7 @@ public import Papers.arxiv_1904_01147.BinaryGaussianSetup
 This module formalizes the quadratic-constrained affine shift optimization problem over
 `feasibleShifts` from Section 4.C and Appendix 1 Section A of Tianrui Xiao and Ashish Khisti,
 *Maximal Information Leakage based Privacy Preserving Data Disclosure Mechanisms*
-(`arXiv:1904.01147v1`).
+(`arXiv:1904.01147v2`).
 
 We define the normalized mean-separation objective `affineObj`, establish the Cauchy-Schwarz
 quadratic identity underlying the KKT characterization, solve both Regime 1 (active distortion

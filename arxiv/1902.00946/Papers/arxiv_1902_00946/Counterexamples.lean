@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Giacomo Como, Rosario Maggistro,
-   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v1),
+   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v3),
    https://arxiv.org/abs/1902.00946. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -38,7 +38,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module formalizes concrete sharpness witnesses and statement-discrepancy counterexamples on
 genuine flow-density functions and transportation networks satisfying every standing hypothesis of
 Giacomo Como and Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation
-Networks* (`arXiv:1902.00946v1`), under standard Lean axioms.
+Networks* (`arXiv:1902.00946v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -50,12 +50,13 @@ Networks* (`arXiv:1902.00946v1`), under standard Lean axioms.
   `Papers.arxiv_1902_00946.c2OnlyFlowDensity`,
   `Papers.arxiv_1902_00946.isFlowDensity_c2OnlyFlowDensity`,
   `Papers.arxiv_1902_00946.not_contDiffOn_two_latencyReal_c2OnlyFlowDensity`.
-* **Necessity of continuity for generalized Wardrop equilibrium existence**:
+* **Necessity of continuity and finite-capacity blow-up for generalized Wardrop existence**:
   `Papers.arxiv_1902_00946.discMonoTollLink`,
   `Papers.arxiv_1902_00946.isPricingPolicy_discMonoTollLink`,
   `Papers.arxiv_1902_00946.isMonotonePricing_discMonoTollLink`,
   `Papers.arxiv_1902_00946.isDecentralizedPricing_discMonoTollLink`,
-  `Papers.arxiv_1902_00946.not_exists_isGenWardropEq_discMonoTollLink`.
+  `Papers.arxiv_1902_00946.not_exists_isGenWardropEq_discMonoTollLink`,
+  `Papers.arxiv_1902_00946.not_exists_isGenWardropEqOf_boundedLatency`.
 * **Logit best-response capacity violation between bottleneck and min-cut throughput**:
   `Papers.arxiv_1902_00946.exists_logitBR_notMem_feasiblePathPrefs_ex1Q`,
   `Papers.arxiv_1902_00946.feasiblePathPrefs_ex1Q_ne_pathSimplex`,
@@ -73,21 +74,21 @@ Networks* (`arXiv:1902.00946v1`), under standard Lean axioms.
 ## Source correspondence
 
 Formalized from `tolls_TAC_rev_2_submitted_Arxiv.tex`
-(`arXiv:1902.00946v1`), accompanying `Papers/arxiv_1902_00946/README.md` (`## Formalization Notes`):
-* Section 2, Lemma 1 (`\label{lemma:convexity}`, line 717) and Appendix A
-  (`\label{proof:lemma-convexity}`, line 1875): `isFlowDensity_arctan`,
-  `secondDerivWithin_mul_latencyReal_arctan_zero`, `c2OnlyFlowDensity`,
-  `not_contDiffOn_two_latencyReal_c2OnlyFlowDensity`.
-* Section 2 (`\eqref{bestresponse}`, line 889) and Section 4 (`\eqref{negativentropy}`,
-  lines 1240–1248): `exists_logitBR_notMem_feasiblePathPrefs_ex1Q`,
+(`arXiv:1902.00946v3`), accompanying `Papers/arxiv_1902_00946/README.md` (`## Formalization Notes`):
+* Section II, Lemma 1 (lines 717–720) and Appendix A (lines 1853–1876):
+  `isFlowDensity_arctan`, `secondDerivWithin_mul_latencyReal_arctan_zero`,
+  `c2OnlyFlowDensity`, `not_contDiffOn_two_latencyReal_c2OnlyFlowDensity`.
+* Section II (Eq. (18), line 889) and Section IV (Eq. (32), lines 1240–1248):
+  `exists_logitBR_notMem_feasiblePathPrefs_ex1Q`,
   `feasiblePathPrefs_ex1Q_ne_pathSimplex`, `not_isClosed_feasiblePathPrefs_ex1Q`.
-* Section 3, Proposition 1 (`\label{prop:Wardrop}`, line 980): `discMonoTollLink`,
-  `not_exists_isGenWardropEq_discMonoTollLink`.
-* Section 3, Theorem 1 & Corollary 1 (`\eqref{marginalcost}`, lines 1124, 1158):
+* Section III, Proposition 1 (lines 977–987): `discMonoTollLink`,
+  `not_exists_isGenWardropEq_discMonoTollLink`,
+  `not_exists_isGenWardropEqOf_boundedLatency`.
+* Section III, Theorem 1 & Corollary 1 (Eq. (28), lines 1124, 1158):
   `not_exists_lipschitzOnWith_marginalCostTollLink_expFlowDensity`, `nonMonoTollFlowDensity`,
   `not_monotoneOn_marginalCostTollLink_nonMonoTollFlowDensity`.
-* Section 4, Lemma 3 (`\label{gradienteW}`, line 1342) and Lemma 5 (`\label{limitatezzay}`,
-  lines 1403–1409): `not_exists_pos_weight_gradWeightedW_le_neg_pos_mul_lyapV_ex1Q`,
+* Section IV, Lemma 3 (lines 1342–1348) and Lemma 5 (lines 1403–1409):
+  `not_exists_pos_weight_gradWeightedW_le_neg_pos_mul_lyapV_ex1Q`,
   `not_exists_uniform_subCapacity_bound_initial_density_braessQ`.
 
 ## Formalization notes
@@ -583,6 +584,77 @@ theorem not_exists_isGenWardropEq_discMonoTollLink :
       (strictMonoOn_latencyReal.monotoneOn hz₁_mem h1_mem (by linarith)).trans hlat1_le
     linarith
 
+/-- Without boundary blow-up `τ_e(y) → +∞` as `y → C_e⁻`, a finite-capacity network (`C_e = 2`)
+with continuous, nonnegative, strictly increasing affine latencies (`τ_0(s) = 1 + s`,
+`τ_1(s) = 10 + s`) and zero tolls (`ω = 0`) at sub-min-cut throughput `λ = 3 < 4` admits no
+capacity-feasible generalized Wardrop equilibrium. -/
+theorem not_exists_isGenWardropEqOf_boundedLatency :
+    let C : Link Parallel2Q → ℝ≥0∞ := fun _ ↦ ENNReal.ofReal 2
+    let τ : Link Parallel2Q → ℝ → ℝ := fun e s ↦ if e.2.2.2 = 0 then 1 + s else 10 + s
+    let ω₀ : EuclideanSpace ℝ (Link Parallel2Q) → EuclideanSpace ℝ (Link Parallel2Q) := 0
+    (∀ e, 0 < C e) ∧ ENNReal.ofReal 3 < minCutCapacity Parallel2Q C 0 1 ∧
+      (∀ e, ContinuousOn (τ e) (subCapacity (C e))) ∧ (∀ e, 0 ≤ τ e 0) ∧
+      (∀ e, StrictMonoOn (τ e) (subCapacity (C e))) ∧ IsPricingPolicy C ω₀ ∧
+      IsMonotonePricing C ω₀ ∧ IsDecentralizedPricing C ω₀ ∧ ContinuousOn ω₀ (feasibleFlows C) ∧
+      ¬ ∃ y, IsGenWardropEqOf C τ ω₀ 0 1 3 y := by
+  classical
+  intro C τ ω₀
+  have hC : ∀ e, 0 < C e := fun _ ↦ ENNReal.ofReal_pos.mpr (by norm_num)
+  have hlam : (0 : ℝ) ≤ 3 := by norm_num
+  let zMid : EuclideanSpace ℝ (TauCeti.SimplePath Parallel2Q 0 1) :=
+    WithLp.toLp 2 fun _ ↦ (3 / 2 : ℝ)
+  have hzMid_S : zMid ∈ pathSimplex Parallel2Q 0 1 3 := by
+    rw [mem_pathSimplex_iff]
+    refine ⟨fun _ ↦ by norm_num [zMid], ?_⟩
+    have huniv : (Finset.univ : Finset (TauCeti.SimplePath Parallel2Q 0 1)) =
+        {parPath0, parPath1} := by ext γ; simpa using parallel2Q_simplePath_cases γ
+    rw [huniv, Finset.sum_pair parPath0_ne_parPath1]
+    norm_num [zMid]
+  have hzMid_F : eqFlow Parallel2Q 0 1 zMid ∈ feasibleFlows C := by
+    rw [mem_feasibleFlows_iff]
+    intro e
+    rcases parallel2Q_link_cases e with rfl | rfl <;>
+      simp only [eqFlow_parallel2Q_parLink0, eqFlow_parallel2Q_parLink1, zMid, C]
+    · exact ⟨by norm_num, (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)⟩
+    · exact ⟨by norm_num, (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)⟩
+  have hlt : ENNReal.ofReal 3 < minCutCapacity Parallel2Q C 0 1 :=
+    (nonempty_feasiblePathPrefs_iff_lt_minCutCapacity hlam hC).mp
+      ⟨zMid, (mem_feasiblePathPrefs_iff Parallel2Q C 0 1 3 zMid).mpr ⟨hzMid_S, hzMid_F⟩⟩
+  refine ⟨hC, hlt, ?_, ?_, ?_, ?_, ?_, ?_, continuousOn_const, ?_⟩
+  · intro e
+    dsimp [τ]
+    split_ifs <;> exact (continuous_const.add continuous_id).continuousOn
+  · intro e
+    dsimp [τ]
+    split_ifs <;> norm_num
+  · intro e a _ b _ hab
+    dsimp [τ]
+    split_ifs <;> linarith
+  · exact (isPricingPolicy_iff C ω₀).mpr fun _ _ _ ↦ le_rfl
+  · exact (isMonotonePricing_iff C ω₀).mpr fun _ _ _ _ _ _ ↦ le_rfl
+  · exact (isDecentralizedPricing_iff C ω₀).mpr ⟨fun _ _ ↦ 0, fun _ _ _ ↦ rfl⟩
+  · rintro ⟨y, hy_ward⟩
+    obtain ⟨hy_feas, z, hz_S, rfl, hmin⟩ := (isGenWardropEqOf_iff C τ ω₀ 0 1 3 y).1 hy_ward
+    obtain ⟨hz_nn, hz_sum⟩ := (mem_pathSimplex_iff Parallel2Q 0 1 3 z).1 hz_S
+    have huniv : (Finset.univ : Finset (TauCeti.SimplePath Parallel2Q 0 1)) =
+        {parPath0, parPath1} := by ext γ; simpa using parallel2Q_simplePath_cases γ
+    rw [huniv, Finset.sum_pair parPath0_ne_parPath1] at hz_sum
+    have h0_lt : z parPath0 < 2 := by
+      have hm := (mem_feasibleFlows_iff C _).1 hy_feas parLink0
+      rw [eqFlow_parallel2Q_parLink0] at hm
+      exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).1 hm.2
+    have h1_lt : z parPath1 < 2 := by
+      have hm := (mem_feasibleFlows_iff C _).1 hy_feas parLink1
+      rw [eqFlow_parallel2Q_parLink1] at hm
+      exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).1 hm.2
+    have h1_pos : 0 < z parPath1 := by linarith
+    have hle := hmin parPath1 h1_pos parPath0
+    simp only [ω₀, Pi.zero_apply, add_zero, pathCost_parallel2Q_parPath0,
+      pathCost_parallel2Q_parPath1, latencyVecOf_apply, eqFlow_parallel2Q_parLink0,
+      eqFlow_parallel2Q_parLink1, τ, parLink0_idx, parLink1_idx] at hle
+    norm_num at hle
+    linarith
+
 end DiscontinuousMonotonePricing
 
 /-! ### 4. Explicit Logit Best-Response Capacity Violation on `(Ex1Q, ex1Cap)` -/
@@ -898,13 +970,13 @@ private lemma ex1_inLinks_outLinks_swap (z : EuclideanSpace ℝ (TauCeti.SimpleP
 
 /-- On the cyclic benchmark `(Ex1Q, fun _ ↦ expFlowDensity 3)` at unit throughput (`1 < 6`), no
 single positive link-weight vector `w : Link Ex1Q → ℝ` (`∀ e, 0 < w e`) and uniform rate `ς > 0`
-can satisfy `gradWeightedW_x_dot w φ 0 3 x (flowDrift Ex1Q 0 3 1 (flowVec φ x) z) z ≤ - ς * lyapV`
+can satisfy `gradWeightedWXDot w φ 0 3 x (flowDrift Ex1Q 0 3 1 (flowVec φ x) z) z ≤ - ς * lyapV`
 simultaneously across all nonnegative densities `x` and all `z ∈ openPathPrefs`. -/
 theorem not_exists_pos_weight_gradWeightedW_le_neg_pos_mul_lyapV_ex1Q :
     ¬ ∃ (w : Link Ex1Q → ℝ) (ς : ℝ), (∀ e, 0 < w e) ∧ 0 < ς ∧
       ∀ x : EuclideanSpace ℝ (Link Ex1Q), (∀ e, 0 ≤ x e) →
         ∀ z ∈ openPathPrefs Ex1Q (netCap fun _ ↦ expFlowDensity 3) 0 3 1,
-          gradWeightedW_x_dot w (fun _ ↦ expFlowDensity 3) 0 3 x
+          gradWeightedWXDot w (fun _ ↦ expFlowDensity 3) 0 3 x
             (flowDrift Ex1Q 0 3 1 (flowVec (fun _ ↦ expFlowDensity 3) x) z) z ≤
             - ς * lyapV Ex1Q 0 3 (flowVec (fun _ ↦ expFlowDensity 3) x) z := by
   classical
@@ -976,7 +1048,7 @@ theorem not_exists_pos_weight_gradWeightedW_le_neg_pos_mul_lyapV_ex1Q :
       simp_rw [hy_eq]
       rw [Finset.sum_add_distrib]
       linear_combination hfix
-    have hgrad_eq : gradWeightedW_x_dot w (fun _ ↦ expFlowDensity 3) 0 3 x
+    have hgrad_eq : gradWeightedWXDot w (fun _ ↦ expFlowDensity 3) 0 3 x
         (flowDrift Ex1Q 0 3 1 (flowVec (fun _ ↦ expFlowDensity 3) x) z) z =
         - ∑ j : Link Ex1Q,
             dvec j * (w j - ∑ i ∈ outLinks Ex1Q j.2.1, localChoice Ex1Q 0 3 z i * w i) := by

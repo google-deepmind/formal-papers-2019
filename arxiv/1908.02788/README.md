@@ -1,5 +1,7 @@
 # The Power Grid Library for Benchmarking AC Optimal Power Flow Algorithms
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical AC Optimal Power Flow (AC-OPF) benchmark specification, Second-Order Cone (SOC) relaxation theory, data-driven completion models, congested benchmark variants, and model extensions in **Sections 2, 3, 5, 6.2, and Appendix A.1–A.3** of Sogol Babaeinejadsarookolaee et al. (Contributors to the IEEE PES PGLib-OPF Task Force), *"The Power Grid Library for Benchmarking AC Optimal Power Flow Algorithms"* (`arXiv:1908.02788v2`, revised `2021-01-04`, initially submitted `2019-08-07`, staged LaTeX source `main.tex`).
 
 ## Scope

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hu Qiang, Gao Feifei, Zhang Hao, Jin Shi,
    Li Geoffrey Ye, "Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and
-   Comparison", arXiv:1911.01918 (v1), https://arxiv.org/abs/1911.01918. Original paper
+   Comparison", arXiv:1911.01918 (v3), https://arxiv.org/abs/1911.01918. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import TauCeti.MeasureTheory.MeasurableSpace.Selection
 
 Formalizes the measurable empirical risk minimizer selector `empiricalMinSelector`, Theorem 3,
 and Corollary 1 (`\label{corollary}`, `\eqref{coro1-1}`, `\eqref{con}`,
-`\eqref{comparison}`) of `inference.tex` (`arXiv:1911.01918v1`)
+`\eqref{comparison}`) of `inference.tex` (`arXiv:1911.01918v3`)
 under standard Lean axioms:
 
 - `empiricalMinSelector`, `empiricalMinSelector_mem_paramBall`, `empiricalMinSelector_isMinOn`,

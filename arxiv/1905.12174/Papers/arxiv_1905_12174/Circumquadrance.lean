@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
    Gennady Arshad Notowidigdo, "A rational trigonometric relationship between the dihedral angles of
-   a tetrahedron and its circumradius", arXiv:1905.12174v2, https://arxiv.org/abs/1905.12174 (also
+   a tetrahedron and its circumradius", arXiv:1905.12174v4, https://arxiv.org/abs/1905.12174 (also
    published in JGG, 24(2), 2020, 207-216). Original paper copyright (c) 2019-2020 the author,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ circumquadrance formula, the circumquadrance dihedral spread theorem, the dihedr
 theorem, and the Richardson number of a tetrahedron equipped with a nondegenerate symmetric
 bilinear form in $3$-dimensional affine space, following Gennady Arshad Notowidigdo, *A rational
 trigonometric relationship between the dihedral angles of a tetrahedron and its circumradius*
-(`arXiv:1905.12174v2`).
+(`arXiv:1905.12174v4`).
 
 ## Main declarations
 
@@ -43,13 +43,13 @@ All declarations live in `namespace Papers.«arxiv-1905.12174»`:
 
 ## Source correspondence
 
-- `\subsection{Circumquadrance of tetrahedron}` (`arXiv:1905.12174v2`, `main.tex` lines 462–540):
+- `\subsection{Circumquadrance of tetrahedron}` (`arXiv:1905.12174v4`, `main.tex` lines 462–540):
   - Tetrahedron $B$-circumcentre theorem (`main.tex` lines 462–465): `existsUnique_mem_midplane`,
     `circumcenter`, `circumcenter_mem_midplane`, `eq_circumcenter_of_mem_midplane`.
   - $B$-circumquadrance (`main.tex` lines 518–520): `circumquadrance`,
     `segQuadrance_circumcenter_eq_circumquadrance`.
   - Crelle's circumquadrance formula (`main.tex` lines 532–540): `crelle_circumquadrance`.
-- `\section{Main result}` (`arXiv:1905.12174v2`, `main.tex` lines 567–735):
+- `\section{Main result}` (`arXiv:1905.12174v4`, `main.tex` lines 567–735):
   - Circumquadrance dihedral spread theorem (`main.tex` lines 567–588):
     `quadreas_sq_mul_spreadDet4_eq`.
   - Alternative $N$-form (`main.tex` lines 640–649):

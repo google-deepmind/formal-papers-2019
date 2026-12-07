@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Chandan Kumar Mondal,
    "Extension property of continuous functions in a Riemannain manifold with a pole",
-   arXiv:1907.02682, https://arxiv.org/abs/1907.02682v1. Original paper copyright (c) 2019 the
+   arXiv:1907.02682, https://arxiv.org/abs/1907.02682v3. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import Mathlib.Topology.MetricSpace.ProperSpace.Real
 
 This module formalizes the unit-disc extension theory underlying Section 1 and Section 2 of
 Absos Ali Shaikh and Chandan Kumar Mondal, *"Extension property of continuous functions in a
-Riemannain manifold with a pole"* (`arXiv:1907.02682v1`), under standard Lean axioms:
+Riemannain manifold with a pole"* (`arXiv:1907.02682v3`), under standard Lean axioms:
 
 1. **Brouwer Fixed-Point and No-Retraction Obstruction on the Closed Unit Ball**:
    Every continuous self-map of the closed unit ball in a finite-dimensional real normed space
@@ -85,14 +85,14 @@ Riemannain manifold with a pole"* (`arXiv:1907.02682v1`), under standard Lean ax
 
 ## Formalization Notes
 
-- In `arXiv:1907.02682v1` (`fixedpoint.tex`, lines 51–53, Theorem 1.1), the target of the extension
+- In `arXiv:1907.02682v3` (`fixedpoint.tex`, lines 51–53, Theorem 1.1), the target of the extension
   $G$ is written as the boundary circle $S$ ($G : D \to S$ with $G|_S = f$), whereas line 79 of the
   proof writes $G : D \to D$. For $f = \mathrm{id}_S$, a continuous map $G : D \to S$ with
   $G|_S = \mathrm{id}_S$ would be a continuous retraction of the closed unit disc onto its boundary
   circle, which does not exist (`thm1_1_codomain_sphere_counterexample`). Restoring the codomain
   $D$ from Brown and Greene (*Amer. Math. Monthly* **101**(1) (1994), 39–47) yields the valid
   extension statement (`thm1_1_repaired`).
-- In `arXiv:1907.02682v1` (`fixedpoint.tex`, lines 68–80), the geometric construction defines
+- In `arXiv:1907.02682v3` (`fixedpoint.tex`, lines 68–80), the geometric construction defines
   $G(q_t) = f(q''_t)$ on concentric circles $S_t$ ($t \in (0, 1]$) by clockwise rotation by $i(t)$
   followed by radial normalization onto $S$, with $G(o) = p$ at the center $o$. Because $G$ sends
   $D \setminus \{o\}$ into $S$, for $f = \mathrm{id}_S$ and any continuous $i$ with $i(0) = 0$ the

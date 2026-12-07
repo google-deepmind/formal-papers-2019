@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell, "A
-   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v2,
+   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v4,
    https://arxiv.org/abs/1910.03435, DOI: https://doi.org/10.1016/j.physd.2020.132559. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -45,7 +45,7 @@ This module formalizes the $n$-oscillator coupled delayed network, time rescalin
 expansion, adjoint equation, Fredholm orthogonality, repaired phase-drift extraction, and
 small-delay reduction from Section 1 (Eqs. (10)--(12)) and Appendix A (Eqs. (A.1)--(A.14)) of
 Isam Al-Darabsah and Sue Ann Campbell, *"A Phase Model with Large Time Delayed Coupling"*
-(`arXiv:1910.03435v2`), in Lean with standard Lean axioms.
+(`arXiv:1910.03435v4`), in Lean with standard Lean axioms.
 
 ## Main declarations
 
@@ -85,7 +85,7 @@ Isam Al-Darabsah and Sue Ann Campbell, *"A Phase Model with Large Time Delayed C
 ## Source correspondence
 
 Corresponds to Section 1 (Eqs. (10)--(12)) and Appendix A (Eqs. (A.1)--(A.14)) of
-`AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`):
+`AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`):
 - Eqs. (10) and (A.1): `IsFullDelayedNetworkSol`, `IsRescaledDelayedNetworkSol`,
   `isRescaledDelayedNetworkSol_iff`, `isFullDelayedPairSol_iff_network`.
 - Eqs. (A.2) and (A.7): `rescaledOrbit`, `periodic_rescaledOrbit`, `hasDerivAt_rescaledOrbit`.
@@ -101,7 +101,7 @@ Corresponds to Section 1 (Eqs. (10)--(12)) and Appendix A (Eqs. (A.1)--(A.14)) o
 ## Formalization notes
 
 - Appendix normalization condition Eq. (A.11) (lines 1724--1726 of `AC_I_arxiv_Final.tex`,
-  `arXiv:1910.03435v2`) writes
+  `arXiv:1910.03435v4`) writes
   $\frac{1}{2\pi} \int_0^{2\pi} Q_i^T(\rho, \varphi_i) \mathbf{F}[\gamma(\rho + \varphi_i)]\,
   d\rho = 1$ for the time-rescaled $2\pi$-periodic orbit $\gamma$ satisfying
   $\gamma'(\rho) = \frac{1}{\Omega} \mathbf{F}(\gamma(\rho))$ (Eq. (A.7)), omitting the factor

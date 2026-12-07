@@ -28,8 +28,9 @@ This module formalizes Section 1 (lines 141–276) of Marius Buliga, *On the inf
 of the difference from hamiltonian evolution* (`arXiv:1902.04598v1`):
 
 1. **Dissipative Hamiltonian evolution (Definition 1.1, Eqs. (2)–(3))**: evolution equations
-   `ż = XH(z, t) + η` (in components `q̇ = ∂_p H + η_q`, `-ṗ = ∂_q H + η_p`) where the gap vector
-   `η = (η_q, η_p)` maximizes a likelihood function `π(z, ż, ·)`.
+   `ż = XH(z, t) + phaseConj η` (equivalently `phaseConj ż = DH(z, t) + η`, in components
+   `q̇ = ∂_p H + η_q`, `-ṗ = ∂_q H + η_p`) where the gap vector `η = (η_q, η_p)` maximizes a
+   likelihood function `π(z, ż, ·)`.
 2. **Information content & gap functional (Eq. (4), Definition 1.2, Eq. (5))**: the antitone
    correspondence `I(z, z', z'') = infoContent (π z) z' z''` between `[0, 1]`-valued likelihoods
    and `[0, +∞]`-valued information contents, admissibility conditions (`IsAdmissibleLikelihood`,
@@ -46,9 +47,9 @@ of the difference from hamiltonian evolution* (`arXiv:1902.04598v1`):
    Definition 1.2(b).
 5. **Separable bipotentials & symplectic Brezis–Ekeland–Nayroles principle (Eq. (8),
    Corollary 1.4, Eqs. (9)–(10))**: for
-   `b(z, z', z'') = fenchelBipotential (phasePairing B) Φ z' z''` with `Φ ∈ Γ₀(X × Y)`,
-   likelihood maximization is equivalent to the subdifferential inclusion `η ∈ ∂Φ(ż)` whenever
-   `∂Φ(ż)` is nonempty.
+   `b(z, z', z'') = fenchelBipotential (phasePairing B) Φ z' z''` with `Φ ∈ Γ₀(X × Y)` and
+   `ż ∈ effectiveDomain Φ`, likelihood maximization is equivalent to the subdifferential
+   inclusion `η ∈ ∂Φ(ż)`.
 
 ## Main declarations
 
@@ -90,7 +91,7 @@ of the difference from hamiltonian evolution* (`arXiv:1902.04598v1`):
 Read against `main.tex`, Section 1 (lines 141–276).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -107,44 +108,36 @@ private lemma ereal_add_coe_ne_bot (a : EReal) (r : ℝ) : a + (r : EReal) ≠ �
   induction a <;> simp
 
 private lemma ereal_add_coe_ne_top (a : EReal) (r : ℝ) : a + (r : EReal) ≠ ⊤ ↔ a ≠ ⊤ := by
-  induction a with
-  | bot => simp
-  | top => simp [EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
-  | coe t => simp [← EReal.coe_add]
+  induction a <;> simp [EReal.top_add_of_ne_bot (EReal.coe_ne_bot _), ← EReal.coe_add]
 
 private lemma ereal_add_coe_eq_coe_iff (a : EReal) (r s : ℝ) :
     a + (r : EReal) = (s : EReal) ↔ a = ((s - r : ℝ) : EReal) := by
   induction a with
   | bot =>
     rw [EReal.bot_add]
-    exact iff_of_false (EReal.coe_ne_bot s).symm (EReal.coe_ne_bot (s - r)).symm
+    exact iff_of_false (EReal.coe_ne_bot _).symm (EReal.coe_ne_bot _).symm
   | top =>
     rw [EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
-    exact iff_of_false (EReal.coe_ne_top s).symm (EReal.coe_ne_top (s - r)).symm
+    exact iff_of_false (EReal.coe_ne_top _).symm (EReal.coe_ne_top _).symm
   | coe t =>
     simp only [← EReal.coe_add, EReal.coe_eq_coe_iff]
-    constructor <;> intro h <;> linarith
+    exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
 
 private lemma ereal_add_coe_le_add_coe_iff (a b : EReal) (r s : ℝ) :
     a + (r : EReal) ≤ b + (s : EReal) ↔ a + ((r - s : ℝ) : EReal) ≤ b := by
   induction a with
   | bot => simp
   | top =>
-    have htop1 : (⊤ : EReal) + (r : EReal) = ⊤ := EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)
-    have htop2 : (⊤ : EReal) + ((r - s : ℝ) : EReal) = ⊤ :=
-      EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)
-    rw [htop1, htop2]
-    induction b with
-    | bot => simp
-    | top => simp [EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
-    | coe v => simp [← EReal.coe_add]
+    rw [EReal.top_add_of_ne_bot (EReal.coe_ne_bot _),
+      EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
+    induction b <;> simp [EReal.top_add_of_ne_bot (EReal.coe_ne_bot _), ← EReal.coe_add]
   | coe u =>
     induction b with
     | bot => simp only [EReal.bot_add, le_bot_iff, ← EReal.coe_add, EReal.coe_ne_bot]
     | top => simp [EReal.top_add_of_ne_bot (EReal.coe_ne_bot _)]
     | coe v =>
       simp only [← EReal.coe_add, EReal.coe_le_coe_iff]
-      constructor <;> intro h <;> linarith
+      exact ⟨fun h ↦ by linarith, fun h ↦ by linarith⟩
 
 private lemma convex_epigraph_add_realLinear {E : Type*} [AddCommGroup E] [Module ℝ E]
     {f : E → EReal} (ℓ : E →ₗ[ℝ] ℝ) (c : ℝ) :
@@ -247,8 +240,9 @@ theorem isWeakBipotential_def {E F : Type*} [AddCommGroup E] [Module ℝ E]
     IsWeakBipotential d b ↔
       (∀ x y, (d x y : EReal) ≤ b x y) ∧
         (∀ x y, b x y = (d x y : EReal) ↔ y ∈ TauCeti.subdifferential d (fun w ↦ b w y) x) ∧
-        (∀ x y, b x y = (d x y : EReal) ↔ x ∈ TauCeti.subdifferential d.flip (fun w ↦ b x w) y) :=
-  Iff.rfl
+        (∀ x y, b x y = (d x y : EReal) ↔
+          x ∈ TauCeti.subdifferential d.flip (fun w ↦ b x w) y) := by
+  exact Iff.rfl
 
 /-- A *bipotential* with respect to `d : E →ₗ[ℝ] F →ₗ[ℝ] ℝ` is a weak bipotential whose slices
 `w ↦ b w y` and `w ↦ b x w` are convex (on their real epigraphs) and lower semicontinuous. -/
@@ -270,8 +264,8 @@ theorem isBipotential_def {E F : Type*} [AddCommGroup E] [Module ℝ E] [Topolog
         (∀ y, LowerSemicontinuous fun x ↦ b x y) ∧
         (∀ x, Convex ℝ {p : F × ℝ | b x p.1 ≤ (p.2 : EReal)}) ∧
         (∀ x, LowerSemicontinuous fun y ↦ b x y) ∧
-        IsWeakBipotential d b :=
-  Iff.rfl
+        IsWeakBipotential d b := by
+  exact Iff.rfl
 
 /-- The separable Fenchel bipotential `f x + f⋆ y` associated to `f : E → EReal` and a bilinear
 pairing `d : E →ₗ[ℝ] F →ₗ[ℝ] ℝ`. -/
@@ -284,7 +278,7 @@ def fenchelBipotential {E F : Type*} [AddCommGroup E] [Module ℝ E]
 theorem fenchelBipotential_def {E F : Type*} [AddCommGroup E] [Module ℝ E]
     [AddCommGroup F] [Module ℝ F] (d : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (f : E → EReal)
     (x : E) (y : F) :
-    fenchelBipotential d f x y = f x + TauCeti.fenchelConjugate d f y :=
+    fenchelBipotential d f x y = f x + TauCeti.fenchelConjugate d f y := by
   rfl
 
 /-- **Separable Fenchel bipotential theorem.** On a real locally convex topological vector space `E`
@@ -363,7 +357,7 @@ def infoContent {E F : Type*} (π : E → F → ℝ) (x : E) (y : F) : EReal :=
 
 /-- Defining formula for `infoContent`. -/
 theorem infoContent_def {E F : Type*} (π : E → F → ℝ) (x : E) (y : F) :
-    infoContent π x y = if π x y ≤ 0 then ⊤ else ((-Real.log (π x y) : ℝ) : EReal) :=
+    infoContent π x y = if π x y ≤ 0 then ⊤ else ((-Real.log (π x y) : ℝ) : EReal) := by
   rfl
 
 /-- Information content is `⊤` when `π x y ≤ 0`. -/
@@ -453,8 +447,8 @@ theorem isLikelihoodPair_def {E F : Type*} [AddCommGroup E] [Module ℝ E] [Topo
         (∀ y, Convex ℝ {p : E × ℝ | infoContent π p.1 y ≤ (p.2 : EReal)}) ∧
         (∀ y, LowerSemicontinuous fun x ↦ infoContent π x y) ∧
         (∀ x, Convex ℝ {p : F × ℝ | infoContent π x p.1 ≤ (p.2 : EReal)}) ∧
-        (∀ x, LowerSemicontinuous fun y ↦ infoContent π x y) :=
-  Iff.rfl
+        (∀ x, LowerSemicontinuous fun y ↦ infoContent π x y) := by
+  exact Iff.rfl
 
 /-- The bipotential candidate `b_d(x, y) = I(x, y) + d(x, y)` associated to `π` and `d`. -/
 def likelihoodBipotential {E F : Type*} [AddCommGroup E] [Module ℝ E]
@@ -466,7 +460,7 @@ def likelihoodBipotential {E F : Type*} [AddCommGroup E] [Module ℝ E]
 theorem likelihoodBipotential_def {E F : Type*} [AddCommGroup E] [Module ℝ E]
     [AddCommGroup F] [Module ℝ F] (d : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (π : E → F → ℝ)
     (x : E) (y : F) :
-    likelihoodBipotential d π x y = infoContent π x y + (d x y : EReal) :=
+    likelihoodBipotential d π x y = infoContent π x y + (d x y : EReal) := by
   rfl
 
 private lemma mem_subdifferential_likelihoodBipotential_left_iff {E F : Type*}
@@ -565,7 +559,7 @@ def nonAttainingLikelihood (x y : ℝ) : ℝ :=
 
 /-- Defining formula for `nonAttainingLikelihood`. -/
 theorem nonAttainingLikelihood_def (x y : ℝ) :
-    nonAttainingLikelihood x y = (1 / 2 : ℝ) * Real.exp (-Real.exp (-x) - Real.exp (-y)) :=
+    nonAttainingLikelihood x y = (1 / 2 : ℝ) * Real.exp (-Real.exp (-x) - Real.exp (-y)) := by
   rfl
 
 private lemma nonAttainingLikelihood_mem_Icc (x y : ℝ) :
@@ -646,6 +640,11 @@ section InfoContentProb
 def probOfInfoContent (a : EReal) : ℝ :=
   if a = ⊤ then 0 else Real.exp (-a.toReal)
 
+/-- Defining formula for `probOfInfoContent`. -/
+theorem probOfInfoContent_def (a : EReal) :
+    probOfInfoContent a = if a = ⊤ then 0 else Real.exp (-a.toReal) := by
+  rfl
+
 /-- `probOfInfoContent ⊤ = 0`. -/
 @[simp]
 theorem probOfInfoContent_top : probOfInfoContent ⊤ = 0 := by
@@ -702,14 +701,14 @@ theorem probOfInfoContent_eq_one_iff {a : EReal} (hbot : a ≠ ⊥) :
 variable {X Y : Type*}
 
 /-- Information content `I(z, z', z'') = -ln π(z, z', z'')` associated to a likelihood `π`
-(`main.tex`, Eq. (4)), defined via `infoContent`. -/
+(`main.tex:184-187`, Eq. (4), label: `icfun`), defined via `infoContent`. -/
 def infoContentOfLikelihood (π : (X × Y) → (X × Y) → (X × Y) → ℝ) (z z' z'' : X × Y) : EReal :=
   infoContent (π z) z' z''
 
 /-- Evaluation of `infoContentOfLikelihood`. -/
 @[simp, grind =]
 theorem infoContentOfLikelihood_apply (π : (X × Y) → (X × Y) → (X × Y) → ℝ) (z z' z'' : X × Y) :
-    infoContentOfLikelihood π z z' z'' = infoContent (π z) z' z'' :=
+    infoContentOfLikelihood π z z' z'' = infoContent (π z) z' z'' := by
   rfl
 
 /-- Likelihood `π(z, z', z'') = exp(-I(z, z', z''))` reconstructed from an information content
@@ -721,12 +720,19 @@ def likelihoodOfInfoContent (I : (X × Y) → (X × Y) → (X × Y) → EReal) (
 @[simp, grind =]
 theorem likelihoodOfInfoContent_apply (I : (X × Y) → (X × Y) → (X × Y) → EReal)
     (z z' z'' : X × Y) :
-    likelihoodOfInfoContent I z z' z'' = probOfInfoContent (I z z' z'') :=
+    likelihoodOfInfoContent I z z' z'' = probOfInfoContent (I z z' z'') := by
   rfl
 
-/-- A gap vector `η ∈ X × Y` maximizes the likelihood `π(z, z', ·)` (`main.tex`, Eq. (3)). -/
+/-- A gap vector `η ∈ X × Y` maximizes the likelihood `π(z, z', ·)`
+(`main.tex:172-175`, Definition 1.1, label: `mainproblem`, Eq. (3), label: `likely`). -/
 def MaximizesLikelihood (π : (X × Y) → (X × Y) → (X × Y) → ℝ) (z z' η : X × Y) : Prop :=
   ∀ z'' : X × Y, π z z' z'' ≤ π z z' η
+
+/-- Defining equivalence for `MaximizesLikelihood` (`main.tex:172-175`, Definition 1.1,
+label: `mainproblem`, Eq. (3), label: `likely`). -/
+theorem maximizesLikelihood_def (π : (X × Y) → (X × Y) → (X × Y) → ℝ) (z z' η : X × Y) :
+    MaximizesLikelihood π z z' η ↔ ∀ z'' : X × Y, π z z' z'' ≤ π z z' η := by
+  exact Iff.rfl
 
 /-- Maximizing likelihood is equivalent to minimizing information content. -/
 theorem maximizesLikelihood_iff_minimizesInfoContent
@@ -747,9 +753,11 @@ section DissipativeDefinitions
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Dissipative Hamiltonian evolution (`main.tex`, Definition 1.1, Eqs. (2)–(3)):
-`(q(t), p(t))` evolves with velocity `(dq, dp) = XH(q(t), p(t), t) + η` where the gap vector
-`η = (η_q, η_p)` maximizes `π((q(t), p(t)), (dq, dp), ·)`. -/
+/-- Dissipative Hamiltonian evolution (`main.tex:159-178`, Definition 1.1, label: `mainproblem`,
+Eqs. (2)–(3), label: `hamiltongap`, label: `likely`): `(q(t), p(t))` evolves with velocity
+`(dq, dp) = XH(q(t), p(t), t) + phaseConj η` (equivalently `q̇ = ∂_p H + η_q` and
+`-ṗ = ∂_q H + η_p`) where `η = (η_q, η_p)` maximizes `π((q(t), p(t)), (dq, dp), ·)`.
+-/
 def IsDissipativeEvolution (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (H : X × Y → ℝ → ℝ)
     (π : (X × Y) → (X × Y) → (X × Y) → ℝ)
     (q : ℝ → X) (p : ℝ → Y) (dq : X) (dp : Y) (t : ℝ) (η : X × Y) : Prop :=
@@ -757,15 +765,36 @@ def IsDissipativeEvolution (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (H : X × Y →
     IsSymplecticGradientAt B (fun z ↦ H z t) (q t, p t) (dq - η.1, dp + η.2) ∧
     MaximizesLikelihood π (q t, p t) (dq, dp) η
 
-/-- Conservative (pure) Hamiltonian evolution (`main.tex`, Eq. (1)):
+/-- Defining equivalence for `IsDissipativeEvolution` (`main.tex:159-178`, Definition 1.1,
+label: `mainproblem`, Eqs. (2)–(3), label: `hamiltongap`, label: `likely`). -/
+theorem isDissipativeEvolution_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (H : X × Y → ℝ → ℝ)
+    (π : (X × Y) → (X × Y) → (X × Y) → ℝ)
+    (q : ℝ → X) (p : ℝ → Y) (dq : X) (dp : Y) (t : ℝ) (η : X × Y) :
+    IsDissipativeEvolution B H π q p dq dp t η ↔
+      HasDerivAt q dq t ∧ HasDerivAt p dp t ∧
+        IsSymplecticGradientAt B (fun z ↦ H z t) (q t, p t) (dq - η.1, dp + η.2) ∧
+        MaximizesLikelihood π (q t, p t) (dq, dp) η := by
+  exact Iff.rfl
+
+/-- Conservative (pure) Hamiltonian evolution (`main.tex:144-151`, Eq. (1), label: `hamilton`):
 `(dq, dp) = XH(q(t), p(t), t)`. -/
 def IsPureHamiltonianEvolution (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (H : X × Y → ℝ → ℝ)
     (q : ℝ → X) (p : ℝ → Y) (dq : X) (dp : Y) (t : ℝ) : Prop :=
   HasDerivAt q dq t ∧ HasDerivAt p dp t ∧
     IsSymplecticGradientAt B (fun z ↦ H z t) (q t, p t) (dq, dp)
 
+/-- Defining equivalence for `IsPureHamiltonianEvolution` (`main.tex:144-151`, Eq. (1),
+label: `hamilton`). -/
+theorem isPureHamiltonianEvolution_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (H : X × Y → ℝ → ℝ)
+    (q : ℝ → X) (p : ℝ → Y) (dq : X) (dp : Y) (t : ℝ) :
+    IsPureHamiltonianEvolution B H q p dq dp t ↔
+      HasDerivAt q dq t ∧ HasDerivAt p dp t ∧
+        IsSymplecticGradientAt B (fun z ↦ H z t) (q t, p t) (dq, dp) := by
+  exact Iff.rfl
+
 /-- Componentwise form of `IsDissipativeEvolution` when partial derivatives `∂_p H` and `∂_q H`
-are given (`main.tex`, Eq. (2)): `q̇ = ∂_p H + η_q` and `-ṗ = ∂_q H + η_p`. -/
+are given (`main.tex:163-170`, Definition 1.1, label: `mainproblem`, Eq. (2),
+label: `hamiltongap`): `q̇ = ∂_p H + η_q` and `-ṗ = ∂_q H + η_p`. -/
 theorem isDissipativeEvolution_of_partial_hasFDerivAt (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
     {H : X × Y → ℝ → ℝ} {π : (X × Y) → (X × Y) → (X × Y) → ℝ}
     {q : ℝ → X} {p : ℝ → Y} {dq dpH : X} {dp dqH : Y} {t : ℝ} {η : X × Y}
@@ -785,6 +814,28 @@ theorem isDissipativeEvolution_of_partial_hasFDerivAt (B : X →ₗ[ℝ] Y →�
   rw [h1, h2]
   exact isSymplecticGradientAt_of_hasFDerivAt B hH hdp hdq
 
+/-- Extracting the componentwise gap equations `q̇ = ∂_p H + η_q` and `-ṗ = ∂_q H + η_p` from
+`IsDissipativeEvolution` and `HasFDerivAt` when `B` separates points on both sides. -/
+theorem partial_eq_of_isDissipativeEvolution {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
+    (hsepL : SeparatesPointsLeft B) (hsepR : SeparatesPointsRight B)
+    {H : X × Y → ℝ → ℝ} {π : (X × Y) → (X × Y) → (X × Y) → ℝ}
+    {q : ℝ → X} {p : ℝ → Y} {dq dpH : X} {dp dqH : Y} {t : ℝ} {η : X × Y}
+    {f' : (X × Y) →L[ℝ] ℝ}
+    (hevol : IsDissipativeEvolution B H π q p dq dp t η)
+    (hH : HasFDerivAt (fun z ↦ H z t) f' (q t, p t))
+    (hdp : ∀ p' : Y, f' (0, p') = B dpH p')
+    (hdq : ∀ q' : X, f' (q', 0) = B q' dqH) :
+    dq = dpH + η.1 ∧ -dp = dqH + η.2 := by
+  have heq := eq_of_isSymplecticGradientAt_of_hasFDerivAt hsepL hsepR hevol.2.2.1 hH hdp hdq
+  obtain ⟨h1, h2⟩ := Prod.mk.inj heq
+  constructor
+  · calc dq = (dq - η.1) + η.1 := by abel
+      _ = dpH + η.1 := by rw [h1]
+  · have h2' : -(dp + η.2) = -(-dqH) := congrArg Neg.neg h2
+    rw [neg_neg] at h2'
+    calc -dp = -(dp + η.2) + η.2 := by abel
+      _ = dqH + η.2 := by rw [h2']
+
 end DissipativeDefinitions
 
 /-! ### Admissible Likelihoods (Definition 1.2) -/
@@ -795,20 +846,22 @@ variable {X Y : Type*} [AddCommGroup X] [Module ℝ X] [TopologicalSpace X]
   [AddCommGroup Y] [Module ℝ Y] [TopologicalSpace Y]
 
 /-- Admissibility conditions on a likelihood function `π` and its associated information content
-`I = -ln π` (`main.tex`, Definition 1.2): each slice `π z` is an `IsLikelihoodPair` and the slice
-maxima `max_{z''} π(z, z', z'')` and `max_{z''} π(z, z'', z')` exist in `{0, 1}`. -/
+`I = -ln π` (`main.tex:191-199`, Definition 1.2, label: `likelyprop`): each slice `π z` is an
+`IsLikelihoodPair` and the slice maxima `max_{z''} π(z, z', z'')` and `max_{z''} π(z, z'', z')`
+exist in `{0, 1}`. -/
 def IsAdmissibleLikelihood (π : (X × Y) → (X × Y) → (X × Y) → ℝ) : Prop :=
   (∀ z : X × Y, IsLikelihoodPair (π z)) ∧
     (∀ z z' : X × Y, (∃ z'' : X × Y, π z z' z'' = 1) ∨ (∀ z'' : X × Y, π z z' z'' = 0)) ∧
     (∀ z z' : X × Y, (∃ z'' : X × Y, π z z'' z' = 1) ∨ (∀ z'' : X × Y, π z z'' z' = 0))
 
-/-- Defining equivalence for `IsAdmissibleLikelihood`. -/
+/-- Defining equivalence for `IsAdmissibleLikelihood` (`main.tex:191-199`, Definition 1.2,
+label: `likelyprop`). -/
 theorem isAdmissibleLikelihood_def (π : (X × Y) → (X × Y) → (X × Y) → ℝ) :
     IsAdmissibleLikelihood π ↔
       (∀ z : X × Y, IsLikelihoodPair (π z)) ∧
         (∀ z z' : X × Y, (∃ z'' : X × Y, π z z' z'' = 1) ∨ (∀ z'' : X × Y, π z z' z'' = 0)) ∧
-        (∀ z z' : X × Y, (∃ z'' : X × Y, π z z'' z' = 1) ∨ (∀ z'' : X × Y, π z z'' z' = 0)) :=
-  Iff.rfl
+        (∀ z z' : X × Y, (∃ z'' : X × Y, π z z'' z' = 1) ∨ (∀ z'' : X × Y, π z z'' z' = 0)) := by
+  exact Iff.rfl
 
 /-- Every slice `π z` of an admissible likelihood satisfies `IsLikelihoodPair`. -/
 theorem IsAdmissibleLikelihood.isLikelihoodPair {π : (X × Y) → (X × Y) → (X × Y) → ℝ}
@@ -831,18 +884,35 @@ section GapFunctional
 variable {X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
 
 /-- `ℝ≥0∞`-valued integrand of the information content gap functional along a trajectory
-`(q(t), p(t))` (`main.tex`, Eq. (5)), preserving `+∞` (`⊤`) on forbidden trajectories. -/
+`(q(t), p(t))` (`main.tex:202-206`, Eq. (5), label: `icgap`), preserving `+∞` (`⊤`) on forbidden
+trajectories. -/
 def infoContentGapIntegrand (I : (X × Y) → (X × Y) → (X × Y) → EReal)
     (q : ℝ → X) (p : ℝ → Y) (dq : ℝ → X) (dp : ℝ → Y)
     (dpH : ℝ → X) (dqH : ℝ → Y) (t : ℝ) : ℝ≥0∞ :=
   (I (q t, p t) (dq t, dp t) (dq t - dpH t, -dp t - dqH t)).toENNReal
 
+/-- Defining formula for `infoContentGapIntegrand`. -/
+theorem infoContentGapIntegrand_def (I : (X × Y) → (X × Y) → (X × Y) → EReal)
+    (q : ℝ → X) (p : ℝ → Y) (dq : ℝ → X) (dp : ℝ → Y)
+    (dpH : ℝ → X) (dqH : ℝ → Y) (t : ℝ) :
+    infoContentGapIntegrand I q p dq dp dpH dqH t =
+      (I (q t, p t) (dq t, dp t) (dq t - dpH t, -dp t - dqH t)).toENNReal := by
+  rfl
+
 /-- Information content gap functional `G(c) = ∫⁻_{t ∈ [0, T]} I(c(t), ċ(t), η(t)) dt` in `ℝ≥0∞`
-(`main.tex`, Eq. (5)). -/
+(`main.tex:202-206`, Eq. (5), label: `icgap`). -/
 def infoContentGapFunctional (I : (X × Y) → (X × Y) → (X × Y) → EReal)
     (q : ℝ → X) (p : ℝ → Y) (dq : ℝ → X) (dp : ℝ → Y)
     (dpH : ℝ → X) (dqH : ℝ → Y) (T : ℝ) : ℝ≥0∞ :=
   ∫⁻ t in Icc (0 : ℝ) T, infoContentGapIntegrand I q p dq dp dpH dqH t
+
+/-- Defining formula for `infoContentGapFunctional`. -/
+theorem infoContentGapFunctional_def (I : (X × Y) → (X × Y) → (X × Y) → EReal)
+    (q : ℝ → X) (p : ℝ → Y) (dq : ℝ → X) (dp : ℝ → Y)
+    (dpH : ℝ → X) (dqH : ℝ → Y) (T : ℝ) :
+    infoContentGapFunctional I q p dq dp dpH dqH T =
+      ∫⁻ t in Icc (0 : ℝ) T, infoContentGapIntegrand I q p dq dp dpH dqH t := by
+  rfl
 
 /-- When `I ≥ 0`, `infoContentGapIntegrand` vanishes at `t` if and only if `I = 0` at `t`
 (in particular, `I = ⊤` yields `⊤`, never `0`). -/
@@ -856,8 +926,8 @@ theorem infoContentGapIntegrand_eq_zero_iff {I : (X × Y) → (X × Y) → (X ×
   exact ⟨fun h ↦ le_antisymm h (hI _ _ _), fun h ↦ le_of_eq h⟩
 
 /-- A trajectory `c₀` with zero information content gap at every `t ∈ [0, T]` achieves the
-global minimum `0` of `G(c)` among all admissible trajectories (`main.tex`, Eq. (5),
-lines 201–206). -/
+global minimum `0` of `G(c)` among all admissible trajectories (`main.tex:201-206`, Eq. (5),
+label: `icgap`). -/
 theorem infoContentGapFunctional_le_of_eq_zero {I : (X × Y) → (X × Y) → (X × Y) → EReal}
     (T : ℝ) {q₀ q : ℝ → X} {p₀ p : ℝ → Y} {dq₀ dq : ℝ → X} {dp₀ dp : ℝ → Y}
     {dpH₀ dpH : ℝ → X} {dqH₀ dqH : ℝ → Y}
@@ -881,10 +951,11 @@ section DissipativeEvolutionProperties
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Connection between `IsDissipativeEvolution` and global minimization of `G(c)` (`main.tex`,
-Eq. (5)): if along `[0, T]` the trajectory `(q₀, p₀)` evolves dissipatively with gap
-`η(t) = (q̇₀(t) - ∂_p H, -ṗ₀(t) - ∂_q H)` and the slice `π(c₀(t), ċ₀(t), ·)` attains `1`,
-then `I = 0` pointwise on `[0, T]` and `(q₀, p₀)` minimizes `G` with `G(c₀) = 0`. -/
+/-- Connection between `IsDissipativeEvolution` and global minimization of `G(c)`
+(`main.tex:201-206`, Eq. (5), label: `icgap`): if along `[0, T]` the trajectory `(q₀, p₀)` evolves
+dissipatively with gap `η(t) = (q̇₀(t) - ∂_p H, -ṗ₀(t) - ∂_q H)` and the slice
+`π(c₀(t), ċ₀(t), ·)` attains `1`, then `I = 0` pointwise on `[0, T]` and `(q₀, p₀)` minimizes `G`
+with `G(c₀) = 0`. -/
 theorem isDissipativeEvolution_infoContentGapFunctional_min (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
     {H : X × Y → ℝ → ℝ} {π : (X × Y) → (X × Y) → (X × Y) → ℝ}
     (hπ : ∀ z z' z'', π z z' z'' ∈ Icc (0 : ℝ) 1) (T : ℝ)
@@ -923,9 +994,21 @@ def pureHamiltonianInfoContent (_ _ z'' : X × Y) : EReal :=
   indicatorEReal ({0} : Set (X × Y)) z''
 
 omit [NormedSpace ℝ X] [NormedSpace ℝ Y] in
+/-- Defining formula for `pureHamiltonianInfoContent`. -/
+theorem pureHamiltonianInfoContent_def (z z' z'' : X × Y) :
+    pureHamiltonianInfoContent z z' z'' = indicatorEReal ({0} : Set (X × Y)) z'' := by
+  rfl
+
+omit [NormedSpace ℝ X] [NormedSpace ℝ Y] in
 /-- Likelihood `π(z, z', z'') = 1` if `z'' = 0` and `0` otherwise (`main.tex`, line 220). -/
 def pureHamiltonianLikelihood (_ _ z'' : X × Y) : ℝ := by
   classical exact if z'' = 0 then 1 else 0
+
+omit [NormedSpace ℝ X] [NormedSpace ℝ Y] in
+/-- Defining formula for `pureHamiltonianLikelihood`. -/
+theorem pureHamiltonianLikelihood_def (z z' z'' : X × Y) :
+    pureHamiltonianLikelihood z z' z'' = by classical exact if z'' = 0 then 1 else 0 := by
+  rfl
 
 omit [NormedSpace ℝ X] [NormedSpace ℝ Y] in
 /-- `infoContentOfLikelihood pureHamiltonianLikelihood = pureHamiltonianInfoContent`. -/
@@ -937,7 +1020,7 @@ theorem infoContentOfLikelihood_pureHamiltonian (z z' z'' : X × Y) :
   unfold pureHamiltonianLikelihood pureHamiltonianInfoContent
   by_cases hz : z'' = 0 <;> simp [hz]
 
-/-- `pureHamiltonianLikelihood` satisfies Definition 1.2. -/
+/-- `pureHamiltonianLikelihood` satisfies `IsAdmissibleLikelihood` (`main.tex:213-225`). -/
 theorem isAdmissibleLikelihood_pureHamiltonian :
     IsAdmissibleLikelihood (X := X) (Y := Y) pureHamiltonianLikelihood := by
   classical
@@ -984,7 +1067,8 @@ theorem isAdmissibleLikelihood_pureHamiltonian :
     exact lowerSemicontinuous_indicatorEReal isClosed_singleton
 
 /-- Maximizing `pureHamiltonianLikelihood` forces the gap vector `η = 0`, reducing dissipative
-evolution to pure Hamiltonian evolution (`main.tex`, Eq. (1), line 225). -/
+evolution to pure Hamiltonian evolution (`main.tex:144-151`, Eq. (1), label: `hamilton`;
+`main.tex:225`). -/
 theorem isDissipativeEvolution_pureHamiltonian_iff (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
     (H : X × Y → ℝ → ℝ) (q : ℝ → X) (p : ℝ → Y) (dq : X) (dp : Y) (t : ℝ) (η : X × Y) :
     IsDissipativeEvolution B H pureHamiltonianLikelihood q p dq dp t η ↔
@@ -1020,10 +1104,18 @@ variable {X Y : Type*} [AddCommGroup X] [Module ℝ X] [TopologicalSpace X]
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
 /-- Function `b(z, z', z'') = I(z, z', z'') + ⟪z', z''⟫` associated to an information content `I`
-(`main.tex`, Eq. (6)). -/
+(`main.tex:233-238`, Proposition 1.3, label: `biposync`, Eq. (6), label: `bipoic`). -/
 def bipotentialOfInfoContent (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
     (I : (X × Y) → (X × Y) → (X × Y) → EReal) (z z' z'' : X × Y) : EReal :=
   I z z' z'' + (phasePairing B z' z'' : EReal)
+
+omit [TopologicalSpace X] [TopologicalSpace Y] in
+/-- Defining formula for `bipotentialOfInfoContent` (`main.tex:233-238`, Proposition 1.3,
+label: `biposync`, Eq. (6), label: `bipoic`). -/
+theorem bipotentialOfInfoContent_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
+    (I : (X × Y) → (X × Y) → (X × Y) → EReal) (z z' z'' : X × Y) :
+    bipotentialOfInfoContent B I z z' z'' = I z z' z'' + (phasePairing B z' z'' : EReal) := by
+  rfl
 
 omit [TopologicalSpace X] [TopologicalSpace Y] in
 /-- For `I = infoContentOfLikelihood π`, each state slice `b(z, ·, ·)` coincides with
@@ -1036,8 +1128,9 @@ theorem bipotentialOfInfoContent_infoContent_eq (B : X →ₗ[ℝ] Y →ₗ[ℝ]
   rw [likelihoodBipotential_def]
   rfl
 
-/-- State-parameterized bipotential predicate (`main.tex`, Proposition 1.3, Eqs. (6)–(7),
-lines 239–248), defined via `IsBipotential (phasePairing B)`. -/
+/-- State-parameterized bipotential predicate (`main.tex:239-248`, Proposition 1.3,
+label: `biposync`, Eqs. (6)–(7), label: `bipoic`, label: `bipoequiv`), defined via
+`IsBipotential (phasePairing B)`. -/
 def IsBipotentialB (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
     (b : (X × Y) → (X × Y) → (X × Y) → EReal) : Prop :=
   ∀ z : X × Y, IsBipotential (phasePairing B) (b z)
@@ -1045,12 +1138,13 @@ def IsBipotentialB (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
 /-- Defining equivalence for `IsBipotentialB`. -/
 theorem isBipotentialB_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
     (b : (X × Y) → (X × Y) → (X × Y) → EReal) :
-    IsBipotentialB B b ↔ ∀ z : X × Y, IsBipotential (phasePairing B) (b z) :=
-  Iff.rfl
+    IsBipotentialB B b ↔ ∀ z : X × Y, IsBipotential (phasePairing B) (b z) := by
+  exact Iff.rfl
 
-/-- Forward direction of Proposition 1.3 (Eqs. (6)–(7)): if `π` is an admissible likelihood
-(Definition 1.2) and `B` is separately continuous, then `b = -ln π + ⟪·, ·⟫` satisfies
-`IsBipotentialB B b`, derived directly from `isLikelihoodPair_iff_isBipotential`. -/
+/-- Forward direction of Proposition 1.3 (`main.tex:233-250`, label: `biposync`, Eqs. (6)–(7),
+label: `bipoic`, label: `bipoequiv`): if `π` is an admissible likelihood (`IsAdmissibleLikelihood`)
+and `B` is separately continuous, then `b = -ln π + ⟪·, ·⟫` satisfies `IsBipotentialB B b`,
+derived directly from `isLikelihoodPair_iff_isBipotential`. -/
 theorem isBipotentialB_of_isAdmissibleLikelihood {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
     (hB : ContinuousPairing B) {π : (X × Y) → (X × Y) → (X × Y) → ℝ}
     (hπ : IsAdmissibleLikelihood π) :
@@ -1061,8 +1155,9 @@ theorem isBipotentialB_of_isAdmissibleLikelihood {B : X →ₗ[ℝ] Y →ₗ[ℝ
   exact (isLikelihoodPair_iff_isBipotential hP.continuous_left hP.continuous_right
     (hπ.range_mem z)).1 (hπ.1 z)
 
-/-- Sharp repaired converse of Proposition 1.3 (Eqs. (6)–(7)): when `I ≥ 0` satisfies the
-slice infimum-attainment condition that whenever `I(z, z', ·)` (resp. `I(z, ·, z'')`) is not
+/-- Sharp repaired converse of Proposition 1.3 (`main.tex:233-250`, label: `biposync`,
+Eqs. (6)–(7), label: `bipoic`, label: `bipoequiv`): when `I ≥ 0` satisfies the slice
+infimum-attainment condition that whenever `I(z, z', ·)` (resp. `I(z, ·, z'')`) is not
 identically `⊤`, it attains a global minimum on `X × Y`, `IsBipotentialB B (I + ⟪·, ·⟫)` forces
 that minimum value to be `0` and yields `IsAdmissibleLikelihood` for `π = exp(-I)`. -/
 theorem isAdmissibleLikelihood_of_isBipotentialB {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
@@ -1146,10 +1241,11 @@ theorem isAdmissibleLikelihood_of_isBipotentialB {B : X →ₗ[ℝ] Y →ₗ[ℝ
     · push Not at hex
       exact Or.inr fun z'' ↦ by simp [likelihoodOfInfoContent, hex z'']
 
-/-- Counterexample to the unattained reverse implication in Proposition 1.3 (Eqs. (6)–(7)):
-lifting `nonAttainingLikelihood` (`(1 / 2) * exp(-exp(-q') - exp(-q''))`) to `ℝ × ℝ` produces a
+/-- Counterexample to the unattained reverse implication in Proposition 1.3 (`main.tex:233-250`,
+label: `biposync`, Eqs. (6)–(7), label: `bipoic`, label: `bipoequiv`): lifting
+`nonAttainingLikelihood` (`(1 / 2) * exp(-exp(-q') - exp(-q''))`) to `ℝ × ℝ` produces a
 bipotential `IsBipotentialB` whose likelihood slices have unattained suprema and fail
-Definition 1.2(b). -/
+`IsAdmissibleLikelihood` (part (b)). -/
 theorem biposync_counterexample :
     let B : ℝ →ₗ[ℝ] ℝ →ₗ[ℝ] ℝ := LinearMap.mul ℝ ℝ
     let π : (ℝ × ℝ) → (ℝ × ℝ) → (ℝ × ℝ) → ℝ :=
@@ -1157,24 +1253,16 @@ theorem biposync_counterexample :
     IsBipotentialB B (bipotentialOfInfoContent B (infoContentOfLikelihood π)) ∧
       ¬ IsAdmissibleLikelihood π := by
   intro B π
-  have hB_cont : ContinuousPairing B :=
-    { continuous_right := fun q ↦ continuous_const.mul continuous_id'
-      continuous_left := fun p ↦ continuous_id'.mul continuous_const }
-  have hP := continuousPairing_phasePairing hB_cont
+  have hP := continuousPairing_phasePairing (B := B)
+    ⟨fun _ ↦ continuous_const.mul continuous_id', fun _ ↦ continuous_id'.mul continuous_const⟩
   have hmem : ∀ z z' z'', π z z' z'' ∈ Icc (0 : ℝ) 1 := fun _ z' z'' ↦
     nonAttainingLikelihood_mem_Icc z'.1 z''.1
-  have hnomax3 : ∀ z z' w'', ¬IsMaxOn (π z z') univ w'' := by
-    intro _ z' w'' hmax
-    exact nonAttainingLikelihood_not_exists_isMaxOn.2 z'.1 w''.1
-      fun y _ ↦ hmax (mem_univ (y, 0))
-  have hnomax2 : ∀ z z'' w', ¬IsMaxOn (fun u ↦ π z u z'') univ w' := by
-    intro _ z'' w' hmax
-    exact nonAttainingLikelihood_not_exists_isMaxOn.1 w'.1 z''.1
-      fun x _ ↦ hmax (mem_univ (x, 0))
+  have hnomax3 : ∀ z z' w'', ¬IsMaxOn (π z z') univ w'' := fun _ z' w'' hmax ↦
+    nonAttainingLikelihood_not_exists_isMaxOn.2 z'.1 w''.1 fun y _ ↦ hmax (mem_univ (y, 0))
+  have hnomax2 : ∀ z z'' w', ¬IsMaxOn (fun u ↦ π z u z'') univ w' := fun _ z'' w' hmax ↦
+    nonAttainingLikelihood_not_exists_isMaxOn.1 w'.1 z''.1 fun x _ ↦ hmax (mem_univ (x, 0))
   have hinfo_eq : ∀ z z' z'',
-      infoContent (π z) z' z'' = infoContent nonAttainingLikelihood z'.1 z''.1 := by
-    intro _ z' z''
-    rw [infoContent_def, infoContent_def]
+      infoContent (π z) z' z'' = infoContent nonAttainingLikelihood z'.1 z''.1 := fun _ _ _ ↦ rfl
   obtain ⟨_, _, _, hcL, hsL, hcR, hsR⟩ :=
     (isLikelihoodPair_def nonAttainingLikelihood).mp nonAttainingLikelihood_isLikelihoodPair
   refine ⟨fun z ↦ ?_, fun hadm ↦ ?_⟩
@@ -1185,19 +1273,13 @@ theorem biposync_counterexample :
           fun z' z'' hmax ↦ absurd hmax (hnomax3 z z' z''),
           fun z'' ↦ ?_, fun z'' ↦ ?_, fun z' ↦ ?_, fun z' ↦ ?_⟩)
     · simp_rw [hinfo_eq]
-      exact (hcL z''.1).linear_preimage
-        ((LinearMap.fst ℝ ℝ ℝ).prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ))
+      exact (hcL z''.1).linear_preimage ((LinearMap.fst ℝ ℝ ℝ).prodMap LinearMap.id)
+    · simp_rw [hinfo_eq]; exact (hsL z''.1).comp continuous_fst
     · simp_rw [hinfo_eq]
-      exact (hsL z''.1).comp continuous_fst
-    · simp_rw [hinfo_eq]
-      exact (hcR z'.1).linear_preimage
-        ((LinearMap.fst ℝ ℝ ℝ).prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ))
-    · simp_rw [hinfo_eq]
-      exact (hsR z'.1).comp continuous_fst
+      exact (hcR z'.1).linear_preimage ((LinearMap.fst ℝ ℝ ℝ).prodMap LinearMap.id)
+    · simp_rw [hinfo_eq]; exact (hsR z'.1).comp continuous_fst
   · rcases hadm.2.1 (0, 0) (0, 0) with ⟨w'', hw''⟩ | hall
-    · refine hnomax3 (0, 0) (0, 0) w'' fun u _ ↦ ?_
-      rw [hw'']
-      exact (hmem (0, 0) (0, 0) u).2
+    · exact hnomax3 (0, 0) (0, 0) w'' fun u _ ↦ hw'' ▸ (hmem (0, 0) (0, 0) u).2
     · have h0 := hall (0, 0)
       change nonAttainingLikelihood 0 0 = 0 at h0
       rw [nonAttainingLikelihood_def] at h0
@@ -1211,14 +1293,14 @@ section SeparableBipotentials
 
 variable {X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
 
-/-- Separable bipotential `b(z, z', z'') = Φ(z') + Φ*(z'')` (`main.tex`, Eq. (8)),
-defined via `fenchelBipotential`. -/
+/-- Separable bipotential `b(z, z', z'') = Φ(z') + Φ*(z'')`
+(`main.tex:257-260`, Eq. (8), label: `sepabipo`), defined via `fenchelBipotential`. -/
 def separableBipotential (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Φ : (X × Y) → EReal)
     (_ z' z'' : X × Y) : EReal :=
   fenchelBipotential (phasePairing B) Φ z' z''
 
 /-- Information content `I(z, z', z'') = Φ(z') + Φ*(z'') - ⟪z', z''⟫` of a separable bipotential
-(`main.tex`, Eq. (9)). -/
+(`main.tex:263-275`, Corollary 1.4, label: `corsben`, Eq. (9), label: `sepaic`). -/
 def separableInfoContent (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Φ : (X × Y) → EReal)
     (_ z' z'' : X × Y) : EReal :=
   Φ z' + TauCeti.fenchelConjugate (phasePairing B) Φ z'' - (phasePairing B z' z'' : EReal)
@@ -1234,15 +1316,15 @@ def separableLikelihood (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Φ : (X × Y) →
 theorem separableBipotential_apply (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Φ : (X × Y) → EReal)
     (z z' z'' : X × Y) :
     separableBipotential B Φ z z' z'' =
-      Φ z' + TauCeti.fenchelConjugate (phasePairing B) Φ z'' :=
-  fenchelBipotential_def (phasePairing B) Φ z' z''
+      Φ z' + TauCeti.fenchelConjugate (phasePairing B) Φ z'' := by
+  exact fenchelBipotential_def (phasePairing B) Φ z' z''
 
 /-- Evaluation of `separableInfoContent`. -/
 @[simp, grind =]
 theorem separableInfoContent_apply (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Φ : (X × Y) → EReal)
     (z z' z'' : X × Y) :
     separableInfoContent B Φ z z' z'' =
-      Φ z' + TauCeti.fenchelConjugate (phasePairing B) Φ z'' - (phasePairing B z' z'' : EReal) :=
+      Φ z' + TauCeti.fenchelConjugate (phasePairing B) Φ z'' - (phasePairing B z' z'' : EReal) := by
   rfl
 
 /-- Evaluation of `separableLikelihood`. -/
@@ -1250,25 +1332,27 @@ theorem separableInfoContent_apply (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Φ : (
 theorem separableLikelihood_apply (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Φ : (X × Y) → EReal)
     (z z' z'' : X × Y) :
     separableLikelihood B Φ z z' z'' =
-      probOfInfoContent (separableInfoContent B Φ z z' z'') :=
+      probOfInfoContent (separableInfoContent B Φ z z' z'') := by
   rfl
 
 /-- `separableInfoContent` is always nonnegative for `Φ ∈ Γ₀(X × Y)`. -/
 theorem separableInfoContent_nonneg (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) {Φ : (X × Y) → EReal}
     (hbot : ∀ w, Φ w ≠ ⊥) (hdom : (effectiveDomain Φ).Nonempty) (z z' z'' : X × Y) :
-    0 ≤ separableInfoContent B Φ z z' z'' :=
-  fenchelGap_nonneg (phasePairing B) hbot hdom z' z''
+    0 ≤ separableInfoContent B Φ z z' z'' := by
+  rw [separableInfoContent_apply, ← fenchelGap_def]
+  exact fenchelGap_nonneg (phasePairing B) hbot hdom z' z''
 
 /-- `separableInfoContent B Φ z z' z'' = 0 ↔ z'' ∈ ∂Φ(z')`. -/
 theorem separableInfoContent_eq_zero_iff (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) {Φ : (X × Y) → EReal}
     (hdom : (effectiveDomain Φ).Nonempty) (z z' z'' : X × Y) :
     separableInfoContent B Φ z z' z'' = 0 ↔
-      z'' ∈ TauCeti.subdifferential (phasePairing B) Φ z' :=
-  fenchelGap_eq_zero_iff_mem_subdifferential (phasePairing B) hdom z' z''
+      z'' ∈ TauCeti.subdifferential (phasePairing B) Φ z' := by
+  rw [separableInfoContent_apply, ← fenchelGap_def]
+  exact fenchelGap_eq_zero_iff_mem_subdifferential (phasePairing B) hdom z' z''
 
 /-- Any `Φ ∈ Γ₀(X × Y)` induces a separable bipotential `b(z, z', z'') = Φ(z') + Φ*(z'')`
-satisfying Proposition 1.3 (`main.tex`, Eq. (8), lines 254–262), derived directly from
-`isBipotential_fenchelBipotential`. -/
+satisfying Proposition 1.3 (`main.tex:254-262`, label: `biposync`, Eq. (8), label: `sepabipo`),
+derived directly from `isBipotential_fenchelBipotential`. -/
 theorem isBipotentialB_separableBipotential [TopologicalSpace X] [IsTopologicalAddGroup X]
     [ContinuousSMul ℝ X] [LocallyConvexSpace ℝ X] [TopologicalSpace Y] [IsTopologicalAddGroup Y]
     [ContinuousSMul ℝ Y] [LocallyConvexSpace ℝ Y]
@@ -1278,44 +1362,119 @@ theorem isBipotentialB_separableBipotential [TopologicalSpace X] [IsTopologicalA
     IsBipotentialB B (separableBipotential B Φ) := by
   have hP := continuousPairing_phasePairing hB
   have hPL := representsDualLeft_phasePairing hL hR
-  obtain ⟨w₀, _, hw₀⟩ := hΦ.nonempty_dom
+  obtain ⟨w₀, hw₀_mem⟩ := hΦ.nonempty_dom
+  obtain ⟨_, hw₀⟩ := mem_effectiveDomain_iff.1 hw₀_mem
   intro _
   exact isBipotential_fenchelBipotential hP.continuous_right
     (fun L ↦ let ⟨p, hp⟩ := hPL L; ⟨p, fun q ↦ (hp q).symm⟩)
     hΦ.convex_epigraph hΦ.lowerSemicontinuous hΦ.ne_bot ⟨w₀, hw₀⟩
 
-/-- **Corollary 1.4 (Eqs. (9)–(10)): Symplectic Brezis–Ekeland–Nayroles Principle**
-(`main.tex`, lines 263–275). For a separable information content
-`I(z, z', z'') = Φ(z') + Φ*(z'') - ⟪z', z''⟫` with `∂Φ(ż)` nonempty, the gap vector `η`
-maximizes the likelihood `π(z, ż, ·)` if and only if `η ∈ ∂Φ(ż)`. -/
-theorem maximizesLikelihood_separable_iff (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) {Φ : (X × Y) → EReal}
-    (hbot : ∀ w, Φ w ≠ ⊥) (hdom : (effectiveDomain Φ).Nonempty)
-    {z dz η : X × Y} (hsub : (TauCeti.subdifferential (phasePairing B) Φ dz).Nonempty) :
+/-- **Corollary 1.4 (`main.tex:263-275`, label: `corsben`, Eqs. (9)–(10), label: `sepaic`,
+label: `sbennew`): Symplectic Brezis–Ekeland–Nayroles Principle**. For `Φ ∈ Γ₀(X × Y)` and
+`ż ∈ effectiveDomain Φ` under dual representation, the gap vector `η` maximizes the separable
+likelihood `π(z, ż, ·)` if and only if `η ∈ ∂Φ(ż)` (via Fenchel–Moreau `Φ** = Φ`). -/
+theorem maximizesLikelihood_separable_iff [TopologicalSpace X] [IsTopologicalAddGroup X]
+    [ContinuousSMul ℝ X] [LocallyConvexSpace ℝ X] [TopologicalSpace Y] [IsTopologicalAddGroup Y]
+    [ContinuousSMul ℝ Y] [LocallyConvexSpace ℝ Y]
+    (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (hL : RepresentsDualLeft B) (hR : RepresentsDualRight B)
+    {Φ : (X × Y) → EReal} (hΦ : IsGammaZero Φ)
+    {z dz η : X × Y} (hdz : dz ∈ effectiveDomain Φ) :
     MaximizesLikelihood (separableLikelihood B Φ) z dz η ↔
       η ∈ TauCeti.subdifferential (phasePairing B) Φ dz := by
   have hI_nonneg : ∀ w'', 0 ≤ separableInfoContent B Φ z dz w'' := fun w'' ↦
-    separableInfoContent_nonneg B hbot hdom z dz w''
+    separableInfoContent_nonneg B hΦ.ne_bot hΦ.nonempty_dom z dz w''
   have hI_ne_bot : ∀ w'', separableInfoContent B Φ z dz w'' ≠ ⊥ := fun w'' ↦
     ne_of_gt (lt_of_lt_of_le (EReal.bot_lt_coe 0) (hI_nonneg w''))
-  obtain ⟨w₀, hw₀⟩ := hsub
-  have hI_w₀ : separableInfoContent B Φ z dz w₀ = 0 :=
-    (separableInfoContent_eq_zero_iff B hdom z dz w₀).mpr hw₀
+  obtain ⟨w₀, hw₀_mem⟩ := hΦ.nonempty_dom
+  obtain ⟨_, hw₀⟩ := mem_effectiveDomain_iff.1 hw₀_mem
+  have hconj_ne_bot : ∀ w'', TauCeti.fenchelConjugate (phasePairing B) Φ w'' ≠ ⊥ := fun w'' ↦
+    TauCeti.fenchelConjugate_ne_bot (phasePairing B) hw₀ w''
   constructor
   · intro hmax
-    have hle : (1 : ℝ) ≤ separableLikelihood B Φ z dz η := by
-      have := hmax w₀
-      rw [separableLikelihood_apply, hI_w₀, probOfInfoContent_zero] at this
-      exact this
-    have heq1 : separableLikelihood B Φ z dz η = 1 :=
-      le_antisymm (probOfInfoContent_mem_Icc (hI_nonneg η)).2 hle
-    have hI_η : separableInfoContent B Φ z dz η = 0 :=
-      (probOfInfoContent_eq_one_iff (hI_ne_bot η)).mp heq1
-    exact (separableInfoContent_eq_zero_iff B hdom z dz η).mp hI_η
+    have hI_le : ∀ w'',
+        separableInfoContent B Φ z dz η ≤ separableInfoContent B Φ z dz w'' := fun w'' ↦ by
+      have hle := (infoContent_le_infoContent_iff
+        (probOfInfoContent_mem_Icc (hI_nonneg η)).1
+        (probOfInfoContent_mem_Icc (hI_nonneg w'')).1).2 (hmax w'')
+      change infoContent (fun u v ↦ probOfInfoContent (separableInfoContent B Φ z u v)) dz η ≤
+          infoContent (fun u v ↦ probOfInfoContent (separableInfoContent B Φ z u v)) dz w'' at hle
+      rwa [infoContent_probOfInfoContent (hI_ne_bot η),
+        infoContent_probOfInfoContent (hI_ne_bot w'')] at hle
+    let r : ℝ := (Φ dz).toReal
+    obtain ⟨hdz_bot, hdz_top⟩ := mem_effectiveDomain_iff.1 hdz
+    have hr : Φ dz = (r : EReal) := (EReal.coe_toReal hdz_top hdz_bot).symm
+    have hsub_eq : ∀ w'', separableInfoContent B Φ z dz w'' =
+        (TauCeti.fenchelConjugate (phasePairing B) Φ w'' - (phasePairing B dz w'' : EReal)) +
+          (r : EReal) := fun w'' ↦ by
+      induction hcw : TauCeti.fenchelConjugate (phasePairing B) Φ w'' using EReal.rec with
+      | bot => exact absurd hcw (hconj_ne_bot w'')
+      | top => simp [separableInfoContent, hr, hcw]
+      | coe t =>
+        simp only [separableInfoContent, hr, hcw, ← EReal.coe_add, ← EReal.coe_sub]
+        ring_nf
+    have hneg_sub : ∀ (a : EReal) (s : ℝ), a ≠ ⊥ → -(a - (s : EReal)) = (s : EReal) - a := by
+      intro a s ha
+      induction a using EReal.rec with
+      | bot => exact absurd rfl ha
+      | top => simp
+      | coe t => simp [← EReal.coe_sub, ← EReal.coe_neg]
+    have hle_biconj : TauCeti.fenchelConjugate (phasePairing B).flip
+          (TauCeti.fenchelConjugate (phasePairing B) Φ) dz ≤
+        (phasePairing B dz η : EReal) - TauCeti.fenchelConjugate (phasePairing B) Φ η := by
+      refine TauCeti.fenchelConjugate_le (phasePairing B).flip fun w'' ↦ ?_
+      have h1 := hI_le w''
+      rw [hsub_eq η, hsub_eq w'', ereal_add_coe_le_add_coe_iff, sub_self, EReal.coe_zero,
+        add_zero] at h1
+      have h2 := EReal.neg_le_neg_iff.mpr h1
+      rw [hneg_sub _ _ (hconj_ne_bot w''), hneg_sub _ _ (hconj_ne_bot η)] at h2
+      simpa [LinearMap.flip_apply] using h2
+    have hPL := representsDualLeft_phasePairing hL hR
+    have hbiconj := TauCeti.fenchelConjugate_flip_fenchelConjugate_eq (B := phasePairing B)
+      (fun ℓ ↦ let ⟨p, hp⟩ := hPL ℓ; ⟨p, fun q ↦ (hp q).symm⟩)
+      hΦ.convex_epigraph hΦ.lowerSemicontinuous hΦ.ne_bot
+    rw [hbiconj, hr] at hle_biconj
+    have hI0_le : separableInfoContent B Φ z dz η ≤ 0 := by
+      induction hηc : TauCeti.fenchelConjugate (phasePairing B) Φ η using EReal.rec with
+      | bot => exact absurd hηc (hconj_ne_bot η)
+      | top => rw [hηc, EReal.sub_top] at hle_biconj; exact absurd hle_biconj (by simp)
+      | coe t =>
+        rw [hηc, ← EReal.coe_sub, EReal.coe_le_coe_iff] at hle_biconj
+        rw [separableInfoContent, hr, hηc, ← EReal.coe_add, ← EReal.coe_sub, ← EReal.coe_zero,
+          EReal.coe_le_coe_iff]
+        linarith
+    exact (separableInfoContent_eq_zero_iff B hΦ.nonempty_dom z dz η).mp
+      (le_antisymm hI0_le (hI_nonneg η))
   · intro hη w''
-    have hI_η : separableInfoContent B Φ z dz η = 0 :=
-      (separableInfoContent_eq_zero_iff B hdom z dz η).mpr hη
+    have hI_η := (separableInfoContent_eq_zero_iff B hΦ.nonempty_dom z dz η).mpr hη
     rw [separableLikelihood_apply, separableLikelihood_apply, hI_η, probOfInfoContent_zero]
     exact (probOfInfoContent_mem_Icc (hI_nonneg w'')).2
+
+/-- Sharpness witness for the domain hypothesis in Corollary 1.4 (label: `corsben`): for
+`Φ = χ_{0} ∈ Γ₀(ℝ × ℝ)` and `ż = (1, 0) ∉ effectiveDomain Φ`, `separableLikelihood` vanishes
+identically, so every `η` maximizes it despite `η ∉ ∂Φ(ż)`. -/
+theorem maximizesLikelihood_separable_outside_dom_counterexample :
+    let B : ℝ →ₗ[ℝ] ℝ →ₗ[ℝ] ℝ := LinearMap.mul ℝ ℝ
+    let Φ : (ℝ × ℝ) → EReal := indicatorEReal ({((0 : ℝ), (0 : ℝ))} : Set (ℝ × ℝ))
+    let dz : ℝ × ℝ := (1, 0)
+    IsGammaZero Φ ∧ dz ∉ effectiveDomain Φ ∧
+      ∀ z η : ℝ × ℝ, MaximizesLikelihood (separableLikelihood B Φ) z dz η ∧
+        η ∉ TauCeti.subdifferential (phasePairing B) Φ dz := by
+  intro B Φ dz
+  have hΦ : IsGammaZero Φ :=
+    ⟨indicatorEReal_ne_bot _, ⟨(0, 0), mem_effectiveDomain_iff.2 ⟨indicatorEReal_ne_bot _ _,
+      by simp [Φ]⟩⟩, convex_epigraph_indicatorEReal (convex_singleton (0, 0)),
+      lowerSemicontinuous_indicatorEReal isClosed_singleton⟩
+  have hdz_top : Φ dz = ⊤ := indicatorEReal_of_notMem (by simp [dz])
+  have hconj_ne_bot : ∀ w, TauCeti.fenchelConjugate (phasePairing B) Φ w ≠ ⊥ := fun w ↦
+    TauCeti.fenchelConjugate_ne_bot (phasePairing B) (x := (0, 0)) (by simp [Φ]) w
+  have hI_top : ∀ z w, separableInfoContent B Φ z dz w = ⊤ := fun z w ↦ by
+    rw [separableInfoContent_apply, hdz_top, EReal.top_add_of_ne_bot (hconj_ne_bot w),
+      EReal.top_sub_coe]
+  refine ⟨hΦ, fun hmem ↦ (mem_effectiveDomain_iff.1 hmem).2 hdz_top, fun z η ↦ ⟨fun w'' ↦ ?_,
+    fun hsub ↦ ?_⟩⟩
+  · rw [separableLikelihood_apply, separableLikelihood_apply, hI_top z w'', hI_top z η]
+  · rw [TauCeti.subdifferential_eq_empty_of_eq_top (phasePairing B) hdz_top] at hsub
+    exact hsub
 
 end SeparableBipotentials
 

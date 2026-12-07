@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell, "A
-   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v2,
+   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v4,
    https://arxiv.org/abs/1910.03435, DOI: https://doi.org/10.1016/j.physd.2020.132559. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -30,7 +30,7 @@ import Mathlib.Topology.MetricSpace.Contracting
 # Morris--Lecar Parameter Set II: Out-of-Phase Branches and Small-Delay Uniqueness
 
 This module formalizes Sections 4.2 and 4.3 of Isam Al-Darabsah and Sue Ann Campbell, *"A Phase
-Model with Large Time Delayed Coupling"* (`arXiv:1910.03435v2`), in Lean with standard Lean axioms.
+Model with Large Time Delayed Coupling"* (`arXiv:1910.03435v4`), in Lean with standard Lean axioms.
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ Model with Large Time Delayed Coupling"* (`arXiv:1910.03435v2`), in Lean with st
 
 ## Source correspondence
 
-Corresponds to Sections 4.2 and 4.3 of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`):
+Corresponds to Sections 4.2 and 4.3 of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`):
 - Section 4.2, Eq. (53): `setII_tau2205_outOfPhase_solutions`,
   `setII_outOfPhase_printed_omega2_not_root`.
 - Section 4.3 (and Remark 4.1): `abs_deriv_phaseH_II_le_two`,

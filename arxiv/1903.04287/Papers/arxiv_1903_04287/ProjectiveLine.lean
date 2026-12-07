@@ -12,7 +12,7 @@ import Mathlib.Tactic.LinearCombination
 This module formalizes Section 2 (`Preliminaries`), Remark 1, Definition 1, and the general
 $T_n(q)$ projective-line cardinality and outlier theorems from Edyta Bartnicka and Metod Saniga,
 *Affine and Projective Planes Linked with Projective Lines over Certain Rings of Lower Triangular
-Matrices* (`arXiv:1903.04287v1`), under standard Lean axioms, together with ergonomic `Fin 2` /
+Matrices* (`arXiv:1903.04287v2`), under standard Lean axioms, together with ergonomic `Fin 2` /
 `Fin 3` lower-triangular constructors and reusable slope–intercept affine and projective
 coordinatization bridges.
 

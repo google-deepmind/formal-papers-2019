@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: E. Okyere, J. D. Ankamah, A. K. Hunkpe, D.
    Mensah, "Deterministic Epidemic Models For Ebola Infection With Time-dependent Controls",
-   arXiv:1908.07974v1, https://arxiv.org/abs/1908.07974v1. Original paper copyright (c) 2019 the
+   arXiv:1908.07974v2, https://arxiv.org/abs/1908.07974v2. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -54,7 +54,7 @@ control problems with locally $C^1$ vector fields on compact invariant boxes in
 
 Variational Pontryagin framework supporting Theorems 1–5 of E. Okyere, J. D. Ankamah, A. K. Hunkpe,
 and D. Mensah, *Deterministic Epidemic Models For Ebola Infection With Time-dependent Controls*
-(`arXiv:1908.07974v1`).
+(`arXiv:1908.07974v2`).
 -/
 
 public section

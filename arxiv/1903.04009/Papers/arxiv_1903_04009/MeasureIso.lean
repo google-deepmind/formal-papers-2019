@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ben Wallis, "Subrearrangement-invariant
-   function spaces", arXiv:1903.04009, https://arxiv.org/abs/1903.04009. Original paper
-   copyright (c) 2019 the author(s), licensed under CC BY 4.0
+   function spaces", arXiv:1903.04009v2, https://arxiv.org/abs/1903.04009v2. Original paper
+   copyright (c) 2019-2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 Measure-isomorphisms and $\mathbb{MO}$-isomorphisms (`MeasureIso`, `MOIso`), Lebesgue measurable
 subspace carriers on $\mathbb{R}$ and $[-\infty, \infty]$ (`LebesgueSub`, `ERealLebesgueSub`),
 restriction and composition operations on $\mathbb{MO}$-isomorphisms, and the first two appendix
-propositions of Ben Wallis, *"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009`),
+propositions of Ben Wallis, *"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009v2`),
 proved under standard Lean axioms.
 
 ## Main declarations

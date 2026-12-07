@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1902.00946"
     source_category: "arxiv"
     arxiv: "1902.00946"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     venue: "arXiv math.DS (2019)"
 
 related_formalizations:
@@ -40,9 +40,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

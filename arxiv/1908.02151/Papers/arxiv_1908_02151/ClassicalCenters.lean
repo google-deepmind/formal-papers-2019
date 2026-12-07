@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stanley Rabinowitz, "Relationships Between
-   Six Incircles", arXiv:1908.02151 (v1), https://arxiv.org/abs/1908.02151v1. Original paper
+   Six Incircles", arXiv:1908.02151 (v2), https://arxiv.org/abs/1908.02151v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -35,7 +35,7 @@ import Mathlib.Geometry.Euclidean.Volume.Triangle
 # Classical Triangle Centers and Six Cevian Incircles
 
 This module formalizes Sections 3, 4, and 5 of Stanley Rabinowitz, *Relationships Between Six
-Incircles* (`arXiv:1908.02151v1`), analyzing the six cevian subtriangles `T_1, ..., T_6` when the
+Incircles* (`arXiv:1908.02151v2`), analyzing the six cevian subtriangles `T_1, ..., T_6` when the
 interior point `M ∈ T.interior` is the orthocenter, the centroid, or the circumcenter of a
 Euclidean triangle `T`.
 

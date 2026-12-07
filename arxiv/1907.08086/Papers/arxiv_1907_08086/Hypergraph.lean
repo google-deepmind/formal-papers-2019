@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Han, Yoshiharu Kohayakawa, Shoham
    Letzter, Guilherme Oliveira Mota, Olaf Parczyk, "The size-Ramsey number of 3-uniform tight
-   paths", arXiv:1907.08086v2 (submitted 2019; published in Advances in Combinatorics, 2021:5),
+   paths", arXiv:1907.08086v3 (submitted 2019; published in Advances in Combinatorics, 2021:5),
    https://arxiv.org/abs/1907.08086, DOI: https://doi.org/10.19086/aic.24581. Original paper
    copyright (c) 2019–2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -26,7 +26,7 @@ import Mathlib.Order.Lattice.Nat
 
 This module provides the self-contained foundational combinatorics definitions and lemmas on top of
 canonical `TauCeti.UniformHypergraph` and Mathlib `SimpleGraph` carriers needed for the
-formalization of *The size-Ramsey number of 3-uniform tight paths* (`arXiv:1907.08086v2`,
+formalization of *The size-Ramsey number of 3-uniform tight paths* (`arXiv:1907.08086v3`,
 *Advances in Combinatorics* 2021:5) under standard Lean axioms:
 
 1. **Hypergraph degrees, embeddings, and isomorphisms**: `incEdges`, `hypergraphDegree`,

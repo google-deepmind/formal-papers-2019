@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -35,7 +35,7 @@ import TauCeti.RingTheory.DedekindDomain.Different.Monogenic
 # Section 2 Discriminants, Ring of Integers, and Ramified Primes of $L_d$
 
 Formalizes Proposition 2.1, Corollary 2.2, and Theorem 2.3 of Azizi–Chems-Eddin–Zekhnini
-(`arXiv:1905.01225v1`):
+(`arXiv:1905.01225v4`):
 
 1. Relative discriminant $\delta_{L_d/K} = (d) \mathcal{O}_K$ (`Proposition 2.1`).
 2. Absolute discriminant $\delta_{L_d} = 2^{16} d^4$, rational ramified primes of $L_d$, and
@@ -63,7 +63,7 @@ Formalizes Proposition 2.1, Corollary 2.2, and Theorem 2.3 of Azizi–Chems-Eddi
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`, Section 2, lines 171–209):
+- `main.tex` (`arXiv:1905.01225v4`, Section 2, lines 171–209):
   - : `relDiscr_triquadraticField`.
   - Corollary 2.2 (lines 182–194): `discr_triquadraticField`, `ramifiedPrimes_triquadraticField`,
     `ringOfIntegers_triquadraticField_eq_adjoin_of_mod_four_eq_one`,

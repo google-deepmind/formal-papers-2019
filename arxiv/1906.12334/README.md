@@ -1,5 +1,7 @@
 # K-Core Maximization through Edge Additions (`arXiv:1906.12334`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Zhongxin Zhou, Fan Zhang, Xuemin Lin, Wenjie Zhang, and Chen Chen, *K-Core Maximization through Edge Additions* (`arXiv:1906.12334`).
 
 Every compiled definition, theorem, and algorithmic pruning/reuse property in `main.tex` (Definitions 1–3, Followers, Onion Layers, Theorems 1–6, and Section 4.1–4.3 algorithm properties) is formalized and proved unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), including a complete self-contained proof of Feige's $(1 - 1/e + \varepsilon)$-inapproximability of Maximum Coverage built directly on `CslibFrontier` PCP and parallel-repetition Label Cover machinery.
@@ -9,7 +11,7 @@ Every compiled definition, theorem, and algorithmic pruning/reuse property in `m
 - **Title**: *K-Core Maximization through Edge Additions*
 - **Author(s)**: Zhongxin Zhou, Fan Zhang, Xuemin Lin, Wenjie Zhang, Chen Chen
 - **Copyright**: Copyright © 2019 Zhongxin Zhou, Fan Zhang, Xuemin Lin, Wenjie Zhang, Chen Chen (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1906.12334 (`arXiv:1906.12334`); arXiv:1906.12334
+- **Source**: https://arxiv.org/abs/1906.12334 (`arXiv:1906.12334v1`); arXiv:1906.12334
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

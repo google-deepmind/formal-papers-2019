@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1908.07974"
-  description: "Lean 4 formalization of \"Deterministic Epidemic Models For Ebola Infection With Time-dependent Controls\" (arXiv:1908.07974v1)."
+  description: "Lean 4 formalization of \"Deterministic Epidemic Models For Ebola Infection With Time-dependent Controls\" (arXiv:1908.07974v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -16,17 +16,17 @@ sources:
       - "J. D. Ankamah"
       - "A. K. Hunkpe"
       - "D. Mensah"
-    id: "https://arxiv.org/abs/1908.07974v1"
+    id: "https://arxiv.org/abs/1908.07974v2"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2019
-    url: "https://arxiv.org/abs/1908.07974v1"
+    url: "https://arxiv.org/abs/1908.07974v2"
     source_category: "arxiv"
     arxiv: "1908.07974"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2019-08-21"
     updated_date: "2019-08-22"
 

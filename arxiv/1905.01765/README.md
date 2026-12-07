@@ -1,5 +1,7 @@
 # Cycles of Sums of Integers (`arXiv:1905.01765v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Bruno Dular's *Cycles of Sums of Integers* (`arXiv:1905.01765v2`, published in *The Fibonacci Quarterly*, May 2020, vol. 58 no. 2, 126–139; updated on arXiv 2023-04-16).
 
 ## Source & Attribution

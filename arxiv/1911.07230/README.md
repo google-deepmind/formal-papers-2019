@@ -1,5 +1,7 @@
 # Stripe Solitons and Lump Solutions to a Generalized (3 + 1)-Dimensional Variable-Coefficient BKP Equation
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Source manuscript: `JMAA-18-3844R1-revised.tex` (`arXiv:1911.07230`, revised 2021-03-30; Wen-Hui Zhu and Jian-Guo Liu, *"Stripe solitons and lump solutions to a generalized (3 + 1)-dimensional B-type Kadomtsev-Petviashvili equation with variable coefficients in fluid dynamics"*, J. Math. Anal. Appl. 502 (2021), 125198).
@@ -85,7 +87,7 @@ Source manuscript: `JMAA-18-3844R1-revised.tex` (`arXiv:1911.07230`, revised 202
 - **Title**: *Stripe solitons and lump solutions to a generalized (3 + 1)-dimensional B-type Kadomtsev-Petviashvili equation with variable coefficients in fluid dynamics*
 - **Author(s)**: Wen-Hui Zhu, Jian-Guo Liu
 - **Copyright**: Copyright © 2021 Wen-Hui Zhu, Jian-Guo Liu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1911.07230 (`arXiv:1911.07230`, submitted 2019-11-17, revised 2021-03-30); DOI: https://doi.org/10.1016/j.jmaa.2021.125198; Journal of Mathematical Analysis and Applications 502 (2021), 125198
+- **Source**: https://arxiv.org/abs/1911.07230 (`arXiv:1911.07230v2`, submitted 2019-11-17, revised 2021-03-30); DOI: https://doi.org/10.1016/j.jmaa.2021.125198; Journal of Mathematical Analysis and Applications 502 (2021), 125198
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source manuscript. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -94,7 +96,7 @@ Source manuscript: `JMAA-18-3844R1-revised.tex` (`arXiv:1911.07230`, revised 202
 
 This directory formalizes all equations, solution families, and benchmark specializations (Eqs. (1)–(21) and Figs. 1–8) from Wen-Hui Zhu and Jian-Guo Liu's paper on the generalized $(3 + 1)$-dimensional variable-coefficient B-type Kadomtsev–Petviashvili (BKP) equation (`arXiv:1911.07230`, revised 2021-03-30). All results are formalized on `EuclideanSpace ℝ (Fin 4)` using directional and coordinate Hirota bilinear operators and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
-Where the source manuscript omits auxiliary non-vanishing denominator hypotheses in Cases (III), (V), (VI), and (VII) or writes an uncancelled ratio of square roots with negative radicands at its own benchmark in Section 3 (Eq. (15) and Eq. (17)), the main solution theorems include the sharp non-vanishing / cancelled-radical hypotheses, and `## Formalization Notes` together with [Errata.lean](Papers/arxiv_1911_07230/Errata.lean) record compiling Lean counterexamples for the unamended side conditions.
+Where the source manuscript omits auxiliary non-vanishing denominator hypotheses in Cases (III), (V), (VI), and (VII) or writes an uncancelled ratio of square roots with negative radicands at its own benchmark in Section 3 (Eq. (15) and Eq. (17)), the main solution theorems include the sharp non-vanishing / cancelled-radical hypotheses, and `## Formalization Notes` together with [Errata.lean](Papers/arxiv_1911_07230/Errata.lean) record compiling Lean counterexamples for the unamended side conditions. Solution families involving phase integrals assume standard interval-integral regularity (`Continuous b`, `ContDiff ℝ 1 ϑ₄` in Case (II), and `ContDiff ℝ 1 α₁₄` in Section 3) while imposing no differentiability hypotheses on free coefficient functions `a(t)`; in Eq. (12) (`JMAA-18-3844R1-revised.tex` line 219), the missing fraction slash `/` between numerator and denominator brackets is restored in `lumpCaseIVSol` and verified by `coleHopfTransform_lumpCaseIV_eq`.
 
 ## Section-to-Module Mapping
 

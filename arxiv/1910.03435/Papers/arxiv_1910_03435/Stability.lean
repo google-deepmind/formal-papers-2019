@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell, "A
-   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v2,
+   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v4,
    https://arxiv.org/abs/1910.03435, DOI: https://doi.org/10.1016/j.physd.2020.132559. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -31,7 +31,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 This module formalizes Section 3 (Eqs. (29)--(35), Propositions 3.1--3.6, Remarks 3.1--3.2, and
 Figure 3) of Isam Al-Darabsah and Sue Ann Campbell, *"A Phase Model with Large Time Delayed
-Coupling"* (`arXiv:1910.03435v2`), in Lean with standard Lean axioms.
+Coupling"* (`arXiv:1910.03435v4`), in Lean with standard Lean axioms.
 
 ## Main declarations
 
@@ -72,7 +72,7 @@ Coupling"* (`arXiv:1910.03435v2`), in Lean with standard Lean axioms.
 ## Source correspondence
 
 Corresponds to Section 3 (prior to Subsection 3.1) of `AC_I_arxiv_Final.tex`
-(`arXiv:1910.03435v2`):
+(`arXiv:1910.03435v4`):
 - Eqs. (29)--(30): `couplingSlopeA`, `couplingSlopeB`, `IsLinearizedPhaseSol`,
   `linearized_phase_perturbation_hasDerivAt`.
 - Eq. (31): `IsScaledLinearizedPhaseSol`, `isScaledLinearizedPhaseSol_iff_isLinearizedPhaseSol`.

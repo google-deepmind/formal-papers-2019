@@ -18,7 +18,7 @@ public import Papers.arxiv_1907_03273.InverseLimit
 # Cofinality and Binary Products for Direct Limits of Bishop Spaces
 
 Formalization of the second part of Section 9 (`submission.tex`, lines 3415–3906) of Iosif
-Petrakis, "Direct spectra of Bishop spaces and their limits" (`arXiv:1907.03273v2`, LMCS 17(2:4),
+Petrakis, "Direct spectra of Bishop spaces and their limits" (`arXiv:1907.03273v4`, LMCS 17(2:4),
 2021) — cofinality and binary products of direct spectra and their direct limits — under standard
 Lean axioms.
 
@@ -48,7 +48,7 @@ Lean axioms.
 
 ## Source correspondence
 
-`arXiv:1907.03273v2` (`submission.tex`), Section 9: Definition 9.10, Lemma 9.11, Theorem 9.12,
+`arXiv:1907.03273v4` (`submission.tex`), Section 9: Definition 9.10, Lemma 9.11, Theorem 9.12,
 Proposition 9.13(ii)–(iii), Lemma 9.14, and Proposition 9.15.
 -/
 @[expose] public section

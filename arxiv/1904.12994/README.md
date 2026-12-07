@@ -1,5 +1,7 @@
 # Convergence Rates for Ordinal Embedding (`arXiv:1904.12994v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Jordan S. Ellenberg and Lalit Jain, *Convergence rates for ordinal
 embedding* (`arXiv:1904.12994v1`). All formalized definitions, lemmas, and theorems are proved
 **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with no external

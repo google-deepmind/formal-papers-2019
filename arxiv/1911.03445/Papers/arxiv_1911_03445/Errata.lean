@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Justin Eilertsen, Santiago Schnell, "The
    Quasi-Steady-State Approximations revisited: Timescales, small parameters, singularities, and
-   normal forms in enzyme kinetic", arXiv:1911.03445 (v1), https://arxiv.org/abs/1911.03445, DOI:
+   normal forms in enzyme kinetic", arXiv:1911.03445 (v3), https://arxiv.org/abs/1911.03445, DOI:
    https://doi.org/10.1016/j.mbs.2020.108339. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -25,24 +25,24 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 # Compiled-Source Discrepancy Counterexamples and Repaired Statements
 
 Formal verification of six algebraic/sign discrepancies in the compiled source manuscript
-`sm_6-preprint.tex` (`arXiv:1911.03445v1`), with compiling
+`sm_6-preprint.tex` (`arXiv:1911.03445v3`), with compiling
 counterexamples on genuine `MMParams`, `IsStandardAssayTrajectory`, and Appendix A.3 Lyapunov
 inhabitants alongside the corresponding repaired theorems:
 
-1. **Lines 692 & 697 (`\label{eq:TZA}`)**: printed $t_P$ and $\varepsilon_T$ omit $k_2$.
-2. **Lines 881 & 885 (`\label{eq:skappa}`)**: line 881 omits $\varepsilon_{SS}$ on the right-hand
+1. **Lines 692 & 697 (Eq. (35))**: printed $t_P$ and $\varepsilon_T$ omit $k_2$.
+2. **Lines 881 & 885 (Eq. (50))**: line 881 omits $\varepsilon_{SS}$ on the right-hand
    side of the invariance equation, and line 885 prints $2\varepsilon$ instead of
    $e_0/(K_S + s_0)$ in the denominator.
 3. **Line 936**: prints $s = (2 - \sqrt{2}) s_0$ instead of $(\sqrt{2} - 1) s_0$ at $\sigma = 1$.
-4. **Lines 1181--1182 (`\label{eq:ns1}`--`\label{eq:ns2}`)**: reversed signs on the linear $c$
+4. **Lines 1181--1182 (Eqs. (65a)--(65b))**: reversed signs on the linear $c$
    terms violate substrate conservation and reverse normal stability at $k_1 = 0$.
-5. **Line 1619 (`\label{eq:UP}`)**: printed upper gap $\lambda - \min h^+(p)$ has a spurious
+5. **Line 1619 (Eq. (119))**: printed upper gap $\lambda - \min h^+(p)$ has a spurious
    factor $k_1$.
-6. **Line 1905 (`\label{eq:gronwall}`)**: retains a factor $2$ in the denominator of the
-   inhomogeneous term after multiplying (\ref{eq:ding}) by $2$.
+6. **Line 1905 (Eq. (A.26))**: retains a factor $2$ in the denominator of the
+   inhomogeneous term after multiplying Eq. (A.23) by $2$.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1911_03445
 
@@ -61,22 +61,24 @@ private def erratumParams (k₁ km₁ k₂ : ℝ) (hk₁ : 0 < k₁) (hkm₁ : 0
     e₀_pos := one_pos
     s₀_pos := one_pos }
 
-/-! ### 1. Lines 692 & 697 (`\label{eq:TZA}`): Omitted $k_2$ in Printed $t_P$ and $\varepsilon_T$
+/-! ### 1. Lines 692 & 697 (Eq. (35)): Omitted $k_2$ in Printed $t_P$ and $\varepsilon_T$
 -/
 
 section ErratumTzafriri
 
 /-- Literal printed Tzafriri slow ratio $t_P^{\mathrm{printed}} = s_0 / \lambda$ (line 692,
 omitting $k_2$). -/
+@[expose]
 noncomputable def tPPrinted (P : MMParams) : ℝ :=
   P.s₀ / P.lam
 
 /-- Literal printed Tzafriri parameter $\varepsilon_T^{\mathrm{printed}} =
-\lambda / (s_0 k_1 \sqrt{\Delta(0)})$ (line 697, `\label{eq:TZA}`, omitting $k_2$). -/
+\lambda / (s_0 k_1 \sqrt{\Delta(0)})$ (line 697, Eq. (35), omitting $k_2$). -/
+@[expose]
 noncomputable def epsTPrinted (P : MMParams) : ℝ :=
   P.tCStar / tPPrinted P
 
-/-- Counterexample for lines 692 & 697 (`\label{eq:TZA}`): for $k_1 = k_2 = 1/100$,
+/-- Counterexample for lines 692 & 697 (Eq. (35)): for $k_1 = k_2 = 1/100$,
 $k_{-1} = 0$, $e_0 = s_0 = 1$, the printed formula satisfies $\varepsilon_T^{\mathrm{printed}} > 1
 > \varepsilon_D$, contradicting $\varepsilon_T \le \varepsilon_D$, $\varepsilon_T <
 \varepsilon_{SS}$, and $\varepsilon_T \le \nu$, whereas the repaired $t_P = s_0 / (k_2 \lambda)$ and
@@ -131,12 +133,13 @@ theorem erratum_tzafriri_printed_counterexample_and_repair :
 
 end ErratumTzafriri
 
-/-! ### 2. Lines 881 & 885 (`\label{eq:skappa}`): Invariance RHS & Denominator Coefficient -/
+/-! ### 2. Lines 881 & 885 (Eq. (50)): Invariance RHS & Denominator Coefficient -/
 
 section ErratumSkappa
 
 /-- Derivative $\mathcal{M}_0'(\bar{s}) = \frac{\alpha\beta}{(\alpha\beta + \mu\bar{s})^2}$ of
 the dimensionless $s$-nullcline $\mathcal{M}_0(\bar{s}) = \bar{s}/(\alpha\beta + \mu\bar{s})$. -/
+@[expose]
 noncomputable def sNullDimlessDeriv (P : MMParams) (sBar : ℝ) : ℝ :=
   P.alpha * P.beta / (P.alpha * P.beta + P.mu * sBar) ^ 2
 
@@ -144,8 +147,9 @@ noncomputable def sNullDimlessDeriv (P : MMParams) (sBar : ℝ) : ℝ :=
 invariance balance $-\alpha\beta \mathcal{M}_0(\bar{s}) - (\alpha\beta + \mu\bar{s})\mathcal{M}_1
 = \gamma \mathcal{M}_0'(\bar{s}) (\alpha\beta + \mu\bar{s})\mathcal{M}_1$ around the
 $s$-nullcline, parameterized by the invariance factor $\gamma$ ($\gamma = \varepsilon_{SS}$ for
-the true invariance equation of (\ref{eq:sslow})--(\ref{eq:cslow}) and
-(\ref{eq:sslowAA})--(\ref{eq:cslowAA}), and $\gamma = 1$ for line 881's printed equation). -/
+the true invariance equation of Eqs. (17a)--(17b) and
+Eqs. (18a)--(18b), and $\gamma = 1$ for line 881's printed equation). -/
+@[expose]
 noncomputable def extendedQSSAFirstOrderCorr (P : MMParams) (γ sBar : ℝ) : ℝ :=
   -(P.alpha * P.beta * P.sNullDimless sBar) /
     ((P.alpha * P.beta + P.mu * sBar) * (1 + γ * sNullDimlessDeriv P sBar))
@@ -154,6 +158,7 @@ noncomputable def extendedQSSAFirstOrderCorr (P : MMParams) (γ sBar : ℝ) : �
 $\tilde{\nu}$-expansion $\mathcal{M}_0(\bar{s}) + \tilde{\nu}\mathcal{M}_1(\bar{s})$ from the
 $\gamma$-scaled invariance equation into $f(\bar{c}, \bar{s}) = \mu\bar{c}\bar{s} - \bar{s} +
 \alpha\beta\bar{c}$. -/
+@[expose]
 noncomputable def extendedQSSAFirstOrderDrift (P : MMParams) (γ sBar : ℝ) : ℝ :=
   let c₁ := P.sNullDimless sBar + P.nuTilde * extendedQSSAFirstOrderCorr P γ sBar
   P.mu * c₁ * sBar - sBar + P.alpha * P.beta * c₁
@@ -270,13 +275,14 @@ theorem extendedQSSA_invariance_first_order (P : MMParams) (hkm₁ : 0 < P.km₁
   · intro heps
     rw [heps]
 
-/-- Literal printed dimensionless formula (\ref{eq:skappa}, line 885) parameterized by
+/-- Literal printed dimensionless formula (Eq. (50), line 885) parameterized by
 $\varepsilon$. -/
+@[expose]
 noncomputable def extendedQSSADimlessPrinted (P : MMParams) (eps sBar : ℝ) : ℝ :=
   P.nuTilde * (((sBar - 1) * P.thetaExt + 1) * (P.thetaExt - 1) * sBar) /
     ((sBar - 1) ^ 2 * P.thetaExt ^ 2 + (2 * sBar - 2 * eps - 1) * P.thetaExt + eps + 1)
 
-/-- Counterexample for line 881 and line 885 (`\label{eq:skappa}`): for $k_1 = k_{-1} = k_2 = 1$,
+/-- Counterexample for line 881 and line 885 (Eq. (50)): for $k_1 = k_{-1} = k_2 = 1$,
 $e_0 = s_0 = 1$ (where $\varepsilon_{SS} = 1/3 \neq 1$), at $\bar{s} = 1$:
 1. Expanding line 881's printed invariance equation (omitting $\varepsilon_{SS}$, i.e.,
    $\gamma = 1$) to first order in $\tilde{\nu}$ around the $s$-nullcline $\mathcal{M}_0$ gives
@@ -338,7 +344,7 @@ section ErratumRiccatiBase
 /-- Counterexample for line 936: for any `MMParams` with $\sigma = 1$ (e.g., $k_1 = k_2 = 1$,
 $k_{-1} = 0$, $e_0 = s_0 = 1$), the printed formula $s_{\mathrm{printed}} = (2 - \sqrt{2}) s_0$
 does not equal the true base point $s_0 \bar{s}^* = (\sqrt{2} - 1) s_0$ and violates the
-total-substrate conservation identity $\bar{s}^* + \bar{c}^* = 1$ (\ref{eq:total}). -/
+total-substrate conservation identity $\bar{s}^* + \bar{c}^* = 1$ Eq. (53). -/
 theorem erratum_riccatiBase_line936_counterexample_and_repair :
     ∃ P : MMParams,
       P.sigma = 1 ∧
@@ -366,17 +372,18 @@ theorem erratum_riccatiBase_line936_counterexample_and_repair :
 
 end ErratumRiccatiBase
 
-/-! ### 4. Lines 1181--1182 (`\label{eq:ns1}`--`\label{eq:ns2}`): Reversed Signs on $c$ -/
+/-! ### 4. Lines 1181--1182 (Eqs. (65a)--(65b)): Reversed Signs on $c$ -/
 
 section ErratumNonstandardSigns
 
-/-- Literal printed non-standard vector field (\ref{eq:ns1})--(\ref{eq:ns2}, lines 1181--1182)
+/-- Literal printed non-standard vector field (Eqs. (65a)--(65b), lines 1181--1182)
 with $k_1 = \varepsilon$ and reversed signs $-k_{-1} c$ and $+(k_{-1} + k_2) c$. -/
+@[expose]
 def sQSSAK1FieldPrinted (P : MMParams) (eps : ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
   (-eps * (P.e₀ - q.2) * q.1 - P.km₁ * q.2,
     eps * (P.e₀ - q.2) * q.1 + (P.km₁ + P.k₂) * q.2)
 
-/-- Counterexample for lines 1181--1182 (`\label{eq:ns1}`--`\label{eq:ns2}`): for any `MMParams`
+/-- Counterexample for lines 1181--1182 (Eqs. (65a)--(65b)): for any `MMParams`
 (specifically $k_1 = k_{-1} = k_2 = e_0 = s_0 = 1$):
 1. At any $(s, c)$ with $c > 0$, the printed $(\dot{s}, \dot{c})$ violates total substrate
    conservation ($\dot{s} + \dot{c} + k_2 c = 2 k_2 c > 0$);
@@ -444,11 +451,11 @@ theorem erratum_ns1_ns2_counterexample_and_repair :
 
 end ErratumNonstandardSigns
 
-/-! ### 5. Line 1619 (`\label{eq:UP}`): Spurious $k_1$ Factor in $\lambda - \min h^+(p)$ -/
+/-! ### 5. Line 1619 (Eq. (119)): Spurious $k_1$ Factor in $\lambda - \min h^+(p)$ -/
 
 section ErratumUpperGap
 
-/-- Counterexample for line 1619 (`\label{eq:UP}`): for $k_1 = k_2 = 10$, $k_{-1} = 0$,
+/-- Counterexample for line 1619 (Eq. (119)): for $k_1 = k_2 = 10$, $k_{-1} = 0$,
 $e_0 = s_0 = 1$, along any genuine `IsStandardAssayTrajectory`, at $t = 0$ we have
 $c(0) - h^+(p(0)) = -h^+(0) > -k_1 (e_0 + K_M - \lambda)$, and moreover
 $\lambda - h^+(s_0) = -(e_0 + K_M - \lambda) > -k_1 (e_0 + K_M - \lambda)$.
@@ -500,11 +507,11 @@ theorem erratum_up_line1619_counterexample_and_repair :
 
 end ErratumUpperGap
 
-/-! ### 6. Line 1905 (`\label{eq:gronwall}`): Factor of $2$ in the Inhomogeneous Term -/
+/-! ### 6. Line 1905 (Eq. (A.26)): Factor of $2$ in the Inhomogeneous Term -/
 
 section ErratumGronwallFactor
 
-/-- Counterexample for line 1905 (`\label{eq:gronwall}`): choosing $x(T) = T$, $y(T) = T - 1$,
+/-- Counterexample for line 1905 (Eq. (A.26)): choosing $x(T) = T$, $y(T) = T - 1$,
 $h_0(x) = x$, $g(x, y) = -(y - x)$, $\varepsilon = \zeta = M_h = M_x = 1$ satisfies every
 hypothesis of Appendix A.3 (`slowlyVaryingLyapunov_bound`), with $z(T) = y(T) - h_0(x(T)) = -1$
 and $\frac{\mathrm{d}(z^2)}{\mathrm{d}T}(0) = 0$, strictly violating line 1905's printed inequality

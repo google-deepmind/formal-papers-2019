@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Cao, Jianfeng Lu, "Tensorization of the
-   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v1),
-   https://arxiv.org/abs/1904.06562v1, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
+   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v2),
+   https://arxiv.org/abs/1904.06562v2, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -20,7 +20,7 @@ import TauCeti.Analysis.Matrix.Spectrum
 # Qubit Channel Examples for Quantum Chi-Square SDPI (`arXiv:1904.06562`)
 
 Explicit SDPI constants and sensitivity examples on single-qubit QC channels and the depolarizing
-channel (`arXiv:1904.06562v1`, §5, lines 1270–1396).
+channel (`arXiv:1904.06562v2`, §5, lines 1270–1396).
 
 ## Main declarations
 
@@ -40,7 +40,7 @@ channel (`arXiv:1904.06562v1`, §5, lines 1270–1396).
 
 ## Source correspondence
 
-`main.tex` (`arXiv:1904.06562v1`): ,
+`main.tex` (`arXiv:1904.06562v2`): ,
 ,  (1270–1303);
  (1304–1315);  (1320–1331);
  (1334–1351); §5.2 Depolarizing channel (1380–1396).

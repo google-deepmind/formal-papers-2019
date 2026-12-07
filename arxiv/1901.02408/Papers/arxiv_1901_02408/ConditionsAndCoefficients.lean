@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Hesam Mahzoon and Rahim Kargar,
 "Further results for a subclass of univalent functions related with differential equation",
-arXiv:1901.02408 (v1), https://arxiv.org/abs/1901.02408. Original paper copyright (c) 2019
+arXiv:1901.02408 (v2), https://arxiv.org/abs/1901.02408. Original paper copyright (c) 2019
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -17,7 +17,7 @@ public import Papers.arxiv_1901_02408.Defs
 
 This module formalizes under standard Lean axioms Sections 4 and 5 of Hesam Mahzoon and Rahim
 Kargar, *Further results for a subclass of univalent functions related with differential equation*
-(`arXiv:1901.02408v1`), establishing derivative and power-series sufficient conditions, the Möbius
+(`arXiv:1901.02408v2`), establishing derivative and power-series sufficient conditions, the Möbius
 disc-subordination characterization, concrete polynomial witnesses, and sharp Taylor coefficient
 bounds for the Peng–Zhong univalent class $\Omega$ (`IsPengZhong`) on `Metric.ball (0 : ℂ) 1`. All
 declarations in this module live in `namespace Papers.arxiv_1901_02408`.
@@ -62,7 +62,7 @@ Specifically:
 
 ## Source correspondence
 
-In `HM-RK.tex` (`arXiv:1901.02408v1`):
+In `HM-RK.tex` (`arXiv:1901.02408v2`):
 
 - Section 4, Lemma 4.1 (Eqs. (4.1)–(4.2), `lines 247–270`):
   `isPengZhong_of_norm_deriv_div_lt_half`, `isSchlicht_of_norm_deriv_div_lt_half`,

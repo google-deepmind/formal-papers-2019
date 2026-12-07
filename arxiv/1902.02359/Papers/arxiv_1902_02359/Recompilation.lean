@@ -24,19 +24,19 @@ the canonical form of Clifford+$e^{i\theta P}$ circuits from Section 3 (`main.te
 ## Main definitions
 
 * `layeredCircuit`, `cliffordSuffixProd`, `cliffordAllProd`, `pulledGate`, `prodGates` — layered
-  Clifford + non-Clifford circuit representation (`\label{generic circuit}`, `main.tex:257`) and
-  its recompiled form (`\label{eq: circuit}`, `main.tex:262`).
+  Clifford + non-Clifford circuit representation (Eq. (4), `main.tex:257`) and
+  its recompiled form (Eq. (5), `main.tex:262`).
 * `PauliExpTerm`, `CliffordPauliExpTerm`, `pauliExpProd`, `cliffordPauliExpProd`,
   `applyCliffordPauliExpSeqCH` — exponentiated-Pauli decompositions and their sequential CH-form
-  updates (`\label{eq: clifford decomposition 2}`, `main.tex:294-316`).
+  updates (Eq. (10), `main.tex:294-316`).
 
 ## Main results
 
-* `layeredCircuit_eq_pulled` & `layeredCircuit_apply_zeroState` — eqs. `\label{eq: circuit}` and
-  `\label{eq: reduction}` (`main.tex:261-269`): pulling all non-Clifford gates past the Clifford
+* `layeredCircuit_eq_pulled` & `layeredCircuit_apply_zeroState` — Eqs. (5) and
+  (6) (`main.tex:261-269`): pulling all non-Clifford gates past the Clifford
   layers and absorbing all Cliffords into a stabilizer state $\ket{\phi} = C_{m:0}\ket{0^n}$.
-* `clifford_conj_pauliExp_unsigned` & `recompiled_clifford_decomp` — eq.
-  `\label{eq: clifford decomposition 2}` (`main.tex:294-305`): conjugating a product of Pauli
+* `clifford_conj_pauliExp_unsigned` & `recompiled_clifford_decomp` — Eq. (10)
+  (`main.tex:294-305`): conjugating a product of Pauli
   exponentials by a Clifford produces a product of Pauli exponentials with $\theta' \in
   \{\pm\theta\}$
   and unsigned Hermitian Paulis.
@@ -45,7 +45,7 @@ the canonical form of Clifford+$e^{i\theta P}$ circuits from Section 3 (`main.te
 * `pauliExpUnitary_mem_cliffordGroup_iff` — exact Clifford criterion for Pauli exponentials:
   for non-scalar Hermitian $P$, $e^{i\theta P} \in \mathcal{C}_n \iff \theta \in (\pi/4)\mathbb{Z}$
   (`main.tex:473`).
-* `clifford_pauliExp_canonical_form` — canonical form eq. `\label{cliff and exp pauli amp}`
+* `clifford_pauliExp_canonical_form` — canonical form Eq. (19)
   (`main.tex:469-483`): reducing any $m$-gate Clifford+$e^{i\theta P}$ circuit output to
   $e^{i\theta'_r Q'_r} \cdots e^{i\theta'_1 Q'_1}\ket{\phi'}$ with $r \le m$, $\theta'_j \in
   (0,\pi/4)$,
@@ -70,7 +70,7 @@ def prodGates {n : ℕ} : ∀ {m : ℕ}, (Fin m → QubitUnitary n) → QubitUni
   | 0, _ => 1
   | _ + 1, U => U (Fin.last _) * prodGates (fun i ↦ U i.castSucc)
 
-/-- Layered circuit $C_m U_m C_{m-1} U_{m-1} \cdots C_1 U_1 C_0$ (`\label{generic circuit}`,
+/-- Layered circuit $C_m U_m C_{m-1} U_{m-1} \cdots C_1 U_1 C_0$ (Eq. (4),
 `main.tex:257`). Here `U i` (0-indexed) sits between `C i.castSucc` on its right and `C i.succ`
 on its left. -/
 def layeredCircuit {n : ℕ} :
@@ -108,7 +108,7 @@ private lemma prodGates_conj {n m : ℕ} (W : QubitUnitary n) (U : Fin m → Qub
     simp only [prodGates, ih]
     group
 
-/-- Eq. `\label{eq: circuit}` (`main.tex:261-264`): pulling all non-Clifford gates to the end of
+/-- Eq. (5) (`main.tex:261-264`): pulling all non-Clifford gates to the end of
 the circuit gives $C_m U_m \cdots C_1 U_1 C_0 = U'_m \cdots U'_1 C_{m:0}$. -/
 theorem layeredCircuit_eq_pulled {n m : ℕ} (C : Fin (m + 1) → CliffordGroup n)
     (U : Fin m → QubitUnitary n) :
@@ -133,7 +133,7 @@ theorem layeredCircuit_eq_pulled {n m : ℕ} (C : Fin (m + 1) → CliffordGroup 
     rw [hlast, hcast, prodGates_conj]
     group
 
-/-- Eq. `\label{eq: reduction}` (`main.tex:266-269`): the circuit output state equals
+/-- Eq. (6) (`main.tex:266-269`): the circuit output state equals
 $U'_{m:1} \ket{\phi}$ where $\ket{\phi} = C_{m:0} \ket{0^n}$ is a stabilizer state. -/
 theorem layeredCircuit_apply_zeroState {n m : ℕ} (C : Fin (m + 1) → CliffordGroup n)
     (U : Fin m → QubitUnitary n) :
@@ -144,8 +144,7 @@ theorem layeredCircuit_apply_zeroState {n m : ℕ} (C : Fin (m + 1) → Clifford
   refine ⟨?_, (isStabilizerState_zeroState n).apply_clifford (cliffordAllProd C)⟩
   rw [layeredCircuit_eq_pulled, applyUnitary_mul]
 
-/-! ### 2. Pauli-Exponential Recompilation (`\label{eq: clifford decomposition 2}`,
-  `main.tex:294-316`) -/
+/-! ### 2. Pauli-Exponential Recompilation (Eq. (10), `main.tex:294-316`) -/
 
 /-- A single exponentiated Hermitian Pauli factor $\exp(i\theta P)$. -/
 @[ext]
@@ -210,7 +209,7 @@ theorem clifford_conj_pauliExp_unsigned {n : ℕ} (C : CliffordGroup n) (θ : �
   · refine ⟨-θ, P', Or.inr rfl, hP'_uns, hP'_herm, ?_⟩
     rw [hconj, hneg, pauliExp_negOne_mul θ hP'_herm]
 
-/-- Eq. `\label{eq: clifford decomposition 2}` (`main.tex:294-305`): conjugating a Clifford
+/-- Eq. (10) (`main.tex:294-305`): conjugating a Clifford
 decomposition whose terms are products of Pauli exponentials yields a decomposition of
 $C U C^\dagger$ with the same coefficients, sign-flipped angles $\theta'_{jk} \in
 \{\pm\theta_{jk}\}$,
@@ -281,7 +280,8 @@ theorem applyCliffordPauliExpSeqCH_correct {n : ℕ} (ch : CHForm n)
       applyUnitary (cliffordPauliExpProd ts).1 ch.toState := by
   induction ts with
   | nil =>
-    simp [applyCliffordPauliExpSeqCH, cliffordPauliExpProd, applyUnitary_one]
+    dsimp only [applyCliffordPauliExpSeqCH, cliffordPauliExpProd]
+    rw [Subgroup.coe_one, applyUnitary_one ch.toState]
   | cons t ts ih =>
     simp only [applyCliffordPauliExpSeqCH, cliffordPauliExpProd, Subgroup.coe_mul,
       applyUnitary_mul]
@@ -291,10 +291,10 @@ theorem applyCliffordPauliExpSeqCH_correct {n : ℕ} (ch : CHForm n)
 
 /-- $O(m n^2)$ CH-form trajectory update complexity (`main.tex:315-316, 345`):
 updating a CH-form through $L$ Clifford Pauli-exponential factors takes at most
-$L (10 n^2 + 14 n)$ elementary bit operations (hence $O(m n^2)$ when $L = O(m)$). -/
+$L (9 n^2 + 23 n + 7)$ elementary bit/arithmetic operations (hence $O(m n^2)$ when $L = O(m)$). -/
 theorem applyCliffordPauliExpSeqCH_ops_le {n : ℕ} (ch : CHForm n)
     (ts : List (CliffordPauliExpTerm n)) :
-    (applyCliffordPauliExpSeqCH ch ts).2 ≤ ts.length * (10 * n ^ 2 + 14 * n) := by
+    (applyCliffordPauliExpSeqCH ch ts).2 ≤ ts.length * (9 * n ^ 2 + 23 * n + 7) := by
   induction ts with
   | nil => simp [applyCliffordPauliExpSeqCH]
   | cons t ts ih =>
@@ -490,7 +490,7 @@ private lemma pull_clifford_past_canonical {n : ℕ} (C : CliffordGroup n)
       simp only [pauliExpProd, Submonoid.coe_mul, PauliExpTerm.toUnitary, coe_pauliExpUnitary, t']
       rw [← Matrix.mul_assoc, hcomm, Matrix.mul_assoc, hpull, ← Matrix.mul_assoc]
 
-/-- Canonical form of Clifford+$e^{i\theta P}$ circuits (`\label{cliff and exp pauli amp}`,
+/-- Canonical form of Clifford+$e^{i\theta P}$ circuits (Eq. (19),
 `main.tex:469-483`): any circuit with $m$ arbitrary Pauli exponentials $\exp(i\theta_j P_j)$
 interleaved with arbitrary Cliffords $C_0, \dots, C_m$ prepares
 $e^{i\theta'_r Q'_r} \cdots e^{i\theta'_1 Q'_1}\ket{\phi'}$ with $r \le m$,

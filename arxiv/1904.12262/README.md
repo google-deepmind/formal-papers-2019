@@ -1,5 +1,7 @@
 # Formalization of *The Fuglede conjecture for convex domains is true in all dimensions* (`arXiv:1904.12262v4`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Nir Lev and Máté Matolcsi, *The Fuglede conjecture for convex domains is true in all dimensions*, published in *Acta Mathematica* **228** (2022), no. 2, 385–420 (`arXiv:1904.12262v4`, `arXiv:1904.12262`).
 
 ## Formalization Notes
@@ -49,8 +51,8 @@ Combining Theorems 1.2 and 1.3 with the Kolountzakis, Greenfeld–Lev, and Venko
 | `Papers/arxiv_1904_12262/Polytope.lean` | §4 | Regular boundary points, Lemmas 4.2–4.5, Theorem 4.1 |
 | `Papers/arxiv_1904_12262/FacetCoordinates.lean` | §5.1 | Orthogonal splitting, affine-isometry embeddings, Hausdorff measure, `facetSupportHalfspace` |
 | `Papers/arxiv_1904_12262/FacetGeometry.lean` | §5.1–5.2 | Lemmas 5.1–5.4: difference interiors, face spans, local halfspace collars |
-| `Papers/arxiv_1904_12262/FacetAsymptotics.lean` | §5.3–5.4 | Lemmas 5.5–5.7 and Figure 5.1: slab prism and subfacet wedge volume asymptotics |
-| `Papers/arxiv_1904_12262/FacetCovering.lean` | §5.5–5.6 | Lemmas 5.8–5.9: weak covering of shared facets and subfacet wedges |
+| `Papers/arxiv_1904_12262/FacetAsymptotics.lean` | §5.3–5.4 | Lemmas 5.5–5.6 and Figure 5.1: slab prism and subfacet wedge volume asymptotics |
+| `Papers/arxiv_1904_12262/FacetCovering.lean` | §5.5–5.7 | Lemmas 5.7–5.9: opposite-normal separation and weak covering of shared facets and subfacet wedges |
 | `Papers/arxiv_1904_12262/FacetPrisms.lean` | §6.1–6.3 | Facet shifts $\tau_F$, carriers $T_F$, prisms $C_F, D_F$, Lemmas 6.2–6.3, Figure 6.1 |
 | `Papers/arxiv_1904_12262/BeltCovering.lean` | §6.4 | Subfacet shifts $S_{F,G}$, measures $\mu''_{F,G}, \nu''_{F,G}$, Lemma 6.4, Figure 6.2 |
 | `Papers/arxiv_1904_12262/IntersectionPolytope.lean` | §6.5 | Lemma 6.5, Figures 6.3–6.4 |
@@ -102,7 +104,7 @@ Shared reusable convex-geometric and spectral-measure infrastructure introduced 
 | **Lemma 5.7** (L2026–2038) | `exists_nhds_disjoint_vadd_of_opposite_normal` | Standard Lean axioms |
 | **Lemma 5.8** (L2047–2059) | `one_le_indicatorConv_facet_of_disjoint_interior`, `measure_le_conv_facet_of_disjoint_interior` | Standard Lean axioms |
 | **Lemma 5.9** (L2226–2247) | `tendsto_subfacet_wedge_indicatorConv_lt_div_volumeReal_zero`, `tendsto_subfacet_wedge_halfspaces_indicatorConv_lt_div_volumeReal_zero` | Standard Lean axioms |
-| **Theorem 6.1** (L2328–2337, L3233–3429) | `belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl` | Standard Lean axioms |
+| **Theorem 6.1** (L2328–2337, L3376–3429) | `belt_ncard_eq_four_or_six_of_admitsWeakTiling_compl` | Standard Lean axioms |
 | §6.1–6.2 Facet belts & carriers, Eq. (6.1) (L2347–2405) | `Convex.belt` (in `Belts.lean`), `facetTransVec`, `facetRelintShift`, `disjoint_facetRelintShift_of_ne`, `facetRestrMeasure`, `facetShiftedMeasure` | Standard Lean axioms |
 | **Lemma 6.2** (L2407–2412) | `one_le_indicatorConv_facet_facetShiftedMeasure` | Standard Lean axioms |
 | **Lemma 6.3** & **Figure 6.1** (L2434–2641) | `innerFacetPrism`, `outerFacetPrism`, `nonempty_interior_innerFacetPrism_and_outerFacetPrism`, `one_le_indicatorConv_innerFacetPrism` | Standard Lean axioms |

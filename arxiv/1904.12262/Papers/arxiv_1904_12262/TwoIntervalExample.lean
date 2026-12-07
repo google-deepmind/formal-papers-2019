@@ -18,9 +18,9 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Measure.MutuallySingular
 
 /-!
-# Example 3.3 (`\label{expA8.2}`): Periodic Non-Lattice Tile with Pure-Point Non-Proper Weak Tiling
+# Example 3.3: Periodic Non-Lattice Tile with Pure-Point Non-Proper Weak Tiling
 
-Formalization of Example 3.3 (`\label{expA8.2}`, Section 3.3, lines 1059–1079) of Nir Lev and
+Formalization of Example 3.3 (Section 3.3, lines 1059–1079) of Nir Lev and
 Máté Matolcsi, *The Fuglede conjecture for convex domains is true in all dimensions*
 (`arXiv:1904.12262v4`), under standard Lean axioms:
 
@@ -55,7 +55,7 @@ $\Lambda = 2\mathbb{Z} \cup (2\mathbb{Z} + \tfrac{1}{2})$:
 ## Source correspondence
 
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 3.3 (lines
-1059–1079, `\label{expA8.2}`).
+1059–1079, Example 3.3).
 -/
 
 public section
@@ -410,7 +410,7 @@ private lemma integral_Ico_half_two_mul_int_eq_zero {m : ℤ} (hm : m ≠ 0) :
     exact Complex.exp_int_mul_two_pi_mul_I (-m)
   rw [h1]; simp
 
-/-- **Spectrum property in Example 3.3 (`\label{expA8.2}`)**: `twoIntervalTransSet` is a Lebesgue
+/-- **Spectrum property in Example 3.3**: `twoIntervalTransSet` is a Lebesgue
 spectrum for `twoIntervalSet`. -/
 theorem hasLebesgueSpectrum_twoIntervalSet :
     HasLebesgueSpectrum twoIntervalSet twoIntervalTransSet := by
@@ -786,7 +786,7 @@ theorem isTranslationBounded_twoIntervalAutocorrelation :
     show (2 : ℝ≥0∞)⁻¹ = (((2⁻¹ : ℝ≥0) : ℝ≥0∞)) by simp]
   exact (htb1.add htb2).smul (2⁻¹ : ℝ≥0)
 
-/-- **Exact truncation identity in Example 3.3 (`\label{expA8.2}`)**: for every $n \ge 1$,
+/-- **Exact truncation identity in Example 3.3**: for every $n \ge 1$,
 $\Lambda_n = \Lambda \cap [-2n, 2n)$ has cardinality $4n$ and satisfies
 $|\Lambda_n|^{-1} (\delta_\Lambda \ast \delta_{-\Lambda_n}) = \gamma$. -/
 theorem twoInterval_truncation_conv_eq_autocorrelation {n : ℕ} (hn : 1 ≤ n) :
@@ -922,7 +922,7 @@ private def scaleTwoE1CLE : ℝ ≃L[ℝ] EuclideanSpace ℝ (Fin 1) where
     rw [h]
     exact e1CLE.continuous.div_const 2
 
-/-- **Poisson self-duality in Example 3.3 (`\label{expA8.2}`)**: $\widehat{\gamma} = \gamma$ as
+/-- **Poisson self-duality in Example 3.3**: $\widehat{\gamma} = \gamma$ as
 tempered distributions (`∫ 𝓕 φ ∂γ = ∫ φ ∂γ` for every `φ ∈ 𝓢(ℝ^1, ℂ)`). -/
 theorem twoInterval_fourier_self_dual (φ : 𝓢(EuclideanSpace ℝ (Fin 1), ℂ)) :
     ∫ t, 𝓕 φ t ∂twoIntervalAutocorrelation = ∫ y, φ y ∂twoIntervalAutocorrelation := by
@@ -1216,7 +1216,7 @@ private lemma twoIntervalAutocorrelation_restrict_posDiffSet :
             Measure.dirac_apply' _ (hA.inter (measurableSet_singleton 0).compl)]
           by_cases hxA : e₁ ((k : ℝ) / 2) ∈ A <;> simp [hxA, hnot, hne0]
 
-/-- **Example 3.3 (`\label{expA8.2}`)**: complete autocorrelation, diffraction, and pure-point
+/-- **Example 3.3**: complete autocorrelation, diffraction, and pure-point
 non-proper weak tiling properties of $\Omega = [0, \tfrac{1}{2}] \cup [1, \tfrac{3}{2}]$ and
 $\Lambda = 2\mathbb{Z} \cup (2\mathbb{Z} + \tfrac{1}{2})$. -/
 theorem twoInterval_autocorrelation_diffraction_weakTiling :

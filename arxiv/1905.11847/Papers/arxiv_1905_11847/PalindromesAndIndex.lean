@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pamela Fleischmann, Mitja Kulczynski, Dirk
-   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v1),
+   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v2),
    https://arxiv.org/abs/1905.11847. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -14,11 +14,11 @@ public import Mathlib.Basic.Real.Basic
 public import Papers.arxiv_1905_11847.CollapseBand
 
 /-!
-# Prefix-Normal Palindromes, Quotient Index Bounds, and Concatenations (`arXiv:1905.11847v1`)
+# Prefix-Normal Palindromes, Quotient Index Bounds, and Concatenations (`arXiv:1905.11847v2`)
 
 This module formalizes the palindrome example from Section 3 (`least.tex:130-137`) and the final
 part of Section 4 (`recursiveconstr.tex:331-397`) of Fleischmann, Kulczynski, Nowotka, and Poulsen
-(`arXiv:1905.11847v1`):
+(`arXiv:1905.11847v2`):
 - Section 3 example: `11011 ∈ NPal(5)` satisfies `f_w = \overline{f}_w^R`, while
   `101101 ∈ Pal(6) \ NPal(6)` does not,
 - Lemma `\ref{notpal}`: if `w ∈ NPal(n) \ {1^n}`, then `1w` is not LR and `w1` is LR,

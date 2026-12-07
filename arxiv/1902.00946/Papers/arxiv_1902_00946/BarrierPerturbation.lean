@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Giacomo Como, Rosario Maggistro,
-   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v1),
+   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v3),
    https://arxiv.org/abs/1902.00946. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ This module constructs a capacity-respecting family of admissible perturbations
 (`Papers.arxiv_1902_00946.barrierEntropyPerturbation`) for every positive throughput
 `0 < lam` strictly below the minimum `o`–`d` cut capacity `minCutCapacity Q C o d` in
 Giacomo Como and Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation
-Networks* (`arXiv:1902.00946v1`), under standard Lean axioms.
+Networks* (`arXiv:1902.00946v3`), under standard Lean axioms.
 
 When `min_e C_e ≤ lam < minCutCapacity Q C o d`, the full path simplex `pathSimplex Q o d lam`
 is not contained in `feasiblePathPrefs Q C o d lam`, so pure path negative entropy on
@@ -67,12 +67,12 @@ as `β → +∞`.
 ## Source correspondence
 
 Formalized from `tolls_TAC_rev_2_submitted_Arxiv.tex`
-(`arXiv:1902.00946v1`):
-* General admissible-perturbation framework (`\eqref{generalbestresponse}`, lines 1245–1255):
+(`arXiv:1902.00946v3`):
+* General admissible-perturbation framework (Section IV, Eq. (33), lines 1245–1255):
   `barrierEntropyPerturbation`.
 * Vanishing perturbation family and domain exhaustion `\mathcal{Z}_\beta \to \overline{\mathcal{Z}}`
-  in the zero-noise Wardrop limit (`\label{Dim1parteTeorema}`, `\eqref{catenadisug}`,
-  lines 1554–1585): `exists_abs_barrierEntropy_le_div`, `tendsto_sSup_abs_barrierEntropy_atTop`,
+  in the zero-noise Wardrop limit (Section IV, Lemma 9, Eq. (50), lines 1554–1585):
+  `exists_abs_barrierEntropy_le_div`, `tendsto_sSup_abs_barrierEntropy_atTop`,
   `barrierApprox_mem_barrierDom`, `tendsto_barrierApprox_atTop`,
   `exists_seq_mem_barrierDom_tendsto`.
 
@@ -475,7 +475,7 @@ noncomputable def barrierEntropyPerturbation {C : Link Q → ℝ≥0∞} {o d : 
   intDom := barrierIntDom Q C o d lam β
   toFun := barrierEntropy Q C o d lam β
   projGrad z := simplexProj (TauCeti.SimplePath Q o d) (barrierRawGrad C o d lam β z)
-  strongConvex_modulus := (β * lam)⁻¹
+  strongConvexModulus := (β * lam)⁻¹
   dom_subset := by
     intro z hz
     have hzS := (mem_pathSimplex_iff Q o d lam z).1 hz.1
@@ -808,7 +808,7 @@ theorem barrierEntropyPerturbation_strongConvex_modulus {C : Link Q → ℝ≥0�
     [IsTrafficNetwork Q o d] {lam β : ℝ}
     (hlam : 0 < lam) (hC : ∀ e, 0 < C e) (hlt : ENNReal.ofReal lam < minCutCapacity Q C o d)
     (hβ : 0 < β) :
-    (barrierEntropyPerturbation hlam hC hlt hβ).strongConvex_modulus = (β * lam)⁻¹ := by rfl
+    (barrierEntropyPerturbation hlam hC hlt hβ).strongConvexModulus = (β * lam)⁻¹ := by rfl
 
 /-- Uniform `O(β⁻¹)` bound on `barrierEntropy` across `barrierDom Q C o d lam β` with a constant
 `M ≥ 0` independent of `β > 0` and `z`. -/

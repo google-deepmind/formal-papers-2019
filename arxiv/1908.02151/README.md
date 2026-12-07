@@ -1,11 +1,13 @@
-# Relationships Between Six Incircles (`arXiv:1908.02151v1`)
+# Relationships Between Six Incircles (`arXiv:1908.02151v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Relationships Between Six Incircles*
 - **Author(s)**: Stanley Rabinowitz
 - **Copyright**: \copyright SJM \\ (Copyright © 2019 Stanley Rabinowitz, retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/1908.02151 (`arXiv:1908.02151v1`); *Sangaku Journal of Mathematics*, **3** (2019), 51–66, http://www.sangaku-journal.eu/2019/SJM_2019_51-66_Rabinowitz.pdf
+- **Source**: https://arxiv.org/abs/1908.02151 (`arXiv:1908.02151v2`); *Sangaku Journal of Mathematics*, **3** (2019), 51–66, http://www.sangaku-journal.eu/2019/SJM_2019_51-66_Rabinowitz.pdf
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -13,7 +15,7 @@
 ## Overview & Scope
 
 This formalization covers all 13 theorems, 3 lemmas, and Equation (1) from Sections 2–7 of
-Stanley Rabinowitz, *Relationships Between Six Incircles* (`arXiv:1908.02151v1`), proved under
+Stanley Rabinowitz, *Relationships Between Six Incircles* (`arXiv:1908.02151v2`), proved under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside
 `namespace Papers.arxiv_1908_02151`. (Section 1 recounts historical background from *Seiyō Sampō*
 (1781) and an 1814 Chiba sangaku tablet; Section 8 lists open problems for future research.)

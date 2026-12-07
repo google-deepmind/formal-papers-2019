@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hu Qiang, Gao Feifei, Zhang Hao, Jin Shi,
    Li Geoffrey Ye, "Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and
-   Comparison", arXiv:1911.01918 (v1), https://arxiv.org/abs/1911.01918. Original paper
+   Comparison", arXiv:1911.01918 (v3), https://arxiv.org/abs/1911.01918. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import TauCeti.Probability.Moments.Covariance
 
 This module formalizes Section 2 and the estimation-theoretic setup of
 Section 3.3 (`\eqref{optimal1}`–`\eqref{expected}`, `\eqref{empirical}`) of
-`inference.tex` (`arXiv:1911.01918v1`):
+`inference.tex` (`arXiv:1911.01918v3`):
 
 - Expected MSE loss `mseLoss` (`\eqref{optimal1}`, `\eqref{expected}`) and empirical MSE loss
   `empiricalLoss` (`\eqref{empirical}`).
@@ -49,7 +49,7 @@ Section 3.3 (`\eqref{optimal1}`–`\eqref{expected}`, `\eqref{empirical}`) of
 
 ## Source correspondence
 
-From `inference.tex` (`arXiv:1911.01918v1`):
+From `inference.tex` (`arXiv:1911.01918v3`):
 
 - `\eqref{r_train}`, `\eqref{non}`: linear and nonlinear MIMO channel observations.
 - `\eqref{ls3}`: `lsEstimator`, `lsEstimator_mse`.

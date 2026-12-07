@@ -1,14 +1,16 @@
 # Comments on the "Optimal strategy of deteriorating items with capacity constraints under two-levels of trade credit policy"
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the continuous-time deteriorating-inventory and two-level trade-credit
-technical note by Sunil Tiwari, Masih Fadaki, and Anuj Kumar Sharma (`arXiv:1910.06594v1`).
+technical note by Sunil Tiwari, Masih Fadaki, and Anuj Kumar Sharma (`arXiv:1910.06594v2`).
 
 ## Formalization Notes
 
 The notes below record three calculation discrepancies identified during the Lean 4 formalization of
 Sunil Tiwari, Masih Fadaki, and Anuj Kumar Sharma, *Comments on the "Optimal strategy of
 deteriorating items with capacity constraints under two-levels of trade credit policy"*,
-`arXiv:1910.06594v1` (`Optimal_Inventory.tex`). Notably, both Lemma 3.2 and the main convexity
+`arXiv:1910.06594v2` (`Optimal_Inventory.tex`). Notably, both Lemma 3.2 and the main convexity
 result Theorem 3.1 hold as stated under the exact derivatives.
 
 All counterexamples below are proved on `ℝ` using the paper's own Section 5 benchmark parameter set
@@ -22,7 +24,7 @@ $0 < T_a < N < M < W^*$).
 
 ### 1. First and Second Derivatives of $TC_3(T)$ and Boundary Threshold $\Delta_3$
 
-- **Source location**: `arXiv:1910.06594v1`, `Optimal_Inventory.tex`, Section 3.3 unnumbered
+- **Source location**: `arXiv:1910.06594v2`, `Optimal_Inventory.tex`, Section 3.3 unnumbered
   displays on lines 345–361, Eq. (7) (line 366), and Section 4 unnumbered displays on lines
   412–446.
 - **Note**: For the amended Case 2 annual interest-earned term
@@ -67,7 +69,7 @@ $0 < T_a < N < M < W^*$).
 
 ### 2. Intermediate Derivative Expression in the Proof of Lemma 3.2
 
-- **Source location**: `arXiv:1910.06594v1`, `Optimal_Inventory.tex`, Section 3.3, Eq. (8) and
+- **Source location**: `arXiv:1910.06594v2`, `Optimal_Inventory.tex`, Section 3.3, Eq. (8) and
   unnumbered displays in the proof of Lemma 3.2 (lines 376–382).
 - **Note**: For $f(T) = T^2 + N^2 + I_e(N^2 - T^2 + 2 T^3)$ (Eq. (8)), lines 380–381 write
   $f'(T) = 2 T - 2 I_e T + 6 T^2 = 2 T(1 - I_e) + 6 T^2$, omitting the factor $I_e$ on $6 T^2$.
@@ -90,7 +92,7 @@ $0 < T_a < N < M < W^*$).
 
 ### 3. Updated Numerical Minimizer in Section 5, Table 1
 
-- **Source location**: `arXiv:1910.06594v1`, `Optimal_Inventory.tex`, Section 5, lines 455–482,
+- **Source location**: `arXiv:1910.06594v2`, `Optimal_Inventory.tex`, Section 5, lines 455–482,
   Table 1.
 - **Note**: Evaluating the Section 4 formula on Row 3 of Table 1 led Table 1 to report
   $\Delta_3 \sim 0$ (with the printed expression negative, $\approx -3.80 \times 10^{-9}$) and an
@@ -116,10 +118,10 @@ $0 < T_a < N < M < W^*$).
 - **Title**: Comments on the "Optimal strategy of deteriorating items with capacity constraints under two-levels of trade credit policy"
 - **Authors**: Sunil Tiwari, Masih Fadaki, and Anuj Kumar Sharma
 - **Copyright**: Copyright © 2019 Sunil Tiwari, Masih Fadaki, and Anuj Kumar Sharma (retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/1910.06594 (`arXiv:1910.06594v1`, submitted 2019-10-15)
+- **Source**: https://arxiv.org/abs/1910.06594 (`arXiv:1910.06594v2`, submitted 2019-10-15)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), https://creativecommons.org/licenses/by/4.0/ (full legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: The original paper is provided on an "as-is" and "as-available" basis without warranties of any kind, as set forth in Section 5 of CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: The Lean 4 source files (`Papers/arxiv_1910_06594.lean` and `Papers/arxiv_1910_06594/*.lean`) and companion documentation (`README.md`) are an AI-generated formalization adapted from `arXiv:1910.06594v1`, translating the mathematical definitions, differential equations, cost functions, convexity theorems, and numerical benchmark into machine-checked Lean 4 statements and proofs, and documenting and repairing algebraic differentiation discrepancies in Sections 3.3–5. No endorsement by or affiliation with the original authors or copyright holders is implied.
+- **Modifications / Adaptation Notice**: The Lean 4 source files (`Papers/arxiv_1910_06594.lean` and `Papers/arxiv_1910_06594/*.lean`) and companion documentation (`README.md`) are an AI-generated formalization adapted from `arXiv:1910.06594v2`, translating the mathematical definitions, differential equations, cost functions, convexity theorems, and numerical benchmark into machine-checked Lean 4 statements and proofs, and documenting and repairing algebraic differentiation discrepancies in Sections 3.3–5. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Mathematical Scope
 
@@ -128,7 +130,7 @@ All results in `Papers/arxiv_1910_06594/` are proved in **standard Lean axioms**
 assumptions.
 
 Every explicit mathematical definition, differential equation, cost identity, lemma, theorem,
-decision-rule threshold, and numerical benchmark in `arXiv:1910.06594v1` (`Optimal_Inventory.tex`)
+decision-rule threshold, and numerical benchmark in `arXiv:1910.06594v2` (`Optimal_Inventory.tex`)
 is formalized directly over `ℝ`:
 
 - **Explicitly formalized content**:
@@ -142,7 +144,7 @@ is formalized directly over `ℝ`:
     interest earned over $[N, T]$ and $[T, M]$ (Figure 1), together with exact algebraic comparisons
     against the corresponding expressions in Liao et al. (2014).
   - Section 3.2 amended third-window annual cost function $TC_3(T)$ (`totalCost3`). Note that
-    Section 3.2 of `arXiv:1910.06594v1` displays the five-interval piecewise layout
+    Section 3.2 of `arXiv:1910.06594v2` displays the five-interval piecewise layout
     ($TC_1, TC_2, TC_3, TC_4, TC_5$ and $TC_6$) from Liao et al. (2014) schematically to identify
     where $TC_3(T)$ enters, without stating closed-form expressions for $TC_1, TC_4, TC_5, TC_6$;
     accordingly, this formalization defines `baseCost3` and `totalCost3` explicitly and establishes

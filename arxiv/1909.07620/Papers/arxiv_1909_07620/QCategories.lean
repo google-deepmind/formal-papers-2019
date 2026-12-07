@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Enriched categories and
-   tropical mathematics", arXiv:1909.07620 (v1), https://arxiv.org/abs/1909.07620v1. Original paper
+   tropical mathematics", arXiv:1909.07620 (v2), https://arxiv.org/abs/1909.07620v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -59,7 +59,7 @@ and Stubbe's bijection between left complete `Q`-semimodules and skeletal and co
 ## Source correspondence
 
 Formalizes Section 6 (`sec:Q-cat`, lines 1170–1271 of `0paper.tex`) of Soichiro Fujii, *Enriched
-categories and tropical mathematics*, `arXiv:1909.07620v1`: the definition and matrix equivalence
+categories and tropical mathematics*, `arXiv:1909.07620v2`: the definition and matrix equivalence
 for `Q`-categories, the examples for `TV`, `nonnegRmin` (`ex:nonnegRmin_cat_gms`), and
 `nonnegRminmax`, the passage from left complete semimodules to `Q`-categories
 (`def:comp_semimod_to_Qcat`), the induced preorder (`eqn:preorder_on_Qcat`), skeletality,

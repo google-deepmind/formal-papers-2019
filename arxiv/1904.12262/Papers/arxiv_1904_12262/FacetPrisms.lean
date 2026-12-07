@@ -19,18 +19,18 @@ import TauCeti.Analysis.Convex.Intrinsic
 /-!
 # Facet Translation Vectors, Shifted Measures, and Facet Prism Weak Coverings
 
-Formalization of Sections 6.1–6.3 (equation `\eqref{eq:J2.1.6}`, Lemmas 6.2 and 6.3, and the
+Formalization of Sections 6.1–6.3 (Equation (6.1), Lemmas 6.2 and 6.3, and the
 geometric configuration of Figure 6.1) of Nir Lev and Máté Matolcsi, *The Fuglede conjecture for
 convex domains is true in all dimensions* (`arXiv:1904.12262v4`), under standard Lean axioms:
 
-1. **Facet translation vectors and shifted relative-interior carriers (`\eqref{eq:J2.1.6}`)**:
+1. **Facet translation vectors and shifted relative-interior carriers (Equation (6.1))**:
    `facetTransVec` ($\tau_i = 2 c(F_i)$), `facetRelintShift`
    ($T_i = \mathrm{relint}(F_i - F_i) + \tau_i = 2\,\mathrm{relint}(F_i)$), pairwise disjointness of
    $T_i$ across distinct facets, `facetRestrMeasure` ($\mu'_i = \mu \cdot \mathbf{1}_{T_i}$), and
    `facetShiftedMeasure` ($\nu'_i = \mu'_i \ast \delta_{-\tau_i}$).
-2. **Lemma 6.2 (`\label{lemJ1.2}`)**: $\mathbf{1}_{F_i} \ast \nu'_i \ge 1$ almost everywhere on
+2. **Lemma 6.2**: $\mathbf{1}_{F_i} \ast \nu'_i \ge 1$ almost everywhere on
    $F_i$ with respect to $\mathcal{H}^{d-1}$.
-3. **Facet prisms and Lemma 6.3 (`\label{lemJ1.3}`, Figure `\ref{fig:img0945}`)**:
+3. **Facet prisms and Lemma 6.3 (Figure 6.1)**:
    `innerFacetPrism` ($C_i = \mathrm{conv}(F_i \cup (F_i - \tau_i)) \subseteq A$) and
    `outerFacetPrism` ($D_i = C_i + \tau_i = \mathrm{conv}(F_i \cup (F_i + \tau_i))$), proving
    $\mathbf{1}_{C_i} \ast \mu'_i \ge 1$ almost everywhere on $D_i$.
@@ -49,7 +49,7 @@ convex domains is true in all dimensions* (`arXiv:1904.12262v4`), under standard
 ## Source correspondence
 
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 6.1–6.3 (lines
-2347–2645, `\eqref{eq:J2.1.6}`, `\label{lemJ1.2}`, `\label{lemJ1.3}`, `\label{fig:img0945}`).
+2347–2645, Equation (6.1), Lemmas 6.2–6.3, Figure 6.1).
 -/
 
 public section
@@ -164,7 +164,7 @@ theorem facetTransVec_sub_mem {E : Type*} [AddCommGroup E] {F : Set E}
   Convex.two_smul_symmetryCenter_sub_mem hF hx
 
 /-- The shifted relative-interior difference set $T_F := \mathrm{relint}(F - F) + \tau_F$
-(`\eqref{eq:J2.1.6}`, `main.tex:2388`). -/
+(Equation (6.1), `main.tex:2388`). -/
 @[expose] def facetRelintShift {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     (F : Set E) : Set E :=
   facetTransVec F +ᵥ intrinsicInterior ℝ (F - F)
@@ -236,7 +236,7 @@ theorem disjoint_facetRelintShift_of_ne {E : Type*} [NormedAddCommGroup E] [Norm
     (Convex.eq_minimalFace_iff_mem_intrinsicInterior hA hF₂.isFace hxA).mpr hx₂
   exact hne (hmin₁.trans hmin₂.symm)
 
-/-- The restricted measure $\mu'_F := \mu \cdot \mathbf{1}_{T_F}$ (`\eqref{eq:J2.1.6}`,
+/-- The restricted measure $\mu'_F := \mu \cdot \mathbf{1}_{T_F}$ (Equation (6.1),
 `main.tex:2389`). -/
 @[expose] def facetRestrMeasure {d : ℕ} (F : Set (EuclideanSpace ℝ (Fin d)))
     (μ : Measure (EuclideanSpace ℝ (Fin d))) : Measure (EuclideanSpace ℝ (Fin d)) :=
@@ -246,7 +246,7 @@ theorem facetRestrMeasure_def {d : ℕ} (F : Set (EuclideanSpace ℝ (Fin d)))
     (μ : Measure (EuclideanSpace ℝ (Fin d))) :
     facetRestrMeasure F μ = μ.restrict (facetRelintShift F) := rfl
 
-/-- The shifted measure $\nu'_F := \mu'_F \ast \delta_{-\tau_F}$ (`\eqref{eq:J2.1.6}`,
+/-- The shifted measure $\nu'_F := \mu'_F \ast \delta_{-\tau_F}$ (Equation (6.1),
 `main.tex:2390`). -/
 @[expose] def facetShiftedMeasure {d : ℕ} (F : Set (EuclideanSpace ℝ (Fin d)))
     (μ : Measure (EuclideanSpace ℝ (Fin d))) : Measure (EuclideanSpace ℝ (Fin d)) :=
@@ -257,7 +257,7 @@ theorem facetShiftedMeasure_def {d : ℕ} (F : Set (EuclideanSpace ℝ (Fin d)))
     facetShiftedMeasure F μ = (facetRestrMeasure F μ).map (fun x ↦ x - facetTransVec F) := rfl
 
 /-- Equivalence with the measure convolution $\mu'_F \ast \delta_{-\tau_F}$
-(`\eqref{eq:J2.1.6}`). -/
+(Equation (6.1)). -/
 theorem facetShiftedMeasure_eq_conv_dirac {d : ℕ} (F : Set (EuclideanSpace ℝ (Fin d)))
     (μ : Measure (EuclideanSpace ℝ (Fin d))) [SFinite μ] :
     facetShiftedMeasure F μ = facetRestrMeasure F μ ∗ Measure.dirac (-facetTransVec F) := by
@@ -377,11 +377,11 @@ theorem unit_normal_facetTransVec_spec {d : ℕ} {A F : Set (EuclideanSpace ℝ 
 
 end FacetCarriers
 
-/-! ### 2. Facet weak covering (Lemma 6.2, `\label{lemJ1.2}`) -/
+/-! ### 2. Facet weak covering (Lemma 6.2) -/
 
 section Lemma62
 
-/-- **Lemma 6.2 (`\label{lemJ1.2}`)**: Let `A ⊆ ℝ^d` be an origin-symmetric convex polytope
+/-- **Lemma 6.2**: Let `A ⊆ ℝ^d` be an origin-symmetric convex polytope
 (`-A = A`) with nonempty interior, let `F` be a centrally symmetric facet of `A`, and let `μ` be a
 weak tiling measure of `Aᶜ` by translates of `A`. Then
 `1 ≤ indicatorConv F (facetShiftedMeasure F μ)`
@@ -478,7 +478,7 @@ theorem one_le_indicatorConv_facet_facetShiftedMeasure {d : ℕ}
 
 end Lemma62
 
-/-! ### 3. Facet prisms and Lemma 6.3 (`\label{lemJ1.3}`, Figure `\ref{fig:img0945}`) -/
+/-! ### 3. Facet prisms and Lemma 6.3 (Figure 6.1) -/
 
 section Lemma63
 
@@ -749,7 +749,7 @@ theorem nonempty_interior_innerFacetPrism_and_outerFacetPrism {d : ℕ}
     exact ⟨z, hz, rfl⟩
   exact ⟨hC_int, hD_int⟩
 
-/-- **Lemma 6.3 (`\label{lemJ1.3}`, Figure `\ref{fig:img0945}`)**: Let `A ⊆ ℝ^d` be an
+/-- **Lemma 6.3 (Figure 6.1)**: Let `A ⊆ ℝ^d` be an
 origin-symmetric convex polytope (`-A = A`) with nonempty interior, let `F` be a centrally
 symmetric facet of `A`, and let `μ` be a weak tiling measure of `Aᶜ` by translates of `A`. Then
 `1 ≤ indicatorConv (innerFacetPrism F) (facetRestrMeasure F μ)` almost everywhere on

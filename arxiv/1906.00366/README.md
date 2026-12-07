@@ -1,5 +1,7 @@
 # Partition Function of the Cyclic Group
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Steven S Poon, *"Partition function of the cyclic group"* (`arXiv:1906.00366`), formalized inside `namespace Papers.arxiv_1906_00366` under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Steven S Poon, *"Partition function of the cyclic group"
 - **Title**: *Partition function of the cyclic group*
 - **Author(s)**: Steven S Poon
 - **Copyright**: `\Copyright{The author. Released under the CC BY license (International 4.0).}`
-- **Source**: https://arxiv.org/abs/1906.00366 (`arXiv:1906.00366`); arXiv math.CO (dated May 29, 2019; submitted 2019-06-02)
+- **Source**: https://arxiv.org/abs/1906.00366 (`arXiv:1906.00366v1`); arXiv math.CO (dated May 29, 2019; submitted 2019-06-02)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

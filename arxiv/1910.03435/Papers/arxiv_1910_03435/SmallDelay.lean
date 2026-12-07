@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell, "A
-   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v2,
+   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v4,
    https://arxiv.org/abs/1910.03435, DOI: https://doi.org/10.1016/j.physd.2020.132559. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -35,7 +35,7 @@ import Mathlib.Topology.Compactness.Compact
 # Small-Delay Model Comparison and Stability Reduction
 
 This module formalizes Section 3.2 (Eqs. (43)--(46) and Remark 3.3) of Isam Al-Darabsah and Sue
-Ann Campbell, *"A Phase Model with Large Time Delayed Coupling"* (`arXiv:1910.03435v2`), in Lean
+Ann Campbell, *"A Phase Model with Large Time Delayed Coupling"* (`arXiv:1910.03435v4`), in Lean
 with standard Lean axioms.
 
 ## Main declarations
@@ -57,7 +57,7 @@ with standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to Section 3.2 of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`):
+Corresponds to Section 3.2 of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`):
 - Eqs. (43)--(46) and Remark 3.3: `IsSmallDelayPhasePairSol`, `smallDelayPhaseDiff_hasDerivAt`,
   `smallDelayPhaseDiff_printed_prefactor_counterexample`, `smallDelaySlopeSum`,
   `smallDelayReducedCharPoly`, `smallDelayFullCharPoly`, `remark_3_3_zero_eigenvalue`,

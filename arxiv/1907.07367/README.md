@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1907.07367v6`: *Query complexity of generalized Simon's problem*
 
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of Zekun Ye, Yunqi Huang, Lvzhou Li, and
 Yuyi Wang's *"Query complexity of generalized Simon's problem"*
 (`GSP_new.tex`, `arXiv:1907.07367v6`).

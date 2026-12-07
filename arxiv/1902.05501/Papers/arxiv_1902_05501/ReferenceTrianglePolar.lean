@@ -12,19 +12,22 @@ module
 
 public import Papers.arxiv_1902_05501.ElementaryIntegrals
 public import Papers.arxiv_1902_05501.LegendreErrorAnalysis
-public import Papers.arxiv_1902_05501.OriginSubtriangleDecomposition
+public import PaperLib.Geometry.Polygon.SignedArea
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.PolarCoord
+public import Mathlib.Geometry.Euclidean.Volume.Measure
 
+import Papers.arxiv_1902_05501.OriginSubtriangleDecomposition
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Reference Triangle Polar Geometry and Subtriangle Polar Fubini Theorem
 
-Formalizes the reference-triangle polar geometry of Section 3.1 (Figure 7 and Eqs. (8a)–(8c)) of
-Michael Carley, *Closed-form evaluation of potential integrals in the Boundary Element Method*,
-`arXiv:1902.05501v1`, and establishes the exact 2D polar Fubini bridge from the origin-anchored
-subtriangles of `TriangleDecomposition.lean` to iterated polar integrals over
-$\theta \in [-\phi, \Theta - \phi]$ and $r \in [0, \overline{r}(\theta)]$.
+Formalizes the reference-triangle polar geometry of Section 3.1 (`sec:analysis:basic`, Figure 7
+`fig:analysis:tri`, and Eqs. (8a)–(8c)) of Michael Carley, *Closed-form evaluation of potential
+integrals in the Boundary Element Method*, `arXiv:1902.05501v1`, and establishes the exact 2D
+polar Fubini bridge from origin-anchored subtriangles (`TriangleDecomposition.lean`) to iterated
+polar integrals over $\theta \in [-\phi, \Theta - \phi]$ and $r \in [0, \overline{r}(\theta)]$.
 
 ## Main declarations
 
@@ -54,7 +57,7 @@ $\theta \in [-\phi, \Theta - \phi]$ and $r \in [0, \overline{r}(\theta)]$.
   `paperLine505RBarPolar` at the shifted lower limit $\theta = -\phi$ yields $\sqrt{3} \neq r_1$.
 -/
 
-@[expose] public section
+public section
 
 open EuclideanGeometry MeasureTheory Real Set
 open scoped Matrix Real RealInnerProductSpace
@@ -73,7 +76,7 @@ def refTriPhi (r₁ r₂ Θ : ℝ) : ℝ :=
 
 /-- Definitional unfolding of `refTriPhi`. -/
 lemma refTriPhi_def (r₁ r₂ Θ : ℝ) :
-    refTriPhi r₁ r₂ Θ = Real.arctan ((r₁ - r₂ * Real.cos Θ) / (r₂ * Real.sin Θ)) := rfl
+    refTriPhi r₁ r₂ Θ = Real.arctan ((r₁ - r₂ * Real.cos Θ) / (r₂ * Real.sin Θ)) := by rfl
 
 /-- Perpendicular altitude distance $s = r_1 \cos\phi$ from the origin to the opposite edge. -/
 def refTriPerpDist (r₁ r₂ Θ : ℝ) : ℝ :=
@@ -81,14 +84,14 @@ def refTriPerpDist (r₁ r₂ Θ : ℝ) : ℝ :=
 
 /-- Definitional unfolding of `refTriPerpDist`. -/
 lemma refTriPerpDist_def (r₁ r₂ Θ : ℝ) :
-    refTriPerpDist r₁ r₂ Θ = r₁ * Real.cos (refTriPhi r₁ r₂ Θ) := rfl
+    refTriPerpDist r₁ r₂ Θ = r₁ * Real.cos (refTriPhi r₁ r₂ Θ) := by rfl
 
 /-- Polar boundary radius $\overline{r}(\theta) = s / \cos\theta$ of the opposite edge
 in the altitude-aligned polar frame $\theta \in [-\phi, \Theta - \phi]$. -/
 def rBarPolar (s θ : ℝ) : ℝ := s / Real.cos θ
 
 /-- Definitional unfolding of `rBarPolar`. -/
-lemma rBarPolar_def (s θ : ℝ) : rBarPolar s θ = s / Real.cos θ := rfl
+lemma rBarPolar_def (s θ : ℝ) : rBarPolar s θ = s / Real.cos θ := by rfl
 
 @[simp, grind =] lemma rBarPolar_zero_right (s : ℝ) : rBarPolar s 0 = s := by
   simp [rBarPolar_def]
@@ -102,14 +105,14 @@ def paperLine505RBarPolar (s φ θ : ℝ) : ℝ := s / Real.cos (θ - φ)
 
 /-- Definitional unfolding of `paperLine505RBarPolar`. -/
 lemma paperLine505RBarPolar_def (s φ θ : ℝ) :
-    paperLine505RBarPolar s φ θ = s / Real.cos (θ - φ) := rfl
+    paperLine505RBarPolar s φ θ = s / Real.cos (θ - φ) := by rfl
 
 /-- Slant height $S = \sqrt{s^2 + z^2}$ from the field point $(0, 0, z)$ to the foot of the
 altitude on the opposite edge. -/
 def slantHeightS (s z : ℝ) : ℝ := Real.sqrt (s ^ 2 + z ^ 2)
 
 /-- Definitional unfolding of `slantHeightS`. -/
-lemma slantHeightS_def (s z : ℝ) : slantHeightS s z = Real.sqrt (s ^ 2 + z ^ 2) := rfl
+lemma slantHeightS_def (s z : ℝ) : slantHeightS s z = Real.sqrt (s ^ 2 + z ^ 2) := by rfl
 
 lemma slantHeightS_nonneg (s z : ℝ) : 0 ≤ slantHeightS s z := Real.sqrt_nonneg _
 
@@ -123,7 +126,7 @@ lemma slantHeightS_pos {s : ℝ} (hs : 0 < s) (z : ℝ) : 0 < slantHeightS s z :
 def alphaParam (s z : ℝ) : ℝ := |z| / slantHeightS s z
 
 /-- Definitional unfolding of `alphaParam`. -/
-lemma alphaParam_def (s z : ℝ) : alphaParam s z = |z| / slantHeightS s z := rfl
+lemma alphaParam_def (s z : ℝ) : alphaParam s z = |z| / slantHeightS s z := by rfl
 
 lemma alphaParam_nonneg (s z : ℝ) : 0 ≤ alphaParam s z :=
   div_nonneg (abs_nonneg z) (slantHeightS_nonneg s z)
@@ -155,7 +158,7 @@ def RBarPolar (s z θ : ℝ) : ℝ :=
 
 /-- Definitional unfolding of `RBarPolar`. -/
 lemma RBarPolar_def (s z θ : ℝ) :
-    RBarPolar s z θ = slantHeightS s z * deltaFactor (alphaParam s z) θ / Real.cos θ := rfl
+    RBarPolar s z θ = slantHeightS s z * deltaFactor (alphaParam s z) θ / Real.cos θ := by rfl
 
 /-- Exact algebraic identity $\overline{R}(\theta)^2 = \overline{r}(\theta)^2 + z^2$. -/
 theorem RBarPolar_sq {s : ℝ} (hs : 0 < s) (z : ℝ) {θ : ℝ} (hcos : Real.cos θ ≠ 0) :
@@ -309,7 +312,7 @@ theorem erratum_line505_rBarPolar_counterexample :
       rBarPolar s (-φ) = r₁ := by
   intro r₁ r₂ Θ φ s
   have hφ : φ = π / 6 := by
-    dsimp only [φ, refTriPhi_def, r₁, r₂, Θ]
+    dsimp only [φ, r₁, r₂, Θ]; rw [refTriPhi_def]
     rw [Real.cos_pi_div_three, Real.sin_pi_div_three]
     have harg : (1 - 1 * (1 / 2)) / (1 * (Real.sqrt 3 / 2)) = Real.sqrt 3 / 3 := by
       rw [div_eq_div_iff (by positivity) three_ne_zero]
@@ -322,8 +325,8 @@ theorem erratum_line505_rBarPolar_counterexample :
       linear_combination -(1 / 2 : ℝ) * h3
     rw [harg, ← htan, Real.arctan_tan (by linarith [pi_pos]) (by linarith [pi_pos])]
   have hs : s = Real.sqrt 3 / 2 := by
-    change r₁ * Real.cos φ = Real.sqrt 3 / 2
-    rw [hφ, Real.cos_pi_div_six]; dsimp only [r₁]; ring
+    dsimp only [s]; rw [refTriPerpDist_def]
+    rw [← show φ = refTriPhi r₁ r₂ Θ from rfl, hφ, Real.cos_pi_div_six]; dsimp only [r₁]; ring
   have hcos_neg : Real.cos (-(π / 6) - π / 6) = 1 / 2 := by
     rw [show -(π / 6) - π / 6 = -(π / 3) by ring, Real.cos_neg, Real.cos_pi_div_three]
   have hlit : paperLine505RBarPolar s φ (-φ) = Real.sqrt 3 := by
@@ -346,6 +349,12 @@ def altPerpUnit (P₁ P₂ : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (F
 def altTangentUnit (P₁ P₂ : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 2) :=
   ‖P₂ - P₁‖⁻¹ • (P₂ - P₁)
 
+lemma altPerpUnit_def (P₁ P₂ : EuclideanSpace ℝ (Fin 2)) :
+    altPerpUnit P₁ P₂ = ‖P₂ - P₁‖⁻¹ • !₂[P₂ 1 - P₁ 1, -(P₂ 0 - P₁ 0)] := by rfl
+
+lemma altTangentUnit_def (P₁ P₂ : EuclideanSpace ℝ (Fin 2)) :
+    altTangentUnit P₁ P₂ = ‖P₂ - P₁‖⁻¹ • (P₂ - P₁) := by rfl
+
 private lemma norm_altPerpVec (P₁ P₂ : EuclideanSpace ℝ (Fin 2)) :
     ‖(!₂[P₂ 1 - P₁ 1, -(P₂ 0 - P₁ 0)] : EuclideanSpace ℝ (Fin 2))‖ = ‖P₂ - P₁‖ := by
   rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), EuclideanSpace.real_norm_sq_eq,
@@ -353,20 +362,20 @@ private lemma norm_altPerpVec (P₁ P₂ : EuclideanSpace ℝ (Fin 2)) :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, PiLp.sub_apply]
   ring
 
-private lemma inner_altPerpUnit_self {P₁ P₂ : EuclideanSpace ℝ (Fin 2)} (hne : P₂ - P₁ ≠ 0) :
+lemma inner_altPerpUnit_self {P₁ P₂ : EuclideanSpace ℝ (Fin 2)} (hne : P₂ - P₁ ≠ 0) :
     ⟪altPerpUnit P₁ P₂, altPerpUnit P₁ P₂⟫ = 1 := by
   have hn : ‖P₂ - P₁‖ ≠ 0 := norm_ne_zero_iff.mpr hne
   rw [altPerpUnit, real_inner_smul_left, real_inner_smul_right, real_inner_self_eq_norm_sq,
     norm_altPerpVec]
   field_simp [hn]
 
-private lemma inner_altTangentUnit_self {P₁ P₂ : EuclideanSpace ℝ (Fin 2)} (hne : P₂ - P₁ ≠ 0) :
+lemma inner_altTangentUnit_self {P₁ P₂ : EuclideanSpace ℝ (Fin 2)} (hne : P₂ - P₁ ≠ 0) :
     ⟪altTangentUnit P₁ P₂, altTangentUnit P₁ P₂⟫ = 1 := by
   have hn : ‖P₂ - P₁‖ ≠ 0 := norm_ne_zero_iff.mpr hne
   rw [altTangentUnit, real_inner_smul_left, real_inner_smul_right, real_inner_self_eq_norm_sq]
   field_simp [hn]
 
-private lemma inner_altPerpUnit_altTangentUnit (P₁ P₂ : EuclideanSpace ℝ (Fin 2)) :
+lemma inner_altPerpUnit_altTangentUnit (P₁ P₂ : EuclideanSpace ℝ (Fin 2)) :
     ⟪altPerpUnit P₁ P₂, altTangentUnit P₁ P₂⟫ = 0 := by
   rw [altPerpUnit, altTangentUnit, real_inner_smul_left, real_inner_smul_right,
     PiLp.inner_apply, Fin.sum_univ_two]
@@ -377,6 +386,9 @@ private lemma inner_altPerpUnit_altTangentUnit (P₁ P₂ : EuclideanSpace ℝ (
 /-- Polar basis map `(r, θ) ↦ (r cos θ) • u⊥ + (r sin θ) • v⊥` in `ℝ²`. -/
 def polarBasisMap (u v : EuclideanSpace ℝ (Fin 2)) (p : ℝ × ℝ) : EuclideanSpace ℝ (Fin 2) :=
   (p.1 * Real.cos p.2) • u + (p.1 * Real.sin p.2) • v
+
+lemma polarBasisMap_def (u v : EuclideanSpace ℝ (Fin 2)) (p : ℝ × ℝ) :
+    polarBasisMap u v p = (p.1 * Real.cos p.2) • u + (p.1 * Real.sin p.2) • v := by rfl
 
 lemma norm_polarBasisMap {u v : EuclideanSpace ℝ (Fin 2)} (hu : ⟪u, u⟫ = 1) (hv : ⟪v, v⟫ = 1)
     (huv : ⟪u, v⟫ = 0) {r : ℝ} (hr : 0 ≤ r) (θ : ℝ) :

@@ -1,5 +1,7 @@
 # Study of Fractional Evolution Equations Involving Hilfer Fractional Derivative of Order $1 < \gamma < 2$ and Type $0 \leq \delta \leq 1$
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of `arXiv:1907.11470` by Anjali Jaiswal and D. Bahuguna (*arXiv math.AP*, submitted July 26, 2019; updated December 4, 2020).
 
 ## Formalization Notes
@@ -52,7 +54,7 @@ The notes below record mathematical statement discrepancies identified in the co
 - **Title**: *Study of fractional evolution equations involving Hilfer fractional derivative of order $1<\gamma<2$ and type $0 \leq \delta \leq 1$*
 - **Author(s)**: Anjali Jaiswal, D. Bahuguna
 - **Copyright**: Copyright © 2019 Anjali Jaiswal, D. Bahuguna (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1907.11470 (`arXiv:1907.11470`, submitted 2019-07-26, updated 2020-12-04); arXiv math.AP (2019)
+- **Source**: https://arxiv.org/abs/1907.11470 (`arXiv:1907.11470v2`, submitted 2019-07-26, updated 2020-12-04); arXiv math.AP (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Han, Yoshiharu Kohayakawa, Shoham
    Letzter, Guilherme Oliveira Mota, Olaf Parczyk, "The size-Ramsey number of 3-uniform tight
-   paths", arXiv:1907.08086v2 (submitted 2019; published in Advances in Combinatorics, 2021:5),
+   paths", arXiv:1907.08086v3 (submitted 2019; published in Advances in Combinatorics, 2021:5),
    https://arxiv.org/abs/1907.08086, DOI: https://doi.org/10.19086/aic.24581. Original paper
    copyright (c) 2019–2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -29,7 +29,7 @@ import Mathlib.Tactic.Ring
 /-!
 # `(2,3)`-Graphs, Depth-First Search, and Transversal-Free Subsets
 
-This module formalizes Section 3 of `arXiv:1907.08086v2` (*Advances in Combinatorics* 2021:5)
+This module formalizes Section 3 of `arXiv:1907.08086v3` (*Advances in Combinatorics* 2021:5)
 under standard Lean axioms: `(2,3)`-graphs, `(2,3)`-paths, transversals across vertex subsets, the
 Depth-First Search traversal algorithm over `k` vertex parts, its active-path, coverage,
 cardinality, and termination properties, a concrete counterexample to the literal active-witness

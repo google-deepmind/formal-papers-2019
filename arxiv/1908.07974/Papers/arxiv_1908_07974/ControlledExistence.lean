@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: E. Okyere, J. D. Ankamah, A. K. Hunkpe, D.
    Mensah, "Deterministic Epidemic Models For Ebola Infection With Time-dependent Controls",
-   arXiv:1908.07974v1, https://arxiv.org/abs/1908.07974v1. Original paper copyright (c) 2019 the
+   arXiv:1908.07974v2, https://arxiv.org/abs/1908.07974v2. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -19,7 +19,7 @@ public import Papers.arxiv_1908_07974.CompartmentInvariance
 This module establishes explicit state Fréchet derivatives, Hilbert-space adjoint formulas, and
 global Carathéodory trajectory existence and uniqueness on `[0, tf]` for the controlled SIR and
 SEIR epidemic models of E. Okyere, J. D. Ankamah, A. K. Hunkpe, and D. Mensah
-(`arXiv:1908.07974v1`):
+(`arXiv:1908.07974v2`):
 
 - State Fréchet derivatives `sirFieldFDeriv` and `seirFieldFDeriv`, their continuity, and
   coordinate formulas for their Hilbert-space adjoints (`adjoint_sirFieldFDeriv_apply`,
@@ -42,7 +42,7 @@ SEIR epidemic models of E. Okyere, J. D. Ankamah, A. K. Hunkpe, and D. Mensah
 ## Source correspondence
 
 Jacobian matrices, adjoint equations, and forward Carathéodory solutions for Sections 2.1, 2.2,
-3.1, 3.2, and 3.3 in `arXiv:1908.07974v1`.
+3.1, 3.2, and 3.3 in `arXiv:1908.07974v2`.
 -/
 
 public section

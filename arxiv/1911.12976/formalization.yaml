@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1911.12976"
     source_category: "arxiv"
     arxiv: "1911.12976"
+    arxiv_version: "v2"
     submitted_date: "2019-11-29"
     updated_date: "2021-02-08"
     venue: "Journal of Machine Learning Research 22 (2021), Paper 20-006"

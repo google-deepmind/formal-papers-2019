@@ -1,5 +1,7 @@
 # Learning and Planning for Time-Varying MDPs Using Maximum Likelihood Estimation (`arXiv:1911.12976`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Two compiled statements in *Learning and Planning for Time-Varying MDPs Using Maximum Likelihood Estimation* (`arXiv:1911.12976`, 2021 JMLR revision) require minor corrections to hold as written under the paper's standing assumptions. Each discrepancy is accompanied below by a compiling Lean counterexample on genuine carriers and the repaired formalization.
@@ -34,7 +36,7 @@ Two compiled statements in *Learning and Planning for Time-Varying MDPs Using Ma
 - **Title**: *Learning and Planning for Time-Varying MDPs Using Maximum Likelihood Estimation*
 - **Author(s)**: Melkior Ornik, Ufuk Topcu
 - **Copyright**: Copyright © 2021 Melkior Ornik, Ufuk Topcu (retained under CC BY 4.0).
-- **Source**: Journal of Machine Learning Research 22 (2021), Paper 20-006; https://arxiv.org/abs/1911.12976 (`arXiv:1911.12976`, revised 2021-02-08)
+- **Source**: Journal of Machine Learning Research 22 (2021), Paper 20-006; https://arxiv.org/abs/1911.12976 (`arXiv:1911.12976v2`, revised 2021-02-08)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source article. No endorsement by or affiliation with the original authors or copyright holders is implied.

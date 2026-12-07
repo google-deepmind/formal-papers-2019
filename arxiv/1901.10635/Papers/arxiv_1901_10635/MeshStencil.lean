@@ -48,12 +48,13 @@ invertibility of `M` from per-mesh linear independence.
 
 * `BNOS-030718.tex` (Section 3.1, lines 575--616, 682--686, 831--837):
   - Nodal stencil and meshes `𝒟_k = [x_k, x_{k+1}]`: `MeshStencil`.
-  - Basis functions `φ_n^k` and DG expansion (Eq. (15)): `DGBasis`, `dgApprox`.
+  - Basis functions `φ_n^k` and DG expansion (Eq. (15), lines 579--582):
+    `DGBasis`, `dgApprox`.
   - One-sided limits `g(x^+)` and `g(x^-)` (Eq. (21), Eq. (24)):
     `tendsto_basis_nhdsLT_right`, `tendsto_basis_nhdsGT_left`,
     `tendsto_basis_nhdsLT_eq_zero_of_ne`, `tendsto_basis_nhdsGT_eq_zero_of_ne`.
-  - Block-diagonal matrices `M` and `G` (Eqs. (16)--(17)): `massBlock`, `stiffBlock`,
-    `massMatrix`, `stiffMatrix`.
+  - Block-diagonal matrices `M` and `G` (Eqs. (16)--(17), lines 612--615):
+    `massBlock`, `stiffBlock`, `massMatrix`, `stiffMatrix`.
 -/
 
 public section
@@ -116,6 +117,11 @@ theorem rightNode_def (k : Fin (K - 1)) :
 theorem mem_meshInterval_iff (k : Fin (K - 1)) (x : ℝ) :
     x ∈ S.meshInterval k ↔ S.leftNode k ≤ x ∧ x ≤ S.rightNode k :=
   Iff.rfl
+
+theorem meshInterval_eq_Icc (k : Fin (K - 1)) :
+    S.meshInterval k = Set.Icc (S.leftNode k) (S.rightNode k) := by
+  ext x
+  simp only [mem_meshInterval_iff, Set.mem_Icc]
 
 theorem meshWidth_def (k : Fin (K - 1)) :
     S.meshWidth k = S.rightNode k - S.leftNode k := by
@@ -288,7 +294,7 @@ section ExpansionAndMatrices
 variable {K : ℕ} {S : MeshStencil K} (B : DGBasis S)
 
 /-- Discontinuous Galerkin expansion `u_i(x, t) = ∑_{k=1}^{K-1} ∑_{n=1}^{N_k} α_{i,n}^k(t) φ_n^k(x)`
-(Eq. (15)). -/
+(Eq. (15), `BNOS-030718.tex:579-582`). -/
 def dgApprox (α : ℝ → BasisIdx B.numBasis → ℝ) (t x : ℝ) : ℝ :=
   ∑ k : Fin (K - 1), ∑ n : Fin (B.numBasis k), α t ⟨k, n⟩ * B.basis k n x
 

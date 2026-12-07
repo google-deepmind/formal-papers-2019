@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Cao, Jianfeng Lu, "Tensorization of the
-   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v1),
-   https://arxiv.org/abs/1904.06562v1, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
+   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v2),
+   https://arxiv.org/abs/1904.06562v2, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -22,7 +22,7 @@ Binary ($N = 2$) tensorization of the strong data processing inequality constant
 $\eta_{\chi^2_{\kappa}}(\mathcal{E}_1 \otimes \mathcal{E}_2, \sigma_1 \otimes \sigma_2) =
 \max(\eta_{\chi^2_{\kappa}}(\mathcal{E}_1, \sigma_1),
 \eta_{\chi^2_{\kappa}}(\mathcal{E}_2, \sigma_2))$ from Yu Cao and Jianfeng Lu, *Tensorization of
-the strong data processing inequality for quantum chi-square divergences* (`arXiv:1904.06562v1`,
+the strong data processing inequality for quantum chi-square divergences* (`arXiv:1904.06562v2`,
 §3, lines 958–1119):
 
 ## Main declarations
@@ -42,7 +42,7 @@ the strong data processing inequality for quantum chi-square divergences* (`arXi
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1904.06562v1`, §3 lines 958–1119):
+Cites `main.tex` (`arXiv:1904.06562v2`, §3 lines 958–1119):
 - , :
   `sdpiConst_tensorMap_ge_left`, `sdpiConst_tensorMap_ge_right`, `sdpiConst_tensorMap_half`,
   `sdpiConst_tensorMap_qc`.

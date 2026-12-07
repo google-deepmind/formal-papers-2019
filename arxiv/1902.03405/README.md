@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1902.03405`: A New Class of Special Functions for Multiple Proportional-Delay Equations
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 - **Canonical carriers**: Analytic, measure-theoretic, and differential-equation objects use Mathlib's `Complex`, `ContDiff`, `HasDerivAt`, `DifferentiableOn`, `MeasureTheory`, `Polynomial.genLaguerre`, `Real.upperIncompleteGamma`, and reusable `PaperLib` special-function, fractional-calculus, and Laplace/Bromwich/Lerch transform theories.
@@ -72,7 +74,7 @@ The notes below record four statement discrepancies encountered while formalizin
 - **Title**: *A new class of special functions arising from the solution of differential equations involving multiple proportional delays*
 - **Author(s)**: Jayvant Patade, Sachin Bhalekar
 - **Copyright**: Copyright © 2019 Jayvant Patade, Sachin Bhalekar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1902.03405 (`arXiv:1902.03405`); arXiv math.DS (2019, dated 2019-02-09)
+- **Source**: https://arxiv.org/abs/1902.03405 (`arXiv:1902.03405v1`); arXiv math.DS (2019, dated 2019-02-09)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

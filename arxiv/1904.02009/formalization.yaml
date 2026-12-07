@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1904.02009"
     source_category: "arxiv"
     arxiv: "1904.02009"
+    arxiv_version: "v1"
     submitted_date: "2019-03-31"
     doi: "10.28924/APJM/6-7"
     venue: "Asia Pacific Journal of Mathematics; 2019"

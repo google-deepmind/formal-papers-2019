@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tianrui Xiao, Ashish Khisti, "Maximal
    Information Leakage based Privacy Preserving Data Disclosure Mechanisms", arXiv:1904.01147
-   (v1), https://arxiv.org/abs/1904.01147v1. Original paper copyright (c) 2019 the author(s),
+   (v1), https://arxiv.org/abs/1904.01147v2. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
    mathematical statements and proofs translated and formalized in Lean 4; no endorsement by the
@@ -17,7 +17,7 @@ public import Papers.arxiv_1904_01147.BinaryGaussianSetup
 
 This module formalizes Section 4.D and Appendix 1 Section B of Tianrui Xiao and Ashish Khisti,
 *Maximal Information Leakage based Privacy Preserving Data Disclosure Mechanisms*
-(`arXiv:1904.01147v1`), establishing Bayes optimality of the Gaussian threshold MAP rule, its
+(`arXiv:1904.01147v2`), establishing Bayes optimality of the Gaussian threshold MAP rule, its
 closed-form accuracy in terms of `ProbabilityTheory.gaussianQ`, its derivative and strict
 monotonicity in the normalized separation $d = (\mu_1' - \mu_0') / \sigma$, the reduction of MAP
 accuracy minimization over `feasibleShifts` to maximizing $\beta_0 + \beta_1$, and an explicit

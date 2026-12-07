@@ -3,7 +3,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Alberto Del Pia, Dion Gijswijt, Jeff Linderoth,
-and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v2),
+and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v3),
 https://arxiv.org/abs/1911.12841. Original paper copyright (c) 2019 Alberto Del Pia, Dion Gijswijt,
 Jeff Linderoth, and Haoran Zhu, licensed under Creative Commons Attribution 4.0 International
 (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ import Papers.arxiv_1911_12841.OrderPreliminaries
 This module formalizes the main well-quasi-ordering theorem for integer packing sets and the
 structural block-decomposition corollary from Sections 1 and 3 of Alberto Del Pia, Dion Gijswijt,
 Jeff Linderoth, and Haoran Zhu, *Integer packing sets form a well-quasi-ordering*
-(`arXiv:1911.12841v2`), under standard Lean axioms:
+(`arXiv:1911.12841v3`), under standard Lean axioms:
 
 1. **Coordinate slices of integer packing sets**: last-coordinate slices
    `Papers.arxiv_1911_12841.packingSlice` reducing integer packing sets in $\mathbb{R}^{n+1}$ to
@@ -60,7 +60,7 @@ All declarations in this module live in `namespace Papers.arxiv_1911_12841`:
 
 ## Source correspondence
 
-- `IPS_WQO.tex` (`arXiv:1911.12841v2`), Section 1 and Section 3:
+- `IPS_WQO.tex` (`arXiv:1911.12841v3`), Section 1 and Section 3:
   - Slices of integer packing sets in $\mathbb{R}^{n+1}$ (lines 358–360): `packingSlice`,
     `packingSlice_def`, `mem_packingSlice_iff`, `IsIntegerPackingSet.packingSlice`,
     `IsIntegerPackingSet.antitone_packingSlice`,
@@ -80,7 +80,7 @@ All declarations in this module live in `namespace Papers.arxiv_1911_12841`:
 
 ## Formalization notes
 
-In `IPS_WQO.tex` (`arXiv:1911.12841v2`), line 366 defines an $n$-dimensional block as a product
+In `IPS_WQO.tex` (`arXiv:1911.12841v3`), line 366 defines an $n$-dimensional block as a product
 $X_1 \times \cdots \times X_n$ in which each factor $X_j$ equals $\mathbb{N}$ or
 $[n] = \{1, \dots, n\}$ (defined on line 162 without $0$). Under that literal definition
 (`Papers.arxiv_1911_12841.IsPositiveIndexBlock`), every nonempty positive-index block in dimension

@@ -86,6 +86,16 @@ open Order Set
 
 namespace Papers.arxiv_1912_07085
 
+/-- Enhancement map `enh : T → S` on a preordered set (Definition 27),
+sending each `t ∈ T` to an element `enh t ∈ S` with `t ≤ enh t`. -/
+abbrev Enhancement {α : Type*} [LE α] (S T : Set α) : Type _ :=
+  Order.Enhancement S T
+
+/-- Degradation map `deg : S → T` on a preordered set (Definition 31),
+sending each `s ∈ S` to an element `deg s ∈ T` with `deg s ≤ s`. -/
+abbrev Degradation {α : Type*} [LE α] (S T : Set α) : Type _ :=
+  Order.Degradation S T
+
 /-! ### Example 35: Extended-Real Supremum and Infimum on Powerdomains -/
 
 /-- Forward monotonicity of `sSup` on `EnhSet EReal` (Example 35). -/
@@ -96,8 +106,8 @@ theorem ereal_sSup_monotone : Monotone (fun S : EnhSet EReal ↦ sSup (toEnhSet.
 theorem ereal_sInf_monotone : Monotone (fun S : DegSet EReal ↦ sInf (toDegSet.symm S)) :=
   fun _ _ h ↦ sInf_le_sInf_of_degGe h
 
-/-- Sharp characterization of `EnhGe` on `EReal` (Example 35): `EnhGe S T` holds iff
-`sSup T ≤ sSup S` and `sSup S ∈ S` whenever `sSup S ∈ T`. -/
+/-- Sharp characterization of `EnhGe` on `EReal` (Example 35):
+`EnhGe S T` holds iff `sSup T ≤ sSup S` and `sSup S ∈ S` whenever `sSup S ∈ T`. -/
 theorem ereal_enhGe_iff_sSup_le (S T : Set EReal) :
     EnhGe S T ↔ sSup T ≤ sSup S ∧ (sSup S ∈ T → sSup S ∈ S) where
   mp h := by
@@ -119,8 +129,8 @@ theorem ereal_enhGe_iff_sSup_le_of_mem {S : Set EReal} (hS : sSup S ∈ S) (T : 
   rw [ereal_enhGe_iff_sSup_le]
   exact ⟨And.left, fun h ↦ ⟨h, fun _ ↦ hS⟩⟩
 
-/-- Sharp characterization of `DegGe` on `EReal` (Example 35): `DegGe S T` holds iff
-`sInf T ≤ sInf S` and `sInf T ∈ T` whenever `sInf T ∈ S`. -/
+/-- Sharp characterization of `DegGe` on `EReal` (Example 35):
+`DegGe S T` holds iff `sInf T ≤ sInf S` and `sInf T ∈ T` whenever `sInf T ∈ S`. -/
 theorem ereal_degGe_iff_sInf_le (S T : Set EReal) :
     DegGe S T ↔ sInf T ≤ sInf S ∧ (sInf T ∈ S → sInf T ∈ T) where
   mp h := by
@@ -228,16 +238,14 @@ theorem ereal_not_degGe_of_sInf_eq_counterexample :
     obtain ⟨t, ht, ht0⟩ := hDeg (mem_singleton (0 : EReal))
     exact not_lt_of_ge ht0 ht.1
 
-/-- **Corollary 39 (`f_W-max`, Eq. (63))**: for any partial function
-`f : R → EReal` with domain `W ⊆ R`, `sSupOn f W` is monotone wrt subset inclusion
-(`S ⊇ T → f_W-max(S) ≥ f_W-max(T)`). -/
+/-- **Corollary 39 (`f_W-max`, Eq. (63))**: for any partial function `f : R → EReal` with domain
+`W ⊆ R`, `sSupOn f W` is monotone wrt subset inclusion (`S ⊇ T → f_W-max(S) ≥ f_W-max(T)`). -/
 theorem function_extensions_sSupOn_mono {R : Type*} (f : R → EReal) (W : Set R) :
     Monotone (sSupOn f W) :=
   fun _ _ hTS ↦ sSupOn_mono_set f W hTS
 
-/-- **Corollary 39 (`f_W-min`, Eq. (63))**: for any partial function
-`f : R → EReal` with domain `W ⊆ R`, `sInfOn f W` reverses subset inclusion
-(`S ⊆ T → f_W-min(S) ≥ f_W-min(T)`). -/
+/-- **Corollary 39 (`f_W-min`, Eq. (63))**: for any partial function `f : R → EReal` with domain
+`W ⊆ R`, `sInfOn f W` reverses subset inclusion (`S ⊆ T → f_W-min(S) ≥ f_W-min(T)`). -/
 theorem function_extensions_sInfOn_anti {R : Type*} (f : R → EReal) (W : Set R) :
     Antitone (sInfOn f W) :=
   fun _ _ hST ↦ sInfOn_anti_set f W hST
@@ -430,17 +438,17 @@ theorem degGe_iff_freePreimageSet_subset (S T : Set R) :
     ← RT.image_freePreimageSet_eq_upperClosure, ← RT.image_freePreimageSet_eq_upperClosure]
   exact image_subset_image_iff RT.toRes.injective
 
-/-- **Corollary 34**: `freePreimageSet` (`↑`) sends `S ⪰_deg T` (`T ≤ S` in
-`DegSet RT.Res`) to `↑(S) ⊆ ↑(T)` (`Antitone` into `(Set R, ⊆)`, equivalently order-preserving into
-`(𝒫(R), ⊆)`). -/
+/-- **Corollary 34**: `freePreimageSet` (`↑`) sends `S ⪰_deg T`
+(`T ≤ S` in `DegSet RT.Res`) to `↑(S) ⊆ ↑(T)` (`Antitone` into `(Set R, ⊆)`, equivalently
+order-preserving into `(𝒫(R), ⊆)`). -/
 theorem degSet_freePreimageSet_antitone :
     Antitone (fun S : DegSet RT.Res ↦ RT.freePreimageSet (Res.val '' toDegSet.symm S)) := by
   intro T S hTS
   apply (RT.degGe_iff_freePreimageSet_subset _ _).mp
   rwa [RT.image_toRes_image_val, RT.image_toRes_image_val]
 
-/-- **Lemma 36**: a partial order-preserving function `f : R → Q` defined
-on an upward closed domain `W ⊆ R` induces an order-preserving image map wrt enhancement
+/-- **Lemma 36**: a partial order-preserving function `f : R → Q`
+defined on an upward closed domain `W ⊆ R` induces an order-preserving image map wrt enhancement
 preorders. -/
 theorem partialImage_enhGe {W : Set R} (hW : RT.IsUpwardClosed W) {f : R → Q}
     (hf : ∀ ⦃r s : R⦄, r ∈ W → s ∈ W → RT.convGe r s → QT.convGe (f r) (f s)) {S T : Set R}
@@ -497,8 +505,9 @@ theorem degSet_partialImage_monotone {Y : Set R} (hY : RT.IsDownwardClosed Y) {h
   apply RT.partialImage_degGe QT hY hh
   rwa [RT.image_toRes_image_val, RT.image_toRes_image_val]
 
-/-- **Corollary 38 (enhancement case, Eq. (62))**: for a partial monotone
-`f` on an upward closed subset `W ⊆ R`, `f_W-max` (`sSupOn f W`) is monotone on `EnhSet RT.Res`. -/
+/-- **Corollary 38 (enhancement case, Eq. (62))**: for a
+partial monotone `f` on an upward closed subset `W ⊆ R`, `f_W-max` (`sSupOn f W`) is monotone on
+`EnhSet RT.Res`. -/
 theorem enhSet_monotone_sSupOn {W : Set R} (hW : RT.IsUpwardClosed W) {f : R → EReal}
     (hf : ∀ ⦃r s : R⦄, r ∈ W → s ∈ W → RT.convGe r s → f s ≤ f r) :
     Monotone (fun S : EnhSet RT.Res ↦ sSupOn f W (Res.val '' toEnhSet.symm S)) := by
@@ -514,8 +523,9 @@ theorem enhSet_monotone_sSupOn {W : Set R} (hW : RT.IsUpwardClosed W) {f : R →
   intro T S hTS; dsimp only; rw [← hEq, ← hEq]
   exact EnhSet.monotone_sSupOn hWUpp hfMono hTS
 
-/-- **Corollary 38 (degradation case, Eq. (62))**: for a partial monotone
-`h` on a downward closed subset `Y ⊆ R`, `h_Y-min` (`sInfOn h Y`) is monotone on `DegSet RT.Res`. -/
+/-- **Corollary 38 (degradation case, Eq. (62))**: for a
+partial monotone `h` on a downward closed subset `Y ⊆ R`, `h_Y-min` (`sInfOn h Y`) is monotone on
+`DegSet RT.Res`. -/
 theorem degSet_monotone_sInfOn {Y : Set R} (hY : RT.IsDownwardClosed Y) {h : R → EReal}
     (hh : ∀ ⦃r s : R⦄, r ∈ Y → s ∈ Y → RT.convGe r s → h s ≤ h r) :
     Monotone (fun S : DegSet RT.Res ↦ sInfOn h Y (Res.val '' toDegSet.symm S)) := by
@@ -634,13 +644,13 @@ theorem augSet_monotone (C : Set R) :
   exact (RT.setConvGe_iff_enhGe _ _).mp
     (RT.comb_setConvGe_left C ((RT.setConvGe_singleton_iff _ _).mpr hrs))
 
-/-- **Example 41**: `augResource c` is order-preserving into
-`EnhSet RT.Res`. -/
+/-- **Example 41**: `augResource c` is order-preserving into `EnhSet RT.Res`. -/
 theorem augResource_monotone (c : R) :
     Monotone (fun x : RT.Res ↦ RT.toEnhResSet (RT.augResource c x.val)) := fun _ _ hxy ↦ by
   simpa using RT.augSet_monotone {c} hxy
 
-/-- For any `U ⊆ R`, the `U`-image map `S ↦ U ⊠ S` is order-preserving on `EnhSet RT.Res`. -/
+/-- **Proposition 42**: for any `U ⊆ R`, the `U`-image map `S ↦ U ⊠ S` is order-preserving on
+`EnhSet RT.Res`. -/
 theorem comb_enhSet_monotone (U : Set R) :
     Monotone (fun S : EnhSet RT.Res ↦ RT.toEnhResSet (RT.comb U (Res.val '' toEnhSet.symm S))) := by
   intro T S hTS
@@ -701,8 +711,8 @@ theorem degPreimageSet_free (S : Set R) :
   rw [RT.mem_degPreimageSet_iff, RT.mem_freePreimageSet_iff]
   simp [RT.convGe_def]
 
-/-- **Proposition 43**: for any `U ⊆ R`, the `U`-preimage map `↑_U` is
-order-preserving on `DegSet RT.Res`. -/
+/-- **Proposition 43**: for any `U ⊆ R`, the `U`-preimage map `↑_U` is order-preserving on
+`DegSet RT.Res`. -/
 theorem degSet_degPreimageSet_monotone (U : Set R) :
     Monotone (fun S : DegSet RT.Res ↦
       RT.toDegResSet (RT.degPreimageSet U (Res.val '' toDegSet.symm S))) := by
@@ -907,8 +917,8 @@ private lemma ext_rt {α : Type*} {RT₁ RT₂ : UniversallyCombinableResourceTh
   subst hFree hComb hNeut
   rfl
 
-/-- **Definition 46**: unconstrained `k`-distinguishability
-resource theory `(R^{(k)}_cons, R^{(k)}, ⊠)` for `0 < k`. -/
+/-- **Definition 46**: unconstrained `k`-distinguishability resource theory
+`(R^{(k)}_cons, R^{(k)}, ⊠)` for `0 < k`. -/
 def unconstrainedDistinguishabilityRT (hDet : RT.IsDeterministicComb) (k : ℕ) (hk : 0 < k) :
     UniversallyCombinableResourceTheory (Fin k → R) where
   free := constTuples k R
@@ -944,7 +954,7 @@ def unconstrainedDistinguishabilityRT (hDet : RT.IsDeterministicComb) (k : ℕ) 
 
 /-- Unconstrained `k`-distinguishability resource theory for all `k : ℕ` (including `k = 0`) when
 `Nonempty R`. -/
-noncomputable def unconstrainedDistinguishabilityRT_of_nonempty [Nonempty R]
+noncomputable def unconstrainedDistinguishabilityRTOfNonempty [Nonempty R]
     (hDet : RT.IsDeterministicComb) (k : ℕ) :
     UniversallyCombinableResourceTheory (Fin k → R) where
   free := constTuples k R
@@ -973,8 +983,8 @@ private lemma constFreeTuples_comb_subset (hDet : RT.IsDeterministicComb) (k : �
     exact RT.comb_subset_free (singleton_subset_iff.mpr hr₁) (singleton_subset_iff.mpr hr₂)
   exact ⟨RT.detMul hDet r₁ r₂, hmul, fun i ↦ by rw [hz i, hx i, hy i]⟩
 
-/-- **Remark 47 (Eq. (78))**: constrained `k`-distinguishability resource
-theory `(R^{(k)}_{cons,free}, R^{(k)}, ⊠)` for `0 < k`. -/
+/-- **Remark 47 (Eq. (78))**: constrained `k`-distinguishability resource theory
+`(R^{(k)}_{cons,free}, R^{(k)}, ⊠)` for `0 < k`. -/
 def constrainedDistinguishabilityRT (hDet : RT.IsDeterministicComb) (k : ℕ) (hk : 0 < k) :
     UniversallyCombinableResourceTheory (Fin k → R) where
   free := RT.constFreeTuples k
@@ -992,7 +1002,7 @@ def constrainedDistinguishabilityRT (hDet : RT.IsDeterministicComb) (k : ℕ) (h
   comb_eq_biUnion := RT.tupleComb_eq_biUnion hDet k
 
 /-- Constrained `k`-distinguishability resource theory for all `k : ℕ` when `Nonempty R`. -/
-noncomputable def constrainedDistinguishabilityRT_of_nonempty [Nonempty R]
+noncomputable def constrainedDistinguishabilityRTOfNonempty [Nonempty R]
     (hDet : RT.IsDeterministicComb) (k : ℕ) :
     UniversallyCombinableResourceTheory (Fin k → R) where
   free := RT.constFreeTuples k
@@ -1002,7 +1012,7 @@ noncomputable def constrainedDistinguishabilityRT_of_nonempty [Nonempty R]
     singleton_subset_iff.mpr ⟨RT.detNeutral hDet, RT.detNeutral_mem_free hDet, fun _ ↦ rfl⟩
   comb_comm := RT.tupleComb_comm hDet k
   comb_assoc := RT.tupleComb_assoc hDet k
-  neutral_comb := (RT.unconstrainedDistinguishabilityRT_of_nonempty hDet k).neutral_comb
+  neutral_comb := (RT.unconstrainedDistinguishabilityRTOfNonempty hDet k).neutral_comb
   free_comb_free_subset := RT.constFreeTuples_comb_subset hDet k
   comb_eq_biUnion := RT.tupleComb_eq_biUnion hDet k
 
@@ -1257,8 +1267,8 @@ theorem coordPreimageOn_degGe_constrained (hDet : RT.IsDeterministicComb) (k : �
     change RT.detMul hDet t (x i) = s; rw [hx.1, htr]
   exact ⟨RTc.toRes y, mem_image_of_mem _ hy_mem, hle⟩
 
-/-- **Lemma 52 (downward closed part, Eq. (91))**: if each `S i ⊆ R` is
-downward closed in `RT`, then `{x : Fin k → R | ∀ i, x i ∈ S i}` is downward closed in
+/-- **Lemma 52 (downward closed part, Eq. (91))**: if each `S i ⊆ R` is downward closed in `RT`,
+then `{x : Fin k → R | ∀ i, x i ∈ S i}` is downward closed in
 `RT.constrainedDistinguishabilityRT hDet k hk`. -/
 theorem isDownwardClosed_pi_constrained (hDet : RT.IsDeterministicComb) (k : ℕ) (hk : 0 < k)
     {S : Fin k → Set R} (hS : ∀ i : Fin k, RT.IsDownwardClosed (S i)) :
@@ -1275,8 +1285,8 @@ theorem isDownwardClosed_pi_constrained (hDet : RT.IsDeterministicComb) (k : ℕ
     exact ⟨u, hu, (huy i).symm⟩
   rcases hLow hlei (mem_image_of_mem _ (hx i)) with ⟨z, hz, hzy⟩; cases hzy; exact hz
 
-/-- **Lemma 52 (upward closed part, Eq. (91))**: if each `S i ⊆ R` is upward
-closed in `RT`, then `{x : Fin k → R | ∀ i, x i ∈ S i}` is upward closed in
+/-- **Lemma 52 (upward closed part, Eq. (91))**: if each `S i ⊆ R` is upward closed in `RT`,
+then `{x : Fin k → R | ∀ i, x i ∈ S i}` is upward closed in
 `RT.constrainedDistinguishabilityRT hDet k hk`. -/
 theorem isUpwardClosed_pi_constrained (hDet : RT.IsDeterministicComb) (k : ℕ) (hk : 0 < k)
     {S : Fin k → Set R} (hS : ∀ i : Fin k, RT.IsUpwardClosed (S i)) :
@@ -1314,10 +1324,9 @@ theorem constFreeTuples_not_eq_pi {k : ℕ} (hk : 2 ≤ k) {r₁ r₂ : R} (hr�
   rcases hz_pi with ⟨r, _, hzr⟩
   exact hne (by simpa [z] using (hzr ⟨0, by omega⟩).trans (hzr ⟨1, by omega⟩).symm)
 
-/-- **Theorem 53 (general coordinate `i : Fin k`)**: for any
-`k`-contraction `f` and any `W_dc ⊆ R^{(k)}` downward closed in
-`RT.constrainedDistinguishabilityRT hDet k hk`, `r ↦ sInf (f '' coordPreimageOn k i W_dc r)` is a
-resource monotone on `RT`. -/
+/-- **Theorem 53 (general coordinate `i : Fin k`)**: for any `k`-contraction `f` and any
+`W_dc ⊆ R^{(k)}` downward closed in `RT.constrainedDistinguishabilityRT hDet k hk`,
+`r ↦ sInf (f '' coordPreimageOn k i W_dc r)` is a resource monotone on `RT`. -/
 theorem resourceMonotone_sInf_coordPreimageOn_index (hDet : RT.IsDeterministicComb) (k : ℕ)
     (hk : 0 < k) (i : Fin k) {f : (Fin k → R) → EReal} (hf : RT.IsKContraction hDet k hk f)
     {W_dc : Set (Fin k → R)}

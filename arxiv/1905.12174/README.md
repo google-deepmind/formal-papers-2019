@@ -1,8 +1,10 @@
-# Formalization of *A rational trigonometric relationship between the dihedral angles of a tetrahedron and its circumradius* (`arXiv:1905.12174v2`)
+# Formalization of *A rational trigonometric relationship between the dihedral angles of a tetrahedron and its circumradius* (`arXiv:1905.12174v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-All items below refer to the compiled source `main.tex` (*A rational trigonometric relationship between the dihedral angles of a tetrahedron and its circumradius*, Gennady Arshad Notowidigdo, `arXiv:1905.12174v2`, `LastRevised` 2020-11-26; published in *JGG*, 24(2), 2020, 207–216).
+All items below refer to the compiled source `main.tex` (*A rational trigonometric relationship between the dihedral angles of a tetrahedron and its circumradius*, Gennady Arshad Notowidigdo, `arXiv:1905.12174v4`, `LastRevised` 2020-11-26; published in *JGG*, 24(2), 2020, 207–216).
 
 ### 1. Theorem 1 (Section 1, `main.tex` lines 99–128): sign and indexing in Cho's $N_l$ matrices
 
@@ -58,7 +60,7 @@ All items below refer to the compiled source `main.tex` (*A rational trigonometr
 - **Title**: *A rational trigonometric relationship between the dihedral angles of a tetrahedron and its circumradius*
 - **Author(s)**: Gennady Arshad Notowidigdo (School of Mathematics and Statistics, UNSW Sydney)
 - **Copyright**: Copyright © 2019–2020 Gennady Arshad Notowidigdo, retained under the Creative Commons Attribution 4.0 International license (no separate verbatim copyright line appears in `main.tex`).
-- **Source**: https://arxiv.org/abs/1905.12174 (`arXiv:1905.12174v2`, submitted 2019-05-28, updated 2021-01-27, `main.tex` `LastRevised` 2020-11-26; published in *Journal for Geometry and Graphics*, 24(2), 2020, pp. 207–216).
+- **Source**: https://arxiv.org/abs/1905.12174 (`arXiv:1905.12174v4`, submitted 2019-05-28, updated 2021-01-27, `main.tex` `LastRevised` 2020-11-26; published in *Journal for Geometry and Graphics*, 24(2), 2020, pp. 207–216).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) — https://creativecommons.org/licenses/by/4.0/ (full legal text: https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Disclaimer of Warranties**: The source work and this adapted formalization are provided without warranties of any kind (see Section 5 of CC BY 4.0 at https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: `Papers/arxiv-1905.12174.lean`, the modules under `Papers/arxiv-1905.12174/`, and `Papers/arxiv-1905.12174/README.md` constitute an AI-generated Lean 4 formalization adapted from the source paper by translating and proving its definitions, theorems, and corollaries in Lean 4 (`v4.36.0`), making nonzero-denominator and nondegeneracy hypotheses explicit under the paper's zero-denominator convention and documenting source discrepancies in `## Formalization Notes`. No endorsement by or affiliation with the original author is implied.

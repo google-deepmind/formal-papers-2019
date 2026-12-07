@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhaohui Yang, Cunhua Pan, Kezhi Wang,
    Mohammad Shikh-Bahaei, "Energy Efficient Resource Allocation in UAV-Enabled Mobile Edge
-   Computing Networks", arXiv:1902.03158 (v1), https://arxiv.org/abs/1902.03158. Original paper
+   Computing Networks", arXiv:1902.03158 (v2), https://arxiv.org/abs/1902.03158. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ rules (Eqs. (34)–(37)), monotone convergence of the outer compressive sensing
 majorization-minimization (MM) iteration (Algorithm 1), and genuine-carrier counterexamples
 documenting boundary conditions in the closed-form dual solution from Zhaohui Yang, Cunhua Pan,
 Kezhi Wang, and Mohammad Shikh-Bahaei, *"Energy Efficient Resource Allocation in UAV-Enabled Mobile
-Edge Computing Networks"* (`arXiv:1902.03158v1`), under standard Lean axioms.
+Edge Computing Networks"* (`arXiv:1902.03158v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -80,7 +80,7 @@ Edge Computing Networks"* (`arXiv:1902.03158v1`), under standard Lean axioms.
 ## Formalization notes
 
 - Theorem 1, Eq. (31) (lines 493–495) and Appendix A, Eqs. (A.3)–(A.5) (lines 1224–1276 of
-  `arXiv:1902.03158v1`): The Lagrange multiplier $\mu_j \in \mathbb{R}$ associated with the
+  `arXiv:1902.03158v2`): The Lagrange multiplier $\mu_j \in \mathbb{R}$ associated with the
   equality constraint (29g), $f_j = \sum_{i=1}^N a_{ij} f_{ij}$, is unconstrained in sign. When
   $\mu_j \le 0$, the convex objective $W_2 s_j f_j^{w_j} - \mu_j f_j$ is strictly increasing on
   $[0, \infty)$ ($w_j > 1, W_2 > 0, s_j > 0$), so its unique minimizer on
@@ -93,7 +93,7 @@ Edge Computing Networks"* (`arXiv:1902.03158v1`), under standard Lean axioms.
   `theorem1_eq29_neg_mu_optimal_dual_counterexample`). Guarding $\mu_j \le 0 \mapsto 0$ in
   `optimalAuxCapacity` restores global optimality for all $\mu_j \in \mathbb{R}$
   (`theorem1_optimal_aux_capacity_subproblem`).
-- Theorem 1, Eq. (30) and line 516 of `arXiv:1902.03158v1`: Line 516 states that if
+- Theorem 1, Eq. (30) and line 516 of `arXiv:1902.03158v2`: Line 516 states that if
   $\arg\min_{j \in \mathcal{M}_i} h_{ij}$ contains multiple minimal points, one may "choose any one
   of them", and lines 544–545 assert that Problem (29) is solved with zero duality gap via these
   closed-form primal updates. While every mode selector

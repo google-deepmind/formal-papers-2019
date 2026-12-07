@@ -1,5 +1,7 @@
 # Polarimetric Neutron Tomography of Magnetic Fields (`arxiv-1903.10884`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of:
 
 > Naeem M. Desai, William R. B. Lionheart, Morten Sales, Markus Strobl, and Søren Schmidt,
@@ -106,7 +108,7 @@ All declarations in this package reside in `namespace Papers.arxiv_1903_10884`. 
 - `LarmorTransport.lean` — 3D Larmor ray transport (Eq. (1), Eq. (4), Eq. (5)), column spin
   solutions, $\mathrm{SO}(3)$ orthogonality conservation, smooth non-commuting counterexample to the
   scalar matrix-exponential ansatz, repaired transpose transport ODE and compiling disproof of
-  literal line 362, Gateaux derivative $D\mathcal{S}_B(\delta B)$ (Eq. (12)) with sharp
+  literal line 362, Gateaux derivative $D\mathcal{S}_B(\delta B)$ (Eq. (13)) with sharp
   $\mathrm{SO}(3)$ quadratic remainder bound, zero-background cyclic scalar Radon reduction
   (Eq. (14)), and unconditional polyenergetic ($v \to \infty$) uniqueness for continuous compactly
   supported fields (standard Lean axioms only).

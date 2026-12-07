@@ -1,5 +1,7 @@
 # Formalization of `arxiv-1905.09134`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Paper**: Brandon Hanson & Giorgis Petridis, *Refined Estimates Concerning Sumsets Contained in the Roots of Unity*, Proc. London Math. Soc. (3) **121** (2020), 287–292 (`arXiv:1905.09134v3`, DOI: `10.1112/plms.12322`).
 
 All theorems, corollaries, and open conjectures in the paper are formalized unconditionally under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` and zero custom axioms. In particular, Corollary 1.4 (Shakan) is proved unconditionally by combining a Stepanov–Weil character-sum window (`QuadraticResidueWindow.lean`) with an Erdős–Rankin–Brun–Titchmarsh shifted-prime divisor density estimate (`ShiftedPrimeDivisors.lean`).

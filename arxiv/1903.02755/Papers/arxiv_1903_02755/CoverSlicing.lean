@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bishal Deb, Ankita Sarkar, Nupur Kumari,
    Akash Rupela, Piyush Gupta, Balaji Krishnamurthy, "Multimapper: Data Density Sensitive
-   Topological Visualization", arXiv:1903.02755 (v1), https://arxiv.org/abs/1903.02755v1, DOI:
+   Topological Visualization", arXiv:1903.02755 (v2), https://arxiv.org/abs/1903.02755v2, DOI:
    https://doi.org/10.1109/ICDMW.2018.00153. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,7 +21,7 @@ import Mathlib.Tactic.Linarith
 # Local Refinement via Cover Slicing
 
 This module formalizes the first selective magnification scheme (Section 3.1 of
-`arXiv:1903.02755v1`, `main.tex` lines 296–323) on canonical `Mathlib` and `TauCeti` carriers
+`arXiv:1903.02755v2`, `main.tex` lines 296–323) on canonical `Mathlib` and `TauCeti` carriers
 under standard Lean axioms:
 
 - `AxisBox`, `AxisBox.sliceBox`: axis-aligned half-open cuboidal boxes and uniform `m`-fold axis
@@ -41,7 +41,7 @@ under standard Lean axioms:
 
 Formalizes Section `sec:multimapper`, Subsection `multi app 1` ("Local Refinement via Cover
 Slicing") and Figure 2 (`pix/refinedcover.png`, ) of `main.tex`
-(`arXiv:1903.02755v1`).
+(`arXiv:1903.02755v2`).
 -/
 
 public section
@@ -940,7 +940,7 @@ end Step5Slicing
 section CoverSlicingWitness2D
 
 /-- `2 × 2` grid of unit squares covering `[0, 2) × [0, 2)` in `Fin 2 → ℝ` (Figure 2 of
-`arXiv:1903.02755v1`). -/
+`arXiv:1903.02755v2`). -/
 def unitSquare2D (idx : Fin 2 × Fin 2) : AxisBox 2 where
   lo j := if j = 0 then ((idx.1 : ℕ) : ℝ) else ((idx.2 : ℕ) : ℝ)
   hi j := (if j = 0 then ((idx.1 : ℕ) : ℝ) else ((idx.2 : ℕ) : ℝ)) + 1
@@ -1183,7 +1183,7 @@ theorem witnessTwiceRefinedVertex2D_mem_twiceSlicedMapper :
   exact mem_pathComponentIn_self unitGridEighthPoint2D_mem_twiceRefinedBin
 
 /-- Non-degenerate 2D (`d = 2, m = 2`) witness instantiating `slicedMapper` and
-`twiceSlicedMapper` on `[0, 2) × [0, 2)` (Figure 2 of `arXiv:1903.02755v1`, `main.tex` line 314):
+`twiceSlicedMapper` on `[0, 2) × [0, 2)` (Figure 2 of `arXiv:1903.02755v2`, `main.tex` line 314):
 1. `(0, 0)` intersects `magnifiedImage unitGridLens2D unitCluster2D Set.univ = {(1/2, 1/2)}` while
    `(1, 1)` does not.
 2. Every first-step `2 × 2` sub-box of `(0, 0)` has width `1 / 2` along each coordinate axis.

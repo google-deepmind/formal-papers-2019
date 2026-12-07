@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -41,7 +41,7 @@ import TauCeti.RingTheory.Norm.Quadratic
 Formalizes Chevalley's ambiguous class number and $2$-rank formulas for quadratic Galois extensions
 of principal-ideal-domain number fields, their Section 2 specialization to the imaginary
 triquadratic extensions $L_d / K$ ($K = \mathbb{Q}(\zeta_8)$), and the resulting parity criteria
-for $h(L_d)$ in `arXiv:1905.01225v1`.
+for $h(L_d)$ in `arXiv:1905.01225v4`.
 
 ## Main declarations
 
@@ -60,7 +60,7 @@ for $h(L_d)$ in `arXiv:1905.01225v1`.
 ## Source correspondence
 
 - `main.tex` (Section 2, lines 146–165 and 211–219,
-  `arXiv:1905.01225v1`):
+  `arXiv:1905.01225v4`):
   - Ambiguous class group $Am(L_d/K)$, $Am_2(L_d/K)$, and Equation (1) (lines 148–161):
     `ambiguousClasses`, `ambiguousClassesTriquadratic`, `ambiguousTwoClassesTriquadratic`,
     `mem_ambiguousTwoClassesTriquadratic_iff_sq_eq_one`,

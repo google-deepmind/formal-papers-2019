@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Achraf Bahamou, Donald Goldfarb, "A Dynamic
-   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v1),
+   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v2),
    https://arxiv.org/abs/1912.13357. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 
 Formalizes the algorithmic trajectories, probabilistic convergence guarantees, and asymptotic
 failure-probability analysis from Achraf Bahamou and Donald Goldfarb, *A Dynamic Sampling
-Adaptive-SGD Method for Machine Learning* (`arXiv:1912.13357v1`):
+Adaptive-SGD Method for Machine Learning* (`arXiv:1912.13357v2`):
 
 1. **Algorithmic trajectories** (`batchSetUpdate`, `adaptiveSGDTrajectory`, `adaAdamTrajectory`,
    `adaMomentumTrajectory`): multi-step iterate sequences for Algorithms 1, 2, 3, and 4.
@@ -64,7 +64,7 @@ Adaptive-SGD Method for Machine Learning* (`arXiv:1912.13357v1`):
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:1912.13357v1`):
+Read against `main.tex` (`arXiv:1912.13357v2`):
 
 * Section 4.6, Algorithm 1 (`main.tex:502-515`): `batchSetUpdate`.
 * Section 4.7, Algorithm 2 (`main.tex:522-535`): `adaptiveSGDTrajectory`.

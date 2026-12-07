@@ -8,11 +8,13 @@ provided without warranties (see https://creativecommons.org/licenses/by/4.0/leg
 Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
 endorsement by the original authors is implied. See README.md. -/
 
-public import Papers.arxiv_1908_09420.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import PaperLib.NumberTheory.ExplicitPrimeAbundancy.AbundancyEulerProduct
 
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import Papers.arxiv_1908_09420.Defs
 import Papers.arxiv_1908_09420.SigmaPairs
 import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Basic
 

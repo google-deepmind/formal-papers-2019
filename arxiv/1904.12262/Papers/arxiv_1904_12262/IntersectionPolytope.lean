@@ -15,13 +15,13 @@ public import Papers.arxiv_1904_12262.BeltCovering
 /-!
 # Intersection Polytope at a Belt of Length ≥ 8 (Section 6.5, Lemma 6.5)
 
-Formalization of Section 6.5 (Lemma 6.5 `\label{lemJ1.5}`, together with the two geometric
-configurations of Figures `\ref{fig:img0926}` and `\ref{fig:img0946}`) of Nir Lev and Máté
+Formalization of Section 6.5 (Lemma 6.5, together with the two geometric
+configurations of Figures 6.3 and 6.4) of Nir Lev and Máté
 Matolcsi, *The Fuglede conjecture for convex domains is true in all dimensions*
 (`arXiv:1904.12262v4`), under standard Lean axioms alone:
 
-- **Intersection polytope at a belt of length $\ge 8$ (Section 6.5, Lemma 6.5 `\label{lemJ1.5}`,
-  Figures `\ref{fig:img0926}` and `\ref{fig:img0946}`)**:
+- **Intersection polytope at a belt of length $\ge 8$ (Section 6.5, Lemma 6.5,
+  Figures 6.3 and 6.4)**:
   `subfacet_intersection_polytope_of_eight_le_belt` proves that if `-A = A` is an origin-symmetric
   convex polytope in `ℝ^d` with nonempty interior whose facets are all centrally symmetric, and
   `G = F₁ ∩ F₂` is a subfacet of `A` with `8 ≤ (Convex.belt A G).ncard`, then for
@@ -38,7 +38,7 @@ Matolcsi, *The Fuglede conjecture for convex domains is true in all dimensions*
 ## Source correspondence
 
 Compiled `main.tex` (`arXiv:1904.12262v4`), Section 6.5
-(lines 2328–2337, 2967–3228, `\label{lemJ1.5}`, `\label{fig:img0926}`, `\label{fig:img0946}`).
+(lines 2328–2337, 2967–3228, Lemma 6.5, Figures 6.3–6.4).
 -/
 
 public section
@@ -705,7 +705,7 @@ private lemma exists_adjacent_belt_facet_and_halfspace {d : ℕ}
   exact ⟨F_adj, hF_adj, hne_adj, hG'_eq, hF_vadd, hFadj_vadd, hne_tilde, hG_inter_tilde,
     hshift_eq⟩
 
-/-- **Lemma 6.5 (`\label{lemJ1.5}`, Figures `\ref{fig:img0926}` and `\ref{fig:img0946}`)**:
+/-- **Lemma 6.5 (Figures 6.3 and 6.4)**:
 Let `A ⊆ ℝ^d` be an origin-symmetric convex polytope (`-A = A`) with nonempty interior whose facets
 are all centrally symmetric, and let `G = F₁ ∩ F₂` be a subfacet of `A` where two facets `F₁, F₂`
 meet such that `8 ≤ (Convex.belt A G).ncard`. Let `τ₁ = facetTransVec F₁`, `τ₂ = facetTransVec F₂`,

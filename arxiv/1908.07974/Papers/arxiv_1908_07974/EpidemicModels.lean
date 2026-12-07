@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: E. Okyere, J. D. Ankamah, A. K. Hunkpe, D.
    Mensah, "Deterministic Epidemic Models For Ebola Infection With Time-dependent Controls",
-   arXiv:1908.07974v1, https://arxiv.org/abs/1908.07974v1. Original paper copyright (c) 2019 the
+   arXiv:1908.07974v2, https://arxiv.org/abs/1908.07974v2. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -21,7 +21,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 This module formalizes the unscaled and population-scaled deterministic SIR and SEIR epidemic
 differential equations of Sections 2 and 3 of E. Okyere, J. D. Ankamah, A. K. Hunkpe, and D.
-Mensah (`arXiv:1908.07974v1`), together with controlled Carathéodory vector fields and
+Mensah (`arXiv:1908.07974v2`), together with controlled Carathéodory vector fields and
 integrability lemmas:
 
 - Unscaled and scaled SIR models (`IsUnscaledSIRSolution`, `IsScaledSIRSolution`), proportional

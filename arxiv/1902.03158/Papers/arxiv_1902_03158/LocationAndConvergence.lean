@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhaohui Yang, Cunhua Pan, Kezhi Wang,
    Mohammad Shikh-Bahaei, "Energy Efficient Resource Allocation in UAV-Enabled Mobile Edge
-   Computing Networks", arXiv:1902.03158 (v1), https://arxiv.org/abs/1902.03158. Original paper
+   Computing Networks", arXiv:1902.03158 (v2), https://arxiv.org/abs/1902.03158. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ quadratic form of the 2D horizontal distance function (Appendix D), fixed-beamwi
 (Lemma 2) and compact-domain minimizer existence, 1D beamwidth grid-search optimality
 (Algorithm 2), and outer alternating convergence (Algorithm 3, Theorem 3, Appendix E Eq. (E.1))
 from Zhaohui Yang, Cunhua Pan, Kezhi Wang, and Mohammad Shikh-Bahaei, *"Energy Efficient Resource
-Allocation in UAV-Enabled Mobile Edge Computing Networks"* (`arXiv:1902.03158v1`), under standard
+Allocation in UAV-Enabled Mobile Edge Computing Networks"* (`arXiv:1902.03158v2`), under standard
 Lean axioms.
 
 ## Main declarations
@@ -81,7 +81,7 @@ Lean axioms.
 
 ## Formalization notes
 
-- Appendix D (lines 1456–1465 of `arXiv:1902.03158v1`): In the displayed $2 \times 2$ Hessian of
+- Appendix D (lines 1456–1465 of `arXiv:1902.03158v2`): In the displayed $2 \times 2$ Hessian of
   $\zeta(X_j, Y_j) = \sqrt{(X_j - x_i)^2 + (Y_j - y_i)^2}$ for $(X_j, Y_j) \ne (x_i, y_i)$, the
   diagonal numerators $(X_j - x_i)^2$ and $(Y_j - y_i)^2$ are transposed relative to the true
   $\partial^2 \zeta / \partial X_j^2 = (Y_j - y_i)^2 / r^3$ and

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Achraf Bahamou, Donald Goldfarb, "A Dynamic
-   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v1),
+   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v2),
    https://arxiv.org/abs/1912.13357. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,7 +13,7 @@ module
 public import Papers.arxiv_1912_13357.Defs
 
 /-!
-# Witness Examples for Statement Clarifications in `arXiv:1912.13357v1`
+# Witness Examples for Statement Clarifications in `arXiv:1912.13357v2`
 
 Provides compiling Euclidean and finite-probability witness examples illustrating the statement
 clarifications documented in `README.md` (`## Formalization Notes`):
@@ -38,7 +38,7 @@ clarifications documented in `README.md` (`## Formalization Notes`):
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:1912.13357v1`):
+Read against `main.tex` (`arXiv:1912.13357v2`):
 
 * Section 4.5, Equation `(6)` (`main.tex:428-430`) vs Section 4.5, Equation `(7)` (`main.tex:469`),
   Appendix I, Equation `(17)` (`main.tex:841`), and Figure 1:

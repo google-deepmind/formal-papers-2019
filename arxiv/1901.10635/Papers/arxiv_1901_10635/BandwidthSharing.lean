@@ -49,8 +49,9 @@ Formalizes Section 4 of Bean, Nguyen, O'Reilly, and Sunkara (`arXiv:1901.10635`,
 * `starSeminorm`, `starSeminorm_nonneg`, `starSeminorm_smul`, `starSeminorm_add_le`: star
   seminorm (Eq. (41)) and its seminorm axioms.
 * `remarkConserv_counterexample_reflecting`, `remarkConserv_ode_initial_deriv_nonzero`,
-  `remarkConserv_counterexample_literal`, `exGenQ_entry55_eq_neg_two`,
-  `bandwidthGeneratorPrinted_not_isQMatrix`: formal discrepancy witnesses.
+  `remarkConserv_counterexample_literal`, `remarkConserv_full_counterexample`,
+  `exGenQ_entry55_eq_neg_two`, `bandwidthGeneratorPrinted_not_isQMatrix`: formal discrepancy
+  witnesses.
 
 ## Source correspondence
 
@@ -58,15 +59,15 @@ Formalizes Section 4 of Bean, Nguyen, O'Reilly, and Sunkara (`arXiv:1901.10635`,
   - Phase generator `T` (unnumbered display, lines 1380--1386): `bandwidthGenerator`,
     `bandwidthGeneratorPrinted`.
   - Buffer rates `c_i, r_i` (Table 2, lines 1412--1454): `bandwidthDriftX`, `bandwidthDriftY`.
-  - Experimental parameters (Eqs. (38)--(39)): `bandwidthParamsPaper`.
+  - Experimental parameters (Eqs. (38)--(39), lines 1458--1463): `bandwidthParamsPaper`.
   - Stencil `ω_{K, h, Δ_h}` (Eq. (40), lines 1480--1486): `uniformBoundaryStencil`.
   - Star seminorm `‖g‖_★` (Eq. (41), lines 1649--1655): `starSeminorm`.
 
 ## Formalization notes
 
 See `README.md` (`## Formalization Notes`) for detailed analysis of Remark 3.3, Section 3.2
-`𝒬_{6,6}` (lines 1283--1293), Section 3.1 Case 3 vs. Section 3.2 `ℬ_{11}^{--}` (lines 1041,
-1340--1360), and Section 4.1 row `01` of `T` (line 1383).
+`𝒬_{6,6}` (lines 1283--1293), Section 3.1 Case 3 vs. Section 3.2 `ℬ_{11}^{--}`
+(lines 1041, 1340--1360), and Section 4.1 row `01` of `T` (line 1383).
 -/
 
 public section
@@ -77,28 +78,35 @@ open MeasureTheory
 
 /-- Four-state phase space `𝒮 = {11, 10, 01, 00}` of the two-buffer on-off bandwidth-sharing
 process (Section 4.1). -/
-inductive OnOffPhase : Type
-  | onOn
-  | onOff
-  | offOn
-  | offOff
+@[ext]
+structure OnOffPhase : Type where
+  /-- Index `0..3` corresponding to `{11, 10, 01, 00}`. -/
+  val : Fin 4
   deriving DecidableEq, Repr
+
+namespace OnOffPhase
+
+/-- Both buffers on (`11`). -/
+def onOn : OnOffPhase := ⟨0⟩
+
+/-- Buffer 1 on, Buffer 2 off (`10`). -/
+def onOff : OnOffPhase := ⟨1⟩
+
+/-- Buffer 1 off, Buffer 2 on (`01`). -/
+def offOn : OnOffPhase := ⟨2⟩
+
+/-- Both buffers off (`00`). -/
+def offOff : OnOffPhase := ⟨3⟩
+
+end OnOffPhase
 
 private def onOffPhaseFinset : Finset OnOffPhase := {.onOn, .onOff, .offOn, .offOff}
 
 private def onOffEquivFin4 : OnOffPhase ≃ Fin 4 where
-  toFun
-    | .onOn => 0
-    | .onOff => 1
-    | .offOn => 2
-    | .offOff => 3
-  invFun
-    | ⟨0, _⟩ => .onOn
-    | ⟨1, _⟩ => .onOff
-    | ⟨2, _⟩ => .offOn
-    | ⟨3, _⟩ => .offOff
-  left_inv p := by cases p <;> rfl
-  right_inv i := by fin_cases i <;> rfl
+  toFun p := p.val
+  invFun i := ⟨i⟩
+  left_inv p := by cases p; rfl
+  right_inv i := rfl
 
 /-- Parameters for the on-off bandwidth-sharing model of Section 4.1 (Eqs. (38)--(39)). -/
 structure BandwidthSharingParams where
@@ -128,7 +136,8 @@ structure BandwidthSharingParams where
   alpha2_nonneg : 0 ≤ alpha2
   beta2_nonneg : 0 ≤ beta2
 
-/-- Numerical parameters from Eqs. (38)--(39) (Section 4.1, lines 1459--1463). -/
+/-- Numerical parameters from Eqs. (38)--(39) (Section 4.1, `eqn:parameters`, `eqn:parameters-2`,
+`BNOS-030718.tex:1458-1463`). -/
 def bandwidthParamsPaper : BandwidthSharingParams where
   alpha1 := 11
   beta1 := 1
@@ -190,7 +199,9 @@ and therefore it fails `IsQMatrix`. -/
 theorem bandwidthGeneratorPrinted_row2_sum (P : BandwidthSharingParams) :
     (∑ j : Fin 4, bandwidthGeneratorPrinted P 2 j) = -P.alpha2 := by
   rw [Fin.sum_univ_four]
-  simp [bandwidthGeneratorPrinted]
+  simp only [bandwidthGeneratorPrinted, Matrix.of_apply]
+  change P.beta1 + 0 + -(P.alpha2 + P.beta1) + 0 = -P.alpha2
+  ring
 
 theorem bandwidthGeneratorPrinted_not_isQMatrix :
     ¬ IsQMatrix (bandwidthGeneratorPrinted bandwidthParamsPaper) := by
@@ -321,7 +332,8 @@ private theorem uniformBoundaryNodes_strictMono {K : ℕ} (hK : 5 ≤ K) {h dh :
     rw [hb_eq]
     exact lt_trans h1 h2
 
-/-- The `MeshStencil K` constructed from `uniformBoundaryNodes K h dh` (Eq. (40)). -/
+/-- The `MeshStencil K` constructed from `uniformBoundaryNodes K h dh` (Eq. (40), `eqn:stencil`,
+`BNOS-030718.tex:1480-1484`). -/
 def uniformBoundaryStencil {K : ℕ} (hK : 5 ≤ K) {h dh : ℝ} (hdh : 0 < dh) (hlt : dh < h) :
     MeshStencil K where
   two_le := by omega
@@ -341,7 +353,8 @@ theorem uniformBoundaryStencil_meshWidth {K : ℕ} (hK : 5 ≤ K) {h dh : ℝ}
   rw [MeshStencil.meshWidth_def, MeshStencil.rightNode_def, MeshStencil.leftNode_def]
   exact uniformBoundaryNodes_sub_succ hK k
 
-/-- **Star seminorm** `‖g‖_★` on `𝒮 × [0, ℐ]` from Section 4.4 (Eq. (41), line 1653):
+/-- **Star seminorm** `‖g‖_★` on `𝒮 × [0, ℐ]` from Section 4.4 (Eq. (41), `eqn:Pdg`,
+`BNOS-030718.tex:1651-1654`):
 `∑_{i ∈ 𝒮} (|∫_0^{Δ_h} g(i, x) dx| + ∫_{Δ_h}^{ℐ - Δ_h} |g(i, x)| dx +`
 `|∫_{ℐ - Δ_h}^ℐ g(i, x) dx|)`. -/
 noncomputable def starSeminorm {ι : Type*} [Fintype ι] (domUpper dh : ℝ)
@@ -358,6 +371,11 @@ theorem starSeminorm_def {ι : Type*} [Fintype ι] (domUpper dh : ℝ) (g : ι �
           (∫ x in dh..(domUpper - dh), |g i x|) +
           |∫ x in (domUpper - dh)..domUpper, g i x|) := by
   simp only [starSeminorm]
+
+/-- Nonzero evaluation witness confirming `starSeminorm` does not collapse on constant functions. -/
+theorem starSeminorm_const_one :
+    starSeminorm (1 : ℝ) (1 / 4) (fun (_ : Fin 2) _ ↦ (1 : ℝ)) = 2 := by
+  simp [starSeminorm, intervalIntegral.integral_const, smul_eq_mul]
 
 /-- Nonnegativity of `‖g‖_★` when `Δ_h ≤ ℐ - Δ_h` (so the interior `L^1` integral is over a
 non-reversed interval). -/
@@ -467,12 +485,11 @@ theorem exWeights6_eq_basisIntegral (i : Fin 6) :
   rw [exBasisIntegral_eq]
   fin_cases i <;> simp [exWeights6]
 
-/-- On the Section 3.2 basis, `exGenQ6Reflecting` has eigenvalues `{0, -4, -2 ± i√2}`
-(characteristic polynomial `λ (λ + 4) (λ^2 + 4λ + 6)^2 = 0`, all `Re(λ) ≤ 0`), every mesh boundary
-has at most one nonzero basis function (`exBasis_basis_apply`), and every row sum is zero —
-verifying all three stated hypotheses of Remark 3.3. Yet `α(0) = e_0` evolves via
-`α_0(t) = e^{-4t}`, with total mass `∑_i α_i(t) w_i` having initial time derivative `+1 ≠ 0`
-(strictly increasing mass from `1/4` toward `1/2`, because `𝒬 w = (1, 0, 0, 0, 0, 0)ᵀ ≠ 0`). -/
+/-- On the Section 3.2 basis (Remark 3.3, `rem:conserv`, `BNOS-030718.tex:938-960`),
+`exGenQ6Reflecting` has eigenvalues `{0, -4, -2 ± i√2}` (all `Re(λ) ≤ 0`), every mesh boundary
+has at most one nonzero basis function (`exBasis_boundary_single_nonzero`), and every row sum is
+zero — verifying all three stated hypotheses of Remark 3.3. Yet `α(0) = e_0` has initial mass
+derivative `+1 ≠ 0` (because `𝒬 w = (1, 0, 0, 0, 0, 0)ᵀ ≠ 0`). -/
 theorem remarkConserv_counterexample_reflecting :
     (∀ i : Fin 6, ∑ j : Fin 6, exGenQ6Reflecting i j = 0) ∧
     (∑ j : Fin 6, exGenQ6Reflecting 0 j * exWeights6 j = 1) ∧
@@ -488,10 +505,9 @@ theorem remarkConserv_counterexample_reflecting :
     simp [exGenQ6Reflecting, exWeights6]
     norm_num
 
-/-- Explicit exact solution `α(t)` to `d/dt α(t) = α(t) 𝒬` (`exGenQ6Reflecting`) with `α(0) = e_0`:
-its initial `t = 0` total integral `∫ u(x, 0) dx = 1/4`, whereas at every `t > 0` the mass exceeds
-`1/4` (specifically, with `α₀(t) = e^{-4t}`, `α₁(t) + α₂(t) = 1 - e^{-4t}`, or in general any ODE
-solution starting at `e_0` has initial mass derivative `(d/dt)|_{t=0} (∑ α_i w_i) = +1 ≠ 0`). -/
+/-- Explicit exact solution condition at `t = 0` for `d/dt α(t) = α(t) 𝒬` (`exGenQ6Reflecting`)
+with `α(0) = e_0` (Remark 3.3, `BNOS-030718.tex:938-960`): any ODE solution starting at
+`e_0` has initial mass derivative `(d/dt)|_{t=0} (∑ α_i w_i) = +1 ≠ 0`. -/
 theorem remarkConserv_ode_initial_deriv_nonzero
     (α : ℝ → BasisIdx exBasis.numBasis → ℝ)
     (hinit : ∀ i : Fin 6, α 0 (exIdxEquiv i) = if i = 0 then 1 else 0)
@@ -517,8 +533,8 @@ theorem remarkConserv_ode_initial_deriv_nonzero
   norm_num
 
 /-- Also under the literal Section 3.2 generator `exGenQ6` (where `F^{44} = -1`, so `𝒬_{6,6} = -2`),
-`𝒬 w = (1, 0, 0, 0, 0, -1)ᵀ ≠ 0`, so total mass is not conserved from either `e_0` (initial rate
-`+1`) or `e_5` (initial rate `-1`). -/
+`𝒬 w = (1, 0, 0, 0, 0, -1)ᵀ ≠ 0` (Remark 3.3), so total mass is not conserved from either
+`e_0` (initial rate `+1`) or `e_5` (initial rate `-1`). -/
 theorem remarkConserv_counterexample_literal :
     (∑ j : Fin 6, exGenQ6 0 j * exWeights6 j = 1) ∧
     (∑ j : Fin 6, exGenQ6 5 j * exWeights6 j = -1) := by
@@ -529,6 +545,232 @@ theorem remarkConserv_counterexample_literal :
   · rw [Fin.sum_univ_six]
     simp only [exGenQ6_row5, exWeights6]
     norm_num
+
+/-- Verification of Remark 3.3 hypothesis (3) on the Section 3.2 basis `exBasis`: on every mesh
+`k : Fin 4` and at both mesh endpoints `x ∈ {leftNode k, rightNode k}`, at most one basis
+function `φ_n^k(x)` is nonzero. -/
+theorem exBasis_boundary_single_nonzero (k : Fin 4)
+    (x : ℝ) (hx : x = exStencil.leftNode k ∨ x = exStencil.rightNode k) :
+    ∀ n₁ n₂ : Fin (exBasis.numBasis k),
+      exBasis.basis k n₁ x ≠ 0 → exBasis.basis k n₂ x ≠ 0 → n₁ = n₂ := by
+  intro n₁ n₂ hn1 hn2
+  rcases hx with rfl | rfl
+  · rw [exBasis_leftNode_val] at hn1 hn2
+    fin_cases k <;> fin_cases n₁ <;> fin_cases n₂ <;> simp at hn1 hn2 ⊢
+  · rw [exBasis_rightNode_val] at hn1 hn2
+    fin_cases k <;> fin_cases n₁ <;> fin_cases n₂ <;> simp at hn1 hn2 ⊢
+
+private theorem re_nonpos_of_quad {μ : ℂ} (hq : μ ^ 2 + 4 * μ + 6 = 0) : μ.re ≤ 0 := by
+  have hsq : (μ + 2) ^ 2 = (-2 : ℂ) := by linear_combination hq
+  have hre : (μ.re + 2) ^ 2 - μ.im ^ 2 = -2 := by
+    have := congrArg Complex.re hsq
+    simpa [sq, Complex.mul_re, Complex.add_re, Complex.add_im] using this
+  have him : 2 * (μ.re + 2) * μ.im = 0 := by
+    have h := congrArg Complex.im hsq
+    simp [sq, Complex.mul_im, Complex.add_re, Complex.add_im] at h
+    linarith
+  rcases mul_eq_zero.mp him with h1 | him0
+  · linarith
+  · exfalso
+    have hnonneg : 0 ≤ (μ.re + 2) ^ 2 := sq_nonneg _
+    rw [him0] at hre
+    linarith
+
+/-- Every complex eigenvalue of the literal Section 3.2 generator `exGenQ6` has nonpositive
+real part (`Re(μ) ≤ 0`, verifying Remark 3.3 hypothesis (2)). -/
+theorem exGenQ6_eigenvalues_re_nonpos (μ : ℂ) (v : Fin 6 → ℂ) (hv : v ≠ 0)
+    (heig : Matrix.mulVec (exGenQ6.map Complex.ofReal) v = μ • v) : μ.re ≤ 0 := by
+  have hrow : ∀ i : Fin 6, (∑ j : Fin 6, (exGenQ6 i j : ℂ) * v j) = μ * v i := fun i ↦ by
+    simpa [Matrix.mulVec, dotProduct] using congrFun heig i
+  have hr0 := hrow 0
+  have hr1 := hrow 1
+  have hr2 := hrow 2
+  have hr3 := hrow 3
+  have hr4 := hrow 4
+  have hr5 := hrow 5
+  rw [Fin.sum_univ_six] at hr0 hr1 hr2 hr3 hr4 hr5
+  simp only [exGenQ6_row0, exGenQ6_row1, exGenQ6_row2, exGenQ6_row3, exGenQ6_row4,
+    exGenQ6_row5] at hr0 hr1 hr2 hr3 hr4 hr5
+  push_cast at hr0 hr1 hr2 hr3 hr4 hr5
+  by_cases hv5 : v 5 ≠ 0
+  · have hmu : (μ + 2) * v 5 = 0 := by linear_combination -hr5
+    have hmu2 : μ + 2 = 0 := (mul_eq_zero.mp hmu).resolve_right hv5
+    have hre := congrArg Complex.re hmu2
+    norm_num [Complex.add_re] at hre
+    linarith
+  · push Not at hv5
+    by_cases hv34 : v 3 ≠ 0 ∨ v 4 ≠ 0
+    · have h3 : (μ ^ 2 + 4 * μ + 6) * v 3 = 0 := by
+        linear_combination (μ + 1) * (-hr3) + 3 * (-hr4) + 6 * hv5
+      have h4 : (μ ^ 2 + 4 * μ + 6) * v 4 = 0 := by
+        linear_combination (μ + 3) * (-hr4) - (-hr3) + (2 * μ + 6) * hv5
+      rcases hv34 with hne | hne
+      · exact re_nonpos_of_quad ((mul_eq_zero.mp h3).resolve_right hne)
+      · exact re_nonpos_of_quad ((mul_eq_zero.mp h4).resolve_right hne)
+    · push Not at hv34
+      rcases hv34 with ⟨hv3, hv4⟩
+      by_cases hv12 : v 1 ≠ 0 ∨ v 2 ≠ 0
+      · have h1 : (μ ^ 2 + 4 * μ + 6) * v 1 = 0 := by
+          linear_combination (μ + 1) * (-hr1) + 3 * (-hr2) + 12 * hv3 - 6 * hv4
+        have h2 : (μ ^ 2 + 4 * μ + 6) * v 2 = 0 := by
+          linear_combination (μ + 3) * (-hr2) - (-hr1) + (4 * μ + 12) * hv3 - (2 * μ + 6) * hv4
+        rcases hv12 with hne | hne
+        · exact re_nonpos_of_quad ((mul_eq_zero.mp h1).resolve_right hne)
+        · exact re_nonpos_of_quad ((mul_eq_zero.mp h2).resolve_right hne)
+      · push Not at hv12
+        rcases hv12 with ⟨hv1, hv2⟩
+        have hv0 : v 0 ≠ 0 := by
+          intro h0
+          apply hv
+          ext i
+          fin_cases i <;> assumption
+        have h0 : (μ + 4) * v 0 = 0 := by
+          linear_combination -hr0 + 8 * hv1 - 4 * hv2
+        have hmu4 : μ + 4 = 0 := (mul_eq_zero.mp h0).resolve_right hv0
+        have hre := congrArg Complex.re hmu4
+        norm_num [Complex.add_re] at hre
+        linarith
+
+/-- Every complex eigenvalue of the reflecting Section 3.2 generator `exGenQ6Reflecting` has
+nonpositive real part (`Re(μ) ≤ 0`, verifying Remark 3.3 hypothesis (2)). -/
+theorem exGenQ6Reflecting_eigenvalues_re_nonpos (μ : ℂ) (v : Fin 6 → ℂ) (hv : v ≠ 0)
+    (heig : Matrix.mulVec (exGenQ6Reflecting.map Complex.ofReal) v = μ • v) : μ.re ≤ 0 := by
+  have hrow : ∀ i : Fin 6, (∑ j : Fin 6, (exGenQ6Reflecting i j : ℂ) * v j) = μ * v i :=
+    fun i ↦ by simpa [Matrix.mulVec, dotProduct] using congrFun heig i
+  have hr0 := hrow 0
+  have hr1 := hrow 1
+  have hr2 := hrow 2
+  have hr3 := hrow 3
+  have hr4 := hrow 4
+  have hr5 := hrow 5
+  rw [Fin.sum_univ_six] at hr0 hr1 hr2 hr3 hr4 hr5
+  simp only [exGenQ6Reflecting, Matrix.of_apply] at hr0 hr1 hr2 hr3 hr4 hr5
+  push_cast at hr0 hr1 hr2 hr3 hr4 hr5
+  by_cases hv5 : v 5 ≠ 0
+  · have hmu : μ * v 5 = 0 := by linear_combination -hr5
+    have hmu0 : μ = 0 := (mul_eq_zero.mp hmu).resolve_right hv5
+    simp [hmu0]
+  · push Not at hv5
+    by_cases hv34 : v 3 ≠ 0 ∨ v 4 ≠ 0
+    · have h3 : (μ ^ 2 + 4 * μ + 6) * v 3 = 0 := by
+        linear_combination (μ + 1) * (-hr3) + 3 * (-hr4) + 6 * hv5
+      have h4 : (μ ^ 2 + 4 * μ + 6) * v 4 = 0 := by
+        linear_combination (μ + 3) * (-hr4) - (-hr3) + (2 * μ + 6) * hv5
+      rcases hv34 with hne | hne
+      · exact re_nonpos_of_quad ((mul_eq_zero.mp h3).resolve_right hne)
+      · exact re_nonpos_of_quad ((mul_eq_zero.mp h4).resolve_right hne)
+    · push Not at hv34
+      rcases hv34 with ⟨hv3, hv4⟩
+      by_cases hv12 : v 1 ≠ 0 ∨ v 2 ≠ 0
+      · have h1 : (μ ^ 2 + 4 * μ + 6) * v 1 = 0 := by
+          linear_combination (μ + 1) * (-hr1) + 3 * (-hr2) + 12 * hv3 - 6 * hv4
+        have h2 : (μ ^ 2 + 4 * μ + 6) * v 2 = 0 := by
+          linear_combination (μ + 3) * (-hr2) - (-hr1) + (4 * μ + 12) * hv3 - (2 * μ + 6) * hv4
+        rcases hv12 with hne | hne
+        · exact re_nonpos_of_quad ((mul_eq_zero.mp h1).resolve_right hne)
+        · exact re_nonpos_of_quad ((mul_eq_zero.mp h2).resolve_right hne)
+      · push Not at hv12
+        rcases hv12 with ⟨hv1, hv2⟩
+        have hv0 : v 0 ≠ 0 := by
+          intro h0
+          apply hv
+          ext i
+          fin_cases i <;> assumption
+        have h0 : (μ + 4) * v 0 = 0 := by
+          linear_combination -hr0 + 8 * hv1 - 4 * hv2
+        have hmu4 : μ + 4 = 0 := (mul_eq_zero.mp h0).resolve_right hv0
+        have hre := congrArg Complex.re hmu4
+        norm_num [Complex.add_re] at hre
+        linarith
+
+/-- **Complete unconditional counterexample to Remark 3.3** (`rem:conserv`,
+`BNOS-030718.tex:938-960`): on the paper's Section 3.2 basis `exBasis` (`c = 1`, `T = 0`,
+`𝒬 = (G + F) M⁻¹`), the explicit trajectory `α(t) = exp(-2t) e_5` satisfies all three hypotheses
+of Remark 3.3:
+1. `α(t)` solves the weak-form ODE (Theorem 3.2, Eq. (26), `d/dt α(t) = α(t) 𝒬`) for all `t : ℝ`;
+2. every complex eigenvalue `μ` of `𝒬 = (G + F) M⁻¹` satisfies `Re(μ) ≤ 0`;
+3. at most one basis function is nonzero on each boundary of each mesh.
+Yet the total integral `∫_0^{11/4} u(x, t) dx = (1/2) e^{-2t}` is not constant in `t`. -/
+theorem remarkConserv_full_counterexample :
+    ∃ (α : ℝ → BasisIdx exBasis.numBasis → ℝ),
+      (∀ (t : ℝ) (idx : BasisIdx exBasis.numBasis),
+        HasDerivAt (fun s ↦ α s idx)
+          ((1 : ℝ) • Matrix.vecMul (α t) ((stiffMatrix exBasis + fluxMatrix exBasis 1) * exMassInv)
+            idx) t) ∧
+      (∀ (μ : ℂ) (v : Fin 6 → ℂ), v ≠ 0 →
+        Matrix.mulVec
+          ((Matrix.of fun i j : Fin 6 ↦
+            ((stiffMatrix exBasis + fluxMatrix exBasis 1) * exMassInv)
+              (exIdxEquiv i) (exIdxEquiv j)).map Complex.ofReal) v = μ • v →
+        μ.re ≤ 0) ∧
+      (∀ (k : Fin 4) (x : ℝ), x = exStencil.leftNode k ∨ x = exStencil.rightNode k →
+        ∀ n₁ n₂ : Fin (exBasis.numBasis k),
+          exBasis.basis k n₁ x ≠ 0 → exBasis.basis k n₂ x ≠ 0 → n₁ = n₂) ∧
+      (∫ x in (0 : ℝ)..exStencil.domainUpper, dgApprox exBasis α 1 x) ≠
+        ∫ x in (0 : ℝ)..exStencil.domainUpper, dgApprox exBasis α 0 x := by
+  let α : ℝ → BasisIdx exBasis.numBasis → ℝ :=
+    fun t idx ↦ if idx = exIdxEquiv 5 then Real.exp (-2 * t) else 0
+  refine ⟨α, ?_, ?_, fun k x hx ↦ exBasis_boundary_single_nonzero k x hx, ?_⟩
+  · intro t idx
+    have hvec : ((1 : ℝ) •
+        Matrix.vecMul (α t) ((stiffMatrix exBasis + fluxMatrix exBasis 1) * exMassInv) idx) =
+        if idx = exIdxEquiv 5 then -2 * Real.exp (-2 * t) else 0 := by
+      simp only [one_smul, Matrix.vecMul, dotProduct]
+      have hidx : ∃ i : Fin 6, exIdxEquiv i = idx := ⟨exIdxEquiv.symm idx, by simp⟩
+      rcases hidx with ⟨i, rfl⟩
+      rw [← exIdxEquiv.sum_comp (fun a ↦ α t a *
+        ((stiffMatrix exBasis + fluxMatrix exBasis 1) * exMassInv) a (exIdxEquiv i))]
+      have h5 : ∀ j : Fin 6, α t (exIdxEquiv j) = if j = 5 then Real.exp (-2 * t) else 0 := by
+        intro j
+        simp [α, exIdxEquiv.apply_eq_iff_eq]
+      simp_rw [h5, ite_mul, zero_mul, Finset.sum_ite_eq']
+      simp only [Finset.mem_univ, ↓reduceIte]
+      have hQ : ((stiffMatrix exBasis + fluxMatrix exBasis 1) * exMassInv)
+          (exIdxEquiv 5) (exIdxEquiv i) = exGenQ6 5 i := by
+        simpa [dgGeneratorQ_apply] using exGenQ_eq 5 i
+      rw [hQ, exGenQ6_row5]
+      fin_cases i <;> simp [exIdxEquiv.apply_eq_iff_eq]; ring
+    rw [hvec]
+    by_cases h5 : idx = exIdxEquiv 5
+    · simp only [α, h5, ↓reduceIte]
+      have hd : HasDerivAt (fun s ↦ Real.exp (-2 * s)) (Real.exp (-2 * t) * (-2)) t := by
+        simpa using ((hasDerivAt_id t).const_mul (-2)).exp
+      convert hd using 1
+      ring
+    · simp only [α, h5, ↓reduceIte]
+      exact hasDerivAt_const t 0
+  · intro μ v hv heig
+    have hmat : (Matrix.of fun i j : Fin 6 ↦
+        ((stiffMatrix exBasis + fluxMatrix exBasis 1) * exMassInv)
+          (exIdxEquiv i) (exIdxEquiv j)) = exGenQ6 := by
+      ext i j
+      simpa [dgGeneratorQ_apply] using exGenQ_eq i j
+    rw [hmat] at heig
+    exact exGenQ6_eigenvalues_re_nonpos μ v hv heig
+  · have hint : ∀ k : Fin 4, ∀ n : Fin (exBasis.numBasis k),
+        IntervalIntegrable (exBasis.basis k n) volume 0 exStencil.domainUpper :=
+      fun k n ↦ intervalIntegrable_basis exBasis k n 0 exStencil.domainUpper
+    have hsupp : ∀ k : Fin 4, ∀ n : Fin (exBasis.numBasis k),
+        (∫ x in (0 : ℝ)..exStencil.domainUpper, exBasis.basis k n x) = basisIntegral exBasis k n :=
+      integral_zero_domainUpper_eq_basisIntegral exBasis
+    rw [integral_dgApprox_eq_sum exBasis α 1 hint hsupp,
+      integral_dgApprox_eq_sum exBasis α 0 hint hsupp]
+    rw [← exIdxEquiv.sum_comp (fun idx ↦ α 1 idx * basisIntegral exBasis idx.1 idx.2),
+      ← exIdxEquiv.sum_comp (fun idx ↦ α 0 idx * basisIntegral exBasis idx.1 idx.2)]
+    have hval : ∀ t : ℝ, (∑ i : Fin 6, α t (exIdxEquiv i) *
+        basisIntegral exBasis (exIdxEquiv i).1 (exIdxEquiv i).2) =
+        Real.exp (-2 * t) * (1 / 2) := by
+      intro t
+      have h5 : ∀ j : Fin 6, α t (exIdxEquiv j) = if j = 5 then Real.exp (-2 * t) else 0 := by
+        intro j
+        simp [α, exIdxEquiv.apply_eq_iff_eq]
+      simp_rw [h5, exWeights6_eq_basisIntegral]
+      rw [Fin.sum_univ_six]
+      simp [exWeights6]
+    rw [hval 1, hval 0]
+    simp only [mul_zero, Real.exp_zero, one_mul]
+    have hlt : Real.exp (-2) < 1 := Real.exp_lt_one_iff.mpr (by norm_num)
+    linarith
 
 end Papers.arxiv_1901_10635
 end

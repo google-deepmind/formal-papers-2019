@@ -1,5 +1,7 @@
 # Extensions of Abelian Automata Groups (`arXiv:1903.06997`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Chris Grossack, *Extensions of Abelian Automata Groups*
 (manuscript title: *Fractional Elements in Abelian Automata Groups*, `arXiv:1903.06997`).
 
@@ -18,7 +20,7 @@ omit prose claims that depend unconditionally on the refuted statement of Theore
 - **Title**: *Extensions of Abelian Automata Groups*
 - **Author(s)**: Chris Grossack
 - **Copyright**: Copyright © 2019 Chris Grossack (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1903.06997 (`arXiv:1903.06997`)
+- **Source**: https://arxiv.org/abs/1903.06997 (`arXiv:1903.06997v2`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -82,24 +84,6 @@ omit prose claims that depend unconditionally on the refuted statement of Theore
   `Papers.arxiv_1903_06997.a32_f_sub_f1_eq_delta`, and
   `Papers.arxiv_1903_06997.companionA32_principalStates_eq`.
 
-## Refuted Key Results
-
-- **Theorem 3 (`main.tex:760-763`, `arXiv:1903.06997`)**:
-  Refuted unconditionally by
-  `Papers.arxiv_1903_06997.theorem_three_counterexample`,
-  `Papers.arxiv_1903_06997.theorem_three_counterexample_located`, and
-  `Papers.arxiv_1903_06997.theorem_three_counterexample_universal` (with joint standing-hypothesis
-  witness `Papers.arxiv_1903_06997.counterexample_nonvacuous`).
-
-Downstream results not formalized (depend on refuted Theorem 3): the unconditional prose reduction
-in `main.tex:795-808` asserting that *every* nontrivial abelian automaton $\mathcal{A}$ can first
-be located at $\bar{e}_1 \in p^{-1} \cdot \mathcal{G}$ and thereby classified by divisibility
-$p \mid q$ in `main.tex:804-807`. (The conditional version for automata that *are* located at
-$\bar{e}_1 \in p^{-1} \cdot \mathcal{G}$ is valid and formalized as
-`Papers.arxiv_1903_06997.embeds_in_fracExt_iff_dvd`, and the exact criterion for when location at
-$\bar{e}_1$ is possible is formalized as
-`Papers.arxiv_1903_06997.locatedAt_e1_iff_exists_unit`.)
-
 ## Formalization Notes
 
 1. **Theorem 3 (`main.tex:760-763`, `main.tex:786-792`, `arXiv:1903.06997`)**:
@@ -125,6 +109,15 @@ $\bar{e}_1$ is possible is formalized as
    possible precisely when the automaton contains a unit of $\mathbb{Z}[x]/(\chi^*)$, and
    `anchoredAt_e1_of_single_odd_cycle` recovers the integral cycle construction whenever a cycle
    visits only one odd state (as in $\mathcal{A}_2^3$, `main.tex:838-846`).
+
+   Downstream results not formalized (depend on Theorem 3): the unconditional prose reduction
+   in `main.tex:795-808` asserting that *every* nontrivial abelian automaton $\mathcal{A}$ can first
+   be located at $\bar{e}_1 \in p^{-1} \cdot \mathcal{G}$ and thereby classified by divisibility
+   $p \mid q$ in `main.tex:804-807`. (The conditional version for automata that *are* located at
+   $\bar{e}_1 \in p^{-1} \cdot \mathcal{G}$ is valid and formalized as
+   `Papers.arxiv_1903_06997.embeds_in_fracExt_iff_dvd`, and the exact criterion for when location at
+   $\bar{e}_1$ is possible is formalized as
+   `Papers.arxiv_1903_06997.locatedAt_e1_iff_exists_unit`.)
 
 2. **Sign of the sausage-automaton polynomial (`main.tex:637` vs. `main.tex:910, 937`, `arXiv:1903.06997`)**:
    Section 1.4 (`main.tex:637`) states that the excluded sausage-automaton family in the Strongly

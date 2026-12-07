@@ -1,5 +1,7 @@
 # Lean 4 Formalization of `arXiv:1912.11821v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Koneri Chandrasekran and Devasir John Prabhakaran,
 *"Geometric properties of Clausen's Hypergeometric Function $_3F_2(a,b,c;d,e;z)$"*
 (`arXiv:1912.11821v1`, J. Math. Inequal., DOI `10.7153/jmi-2021-15-66`).
@@ -16,8 +18,7 @@ Lean 4 (`v4.36.0`) formalization of Koneri Chandrasekran and Devasir John Prabha
   six downstream admissibility and mapping theorems (`thm3eq0`, `thm10eq1`, `thm12eq0`, `thm7eq1`,
   `thm9eq0`, `thm6eq0`)—are false as stated under the paper's standing and local hypotheses and
   are formalized via explicit standard-Lean-axiom disproof theorems paired with joint hypothesis
-  non-vacuity witnesses (see [Refuted Key Results](#refuted-key-results) and
-  [Formalization Notes](#formalization-notes)). Section 6 (`Conclusion and Future Scope`, lines 595–601) contains
+  non-vacuity witnesses (see [Formalization Notes](#formalization-notes)). Section 6 (`Conclusion and Future Scope`, lines 595–601) contains
   informal outlook prose and an open research problem (`Problem`, line 600, regarding Dixon's
   summation formula) outside the formal theorem scope.
 
@@ -32,26 +33,6 @@ Lean 4 (`v4.36.0`) formalization of Koneri Chandrasekran and Devasir John Prabha
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
----
-
-## Refuted Key Results
-
-Eight compiled claims in `arXiv:1912.11821v1` are irreparably false under all standing and local
-hypotheses (see [Formalization Notes](#formalization-notes) for mathematical explanations and counterexample
-parameters). Each is formalized by a `0-sorry` standard-Lean-axiom disproof theorem in
-`namespace Papers.arxiv_1912_11821` alongside a public joint non-vacuity witness:
-
-- Lemma 1.11 (main.tex:264) (part (2), label `lem1eq1`, `arXiv:1912.11821v1`) — Refuted by `Papers.arxiv_1912_11821.lem1eq1_part2_disproof` (diverges for all `a, b, c > 0` via `Papers.arxiv_1912_11821.lem1eq1_part2_not_summable`; standing hypotheses inhabited by `Papers.arxiv_1912_11821.lem1eq1_standing_hypotheses_nonvacuous`). See [Formalization Notes](#formalization-notes).
-- Lemma 1.11 (main.tex:269) (part (3), label `lem1eq1`, `arXiv:1912.11821v1`) — Refuted by `Papers.arxiv_1912_11821.lem1eq1_part3_disproof` (diverges for all `a, b, c > 0` via `Papers.arxiv_1912_11821.lem1eq1_part3_not_summable`; standing hypotheses inhabited by `Papers.arxiv_1912_11821.lem1eq1_standing_hypotheses_nonvacuous`). See [Formalization Notes](#formalization-notes).
-- Theorem 2.7 (main.tex:413) (label `thm3eq0`, `arXiv:1912.11821v1`) — Refuted by `Papers.arxiv_1912_11821.thm3eq0_disproof` (witnessed at `(1/2, 3, 4, 1/2, Complex.koebeFun)`; joint hypotheses inhabited by `Papers.arxiv_1912_11821.thm3eq0_hypotheses_nonvacuous`). See [Formalization Notes](#formalization-notes).
-- Theorem 3.1 (main.tex:443) (label `thm10eq1`, `arXiv:1912.11821v1`) — Refuted by `Papers.arxiv_1912_11821.thm10eq1_disproof` (witnessed at `(1/2, 3, 4, 1/2)`; joint hypotheses inhabited by `Papers.arxiv_1912_11821.thm10eq1_hypotheses_nonvacuous`). See [Formalization Notes](#formalization-notes).
-- Theorem 3.3 (main.tex:460) (label `thm12eq0`, `arXiv:1912.11821v1`) — Refuted by `Papers.arxiv_1912_11821.thm12eq0_disproof` (witnessed at `(3/2, 2, 3, 1/2, Complex.koebeFun)`; joint hypotheses inhabited by `Papers.arxiv_1912_11821.thm12eq0_hypotheses_nonvacuous`). See [Formalization Notes](#formalization-notes).
-- Theorem 4.1 (main.tex:493) (label `thm7eq1`, `arXiv:1912.11821v1`) — Refuted by `Papers.arxiv_1912_11821.thm7eq1_disproof` (witnessed at `(3/4, 4, 6)`; joint hypotheses inhabited by `Papers.arxiv_1912_11821.thm7eq1_hypotheses_nonvacuous`). See [Formalization Notes](#formalization-notes).
-- Theorem 4.4 (main.tex:532) (label `thm9eq0`, `arXiv:1912.11821v1`) — Refuted by `Papers.arxiv_1912_11821.thm9eq0_disproof` (witnessed at `(3/2, 2, 3, Complex.koebeFun)`; joint hypotheses inhabited by `Papers.arxiv_1912_11821.thm9eq0_hypotheses_nonvacuous`). See [Formalization Notes](#formalization-notes).
-- Theorem 5.4 (main.tex:586) (label `thm6eq0`, `arXiv:1912.11821v1`) — Refuted by `Papers.arxiv_1912_11821.thm6eq0_disproof` (witnessed at `(3/4, 4, 6, Complex.koebeFun)`; joint hypotheses inhabited by `Papers.arxiv_1912_11821.thm6eq0_hypotheses_nonvacuous`). See [Formalization Notes](#formalization-notes).
-
-Downstream results not formalized (depend on refuted `lem1eq1` (2)/(3)): None — every affected downstream claim in `arXiv:1912.11821v1` (`thm3eq0`, `thm10eq1`, `thm12eq0`, `thm7eq1`, `thm9eq0`, and `thm6eq0`) is itself directly refuted above under standard Lean axioms, and all remaining claims are formalized under their sharp repaired hypotheses.
 
 ---
 
@@ -131,8 +112,8 @@ Hypergeometric Function $_3F_2(a,b,c;d,e;z)$"*, `arXiv:1912.11821v1` (compiled s
 `main.tex`, lines 1–643).
 
 All repaired theorems, necessity counterexamples, joint non-vacuity witnesses, divergence proofs,
-and disproofs are formalized in Lean 4 strictly under standard Lean axioms (`propext`,
-`Classical.choice`, `Quot.sound`).
+and disproofs are formalized in Lean 4 (`namespace Papers.arxiv_1912_11821`) strictly under
+standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ---
 
@@ -153,8 +134,11 @@ and disproofs are formalized in Lean 4 strictly under standard Lean axioms (`pro
    relying on these divergent sums (`thm3eq0`, `thm10eq1`, `thm12eq0`, `thm7eq1`, `thm9eq0`,
    `thm6eq0`) admit explicit parameter tuples satisfying all standing and local hypotheses while
    violating the second-Taylor-coefficient bound of the target geometric function class. Each of
-   these eight claims is refuted under all standing and local paper hypotheses by a formal disproof
-   theorem paired with a joint non-vacuity witness.
+   these eight claims is refuted under all standing and local paper hypotheses by a `0-sorry`
+   formal disproof theorem paired with a joint non-vacuity witness. No downstream claims were left
+   unformalized: every affected downstream claim in `arXiv:1912.11821v1` (`thm3eq0`, `thm10eq1`,
+   `thm12eq0`, `thm7eq1`, `thm9eq0`, and `thm6eq0`) is itself directly disproved under standard
+   Lean axioms, and all remaining claims are formalized under their sharp repaired hypotheses.
 
 ---
 
@@ -198,7 +182,7 @@ and disproofs are formalized in Lean 4 strictly under standard Lean axioms (`pro
 * **Repair**: `Papers.arxiv_1912_11821.thm1eq0` proves disc-starlikeness under `‖a‖ < 1`,
   `0 < b`, `0 < c`, `b ≠ c`, `0 < lam`, witnessed at $(1/4, 1, 2, 1)$ (`thm1eq0_witness`).
 
-### 4. `thm2eq001` (`main.tex:362–368`) and Corollary (, `main.tex:406–412`)
+### 4. `thm2eq001` (`main.tex:362–368`) and Corollary (`main.tex:406–412`)
 
 * **Source statement**: `thm2eq001` omits `|a| < 2` and `b ≠ c`; `cor2eq1` additionally omits
   `|a| ≠ 1`, `0 < b`, `0 < c`, and `β < 1`.

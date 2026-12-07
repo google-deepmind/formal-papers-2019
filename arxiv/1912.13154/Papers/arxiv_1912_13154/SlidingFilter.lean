@@ -66,7 +66,7 @@ All references are to `arXiv:1912.13154v7`:
   `firstOrderFilter_integral_sq_le`, `firstOrderFilter_tendsto_zero_of_L2`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace
@@ -77,9 +77,10 @@ namespace Papers.arxiv_1912_13154
 
 section Barbalat
 
-/-- **Improper-integral Barbalat's Lemma**: if `x : ℝ → E` into a real Hilbert space is uniformly
-continuous on `[0, ∞)` and the improper integral `lim_{t → ∞} ∫₀ᵗ x(τ) dτ = I` converges, then
-`x t → 0` as `t → ∞` (without assuming `‖x‖ ∈ L¹([0, ∞))`). -/
+/-- **Improper-integral Barbalat's Lemma** (Lemma C.1, label: `lem:barbalat`): if `x : ℝ → E` into
+a real Hilbert space is uniformly continuous on `[0, ∞)` and the improper integral
+`lim_{t → ∞} ∫₀ᵗ x(τ) dτ = I` converges, then `x t → 0` as `t → ∞` (without assuming
+`‖x‖ ∈ L¹([0, ∞))`). -/
 theorem barbalat_improper_tendsto_zero {E : Type*}
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
     {x : ℝ → E} {I : E}
@@ -148,9 +149,10 @@ theorem barbalat_improper_tendsto_zero {E : Type*}
     linarith
   linarith
 
-/-- **Barbalat's Lemma** (bounded finite-horizon `L¹` integral form): if `x : ℝ → E` is uniformly
-continuous on `[0, ∞)` and `∫₀ᵗ ‖x τ‖ dτ ≤ C` for all `t ≥ 0` (equivalently
-`lim_{t → ∞} ∫₀ᵗ ‖x τ‖ dτ < ∞`), then `x` is integrable on `[0, ∞)` and `x t → 0` as `t → ∞`. -/
+/-- **Barbalat's Lemma** (bounded finite-horizon `L¹` integral form, Lemma C.1,
+label: `lem:barbalat`): if `x : ℝ → E` is uniformly continuous on `[0, ∞)` and
+`∫₀ᵗ ‖x τ‖ dτ ≤ C` for all `t ≥ 0` (equivalently `lim_{t → ∞} ∫₀ᵗ ‖x τ‖ dτ < ∞`), then `x` is
+integrable on `[0, ∞)` and `x t → 0` as `t → ∞`. -/
 theorem barbalat_abs_integral_bdd_tendsto_zero {E : Type*} [NormedAddCommGroup E]
     {x : ℝ → E} {C : ℝ}
     (hx_uc : UniformContinuousOn x (Ici (0 : ℝ)))
@@ -170,8 +172,8 @@ theorem barbalat_abs_integral_bdd_tendsto_zero {E : Type*} [NormedAddCommGroup E
       exact hx_bdd t ht
   exact ⟨hx_int, ODE.tendsto_zero_of_integrableOn_of_uniformContinuousOn hx_int hx_uc⟩
 
-/-- **Barbalat's Lemma**: if `x : ℝ → ℝ` is integrable on `[0, ∞)` and
-uniformly continuous on `[0, ∞)`, then `x t → 0` as `t → ∞`. -/
+/-- **Barbalat's Lemma** (Lemma C.1, label: `lem:barbalat`): if `x : ℝ → ℝ` is integrable on
+`[0, ∞)` and uniformly continuous on `[0, ∞)`, then `x t → 0` as `t → ∞`. -/
 theorem barbalat_tendsto_zero {x : ℝ → ℝ}
     (hx_int : IntegrableOn x (Ici (0 : ℝ)) volume)
     (hx_uc : UniformContinuousOn x (Ici (0 : ℝ))) :
@@ -193,9 +195,9 @@ theorem uniformContinuousOn_of_hasDerivAt_norm_le {E : Type*}
       (fun t ht ↦ by exact_mod_cast hbd t ht)
   exact hlip.uniformContinuousOn
 
-/-- **Squared-signal Barbalat corollary**: if `x : ℝ → E` into a real normed space satisfies
-`‖x t‖^2 ∈ L¹([0, ∞))`, `‖x t‖ ≤ B`, and `HasDerivAt x (x' t) t` with `‖x' t‖ ≤ M` for all
-`t ≥ 0`, then `x t → 0` as `t → ∞`. -/
+/-- **Squared-signal Barbalat corollary (Lemma C.1, label: `lem:barbalat`)**: if `x : ℝ → E` into
+a real normed space satisfies `‖x t‖^2 ∈ L¹([0, ∞))`, `‖x t‖ ≤ B`, and `HasDerivAt x (x' t) t`
+with `‖x' t‖ ≤ M` for all `t ≥ 0`, then `x t → 0` as `t → ∞`. -/
 theorem barbalat_sq_tendsto_zero {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     {x x' : ℝ → E} {B M : ℝ} (hB : 0 ≤ B) (hM : 0 ≤ M)
@@ -235,8 +237,9 @@ theorem barbalat_sq_tendsto_zero {E : Type*}
     (Real.continuous_sqrt.tendsto 0).comp hlim_sq
   simpa [Real.sqrt_sq (norm_nonneg _)] using hsqrt
 
-/-- **Scalar squared-signal Barbalat corollary**: if `s : ℝ → ℝ` satisfies `s^2 ∈ L¹([0, ∞))`,
-`|s t| ≤ B`, and `|s' t| ≤ M` on `[0, ∞)`, then `s t → 0` as `t → ∞`. -/
+/-- **Scalar squared-signal Barbalat corollary (Lemma C.1, label: `lem:barbalat`)**: if
+`s : ℝ → ℝ` satisfies `s^2 ∈ L¹([0, ∞))`, `|s t| ≤ B`, and `|s' t| ≤ M` on `[0, ∞)`, then
+`s t → 0` as `t → ∞`. -/
 theorem barbalat_scalar_sq_tendsto_zero {s s' : ℝ → ℝ} {B M : ℝ} (hB : 0 ≤ B) (hM : 0 ≤ M)
     (hint : IntegrableOn (fun t ↦ s t ^ 2) (Ici (0 : ℝ)) volume)
     (hs : ∀ t ≥ (0 : ℝ), HasDerivAt s (s' t) t)

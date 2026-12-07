@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/1907.00777"
     source_category: "arxiv"
     arxiv: "1907.00777"
+    arxiv_version: "v1"
     submitted_date: "2019-06-28"
     doi: "10.32323/ujma.539127"
     venue: "Universal Journal of Mathematics and Applications, 2019"

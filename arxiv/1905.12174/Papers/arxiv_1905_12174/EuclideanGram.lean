@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
    Gennady Arshad Notowidigdo, "A rational trigonometric relationship between the dihedral angles of
-   a tetrahedron and its circumradius", arXiv:1905.12174v2, https://arxiv.org/abs/1905.12174 (also
+   a tetrahedron and its circumradius", arXiv:1905.12174v4, https://arxiv.org/abs/1905.12174 (also
    published in JGG, 24(2), 2020, 207-216). Original paper copyright (c) 2019-2020 the author,
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ Bridge between the bilinear rational-trigonometric invariants of
 inner product, together with Cho's $3 \times 3$ dihedral-angle Gram determinant and explicit
 counterexamples documenting the two discrepancies in the printed introduction theorem of
 Gennady Arshad Notowidigdo, *A rational trigonometric relationship between the dihedral angles of
-a tetrahedron and its circumradius* (`arXiv:1905.12174v2`).
+a tetrahedron and its circumradius* (`arXiv:1905.12174v4`).
 
 ## Main declarations
 
@@ -42,10 +42,10 @@ All declarations live in `namespace Papers.«arxiv-1905.12174»`:
 
 ## Source correspondence
 
-- `\section{Introduction}` (`arXiv:1905.12174v2`, `main.tex` lines 99–128):
+- `\section{Introduction}` (`arXiv:1905.12174v4`, `main.tex` lines 99–128):
   - Euclidean volume–circumradius–dihedral-angle formula attributed to Cho (`\cite{Cho}`):
     `choGramMatrix`, `det_choGramMatrix_eq`, `tetSpreadDet4_realInnerBilinForm`.
-- `\section{Preliminaries}` & `\subsection{Circumquadrance of tetrahedron}` (`arXiv:1905.12174v2`):
+- `\section{Preliminaries}` & `\subsection{Circumquadrance of tetrahedron}` (`arXiv:1905.12174v4`):
   - Specialization of $Q_B$, $Q_{ij}$, $\mathcal{A}_{ijk}$, $\mathcal{V}_B$, $E_{ij}$, and the
     $B$-midplanes / $B$-circumcentre / $B$-circumquadrance to the Euclidean inner product
     `realInnerBilinForm V`: `quadrance_realInnerBilinForm`, `segQuadrance_realInnerBilinForm`,
@@ -422,7 +422,7 @@ theorem isSymm_choGramMatrix (T : Affine.Simplex ℝ P 3) (l : Fin 4) :
   ext a b
   rw [Matrix.transpose_apply, choGramMatrix_apply, choGramMatrix_apply, T.dihedralAngle_comm]
 
-/-- The printed $3 \times 3$ matrix `N_l` from the introduction of `arXiv:1905.12174v2`, with `1`
+/-- The printed $3 \times 3$ matrix `N_l` from the introduction of `arXiv:1905.12174v4`, with `1`
 on the diagonal and `+cos (T.dihedralAngle (l.succAbove a) (l.succAbove b))` off the diagonal. -/
 noncomputable def printedChoMatrix (T : Affine.Simplex ℝ P 3) (l : Fin 4) :
     Matrix (Fin 3) (Fin 3) ℝ :=

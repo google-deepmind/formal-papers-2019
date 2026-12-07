@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -33,7 +33,7 @@ import TauCeti.NumberTheory.NumberField.WorkedExamples.Sqrt2.Ramification
 
 Formalizes the two classical $2$-class number theorems for imaginary quadratic fields associated to
 a rational prime $p \equiv 1 \pmod 8$, cited in the proof of Proposition 5.8 of
-Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`, Section 5.3):
+Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v4`, Section 5.3):
 
 1. **Brown (1972, Theorems 1–2):** $4 \mid h_2(\mathbb{Q}(\sqrt{-p}))$, and
    $h_2(\mathbb{Q}(\sqrt{-p})) = 4 \iff \left(\frac{2}{p}\right)_4 \ne \left(\frac{p}{2}\right)_4$
@@ -69,7 +69,7 @@ $\left(\frac{e}{p}\right)$ via Euler's criterion and Jacobi quadratic reciprocit
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`, Section 5.3, proof of
+- `main.tex` (`arXiv:1905.01225v4`, Section 5.3, proof of
   Proposition 5.8, lines 708–722):
   - Brown (`\cite[Theorems 1, 2]{ezrabrown}`, lines 708–712):
     `four_dvd_twoClassNumber_neg_prime_mod_eight_eq_one`,

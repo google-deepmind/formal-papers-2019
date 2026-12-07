@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1911.13078`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of E. V. Castelani, R. Lopes, W. V. I. Shirabayashi, and F. N. C. Sobral, *"A robust method based on LOVO functions for solving least squares problems"* (`arXiv:1911.13078`, `clss.tex`).
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Formalization in Lean 4 of E. V. Castelani, R. Lopes, W. V. I. Shirabayashi, and
 - **Title**: *A robust method based on LOVO functions for solving least squares problems*
 - **Author(s)**: E. V. Castelani, R. Lopes, W. V. I. Shirabayashi, F. N. C. Sobral
 - **Copyright**: Copyright © 2019 E. V. Castelani, R. Lopes, W. V. I. Shirabayashi, F. N. C. Sobral (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1911.13078 (`arXiv:1911.13078`); arXiv math.OC
+- **Source**: https://arxiv.org/abs/1911.13078 (`arXiv:1911.13078v1`); arXiv math.OC
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -395,8 +395,9 @@ section ReducedSolution
 
 variable {K : Type*} [Field K]
 
-/-- `(f, g)` is a reduced rational solution of the polynomial linear system `A * y = b` when `g`
-is monic, `GCD(f, g) = 1`, and `A *ᵥ f = g • b`. -/
+/-- **Eqs. (1)–(2)** (`main.tex:72-90`): `(f, g)` is a reduced
+rational solution of the polynomial linear system `A * y = b` when `g` is monic, `GCD(f, g) = 1`,
+and `A *ᵥ f = g • b`. -/
 def IsReducedRationalSolution {m n : ℕ} (A : Matrix (Fin m) (Fin n) K[X])
     (b : Fin m → K[X]) (f : Fin n → K[X]) (g : K[X]) : Prop :=
   g.Monic ∧ IsTupleCoprime f g ∧ A *ᵥ f = g • b
@@ -498,8 +499,9 @@ theorem eq_of_isReducedRationalSolution {m n : ℕ} {A : Matrix (Fin m) (Fin n) 
   rw [hg_eq] at hi
   exact (mul_left_cancel₀ h₂.monic.ne_zero hi).symm
 
-/-- A consistent full-column-rank polynomial linear system `A(x) y = b(x)` over a field `K`
-admits a unique reduced rational solution `(f, g)` with `g` monic and `GCD(f, g) = 1`. -/
+/-- **Eqs. (1)–(2)** (`main.tex:72-90`): a consistent
+full-column-rank polynomial linear system `A(x) y = b(x)` over a field `K` admits a unique reduced
+rational solution `(f, g)` with `g` monic and `GCD(f, g) = 1`. -/
 theorem existsUnique_reduced_rational_solution {m n : ℕ}
     (A : Matrix (Fin m) (Fin n) K[X]) (b : Fin m → K[X])
     (hfull : (liftRatFuncMat A).rank = n)
@@ -602,7 +604,8 @@ end ReducedSolution
 
 section KaltofenBoyer
 
-/-- Kaltofen–Boyer evaluation-point threshold `L_BK = df + dg + 2 * e + t + 1`. -/
+/-- **Eq. (3)** (`main.tex:97-99`): Kaltofen–Boyer evaluation-point
+threshold `L_BK = df + dg + 2 * e + t + 1`. -/
 def lBK (df dg e t : ℕ) : ℕ :=
   df + dg + 2 * e + t + 1
 
@@ -822,8 +825,8 @@ theorem errorLocator_dvd_of_forall_eval_eq_zero {K : Type*} [CommRing K] [IsDoma
     errorLocator α E ∣ p :=
   errorLocator_dvd_of_forall_eval_eq_zero_of_injOn hα.injOn hp
 
-/-- Homogeneous Kaltofen–Boyer key system for `(φ, ψ)` with degree bounds `deg(φ_i) ≤ df + e` and
-`deg(ψ) ≤ dg + e`. -/
+/-- **Eq. (4)** (`main.tex:115-127`): homogeneous Kaltofen–Boyer key system
+for `(φ, ψ)` with degree bounds `deg(φ_i) ≤ df + e` and `deg(ψ) ≤ dg + e`. -/
 def IsKaltSolution {K : Type*} [CommRing K] {m n L : ℕ} (df dg e : ℕ)
     (α : Fin L → K) (A_eval : Fin L → Matrix (Fin m) (Fin n) K) (b_eval : Fin L → Fin m → K)
     (φ : Fin n → K[X]) (ψ : K[X]) : Prop :=
@@ -917,8 +920,9 @@ theorem errorLocator_mul_isKaltSolution {K : Type*} [Field K] {m n L df dg e : �
       (errorLocator α (errorSet f g α A_eval b_eval) * g).Monic :=
   errorLocator_mul_isKaltSolution_of_subset Finset.Subset.rfl he hdf hg_monic hdg
 
-/-- Any solution `(φ, ψ)` of the Kaltofen–Boyer key system with at least `lBK df dg e t`
-distinct evaluation points is a polynomial multiple `Q * (Λ f, Λ g)`. -/
+/-- **Theorem 1** (`main.tex:130-142`, factorization step): any solution `(φ, ψ)` of the
+Kaltofen–Boyer key system Eq. (4) with at least `lBK df dg e t` distinct evaluation points is a
+polynomial multiple `Q * (Λ f, Λ g)`. -/
 theorem kalt_boyer_solution_factorization {K : Type*} [Field K] {m n L df dg e t : ℕ}
     {f : Fin n → K[X]} {g : K[X]} {α : Fin L → K}
     {A_eval : Fin L → Matrix (Fin m) (Fin n) K} {b_eval : Fin L → Fin m → K}
@@ -1026,9 +1030,9 @@ theorem kalt_boyer_solution_factorization {K : Type*} [Field K] {m n L df dg e t
   · rw [hψ_eq, hH_eq]
     ring
 
-/-- **Kaltofen–Boyer reconstruction**: any solution `(φ_min, ψ_min)` with monic `ψ_min` of
-minimal degree `ψ_min.natDegree` among monic solutions equals `(Λ f, Λ g)`, where `Λ` is the error
-locator of `errorSet`. -/
+/-- **Theorem 1** (Kaltofen–Boyer reconstruction, `main.tex:130-142`): any solution `(φ_min, ψ_min)`
+with monic `ψ_min` of minimal degree `ψ_min.natDegree` among monic solutions of Eq. (4) equals
+`(Λ f, Λ g)`, where `Λ` is the error locator of `errorSet`. -/
 theorem kalt_boyer_reconstruction {K : Type*} [Field K] {m n L df dg e t : ℕ}
     {f : Fin n → K[X]} {g : K[X]} {α : Fin L → K}
     {A_eval : Fin L → Matrix (Fin m) (Fin n) K} {b_eval : Fin L → Fin m → K}
@@ -1071,9 +1075,9 @@ theorem kalt_boyer_reconstruction {K : Type*} [Field K] {m n L df dg e t : ℕ}
   simp only [one_mul] at hφ_eq hψ_eq
   exact ⟨hφ_eq, hψ_eq⟩
 
-/-- **Kaltofen–Boyer reconstruction (max-degree variant)**: any solution `(φ_min, ψ_min)` with
-monic `ψ_min` minimizing `max (max_i deg(φ_i)) (deg(ψ))` among monic solutions equals
-`(Λ f, Λ g)`. -/
+/-- **Theorem 1** (Kaltofen–Boyer reconstruction, max-degree variant, `main.tex:130-142`): any
+solution `(φ_min, ψ_min)` with monic `ψ_min` minimizing `max (max_i deg(φ_i)) (deg(ψ))` among
+monic solutions of Eq. (4) equals `(Λ f, Λ g)`. -/
 theorem kalt_boyer_reconstruction_maxDeg {K : Type*} [Field K] {m n L df dg e t : ℕ}
     {f : Fin n → K[X]} {g : K[X]} {α : Fin L → K}
     {A_eval : Fin L → Matrix (Fin m) (Fin n) K} {b_eval : Fin L → Fin m → K}

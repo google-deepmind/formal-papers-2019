@@ -1,5 +1,7 @@
 # An Unconditionally Stable First-Order Constraint Solver for Multibody Systems
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Evan M. Drumwright,
 *An Unconditionally Stable First-Order Constraint Solver for Multibody Systems*
 ([arXiv:1905.10828v1](https://arxiv.org/abs/1905.10828v1), 2019-05-26), verified in Lean with

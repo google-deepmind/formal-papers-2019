@@ -28,7 +28,7 @@ concrete non-normal non-vacuity witnesses for Theorem 6 (with the
 canonical carrier, classification theorem, and uniqueness re-exported from
 `HornSergeichukSquareBlocks`), from Heike Faßbender and Martin Halwaß, *"A note on the singular
 value decomposition of (skew-)involutory and (skew-)coninvolutory matrices"*
-(`arXiv:1905.11106v1`), formalized under standard Lean axioms.
+(`arXiv:1905.11106v2`), formalized under standard Lean axioms.
 
 ## Main declarations
 
@@ -51,14 +51,14 @@ value decomposition of (skew-)involutory and (skew-)coninvolutory matrices"*
 
 ## Source correspondence
 
-- `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v1`), Section 2
+- `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v2`), Section 2
   lines 581–641 (Theorem 6, Eq. (2.4), Eq. (2.5), SVD and
   eigendecomposition discussion, and parameter comparison with Corollary 4) and
   Section 3 lines 686–688 (skew-involutory specialization).
 
 ## Formalization notes
 
-- In Section 2 lines 632–634 (`arXiv:1905.11106v1`), the remark states that each `2 × 2` block
+- In Section 2 lines 632–634 (`arXiv:1905.11106v2`), the remark states that each `2 × 2` block
   `τ [[0, 1], [μ, 0]]` (`1 < τ`, `μ = τ⁻²`) can be diagonalized by a unitary matrix, concluding
   that every involutory matrix is unitarily diagonalizable to `diag(-I_{n₁₁ + n₂}, I_{n₁₂ + n₂})`.
   Because `hsTwoBlock τ ((τ : ℂ) ^ 2)⁻¹` is non-normal for `1 < τ`, unitary diagonalizability does
@@ -354,7 +354,7 @@ theorem hsTwoBlock_involutory_isConj_diag (τ : ℝ) (hτ : 0 < τ) :
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, map_neg, map_one, sub_neg_eq_add]
   exact ⟨hsym, hchar⟩
 
-/-- **Source erratum witness for lines 632–634 (`arXiv:1905.11106v1`)**:
+/-- **Source erratum witness for lines 632–634 (`arXiv:1905.11106v2`)**:
 for any `1 < τ`, the involutory `2 × 2` block `B = hsTwoBlock τ ((τ : ℂ) ^ 2)⁻¹` is NOT normal
 (`Bᴴ * B ≠ B * Bᴴ`) and therefore CANNOT be unitarily diagonalizable
 (`¬ ∃ d : Fin 2 → ℂ, IsUnitarilyHCongruent B (diagonal d)`), disproving the remark in

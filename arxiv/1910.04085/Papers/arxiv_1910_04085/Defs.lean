@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillaume Staerman, Pavlo Mozharovskyi, and Stephan Clémençon, "The Area of the Convex Hull of
 Sampled Curves: a Robust Functional Statistical Depth Measure", arXiv:1910.04085 (v1, 2019),
-https://arxiv.org/abs/1910.04085v1. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
+https://arxiv.org/abs/1910.04085v2. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
 Mozharovskyi, and Stephan Clémençon, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,7 +24,7 @@ import Mathlib.Topology.MetricSpace.Bounded
 This module defines the functional data space, planar curve-graph convex hulls, population and
 empirical ACH depths, piecewise-linear curve reconstruction from discrete time grids, and the
 functional statistical depth axioms from Staerman, Mozharovskyi, and Clémençon
-(`arXiv:1910.04085v1`):
+(`arXiv:1910.04085v2`):
 
 - `Curve`: the Banach space `C(Set.Icc (0 : ℝ) 1, ℝ)` of continuous curves on
   `[0, 1]`.
@@ -34,9 +34,11 @@ functional statistical depth axioms from Staerman, Mozharovskyi, and Clémençon
 - `bandCurveSet`, `planarBandSet`,
   `planarBandNonemptyCompact`: functional and planar curve bands.
 - `achKernel`, `achDepth`, `avgAchDepth`:
-  degree-`J` ACH depth `D_J(x, P)` and average ACH depth `\bar{D}_J(x, P)`.
+  degree-`J` ACH depth `D_J(x, P)` and average ACH depth `\bar{D}_J(x, P)`
+  (Definition 3.1, `Robust_FSD_arxiv.tex:187-197`).
 - `empAchDepth`, `avgEmpAchDepth`: empirical $U$-statistic estimators
-  `D_{J, n}(x)` and `\bar{D}_{J, n}(x)`.
+  `D_{J, n}(x)` and `\bar{D}_{J, n}(x)`
+  (Eq. (2), `Robust_FSD_arxiv.tex:208-215`).
 - `TimeGrid`, `piecewiseLinearInterp`,
   `sampledAchDepth`, `avgSampledAchDepth`: piecewise-linear
   reconstruction from sampled curves and the corresponding discrete-sampling depth estimators.
@@ -48,14 +50,15 @@ functional statistical depth axioms from Staerman, Mozharovskyi, and Clémençon
 
 ## Source correspondence
 
-Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
+Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v2`).
 
 - Section 2.2: `Curve`, `IsNonDegenerateDepth`,
   `IsScalarAffineInvariantDepth`, `IsPointSymmetricAround`, `IsMaximalAtCenterDepth`,
   `VanishesAtInfinityDepth`, `IsDecreasingFromDeepestDepth`, `IsContinuousInCurveDepth`,
   `IsContinuousAtMeasureDepth`, `IsUniformlyContinuousOnMeasuresDepth`.
-- Section 3: `curveGraph`, `hullGraphSet`,
-  `hullGraphBody`, `achKernel`, `achDepth`, `avgAchDepth`, `empAchDepth`, `avgEmpAchDepth`.
+- Section 3, Definition 3.1, Eq. (2): `curveGraph`,
+  `hullGraphSet`, `hullGraphBody`, `achKernel`, `achDepth`, `avgAchDepth`, `empAchDepth`,
+  `avgEmpAchDepth`.
 - Section 3.2: `TimeGrid`, `piecewiseLinearInterp`, `sampledAchDepth`,
   `avgSampledAchDepth`.
 - Appendix A.6: `bandCurveSet`, `planarBandSet`, `planarBandNonemptyCompact`.
@@ -65,7 +68,7 @@ Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
 See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal Topology
@@ -79,6 +82,7 @@ the supremum norm. -/
 abbrev Curve : Type := C(Set.Icc (0 : ℝ) 1, ℝ)
 
 /-- Canonical point `(t, y)` in `EuclideanSpace ℝ (Fin 2)`. -/
+@[expose]
 noncomputable def planePt (t y : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   EuclideanSpace.finTwoMeasurableEquiv.symm (t, y)
 
@@ -97,6 +101,7 @@ theorem continuous_planePt : Continuous (fun q : ℝ × ℝ ↦ planePt q.1 q.2)
 
 /-- The planar graph `{(t, x(t)) : t ∈ [0, 1]}` of a continuous curve `x : Curve` inside
 `EuclideanSpace ℝ (Fin 2)`. -/
+@[expose]
 def curveGraph (x : Curve) : Set (EuclideanSpace ℝ (Fin 2)) :=
   {p | ∃ t : Set.Icc (0 : ℝ) 1, p 0 = (t : ℝ) ∧ p 1 = x t}
 
@@ -135,6 +140,7 @@ theorem curveGraph_nonempty (x : Curve) : (curveGraph x).Nonempty :=
     planePt_mem_curveGraph x ⟨0, left_mem_Icc.mpr zero_le_one⟩⟩
 
 /-- Union of the planar graphs of a finite tuple of curves `xs : Fin j → Curve`. -/
+@[expose]
 def hullGraphSet {j : ℕ} (xs : Fin j → Curve) : Set (EuclideanSpace ℝ (Fin 2)) :=
   ⋃ k : Fin j, curveGraph (xs k)
 
@@ -153,6 +159,7 @@ theorem hullGraphSet_nonempty {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve) :
 
 /-- Nonempty compact planar graph union `hullGraphSet xs` as an element of
 `TopologicalSpace.NonemptyCompacts (EuclideanSpace ℝ (Fin 2))`. -/
+@[expose]
 noncomputable def hullGraphNonemptyCompact {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve) :
     TopologicalSpace.NonemptyCompacts (EuclideanSpace ℝ (Fin 2)) :=
   ⟨⟨hullGraphSet xs, isCompact_hullGraphSet xs⟩, hullGraphSet_nonempty hj xs⟩
@@ -164,6 +171,7 @@ theorem coe_hullGraphNonemptyCompact {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Cu
 
 /-- Convex hull of the planar graphs of `xs : Fin j → Curve` (`1 ≤ j`) as a `ConvexBody` in
 `EuclideanSpace ℝ (Fin 2)`. -/
+@[expose]
 noncomputable def hullGraphBody {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve) :
     ConvexBody (EuclideanSpace ℝ (Fin 2)) :=
   (hullGraphNonemptyCompact hj xs).convexHullBody
@@ -179,6 +187,7 @@ theorem coe_hullGraphBody {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve) :
   rfl
 
 /-- Appending a query curve `x` to a `j`-tuple of curves `xs : Fin j → Curve`. -/
+@[expose]
 def appendCurve {j : ℕ} (xs : Fin j → Curve) (x : Curve) : Fin (j + 1) → Curve :=
   Fin.snoc xs x
 
@@ -214,6 +223,7 @@ theorem hullGraphBody_le_appendCurve {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Cu
 
 /-- Functional band `Band(xs)` in `Curve`: the set of continuous curves pointwise trapped between
 the pointwise minimum and pointwise maximum of `xs : Fin j → Curve` (`1 ≤ j`). -/
+@[expose]
 def bandCurveSet {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve) : Set Curve :=
   {z | ∀ t : Set.Icc (0 : ℝ) 1,
     Finset.univ.inf' ⟨⟨0, hj⟩, Finset.mem_univ _⟩ (fun k : Fin j ↦ xs k t) ≤ z t ∧
@@ -233,6 +243,7 @@ theorem bandCurveSet_nonempty {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve) :
   · exact Finset.le_sup' (fun k : Fin j ↦ xs k t) (Finset.mem_univ ⟨0, hj⟩)
 
 /-- Planar band region in `EuclideanSpace ℝ (Fin 2)` spanned by `xs : Fin j → Curve` (`1 ≤ j`). -/
+@[expose]
 def planarBandSet {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve) : Set (EuclideanSpace ℝ (Fin 2)) :=
   {p | ∃ t : Set.Icc (0 : ℝ) 1, p 0 = (t : ℝ) ∧
     Finset.univ.inf' ⟨⟨0, hj⟩, Finset.mem_univ _⟩ (fun k : Fin j ↦ xs k t) ≤ p 1 ∧
@@ -344,6 +355,7 @@ theorem planarBandSet_nonempty {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve) :
     exact Finset.le_sup' (fun k : Fin j ↦ xs k t) (Finset.mem_univ ⟨0, hj⟩)
 
 /-- Nonempty compact planar band `planarBandSet hj xs` in `TopologicalSpace.NonemptyCompacts`. -/
+@[expose]
 noncomputable def planarBandNonemptyCompact {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve) :
     TopologicalSpace.NonemptyCompacts (EuclideanSpace ℝ (Fin 2)) :=
   ⟨⟨planarBandSet hj xs, isCompact_planarBandSet hj xs⟩, planarBandSet_nonempty hj xs⟩
@@ -357,7 +369,8 @@ theorem coe_planarBandNonemptyCompact {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → C
 
 /-- The degree-`j` ACH depth kernel `\Phi_x(y_1, ..., y_j)` defined as the area ratio
 `\lambda(conv(graph({y_1, ..., y_j}))) / \lambda(conv(graph({y_1, ..., y_j, x})))`
-(with `0` when `j = 0`). -/
+(with `0` when `j = 0`; Definition 3.1, `Robust_FSD_arxiv.tex:187-197`). -/
+@[expose]
 noncomputable def achKernel (j : ℕ) (x : Curve) (xs : Fin j → Curve) : ℝ :=
   if hj : 1 ≤ j then
     volume.real (hullGraphBody hj xs : Set (EuclideanSpace ℝ (Fin 2))) /
@@ -414,6 +427,7 @@ theorem achKernel_perm {j : ℕ} (x : Curve) (xs : Fin j → Curve) (σ : Equiv.
   · rfl
 
 /-- Product probability measure `P^{\otimes j}` on `Fin j → Curve`. -/
+@[expose]
 noncomputable def piProb {j : ℕ} (P : ProbabilityMeasure Curve) : Measure (Fin j → Curve) :=
   Measure.pi (fun _ : Fin j ↦ (P : Measure Curve))
 
@@ -427,7 +441,9 @@ instance instIsProbabilityMeasurePiProb {j : ℕ} (P : ProbabilityMeasure Curve)
   rw [piProb_def]
   infer_instance
 
-/-- The degree-`J` population ACH depth `D_J(x, P)` of curve `x` with respect to `P`. -/
+/-- The degree-`J` population ACH depth `D_J(x, P)` of curve `x` with respect to `P`
+(Definition 3.1, `Robust_FSD_arxiv.tex:187-192`). -/
+@[expose]
 noncomputable def achDepth (J : ℕ) (x : Curve) (P : ProbabilityMeasure Curve) : ℝ :=
   ∫ xs, achKernel J x xs ∂piProb P
 
@@ -436,7 +452,9 @@ theorem achDepth_def (J : ℕ) (x : Curve) (P : ProbabilityMeasure Curve) :
     achDepth J x P = ∫ xs, achKernel J x xs ∂piProb P :=
   rfl
 
-/-- The average ACH depth `\bar{D}_J(x, P) = J⁻¹ * ∑ j ∈ {1, ..., J}, D_j(x, P)`. -/
+/-- The average ACH depth `\bar{D}_J(x, P) = J⁻¹ * ∑ j ∈ {1, ..., J}, D_j(x, P)`
+(Definition 3.1, `Robust_FSD_arxiv.tex:193-197`). -/
+@[expose]
 noncomputable def avgAchDepth (J : ℕ) (x : Curve) (P : ProbabilityMeasure Curve) : ℝ :=
   (J : ℝ)⁻¹ * ∑ j ∈ Finset.Icc 1 J, achDepth j x P
 
@@ -479,7 +497,8 @@ theorem avgAchDepth_le_one (J : ℕ) (x : Curve) (P : ProbabilityMeasure Curve) 
 
 /-- Empirical degree-`J` ACH depth `D_{J, n}(x)` computed as the degree-`J` empirical
 $U$-statistic `ProbabilityTheory.empiricalUStat` of `achKernel J x` over the first `n` sample
-curves `X : ℕ → Curve`. -/
+curves `X : ℕ → Curve` (Eq. (2), `Robust_FSD_arxiv.tex:208-211`). -/
+@[expose]
 noncomputable def empAchDepth (J n : ℕ) (x : Curve) (X : ℕ → Curve) : ℝ :=
   ProbabilityTheory.empiricalUStat J (achKernel J x) (fun i : Fin n ↦ X i)
 
@@ -489,7 +508,9 @@ theorem empAchDepth_def (J n : ℕ) (x : Curve) (X : ℕ → Curve) :
       ProbabilityTheory.empiricalUStat J (achKernel J x) (fun i : Fin n ↦ X i) :=
   rfl
 
-/-- Empirical average ACH depth `\bar{D}_{J, n}(x) = J⁻¹ * ∑ j ∈ {1, ..., J}, D_{j, n}(x)`. -/
+/-- Empirical average ACH depth `\bar{D}_{J, n}(x) = J⁻¹ * ∑ j ∈ {1, ..., J}, D_{j, n}(x)`
+(`Robust_FSD_arxiv.tex:213-215`). -/
+@[expose]
 noncomputable def avgEmpAchDepth (J n : ℕ) (x : Curve) (X : ℕ → Curve) : ℝ :=
   (J : ℝ)⁻¹ * ∑ j ∈ Finset.Icc 1 J, empAchDepth j n x X
 
@@ -517,6 +538,7 @@ structure TimeGrid where
   right_eq : pts ⟨steps, Nat.lt_succ_self steps⟩ = 1
 
 /-- Mesh size `\max_{0 ≤ k < steps} (t_{k+1} - t_k)` of a sampling grid `g : TimeGrid`. -/
+@[expose]
 def TimeGrid.mesh (g : TimeGrid) : ℝ :=
   Finset.univ.sup' ⟨⟨0, g.hsteps⟩, Finset.mem_univ _⟩
     (fun k : Fin g.steps ↦ g.pts k.succ - g.pts k.castSucc)
@@ -545,6 +567,7 @@ theorem TimeGrid.pts_mem_Icc (g : TimeGrid) (k : Fin (g.steps + 1)) :
 
 /-- Piecewise-linear hat basis function `\Lambda_{g, k} : ℝ → ℝ` associated with node
 `k : Fin (g.steps + 1)` of `g : TimeGrid`. -/
+@[expose]
 noncomputable def TimeGrid.hatBasis (g : TimeGrid) (k : Fin (g.steps + 1)) (t : ℝ) : ℝ :=
   if hk0 : k.1 = 0 then
     max 0 ((g.pts ⟨1, Nat.succ_le_succ g.hsteps⟩ - t) /
@@ -589,11 +612,12 @@ theorem TimeGrid.continuous_hatBasis (g : TimeGrid) (k : Fin (g.steps + 1)) :
 
 theorem TimeGrid.hatBasis_nonneg (g : TimeGrid) (k : Fin (g.steps + 1)) (t : ℝ) :
     0 ≤ g.hatBasis k t := by
-  rw [TimeGrid.hatBasis]
+  rw [g.hatBasis_def k t]
   split_ifs <;> exact le_max_left 0 _
 
 /-- Piecewise-linear curve reconstruction `X'` obtained by linearly interpolating the sampled values
 `(x(t₀), ..., x(t_steps))` across `g : TimeGrid`. -/
+@[expose]
 noncomputable def piecewiseLinearInterp (g : TimeGrid) (x : Curve) : Curve where
   toFun t := ∑ k : Fin (g.steps + 1), x ⟨g.pts k, g.pts_mem_Icc k⟩ * g.hatBasis k (t : ℝ)
   continuous_toFun := by
@@ -617,6 +641,7 @@ theorem piecewiseLinearInterp_apply (g : TimeGrid) (x : Curve) (t : Set.Icc (0 :
 
 /-- Empirical degree-`J` ACH depth `D'_{J, n}(x)` computed from piecewise-linear reconstructions
 `X'_i = piecewiseLinearInterp (g i) (X i)` on sampling grids `g i`. -/
+@[expose]
 noncomputable def sampledAchDepth (J n : ℕ) (x : Curve) (g : ℕ → TimeGrid) (X : ℕ → Curve) : ℝ :=
   empAchDepth J n x (fun i ↦ piecewiseLinearInterp (g i) (X i))
 
@@ -628,6 +653,7 @@ theorem sampledAchDepth_def (J n : ℕ) (x : Curve) (g : ℕ → TimeGrid) (X : 
 
 /-- Empirical average ACH depth `\bar{D}'_{J, n}(x)` computed from piecewise-linear
 reconstructions on sampling grids `g i`. -/
+@[expose]
 noncomputable def avgSampledAchDepth (J n : ℕ) (x : Curve) (g : ℕ → TimeGrid)
     (X : ℕ → Curve) : ℝ :=
   avgEmpAchDepth J n x (fun i ↦ piecewiseLinearInterp (g i) (X i))
@@ -642,6 +668,7 @@ theorem avgSampledAchDepth_def (J n : ℕ) (x : Curve) (g : ℕ → TimeGrid) (X
 
 /-- Non-degeneracy: for every non-atomic probability measure `P` on `Curve`,
 `\inf_x D(x, P) < \sup_x D(x, P)`. -/
+@[expose]
 def IsNonDegenerateDepth (D : Curve → ProbabilityMeasure Curve → ℝ) : Prop :=
   ∀ P : ProbabilityMeasure Curve, NullSingletonClass (P : Measure Curve) →
     sInf (Set.range fun x : Curve ↦ D x P) < sSup (Set.range fun x : Curve ↦ D x P)
@@ -654,6 +681,7 @@ theorem isNonDegenerateDepth_def (D : Curve → ProbabilityMeasure Curve → ℝ
   rfl
 
 /-- Scalar affine transformation `x ↦ a • x + const b` on `Curve`. -/
+@[expose]
 def affineCurve (a b : ℝ) (x : Curve) : Curve where
   toFun t := a * x t + b
   continuous_toFun := (continuous_const.mul x.continuous).add continuous_const
@@ -687,6 +715,7 @@ theorem continuous_affineCurve (a b : ℝ) : Continuous (affineCurve a b) := by
       _ = ε := mul_div_cancel₀ ε ha_pos.ne'
 
 /-- Pushforward of a `ProbabilityMeasure Curve` along a continuous map `f : Curve → Curve`. -/
+@[expose]
 noncomputable def pushforwardProb (f : Curve → Curve) (hf : Continuous f)
     (P : ProbabilityMeasure Curve) : ProbabilityMeasure Curve :=
   ⟨(P : Measure Curve).map f,
@@ -700,6 +729,7 @@ theorem coe_pushforwardProb (f : Curve → Curve) (hf : Continuous f)
   rfl
 
 /-- Scalar affine invariance: `D(x, P) = D(a x + b, P_{a X + b})` for all `a ≠ 0` and `b : ℝ`. -/
+@[expose]
 def IsScalarAffineInvariantDepth (D : Curve → ProbabilityMeasure Curve → ℝ) : Prop :=
   ∀ (x : Curve) (P : ProbabilityMeasure Curve) (a b : ℝ), a ≠ 0 →
     D x P = D (affineCurve a b x) (pushforwardProb (affineCurve a b) (continuous_affineCurve a b) P)
@@ -713,6 +743,7 @@ theorem isScalarAffineInvariantDepth_def (D : Curve → ProbabilityMeasure Curve
   rfl
 
 /-- Central reflection `x ↦ 2 • θ - x` around `θ : Curve`. -/
+@[expose]
 def centralReflect (θ x : Curve) : Curve :=
   affineCurve (-1) 0 (x - θ) + θ
 
@@ -727,6 +758,7 @@ theorem continuous_centralReflect (θ : Curve) : Continuous (centralReflect θ) 
 
 /-- Central (point) symmetry of `P : ProbabilityMeasure Curve` around `θ : Curve`:
 `2 • θ - X` has the same distribution as `X`. -/
+@[expose]
 def IsPointSymmetricAround (P : ProbabilityMeasure Curve) (θ : Curve) : Prop :=
   pushforwardProb (centralReflect θ) (continuous_centralReflect θ) P = P
 
@@ -738,6 +770,7 @@ theorem isPointSymmetricAround_def (P : ProbabilityMeasure Curve) (θ : Curve) :
 
 /-- Maximality at the center: for every non-atomic point-symmetric distribution `P` with center
 `θ`, `D(θ, P) = \sup_x D(x, P)`. -/
+@[expose]
 def IsMaximalAtCenterDepth (D : Curve → ProbabilityMeasure Curve → ℝ) : Prop :=
   ∀ (P : ProbabilityMeasure Curve) (θ : Curve),
     NullSingletonClass (P : Measure Curve) → IsPointSymmetricAround P θ →
@@ -752,6 +785,7 @@ theorem isMaximalAtCenterDepth_def (D : Curve → ProbabilityMeasure Curve → �
   rfl
 
 /-- Vanishing at infinity: for every non-atomic `P`, `D(z, P) → \inf_x D(x, P)` as `‖z‖ → ∞`. -/
+@[expose]
 def VanishesAtInfinityDepth (D : Curve → ProbabilityMeasure Curve → ℝ) : Prop :=
   ∀ P : ProbabilityMeasure Curve, NullSingletonClass (P : Measure Curve) →
     Tendsto (fun z : Curve ↦ D z P) (Filter.comap norm atTop)
@@ -768,6 +802,7 @@ theorem vanishesAtInfinityDepth_def (D : Curve → ProbabilityMeasure Curve → 
 /-- Decreasing with respect to the deepest point: if `z` maximizes `D(·, P)`, then
 `D(x, P) < D(y, P) < D(z, P)` whenever `min(d(y, z), d(y, x)) > 0` and
 `max(d(y, z), d(y, x)) < d(x, z)`. -/
+@[expose]
 def IsDecreasingFromDeepestDepth (D : Curve → ProbabilityMeasure Curve → ℝ) : Prop :=
   ∀ (P : ProbabilityMeasure Curve) (z x y : Curve),
     D z P = sSup (Set.range fun w : Curve ↦ D w P) →
@@ -786,6 +821,7 @@ theorem isDecreasingFromDeepestDepth_def (D : Curve → ProbabilityMeasure Curve
   rfl
 
 /-- Continuity in `x`: for every non-atomic `P`, `x ↦ D(x, P)` is continuous wrt `‖·‖_∞`. -/
+@[expose]
 def IsContinuousInCurveDepth (D : Curve → ProbabilityMeasure Curve → ℝ) : Prop :=
   ∀ P : ProbabilityMeasure Curve, NullSingletonClass (P : Measure Curve) →
     Continuous (fun x : Curve ↦ D x P)
@@ -798,6 +834,7 @@ theorem isContinuousInCurveDepth_def (D : Curve → ProbabilityMeasure Curve →
   rfl
 
 /-- Continuity in `P` at a distribution `P₀` with respect to the Lévy-Prokhorov distance. -/
+@[expose]
 def IsContinuousAtMeasureDepth (D : Curve → ProbabilityMeasure Curve → ℝ)
     (P₀ : ProbabilityMeasure Curve) : Prop :=
   ∀ x : Curve, ContinuousAt
@@ -815,6 +852,7 @@ theorem isContinuousAtMeasureDepth_def (D : Curve → ProbabilityMeasure Curve �
 
 /-- Uniform continuity in `P` with respect to the Lévy-Prokhorov distance across a class `S` of
 probability measures. -/
+@[expose]
 def IsUniformlyContinuousOnMeasuresDepth (D : Curve → ProbabilityMeasure Curve → ℝ)
     (S : Set (ProbabilityMeasure Curve)) : Prop :=
   ∀ x : Curve, ∀ ε > 0, ∃ δ > 0, ∀ P ∈ S, ∀ Q ∈ S,

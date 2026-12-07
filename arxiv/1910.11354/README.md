@@ -1,5 +1,7 @@
 # Additive entanglemement measures cannot be more than asymptotically continuous (`arXiv:1910.11354v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Andrea Coladangelo and Debbie Leung, *Additive entanglemement measures cannot be more than asymptotically continuous* (`arXiv:1910.11354v1`), built on canonical finite-dimensional density-matrix, Schatten `1`-norm (`Matrix.traceNorm`), partial-trace, and von Neumann entropy infrastructure under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Formalization Notes

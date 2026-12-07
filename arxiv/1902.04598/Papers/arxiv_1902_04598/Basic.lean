@@ -80,7 +80,7 @@ tangent cone foundations used for unilateral contact in Section 2:
 Read against `main.tex`, Section 3 (lines 451–530).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -105,18 +105,22 @@ structure ContinuousPairing [TopologicalSpace X] [TopologicalSpace Y]
   continuous_left : ∀ p : Y, Continuous (B.flip p)
 
 /-- Every continuous linear functional on `X` is represented via `B · p` for some `p : Y`. -/
+@[expose]
 def RepresentsDualLeft [TopologicalSpace X] (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) : Prop :=
   ∀ L : X →L[ℝ] ℝ, ∃ p : Y, ∀ q : X, L q = B q p
 
 /-- Every continuous linear functional on `Y` is represented via `B q ·` for some `q : X`. -/
+@[expose]
 def RepresentsDualRight [TopologicalSpace Y] (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) : Prop :=
   ∀ G : Y →L[ℝ] ℝ, ∃ q : X, ∀ p : Y, G p = B q p
 
 /-- `B` separates nonzero points of `X`: if `q ≠ 0`, there exists `p : Y` with `B q p ≠ 0`. -/
+@[expose]
 def SeparatesPointsLeft (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) : Prop :=
   ∀ q : X, q ≠ 0 → ∃ p : Y, B q p ≠ 0
 
 /-- `B` separates nonzero points of `Y`: if `p ≠ 0`, there exists `q : X` with `B q p ≠ 0`. -/
+@[expose]
 def SeparatesPointsRight (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) : Prop :=
   ∀ p : Y, p ≠ 0 → ∃ q : X, B q p ≠ 0
 
@@ -142,13 +146,13 @@ theorem phasePairing_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) :
       (fun z w₁ w₂ ↦ by simp only [Prod.fst_add, Prod.snd_add, map_add, LinearMap.add_apply]; ring)
       (fun c z w ↦ by
         simp only [Prod.smul_fst, Prod.smul_snd, map_smul, LinearMap.smul_apply, smul_eq_mul]
-        ring) :=
+        ring) := by
   rfl
 
 /-- Evaluation formula for `phasePairing`. -/
 @[simp, grind =]
 theorem phasePairing_apply (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (z₁ z₂ : X × Y) :
-    phasePairing B z₁ z₂ = B z₁.1 z₂.2 + B z₂.1 z₁.2 :=
+    phasePairing B z₁ z₂ = B z₁.1 z₂.2 + B z₂.1 z₁.2 := by
   rfl
 
 /-- `phasePairing B` is symmetric. -/
@@ -204,7 +208,7 @@ def phaseConj : (X × Y) →ₗ[ℝ] (X × Y) where
 
 /-- Evaluation of `phaseConj`. -/
 @[simp, grind =]
-theorem phaseConj_apply (z : X × Y) : phaseConj z = (z.1, -z.2) :=
+theorem phaseConj_apply (z : X × Y) : phaseConj z = (z.1, -z.2) := by
   rfl
 
 /-- `phaseConj` is an involution. -/
@@ -226,7 +230,7 @@ def symplecticForm (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) : (X × Y) →ₗ[ℝ] 
 /-- Evaluation formula for `symplecticForm`. -/
 @[simp, grind =]
 theorem symplecticForm_apply (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (z₁ z₂ : X × Y) :
-    symplecticForm B z₁ z₂ = B z₁.1 z₂.2 - B z₂.1 z₁.2 :=
+    symplecticForm B z₁ z₂ = B z₁.1 z₂.2 - B z₂.1 z₁.2 := by
   rfl
 
 /-- `symplecticForm B` is skew-symmetric. -/
@@ -269,11 +273,23 @@ line 471). -/
 def IsGradientAt (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (H : X × Y → ℝ) (z g : X × Y) : Prop :=
   ∀ z' : X × Y, HasDerivAt (fun ε : ℝ ↦ H (z + ε • z')) (phasePairing B g z') 0
 
+/-- Definitional unfolding of `IsGradientAt`. -/
+theorem isGradientAt_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (H : X × Y → ℝ) (z g : X × Y) :
+    IsGradientAt B H z g ↔
+      ∀ z' : X × Y, HasDerivAt (fun ε : ℝ ↦ H (z + ε • z')) (phasePairing B g z') 0 := by
+  exact Iff.rfl
+
 /-- `xh ∈ X × Y` is a symplectic gradient `XH(z)` of `H : X × Y → ℝ` at `z` with respect to
 `symplecticForm B` when `d/dε|_{ε=0} H(z + ε z') = ω(xh, z')` for all `z' ∈ X × Y` (`main.tex`,
 line 474). -/
 def IsSymplecticGradientAt (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (H : X × Y → ℝ) (z xh : X × Y) : Prop :=
   ∀ z' : X × Y, HasDerivAt (fun ε : ℝ ↦ H (z + ε • z')) (symplecticForm B xh z') 0
+
+/-- Definitional unfolding of `IsSymplecticGradientAt`. -/
+theorem isSymplecticGradientAt_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (H : X × Y → ℝ) (z xh : X × Y) :
+    IsSymplecticGradientAt B H z xh ↔
+      ∀ z' : X × Y, HasDerivAt (fun ε : ℝ ↦ H (z + ε • z')) (symplecticForm B xh z') 0 := by
+  exact Iff.rfl
 
 /-- Relation `XH(z) = phaseConj (DH(z))`: `xh` is a symplectic gradient of `H` at `z` if and
 only if `phaseConj xh` is a gradient of `H` at `z` (`main.tex`, line 485). -/
@@ -323,6 +339,41 @@ theorem isSymplecticGradientAt_of_hasFDerivAt (B : X →ₗ[ℝ] Y →ₗ[ℝ] �
     IsSymplecticGradientAt B H z (dpH, -dqH) := by
   rw [isSymplecticGradientAt_iff_isGradientAt_phaseConj, phaseConj_apply, neg_neg]
   exact isGradientAt_of_hasFDerivAt B hH hdp hdq
+
+/-- Uniqueness of the symplectic gradient when `B` separates points on both sides. -/
+theorem isSymplecticGradientAt_unique {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
+    (hsepL : SeparatesPointsLeft B) (hsepR : SeparatesPointsRight B)
+    {H : X × Y → ℝ} {z xh₁ xh₂ : X × Y}
+    (h₁ : IsSymplecticGradientAt B H z xh₁) (h₂ : IsSymplecticGradientAt B H z xh₂) :
+    xh₁ = xh₂ := by
+  have hsymp : ∀ z' : X × Y, symplecticForm B xh₁ z' = symplecticForm B xh₂ z' :=
+    fun z' ↦ (h₁ z').unique (h₂ z')
+  apply Prod.ext
+  · by_contra hne
+    obtain ⟨p', hp'⟩ := hsepL (xh₁.1 - xh₂.1) (sub_ne_zero.mpr hne)
+    have h0 := hsymp (0, p')
+    simp only [symplecticForm_apply, map_zero, LinearMap.zero_apply, sub_zero] at h0
+    rw [map_sub, LinearMap.sub_apply, h0, sub_self] at hp'
+    exact hp' rfl
+  · by_contra hne
+    obtain ⟨q', hq'⟩ := hsepR (xh₁.2 - xh₂.2) (sub_ne_zero.mpr hne)
+    have h0 := hsymp (q', 0)
+    simp only [symplecticForm_apply, map_zero, zero_sub, neg_inj] at h0
+    rw [map_sub, h0, sub_self] at hq'
+    exact hq' rfl
+
+/-- Extracting the partial derivatives `∂_p H` and `-∂_q H` from `IsSymplecticGradientAt`
+and `HasFDerivAt` when `B` separates points on both sides. -/
+theorem eq_of_isSymplecticGradientAt_of_hasFDerivAt {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
+    (hsepL : SeparatesPointsLeft B) (hsepR : SeparatesPointsRight B)
+    {H : X × Y → ℝ} {f' : (X × Y) →L[ℝ] ℝ} {z xh : X × Y}
+    (hxh : IsSymplecticGradientAt B H z xh) (hH : HasFDerivAt H f' z)
+    {dpH : X} {dqH : Y}
+    (hdp : ∀ p' : Y, f' (0, p') = B dpH p')
+    (hdq : ∀ q' : X, f' (q', 0) = B q' dqH) :
+    xh = (dpH, -dqH) :=
+  isSymplecticGradientAt_unique hsepL hsepR hxh
+    (isSymplecticGradientAt_of_hasFDerivAt B hH hdp hdq)
 
 end Gradients
 
@@ -452,27 +503,56 @@ section MonotonicityAndFenchel
 
 variable {X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
 
-/-- A subset `A ⊆ X × Y` is `n`-monotone (`n ≥ 1`) with respect to `B` when for every
+/-- A nonempty subset `A ⊆ X × Y` is `n`-monotone (`n ≥ 1`) with respect to `B` when for every
 `(x₀, y₀), ..., (xₙ, yₙ) ∈ A`,
-`B (xₙ - x₀) yₙ + ∑_{k=1}^n B (x_{k-1} - x_k) y_{k-1} ≥ 0` (`main.tex`, line 505). -/
+`B (xₙ - x₀) yₙ + ∑_{k=1}^n B (x_{k-1} - x_k) y_{k-1} ≥ 0` (`main.tex`, line 503–505). -/
 def IsNMonotonePairing (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (n : ℕ) (A : Set (X × Y)) : Prop :=
-  1 ≤ n → ∀ (x : Fin (n + 1) → X) (y : Fin (n + 1) → Y),
+  A.Nonempty ∧ (1 ≤ n → ∀ (x : Fin (n + 1) → X) (y : Fin (n + 1) → Y),
     (∀ k : Fin (n + 1), (x k, y k) ∈ A) →
     0 ≤ B (x (Fin.last n) - x 0) (y (Fin.last n)) +
-      ∑ k : Fin n, B (x k.castSucc - x k.succ) (y k.castSucc)
+      ∑ k : Fin n, B (x k.castSucc - x k.succ) (y k.castSucc))
+
+/-- Definitional unfolding of `IsNMonotonePairing`. -/
+theorem isNMonotonePairing_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (n : ℕ) (A : Set (X × Y)) :
+    IsNMonotonePairing B n A ↔
+      A.Nonempty ∧ (1 ≤ n → ∀ (x : Fin (n + 1) → X) (y : Fin (n + 1) → Y),
+        (∀ k : Fin (n + 1), (x k, y k) ∈ A) →
+        0 ≤ B (x (Fin.last n) - x 0) (y (Fin.last n)) +
+          ∑ k : Fin n, B (x k.castSucc - x k.succ) (y k.castSucc)) := by
+  exact Iff.rfl
 
 /-- Maximal `n`-monotonicity with respect to set inclusion (`main.tex`, line 507). -/
 def IsMaximallyNMonotonePairing (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (n : ℕ) (A : Set (X × Y)) : Prop :=
   IsNMonotonePairing B n A ∧ ∀ A' : Set (X × Y), IsNMonotonePairing B n A' → A ⊆ A' → A' = A
 
+/-- Definitional unfolding of `IsMaximallyNMonotonePairing`. -/
+theorem isMaximallyNMonotonePairing_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (n : ℕ) (A : Set (X × Y)) :
+    IsMaximallyNMonotonePairing B n A ↔
+      IsNMonotonePairing B n A ∧
+        ∀ A' : Set (X × Y), IsNMonotonePairing B n A' → A ⊆ A' → A' = A := by
+  exact Iff.rfl
+
 /-- Cyclic monotonicity on `X × Y` (`main.tex`, line 509): `n`-monotone for every `n ≥ 1`. -/
 def IsCyclicallyMonotonePairing (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (A : Set (X × Y)) : Prop :=
   ∀ n : ℕ, IsNMonotonePairing B n A
+
+/-- Definitional unfolding of `IsCyclicallyMonotonePairing`. -/
+theorem isCyclicallyMonotonePairing_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (A : Set (X × Y)) :
+    IsCyclicallyMonotonePairing B A ↔ ∀ n : ℕ, IsNMonotonePairing B n A := by
+  exact Iff.rfl
 
 /-- Maximal cyclic monotonicity with respect to set inclusion (`main.tex`, line 510). -/
 def IsMaximallyCyclicallyMonotonePairing (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (A : Set (X × Y)) : Prop :=
   IsCyclicallyMonotonePairing B A ∧
     ∀ A' : Set (X × Y), IsCyclicallyMonotonePairing B A' → A ⊆ A' → A' = A
+
+/-- Definitional unfolding of `IsMaximallyCyclicallyMonotonePairing`. -/
+theorem isMaximallyCyclicallyMonotonePairing_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
+    (A : Set (X × Y)) :
+    IsMaximallyCyclicallyMonotonePairing B A ↔
+      IsCyclicallyMonotonePairing B A ∧
+        ∀ A' : Set (X × Y), IsCyclicallyMonotonePairing B A' → A ⊆ A' → A' = A := by
+  exact Iff.rfl
 
 private lemma sum_fin_sub_succ (n : ℕ) (f : Fin (n + 1) → ℝ) :
     ∑ k : Fin n, (f k.succ - f k.castSucc) = f (Fin.last n) - f 0 := by
@@ -486,12 +566,15 @@ private lemma sum_fin_sub_succ (n : ℕ) (f : Fin (n + 1) → ℝ) :
     simp only [Fin.succ_last]
     ring
 
-/-- The subdifferential graph `{(x, y) | y ∈ ∂φ(x)}` of any function `φ : X → EReal` is
-cyclically monotone with respect to `B` (Rockafellar's theorem, `main.tex`, line 509). -/
+/-- The subdifferential graph `{(x, y) | y ∈ ∂φ(x)}` of any function `φ : X → EReal` with
+nonempty subdifferential graph is cyclically monotone with respect to `B` (Rockafellar's theorem,
+`main.tex`, line 509). -/
 theorem isCyclicallyMonotonePairing_subdifferential_graph
-    (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (φ : X → EReal) :
+    (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (φ : X → EReal)
+    (hne : {p : X × Y | p.2 ∈ TauCeti.subdifferential B φ p.1}.Nonempty) :
     IsCyclicallyMonotonePairing B {p : X × Y | p.2 ∈ TauCeti.subdifferential B φ p.1} := by
-  intro n _ x y hxy
+  intro n
+  refine ⟨hne, fun _ x y hxy ↦ ?_⟩
   have hbot : ∀ z : X, φ z ≠ ⊥ :=
     TauCeti.apply_ne_bot_of_mem_subdifferential B (hxy 0)
   have htop : ∀ k : Fin (n + 1), φ (x k) ≠ ⊤ := fun k ↦
@@ -527,6 +610,11 @@ theorem isCyclicallyMonotonePairing_subdifferential_graph
 /-- The Fenchel duality gap `c(x, y) = φ(x) + φ*(y) - B x y` (`main.tex`, line 522). -/
 def fenchelGap (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (φ : X → EReal) (x : X) (y : Y) : EReal :=
   φ x + TauCeti.fenchelConjugate B φ y - (B x y : EReal)
+
+/-- Definitional unfolding of `fenchelGap`. -/
+theorem fenchelGap_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (φ : X → EReal) (x : X) (y : Y) :
+    fenchelGap B φ x y = φ x + TauCeti.fenchelConjugate B φ y - (B x y : EReal) := by
+  rfl
 
 /-- Part (a) of the Fenchel inequality: `0 ≤ c(x, y)` whenever `φ` is never `⊥` and has nonempty
 effective domain (`main.tex`, line 526). -/
@@ -599,7 +687,7 @@ def evalPairing (E : Type*) [SeminormedAddCommGroup E] [NormedSpace ℝ E] :
 /-- Evaluating `evalPairing` at `x` and `ξ` yields `ξ x`. -/
 @[simp, grind =]
 theorem evalPairing_apply (E : Type*) [SeminormedAddCommGroup E] [NormedSpace ℝ E]
-    (x : E) (ξ : E →L[ℝ] ℝ) : evalPairing E x ξ = ξ x :=
+    (x : E) (ξ : E →L[ℝ] ℝ) : evalPairing E x ξ = ξ x := by
   rfl
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -613,7 +701,7 @@ def frechetNormalCone (S : Set E) (x : E) : Set (E →L[ℝ] ℝ) :=
 /-- Definitional unfolding of `frechetNormalCone`. -/
 theorem frechetNormalCone_def (S : Set E) (x : E) :
     frechetNormalCone S x =
-      {ξ | x ∈ S ∧ ∀ ε > (0 : ℝ), ∀ᶠ y in 𝓝[S] x, ξ (y - x) ≤ ε * ‖y - x‖} :=
+      {ξ | x ∈ S ∧ ∀ ε > (0 : ℝ), ∀ᶠ y in 𝓝[S] x, ξ (y - x) ≤ ε * ‖y - x‖} := by
   rfl
 
 /-- Metric `ε`-`δ` characterization of `frechetNormalCone`. -/

@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1911.07230"
     source_category: "arxiv"
     arxiv: "1911.07230"
+    arxiv_version: "v2"
     submitted_date: "2019-11-17"
     updated_date: "2021-03-30"
     doi: "10.1016/j.jmaa.2021.125198"
@@ -49,9 +50,9 @@ automation:
 
 status:
   axioms:
-    - "propext"
-    - "Classical.choice"
-    - "Quot.sound"
+    - propext
+    - Classical.choice
+    - Quot.sound
   sorry_count: 0
   sorry_in_definitions: 0
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lars Siemer, Ivan Ovsyannikov, Jens D. M.
    Rademacher, "Inhomogeneous domain walls in spintronic nanowires", arXiv:1907.07470,
-   https://arxiv.org/abs/1907.07470v1, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
+   https://arxiv.org/abs/1907.07470v2, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 This module defines and evaluates the full-line Melnikov integrals `melnikovICC`, `melnikovICS`,
 `melnikovIC`, and `melnikovIS`, the `2 × 3` Melnikov derivative matrix `melnikovMatrix`, and its
-`(s, Ω)` column submatrix `melnikovCol23Matrix` for `arXiv:1907.07470v1`. Using integration by
+`(s, Ω)` column submatrix `melnikovCol23Matrix` for `arXiv:1907.07470v2`. Using integration by
 parts on `ℝ` and the rectangular simple-pole contour identity from `ContourBase`, we derive the
 closed-form residue formulas on `0 < s₀ < 2 √(-μ) / α`, evaluate the zero-speed case `s₀ = 0`,
 and establish strict positivity of `det(melnikovCol23Matrix)` and invertibility across the full
@@ -55,14 +55,14 @@ codimension-two regime `0 ≤ s₀ < 2 √(-μ) / α`, proved under standard Lea
 
 * Appendix 6.2, `\eqref{eq:melnikov integral}`, `\eqref{eq:splitting function}`,
   `\eqref{eq:melnikovzerospeed}` (`main.tex:1109-1152`) of
-  `arXiv:1907.07470v1`.
+  `arXiv:1907.07470v2`.
 
 ## Source notes
 
-* In `main.tex:1135` (`arXiv:1907.07470v1`), the first numerator
+* In `main.tex:1135` (`arXiv:1907.07470v2`), the first numerator
   term of `I_{CS}` omits a leading minus sign (`-(1 - α^2)` rather than `(1 - α^2)`); see
   `melnikovICS_eq` and `melnikovICS_paper_sign_counterexample`.
-* In `main.tex:1141` (`arXiv:1907.07470v1`), the display formula
+* In `main.tex:1141` (`arXiv:1907.07470v2`), the display formula
   for `(α I_S - I_C)^2 + (I_S + α I_C)^2` omits the positive denominator
   `4 μ^2 (1 + exp(2 π s₀ / √(-μ)) - 2 exp(π s₀ / √(-μ)) cos(π α s₀ / √(-μ)))`; see
   `melnikov_sq_sum_eq` and `melnikov_sq_sum_paper_denom_counterexample`.

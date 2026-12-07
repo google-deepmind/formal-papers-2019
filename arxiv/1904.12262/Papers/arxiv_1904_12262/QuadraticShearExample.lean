@@ -27,9 +27,9 @@ import Mathlib.NumberTheory.Real.Irrational
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 
 /-!
-# Example 3.4 (`\label{expA8.3}`), Part II: Weyl Equidistribution and Mixed Weak Tiling
+# Example 3.4, Part II: Weyl Equidistribution and Mixed Weak Tiling
 
-Second part of the formalization of Example 3.4 (`\label{expA8.3}`, Section 3.3, lines 1081–1130)
+Second part of the formalization of Example 3.4 (Section 3.3, lines 1081–1130)
 of Nir Lev and Máté Matolcsi, *The Fuglede conjecture for convex domains is true in all dimensions*
 (`arXiv:1904.12262v4`), under standard Lean axioms:
 
@@ -64,7 +64,7 @@ Building on `QuadraticShearTiling.lean`:
 ## Source correspondence
 
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 3.3 (lines
-1081–1130, `\label{expA8.3}`).
+1081–1130, Example 3.4).
 -/
 
 public section
@@ -316,7 +316,7 @@ private lemma tendsto_exp_avg_irrational {α : ℝ} (hα : Irrational α) {h m :
       (Filter.tendsto_atTop_mono (fun N : ℕ ↦ by omega : ∀ N, N ≤ 2 * (N + 1)) tendsto_id)
   simpa only [mul_zero] using hinv.const_mul (2 / ‖z - 1‖)
 
-/-- **Vague convergence in Example 3.4 (`\label{expA8.3}`, `main.tex:1117–1123`)**: for irrational
+/-- **Vague convergence in Example 3.4 (`main.tex:1117–1123`)**: for irrational
 `α`, the cube-averaged measures `ν_{N+1} = |Λ_{N+1}|⁻¹ (δ_Λ ∗ δ_{-Λ_{N+1}})` converge vaguely as
 `N → ∞` to `quadraticShearAutocorrelation`. -/
 theorem quadraticShear_tendsto_vague_autocorrelation {α : ℝ} (hα : Irrational α) :
@@ -782,7 +782,7 @@ private lemma integral_fourier_fst (ψ : 𝓢(EuclideanSpace ℝ (Fin 2), ℂ)) 
     ext y; simp [ψs]
   rwa [hslice_eq] at hsnd
 
-/-- **Diffraction identity in Example 3.4 (`\label{expA8.3}`, `main.tex:1124–1125`)**:
+/-- **Diffraction identity in Example 3.4 (`main.tex:1124–1125`)**:
 $\widehat{\gamma} = \sigma$ as tempered distributions (`∫ t, 𝓕 φ t ∂γ = ∫ y, φ y ∂σ` for every
 `φ ∈ 𝓢(ℝ^2, ℂ)`). -/
 theorem quadraticShear_fourier_autocorrelation_eq_diffraction
@@ -1062,7 +1062,7 @@ theorem nullSingletonClass_quadraticShearSingularContPart :
     rw [Set.mem_singleton_iff, ← hx, e₂_apply_zero]
   simp [hm0]
 
-/-- **Example 3.4 (`\label{expA8.3}`, `main.tex:1081–1130`)**: complete proper tiling, Lebesgue
+/-- **Example 3.4 (`main.tex:1081–1130`)**: complete proper tiling, Lebesgue
 spectrum, cube-averaged vague autocorrelation limit, diffraction formula, and mixed pure-point plus
 singular-continuous non-proper weak tiling properties of $\Omega = [-\tfrac{1}{2}, \tfrac{1}{2}]^2$
 and $\Lambda_\alpha = \{(n, n^2\alpha + m) : n, m \in \mathbb{Z}\}$ for irrational $\alpha$. -/

@@ -1,19 +1,21 @@
-# Integer Packing Sets Form a Well-Quasi-Ordering (`arXiv:1911.12841v2`)
+# Integer Packing Sets Form a Well-Quasi-Ordering (`arXiv:1911.12841v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of **Alberto Del Pia, Dion Gijswijt, Jeff Linderoth, and Haoran Zhu**,
-*"Integer packing sets form a well-quasi-ordering"* (`arXiv:1911.12841v2`).
+*"Integer packing sets form a well-quasi-ordering"* (`arXiv:1911.12841v3`).
 
 ## Formalization Notes
 
 The notes below record two minor boundary discrepancies encountered when formalizing
 Alberto Del Pia, Dion Gijswijt, Jeff Linderoth, and Haoran Zhu,
-*"Integer packing sets form a well-quasi-ordering"* (`arXiv:1911.12841v2`,
+*"Integer packing sets form a well-quasi-ordering"* (`arXiv:1911.12841v3`,
 `IPS_WQO.tex`), together with machine-checked counterexamples and
 sharp amended statements.
 
 ### 1. Initial-segment vs. positive-index factors in the Section 3 block-decomposition corollary
 
-- **Source location**: `IPS_WQO.tex` (`arXiv:1911.12841v2`), Section 3,
+- **Source location**: `IPS_WQO.tex` (`arXiv:1911.12841v3`), Section 3,
   lines 366–373 (unlabelled `corollary` following the proof of Theorem 1).
 - **Note**: Line 162 fixes the notation $\mathbb{N} = \{0, 1, 2, \dots\}$ and
   $[n] = \{1, 2, \dots, n\}$ for $n \in \mathbb{N}$. Line 366 then defines an *$n$-dimensional
@@ -45,7 +47,7 @@ sharp amended statements.
 
 ### 2. Nonemptiness in the polyhedral downset characterization and general downset closures
 
-- **Source locations**: `IPS_WQO.tex` (`arXiv:1911.12841v2`),
+- **Source locations**: `IPS_WQO.tex` (`arXiv:1911.12841v3`),
   - Section 4, Lemma 7 (lines 390–403): *"A polyhedron is a downset of
     $\mathbb{R}_+^n$ if and only if it is a packing polyhedron."*
   - Section 1, Theorem 3 (lines 239–242; proof in Section 5,
@@ -92,7 +94,7 @@ sharp amended statements.
 - **Authors**: Alberto Del Pia, Dion Gijswijt, Jeff Linderoth, and Haoran Zhu
 - **Copyright**: Copyright © 2019 Alberto Del Pia, Dion Gijswijt, Jeff Linderoth, and Haoran Zhu
   (retained under the source paper license below)
-- **Source**: https://arxiv.org/abs/1911.12841 (`arXiv:1911.12841v2`, `math.OC`, 2019)
+- **Source**: https://arxiv.org/abs/1911.12841 (`arXiv:1911.12841v3`, `math.OC`, 2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) —
   https://creativecommons.org/licenses/by/4.0/ (full legal code:
   https://creativecommons.org/licenses/by/4.0/legalcode)
@@ -101,13 +103,13 @@ sharp amended statements.
   (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 modules under `Papers/arxiv_1911_12841/` and
   the accompanying `README.md` (including its Formalization Notes section) constitute an
-  AI-generated formalization adapted from the source preprint `arXiv:1911.12841v2`, translating its
+  AI-generated formalization adapted from the source preprint `arXiv:1911.12841v3`, translating its
   mathematical definitions, statements, and proofs into machine-checked Lean 4 code. No endorsement
   by, or affiliation with, the original authors or copyright holders is implied.
 
 ## Scope & Foundations
 
-All five sections of `arXiv:1911.12841v2` are formalized inside `namespace Papers.arxiv_1911_12841`
+All five sections of `arXiv:1911.12841v3` are formalized inside `namespace Papers.arxiv_1911_12841`
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s and
 zero additional axioms or megatheorems:
 

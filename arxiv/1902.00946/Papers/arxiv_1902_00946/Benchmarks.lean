@@ -59,16 +59,16 @@ Networks* (`arXiv:1902.00946`), under standard Lean axioms.
 
 Formalized from `tolls_TAC_rev_2_submitted_Arxiv.tex`
 (`arXiv:1902.00946`):
-* Section `\label{section2}`, Example (`\label{exemplegraph}`, `\eqref{ex:capacities}`):
+* Section II, Example 1 (Figure 1, Eq. (11), lines 737–786):
   `Ex1Q`, `instIsTrafficNetworkEx1Q`, `card_simplePath_ex1Q`, `isCycle_ex1Cycle`,
   `not_isAcyclicNetwork_ex1Q`, `ex1Cap`, `minCutCapacity_ex1Q`.
-* Section `\label{section3}`, Remark 4 (`\label{rem}`, `\eqref{constolls}`, lines 1194–1204):
+* Section III, Remark 4 (Eq. (30), lines 1194–1204):
   `Parallel2Q`, `asymParFlowDensity`,
   `wardropEq_constMarginalTollLink_parallel2Q_ne_socialOptimum`,
   `wardropEq_marginalCostTollLink_parallel2Q_eq_socialOptimum`.
-* Section `\label{section5}`, Figure `\label{graphtopology}` and simulation system optimum
-  (lines 1708–1766): `BraessQ`, `instIsTrafficNetworkBraessQ`, `instIsAcyclicNetworkBraessQ`,
-  `card_simplePath_braessQ`, `minCutCapacity_braessQ_expFlowDensity`, `braessOptFlow`,
+* Section VI, Figure 5 and simulation system optimum (lines 1708–1766): `BraessQ`,
+  `instIsTrafficNetworkBraessQ`, `instIsAcyclicNetworkBraessQ`, `card_simplePath_braessQ`,
+  `minCutCapacity_braessQ_expFlowDensity`, `braessOptFlow`,
   `socialOptimum_braessQ_expFlowDensity_two`,
   `wardropEq_marginalCost_braessQ_expFlowDensity_two`.
 
@@ -97,8 +97,9 @@ private theorem simplePath_fin4_props {Q : Fin 4 → Fin 4 → Type} (γ : TauCe
   exact ⟨hnd, by simpa using hnd.length_le_card,
     @Quiver.Path.vertices_head? (Fin 4) ⟨Q⟩ 0 3 γ.1, γ.1.vertices_getLast?⟩
 
-/-- Arrow family for the four-node cyclic example network (`0 → 1`, `0 → 2`, `1 → 2`, `2 → 1`,
-`1 → 3`, `2 → 3`), with vertices `o = 0, a = 1, b = 2, d = 3`. -/
+/-- **Example 1 (label: `exemplegraph`, Figure 1)**: arrow family for the four-node cyclic
+example network (`0 → 1`, `0 → 2`, `1 → 2`, `2 → 1`, `1 → 3`, `2 → 3`), with vertices
+`o = 0, a = 1, b = 2, d = 3`. -/
 @[expose] def Ex1Q (u v : Fin 4) : Type :=
   PLift ((u = 0 ∧ v = 1) ∨ (u = 0 ∧ v = 2) ∨ (u = 1 ∧ v = 2) ∨
     (u = 2 ∧ v = 1) ∨ (u = 1 ∧ v = 3) ∨ (u = 2 ∧ v = 3))
@@ -304,8 +305,9 @@ theorem not_isAcyclicNetwork_ex1Q : ¬ IsAcyclicNetwork Ex1Q := by
   have harr := congrArg TauCeti.ArrowWalk.arrows (h.acyclic 1 ex1Cycle)
   simp [ex1Cycle] at harr
 
-/-- Link capacities `(3, 1, 1, 1, 1, 3)` on `Ex1Q`: `C(0→1) = 3`, `C(0→2) = 1`, `C(1→2) = 1`,
-`C(2→1) = 1`, `C(1→3) = 1`, `C(2→3) = 3`. -/
+/-- **Example 1 (label: `exemplegraph`, label: `ex:capacities`, Eq. (11))**: link capacities
+`(3, 1, 1, 1, 1, 3)` on `Ex1Q`: `C(0→1) = 3`, `C(0→2) = 1`, `C(1→2) = 1`, `C(2→1) = 1`,
+`C(1→3) = 1`, `C(2→3) = 3`. -/
 noncomputable def ex1Cap : Link Ex1Q → ℝ≥0∞
   | ⟨0, 1, _⟩ => 3
   | ⟨0, 2, _⟩ => 1
@@ -369,7 +371,8 @@ private theorem cutCapacity_ex1Q_eq (U : Finset (Fin 4)) :
   simp only [ex1Cap, zero_add, add_zero]
   ring
 
-/-- The minimum `0`–`3` cut capacity of `(Ex1Q, ex1Cap)` equals `3`. -/
+/-- **Example 1 (label: `exemplegraph`, Figure 1)**: the minimum `0`–`3` cut capacity of
+`(Ex1Q, ex1Cap)` equals `3`. -/
 theorem minCutCapacity_ex1Q : minCutCapacity Ex1Q ex1Cap 0 3 = 3 := by
   have hU01 : cutCapacity Ex1Q ex1Cap {0, 1} = 3 := by
     rw [cutCapacity_ex1Q_eq]

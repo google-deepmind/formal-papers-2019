@@ -1,5 +1,7 @@
 # Failure of Normalization in Impredicative Type Theory with Proof-Irrelevant Propositional Equality
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization (under standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`) of Andreas Abel and Thierry Coquand, *"Failure of Normalization in Impredicative Type Theory with Proof-Irrelevant Propositional Equality"*, `arXiv:1911.08174` (June 2020 camera-ready revision, `updated_date: 2020-06-28`; Logical Methods in Computer Science, Volume 16, Issue 2, June 30, 2020, DOI `10.23638/LMCS-16(2:14)2020`).
 
 ## Formalization Notes
@@ -22,7 +24,7 @@ The notes below record a typographical discrepancy in the compiled source of And
 - **Title**: *Failure of Normalization in Impredicative Type Theory with Proof-Irrelevant Propositional Equality*
 - **Author(s)**: Andreas Abel, Thierry Coquand
 - **Copyright**: Copyright © 2019 Andreas Abel, Thierry Coquand (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1911.08174 (`arXiv:1911.08174`, `updated_date: 2020-06-28`); DOI: https://doi.org/10.23638/LMCS-16(2:14)2020; Logical Methods in Computer Science, Volume 16, Issue 2 (June 30, 2020) lmcs:6068
+- **Source**: https://arxiv.org/abs/1911.08174 (`arXiv:1911.08174v4`, `updated_date: 2020-06-28`); DOI: https://doi.org/10.23638/LMCS-16(2:14)2020; Logical Methods in Computer Science, Volume 16, Issue 2 (June 30, 2020) lmcs:6068
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source article. No endorsement by or affiliation with the original authors or copyright holders is implied.

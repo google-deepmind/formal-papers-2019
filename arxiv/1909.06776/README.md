@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1909.06776v4`
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Krzysztof Zajkowski, *Concentration of norms of random vectors with independent $p$-sub-exponential coordinates* (`arXiv:1909.06776v4`, published in *Archiv der Mathematik*, 27 November 2025).
 
 ## Formalization Notes

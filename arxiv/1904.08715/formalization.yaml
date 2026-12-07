@@ -23,7 +23,8 @@ sources:
     year: 2019
     url: "https://arxiv.org/abs/1904.08715v1"
     source_category: "arxiv"
-    arxiv: "1904.08715v1"
+    arxiv: "1904.08715"
+    arxiv_version: "v1"
     submitted_date: "2019-04-18"
     doi: "10.1007/s12043-020-01951-8"
     venue: "Pramana 94.1 (2020): 1-14"

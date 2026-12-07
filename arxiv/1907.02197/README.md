@@ -1,5 +1,7 @@
 # Location-Aware Beam Alignment for mmWave Communications (`arXiv:1907.02197v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of the mathematical definitions, geometric bounds,
 search-window algorithms, Cramér–Rao / Fisher information analysis, and estimated-channel rate
 results from Orikumhi Igbafe, Jeongwan Kang, Henk Wymeersch, and Sunwoo Kim, *Location-aware Beam
@@ -13,7 +15,7 @@ standard Lean axioms. **Proposition 1 (`optimalmaxrate`, `(21)`–`(25)`,
 `mainSingleColumn.tex:984-1004`) does not hold in general under all standing hypotheses** and is
 explicitly refuted in Lean (`prop1_disproof`, `prop1_literal_disproof`,
 `prop1_repaired_angle_still_false`, together with the non-vacuity witness
-`prop1_standing_hypotheses_inhabited`; see `## Refuted Key Results` and `## Formalization Notes`).
+`prop1_standing_hypotheses_inhabited`; see `## Formalization Notes`).
 Section V (`mainSingleColumn.tex:1531-1624`) presents empirical Monte Carlo SNR simulation figures
 and Section VI (`1626-1638`) is a prose conclusion, so neither contains formalizable mathematical
 theorems.
@@ -27,28 +29,6 @@ theorems.
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Proposition 1 (`optimalmaxrate`, `eq:BBS`, `eq:BUE`, `transmitter subset`, `(21)`–`(25)`,
-  `mainSingleColumn.tex:984-1004`, `arXiv:1907.02197v1`)**: False under all standing assumptions,
-  disproved under standard Lean axioms by `Papers.arxiv_1907_02197.prop1_disproof`
-  (ordered `B_UE^m × B_BS^m` search with `paperAngleMargin`),
-  `Papers.arxiv_1907_02197.prop1_literal_disproof` (literal `(21)` `B_BS^m × B_UE^m` order),
-  and `Papers.arxiv_1907_02197.prop1_repaired_angle_still_false` (remains false even after
-  replacing `paperAngleMargin` with the exact tangent-cone half-angle `trueAngleMargin = arcsin (r / d)`),
-  with standing-hypothesis non-vacuity established by
-  `Papers.arxiv_1907_02197.prop1_standing_hypotheses_inhabited` (`11 × 11` single-path
-  first-quadrant witness strictly satisfying every standing hypothesis). Positive single-path
-  conditions under which `trueCodebookSubset` recovers `exhaustiveMaxRate` are proven in
-  `Papers.arxiv_1907_02197.singlePath_rate_recovery` and
-  `Papers.arxiv_1907_02197.singlePath_grid_rate_recovery`. See `## Formalization Notes` below.
-
-**Downstream results depending on refuted Proposition 1**: none — Proposition 1 is invoked only
-informally to motivate Algorithm 1 and Section V numerical simulations; Remark 1's subset-size
-monotonicity and vanishing-error limit claims and Section III.B.2–3's search-window and
-alternating maximization results hold independently and are formalized in `BeamAlignment.lean` and
-`SearchWindow.lean`.
 
 ## Formalization Notes
 
@@ -72,14 +52,22 @@ Lean 4 statements:
      strictly higher beamforming gain than every beam inside the cone. (Additionally, literally
      writing `B_BS^m × B_UE^m` in `(21)` swaps receive and transmit dimensions when `N_t ≠ N_r`.)
    - Formalized in `Papers/arxiv_1907_02197/BeamAlignment.lean` under standard Lean axioms:
-     non-vacuity witness `Papers.arxiv_1907_02197.prop1_standing_hypotheses_inhabited`
-     (`N_t = N_r = 11`, `M = 1`, `E_s = σ² = 1`, `l_BS = (0, 0)`, `l_UE = (11, 9)`,
+     standing-hypothesis non-vacuity witness `Papers.arxiv_1907_02197.prop1_standing_hypotheses_inhabited`
+     (`11 × 11` single-path first-quadrant witness strictly satisfying every standing hypothesis:
+     `N_t = N_r = 11`, `M = 1`, `E_s = σ² = 1`, `l_BS = (0, 0)`, `l_UE = (11, 9)`,
      `l_hat = (10, 11)`, `r = 5 / 2`, `α = ![1]`), disproofs
-     `Papers.arxiv_1907_02197.prop1_disproof`,
-     `Papers.arxiv_1907_02197.prop1_literal_disproof`, and
-     `Papers.arxiv_1907_02197.prop1_repaired_angle_still_false`, plus positive single-path
-     recovery results `Papers.arxiv_1907_02197.singlePath_rate_recovery` and
+     `Papers.arxiv_1907_02197.prop1_disproof` (ordered `B_UE^m × B_BS^m` search with `paperAngleMargin`),
+     `Papers.arxiv_1907_02197.prop1_literal_disproof` (literal `(21)` `B_BS^m × B_UE^m` order), and
+     `Papers.arxiv_1907_02197.prop1_repaired_angle_still_false` (remains false even after
+     replacing `paperAngleMargin` with the exact tangent-cone half-angle `trueAngleMargin = arcsin (r / d)`),
+     plus positive single-path conditions under which `trueCodebookSubset` recovers `exhaustiveMaxRate`
+     in `Papers.arxiv_1907_02197.singlePath_rate_recovery` and
      `Papers.arxiv_1907_02197.singlePath_grid_rate_recovery`.
+   - **Downstream results depending on Proposition 1**: none — Proposition 1 is invoked only
+     informally to motivate Algorithm 1 and Section V numerical simulations; Remark 1's subset-size
+     monotonicity and vanishing-error limit claims and Section III.B.2–3's search-window and
+     alternating maximization results hold independently and are formalized in `BeamAlignment.lean` and
+     `SearchWindow.lean`.
 
 2. **Appendix A angular uncertainty margin (`eq:phiang`, `eq:epsilon`, `(24)`–`(25)` and
    `(64)`–`(66)`, `mainSingleColumn.tex:998-1001, 1784-1799`, `arXiv:1907.02197v1`)**:

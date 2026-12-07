@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hakop Hakopian, Harutyun Kloyan, "On the
    dimension of spaces of algebraic curves passing through $n$-independent nodes",
-   arXiv:1903.10874 (v1), https://arxiv.org/abs/1903.10874. Original paper copyright (c) 2019
+   arXiv:1903.10874 (v4), https://arxiv.org/abs/1903.10874. Original paper copyright (c) 2019
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import TauCeti.Algebra.MvPolynomial.Units
 
 Formalization of the node-replacement lemma (Lemma 3.4) and combinatorial cross-line pairing lemma
 (Lemma 3.6) from Section 3 of Hakopian and Kloyan, *On the dimension of spaces of algebraic curves
-passing through $n$-independent nodes* (`arXiv:1903.10874v1`), together with the combined
+passing through $n$-independent nodes* (`arXiv:1903.10874v4`), together with the combined
 factor-replacement and non-factor secant-pairing forms used in the proof of the main theorem. All
 proofs run under standard Lean axioms.
 
@@ -50,7 +50,7 @@ proofs run under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:1903.10874v1`), Section 3: Lemma 3.4 (main statement and parts (i), (ii)) and
+* `main.tex` (`arXiv:1903.10874v4`), Section 3: Lemma 3.4 (main statement and parts (i), (ii)) and
   Lemma 3.6.
 -/
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hakop Hakopian, Harutyun Kloyan, "On the
    dimension of spaces of algebraic curves passing through $n$-independent nodes",
-   arXiv:1903.10874 (v1), https://arxiv.org/abs/1903.10874. Original paper copyright (c) 2019
+   arXiv:1903.10874 (v4), https://arxiv.org/abs/1903.10874. Original paper copyright (c) 2019
    the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
    provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -28,7 +28,7 @@ import TauCeti.Algebra.MvPolynomial.Units
 
 Formalization of the curve-uniqueness, linear-independence drop, and two-curve maximal
 characterization results from Sections 2 and 3 of Hakopian and Kloyan, *On the dimension of spaces
-of algebraic curves passing through $n$-independent nodes* (`arXiv:1903.10874v1`), together with
+of algebraic curves passing through $n$-independent nodes* (`arXiv:1903.10874v4`), together with
 line irreducibility and avoidance, unique-component node replacement, and maximal-curve descent
 over arbitrary fields. All proofs run under standard Lean axioms.
 
@@ -49,7 +49,7 @@ over arbitrary fields. All proofs run under standard Lean axioms.
 
 ## Source correspondence
 
-* `main.tex` (`arXiv:1903.10874v1`):
+* `main.tex` (`arXiv:1903.10874v4`):
   - Lemma 2.11 (Section 2): `exists_linearIndependent_vanishing_insert`.
   - Theorem 3.1 (Section 3, citing [HT], Thm. 1):
     `finrank_vanishingSubspace_le_one_of_card_eq`,

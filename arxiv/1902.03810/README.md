@@ -1,5 +1,7 @@
 # Tails and Probabilities for $p$-Outside Values (`arXiv:1902.03810`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Pavlina Jordanova, *Tails and probabilities for $p$-outside values* (`arXiv:1902.03810`, submitted 2019-02-11, updated 2019-07-21, compiled source `May_2019_Tails_and_probabilities_for_p_outliers.tex`).
 
 ## Formalization Notes
@@ -88,7 +90,7 @@ The notes below record statement discrepancies identified in the compiled source
 - **Title**: *Tails and probabilities for $p$-outside values*
 - **Author(s)**: Pavlina Jordanova
 - **Copyright**: Copyright © 2019 Pavlina Jordanova (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1902.03810 (`arXiv:1902.03810`, submitted 2019-02-11, updated 2019-07-21); arXiv math.PR (2019)
+- **Source**: https://arxiv.org/abs/1902.03810 (`arXiv:1902.03810v3`, submitted 2019-02-11, updated 2019-07-21); arXiv math.PR (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

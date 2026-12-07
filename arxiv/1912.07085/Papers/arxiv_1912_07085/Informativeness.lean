@@ -37,32 +37,41 @@ Formalization of Section 5 (`sections/Ordering_monotones.tex`) of Gonda and Spek
 2. **Informativeness preservation under generalized yield and cost**:
    - Agreement of `yieldOn f W` and `costOn f W` with `f` on `W` when `f` is monotone on `W`
      (Proposition 65, Eq. (136)).
-   - Sharp repaired forward implication (`moreInformative_genYield_of_finite`,
-     `moreInformative_genCost_of_finite`) and unconditional converse (`moreInformative_yieldOn_iff`,
-     `moreInformative_costOn_iff`) for Proposition 64 (Eqs. (129a)–(130b)), plus restriction and
-     equivalence on `W ∪ W'` (Corollary 66, Eqs. (137a)–(137b)).
+   - Sharp repaired forward implication (`moreInformative_genYield_of_attained`,
+     `moreInformative_genCost_of_attained`, and finite-intersection specializations
+     `moreInformative_genYield_of_finite`, `moreInformative_genCost_of_finite`) and unconditional
+     converse (`moreInformative_yieldOn_iff_of_attained`, `moreInformative_costOn_iff_of_attained`,
+     `moreInformative_yieldOn_iff`, `moreInformative_costOn_iff`) for Proposition 64
+     (Eqs. (129a)–(130b)), plus restriction and equivalence on `W ∪ W'` (Corollary 66,
+     Eqs. (137a)–(137b)).
    - Four-element non-monotone example (Eq. (138) and Remark 67) witnessing nonconvertibility
      of two pairs simultaneously while having constant `yield` and `cost`.
-   - Existence of a single maximally informative resource monotone `f_W` on any countable chain
-     `W ⊆ R` (`exists_mostInformative_monotone_of_countable_chain`, Example 68, lines 259–264),
-     together with
-     maximal informativeness of `genYield f_W W D` and `genCost f_W W D` for every countable chain
-     (`exists_mostInformative_genYield_genCost_of_countable_chain`).
+   - Sharp order-separability (`IsOrderSeparable`) characterization of chains admitting a single
+     maximally informative resource monotone `f_W`
+     (`exists_mostInformative_monotone_chain_iff_isOrderSeparable`,
+     `exists_mostInformative_monotone_of_orderSeparable_chain`,
+     `exists_mostInformative_monotone_of_countable_chain`, Example 68, lines 259–264), together
+     with maximal informativeness of `genYield f_W W D` and `genCost f_W W D` when `W / ~` is
+     countable (`exists_mostInformative_genYield_genCost_of_countable_quotient`,
+     `exists_mostInformative_genYield_genCost_of_countable_chain`).
 
 ## Main declarations
 
 - `interestingPairs`, `monotone_iff_interestingPairs_not_le`, `MoreInformativeMonotone`,
   `preorderMonotone`, `moreInformativeMonotone_tfae`
 - `partialInterestingPairs`, `partialInterestingPairs_eq_of_monotoneOn`, `MoreInformativePartial`
-- `UniversallyCombinableResourceTheory.yieldOn_eq_of_monotoneOn`,
-  `UniversallyCombinableResourceTheory.costOn_eq_of_monotoneOn`,
-  `UniversallyCombinableResourceTheory.moreInformative_genYield_of_finite`,
-  `UniversallyCombinableResourceTheory.moreInformative_genCost_of_finite`,
-  `UniversallyCombinableResourceTheory.moreInformative_yieldOn_iff`,
-  `UniversallyCombinableResourceTheory.moreInformative_costOn_iff`
-- `UniversallyCombinableResourceTheory.moreInformativePartial_of_strict_not_convGe`,
-  `UniversallyCombinableResourceTheory.exists_mostInformative_monotone_of_countable_chain`,
-  `UniversallyCombinableResourceTheory.exists_mostInformative_genYield_genCost_of_countable_chain`
+- In `UniversallyCombinableResourceTheory`:
+  `yieldOn_eq_of_monotoneOn`, `costOn_eq_of_monotoneOn`,
+  `moreInformative_genYield_of_attained`, `moreInformative_genCost_of_attained`,
+  `moreInformative_genYield_of_finite`, `moreInformative_genCost_of_finite`,
+  `moreInformative_yieldOn_iff_of_attained`, `moreInformative_costOn_iff_of_attained`,
+  `moreInformative_yieldOn_iff`, `moreInformative_costOn_iff`,
+  `moreInformativePartial_of_strict_not_convGe`, `IsOrderSeparable`,
+  `exists_mostInformative_monotone_of_orderSeparable_chain`,
+  `exists_mostInformative_monotone_chain_iff_isOrderSeparable`,
+  `exists_mostInformative_monotone_of_countable_chain`,
+  `exists_mostInformative_genYield_genCost_of_countable_quotient`,
+  `exists_mostInformative_genYield_genCost_of_countable_chain`
 - `fourElemRT`, `fourElemFn`, `fourElemFn_not_resourceMonotone`,
   `fourElemFn_witnesses_both_pairs`, `no_single_monotone_witnesses_both_pairs`,
   `fourElemFn_yield_const`, `fourElemFn_cost_const`
@@ -78,31 +87,41 @@ Formalization of Section 5 (`sections/Ordering_monotones.tex`) of Gonda and Spek
   - Proposition 65 (Eq. (136)):
     `yieldOn_eq_of_monotoneOn`, `costOn_eq_of_monotoneOn`
   - Proposition 64 (Eqs. (129a)–(130b)):
+    `moreInformative_genYield_of_attained`, `moreInformative_genCost_of_attained`,
     `moreInformative_genYield_of_finite`, `moreInformative_genCost_of_finite`,
+    `moreInformative_yieldOn_iff_of_attained`, `moreInformative_costOn_iff_of_attained`,
     `moreInformative_yieldOn_iff`, `moreInformative_costOn_iff`
   - Corollary 66 (Eqs. (137a)–(137b)):
     `moreInformative_yieldOn_restrict_union`, `moreInformative_costOn_restrict_union`,
+    `moreInformative_yieldOn_iff_on_union_of_attained`,
+    `moreInformative_costOn_iff_on_union_of_attained`,
     `moreInformative_yieldOn_iff_on_union`, `moreInformative_costOn_iff_on_union`
   - Eq. (138) and Remark 67 (lines 226–257): `fourElemRT`, `fourElemFn`,
     `fourElemFn_not_resourceMonotone`, `fourElemFn_witnesses_both_pairs`,
     `no_single_monotone_witnesses_both_pairs`, `fourElemFn_yield_const`, `fourElemFn_cost_const`
   - Example 68 ("chains admit a most informative function", lines 259–264):
-    `moreInformativePartial_of_strict_not_convGe`,
+    `moreInformativePartial_of_strict_not_convGe`, `IsOrderSeparable`,
+    `exists_mostInformative_monotone_of_orderSeparable_chain`,
+    `exists_mostInformative_monotone_chain_iff_isOrderSeparable`,
     `exists_mostInformative_monotone_of_countable_chain`,
+    `exists_mostInformative_genYield_genCost_of_countable_quotient`,
     `exists_mostInformative_genYield_genCost_of_countable_chain`
 
 ## Formalization Notes
 
 - Proposition 64 (`sections/Ordering_monotones.tex`, lines 83–112, Eqs. (129a)–(130b)) and
   Corollary 66 (lines 202–220, Eqs. (137a)–(137b)): the forward implications require domain
-  compatibility (`W ∩ ↓_D(r) = W' ∩ ↓_D(r)`), finiteness of `W ∩ ↓_D(r)`, and `f w ≠ ⊥` on `W'`
-  (and dually for `cost`); compiling counterexamples live in
+  compatibility (`W ∩ ↓_D(r) = W' ∩ ↓_D(r)`), supremum/infimum attainment of `f` on nonempty
+  intersections `W ∩ ↓_D(r)` (resp. `W ∩ ↑_D(s)`, implied in particular by finiteness), and
+  `f w ≠ ⊥` on `W'` (and dually `f w ≠ ⊤` for `cost`); compiling counterexamples live in
   `Papers.arxiv_1912_07085.PowerdomainQuotients` and `README.md`.
 - Example 68 ("chains admit a most informative function", `sections/Ordering_monotones.tex`,
   lines 259–264):
   chains of cardinality exceeding `#EReal` (such as `Set EReal` under a well-order) cannot embed
-  strictly into `EReal`, so existence of a single maximally informative monotone requires an
-  order-separability condition satisfied by all countable chains (`W.Countable`); see
+  strictly into `EReal`; existence of a single maximally informative monotone on a chain `W` holds
+  if and only if `W` is order-separable (`IsOrderSeparable`), while simultaneous maximal
+  informativeness of `genYield f_W W D` and `genCost f_W W D` across arbitrary downward closed `D`
+  holds whenever `W / ~` is countable; see
   `counterexample_uncountable_chain_no_most_informative_monotone` in `PowerdomainQuotients.lean`.
 -/
 
@@ -141,8 +160,8 @@ theorem monotone_iff_interestingPairs_not_le {A : Type*} [Preorder A] (f : A →
     push Not at hlt
     exact h b a hlt hab
 
-/-- Informativeness preorder `f ⊒_A g` (Definition 62, Eq. (125)): `f` is at least as
-informative as `g` when every `g`-interesting pair is `f`-interesting. -/
+/-- Informativeness preorder `f ⊒_A g` (Definition 62, Eq. (125)):
+`f` is at least as informative as `g` when every `g`-interesting pair is `f`-interesting. -/
 @[expose]
 def MoreInformativeMonotone {A : Type*} (f g : A → EReal) : Prop :=
   interestingPairs g ⊆ interestingPairs f
@@ -248,9 +267,8 @@ section ExtensionAndInformativeness
 
 variable {R : Type*} (RT : UniversallyCombinableResourceTheory R)
 
-/-- **Extensions of monotones agree on the original domain**
-(Proposition 65, Eq. (136)): if `f` is monotone on
-`W`, then `RT.yieldOn f W r = f r` for every `r ∈ W`. -/
+/-- **Extensions of monotones agree on the original domain** (Proposition 65, Eq. (136)):
+if `f` is monotone on `W`, then `RT.yieldOn f W r = f r` for every `r ∈ W`. -/
 theorem yieldOn_eq_of_monotoneOn {f : R → EReal} {W : Set R}
     (hf : MonotoneOn (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)) {r : R} (hr : r ∈ W) :
     RT.yieldOn f W r = f r := by
@@ -263,9 +281,8 @@ theorem yieldOn_eq_of_monotoneOn {f : R → EReal} {W : Set R}
     exact hf (mem_image_of_mem _ hsW) (mem_image_of_mem _ hr) hle
   · exact RT.le_yieldOn_self f hr
 
-/-- **Extensions of monotones agree on the original domain**
-(Proposition 65, Eq. (136)): if `f` is monotone on
-`W`, then `RT.costOn f W r = f r` for every `r ∈ W`. -/
+/-- **Extensions of monotones agree on the original domain** (Proposition 65, Eq. (136)):
+if `f` is monotone on `W`, then `RT.costOn f W r = f r` for every `r ∈ W`. -/
 theorem costOn_eq_of_monotoneOn {f : R → EReal} {W : Set R}
     (hf : MonotoneOn (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)) {r : R} (hr : r ∈ W) :
     RT.costOn f W r = f r := by
@@ -320,16 +337,17 @@ private lemma exists_eq_genCost_of_finite {f : R → EReal} {W D : Set R} {s : R
   rw [RT.genCost_eq_sInf, ← RT.relPreimage_def, inter_comm (RT.relPreimage D s) W]
   exact hEq
 
-/-- **Repaired forward direction of Proposition `\label{thm:yield and cost from more informative
-functions}` (generalized yield)**: when `D` is downward closed, `W ∩ ↓_D(r) = W' ∩ ↓_D(r)`,
-`W ∩ ↓_D(r)` is finite for every `r`, and `f w ≠ ⊥` on `W'`, `f_W ⊒ g_{W'}` implies
+/-- **Repaired forward direction of Proposition 64 (generalized yield)** (Eq. (129a)):
+when `D` is downward closed, `W ∩ ↓_D(r) = W' ∩ ↓_D(r)`, `genYield f W D r` attains `f` on every
+nonempty `W ∩ ↓_D(r)`, and `f w ≠ ⊥` on `W'`, `f_W ⊒ g_{W'}` implies
 `genYield f W D ⊒ genYield g W' D`. -/
-theorem moreInformative_genYield_of_finite {f g : R → EReal} {W W' D : Set R}
+theorem moreInformative_genYield_of_attained {f g : R → EReal} {W W' D : Set R}
     (hD : RT.IsDownwardClosed D)
     (hDom : ∀ r : R, W ∩ RT.relImage D r = W' ∩ RT.relImage D r)
     (hInf : MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
       (fun x : RT.Res ↦ g x.val) (RT.toRes '' W'))
-    (hFin : ∀ r : R, (W ∩ RT.relImage D r).Finite)
+    (hAtt : ∀ r : R, (W ∩ RT.relImage D r).Nonempty →
+      ∃ r₂ ∈ W ∩ RT.relImage D r, RT.genYield f W D r = f r₂)
     (hBot : ∀ w ∈ W', f w ≠ ⊥) :
     MoreInformativeMonotone (RT.genYield f W D) (RT.genYield g W' D) := by
   rintro ⟨r, s⟩ hg
@@ -346,7 +364,7 @@ theorem moreInformative_genYield_of_finite {f g : R → EReal} {W W' D : Set R}
   have hw₀WMem : w₀ ∈ W ∩ RT.relImage D s := (hDom s).symm ▸ hw₀Mem
   have hSfs : f w₀ ≤ RT.genYield f W D s := RT.le_genYield_of_mem hw₀WMem.2 hw₀WMem.1
   by_cases hSr : (W ∩ RT.relImage D r).Nonempty
-  · obtain ⟨r₂, hr₂Mem, hEqr⟩ := exists_eq_genYield_of_finite RT (hFin r) hSr
+  · obtain ⟨r₂, hr₂Mem, hEqr⟩ := hAtt r hSr
     have hr₂W'Mem : r₂ ∈ W' ∩ RT.relImage D r := hDom r ▸ hr₂Mem
     have hr₂W' : r₂ ∈ W' := hr₂W'Mem.1
     have hr₂Dr : r₂ ∈ RT.relImage D r := hr₂Mem.2
@@ -373,16 +391,31 @@ theorem moreInformative_genYield_of_finite {f g : R → EReal} {W W' D : Set R}
     rw [hEqBot]
     exact lt_of_lt_of_le (bot_lt_iff_ne_bot.mpr (hBot w₀ hw₀W')) hSfs
 
-/-- **Repaired forward direction of Proposition `\label{thm:yield and cost from more informative
-functions}` (generalized cost)**: when `D` is downward closed, `W ∩ ↑_D(s) = W' ∩ ↑_D(s)`,
-`W ∩ ↑_D(s)` is finite for every `s`, and `f w ≠ ⊤` on `W'`, `f_W ⊒ g_{W'}` implies
+/-- **Repaired forward direction of Proposition 64 (generalized yield, finite intersections)**
+(Eq. (129a)): specialization of `moreInformative_genYield_of_attained` when `W ∩ ↓_D(r)` is finite
+for every `r`. -/
+theorem moreInformative_genYield_of_finite {f g : R → EReal} {W W' D : Set R}
+    (hD : RT.IsDownwardClosed D)
+    (hDom : ∀ r : R, W ∩ RT.relImage D r = W' ∩ RT.relImage D r)
+    (hInf : MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
+      (fun x : RT.Res ↦ g x.val) (RT.toRes '' W'))
+    (hFin : ∀ r : R, (W ∩ RT.relImage D r).Finite)
+    (hBot : ∀ w ∈ W', f w ≠ ⊥) :
+    MoreInformativeMonotone (RT.genYield f W D) (RT.genYield g W' D) :=
+  RT.moreInformative_genYield_of_attained hD hDom hInf
+    (fun r hNe ↦ exists_eq_genYield_of_finite RT (hFin r) hNe) hBot
+
+/-- **Repaired forward direction of Proposition 64 (generalized cost)** (Eq. (129b)):
+when `D` is downward closed, `W ∩ ↑_D(s) = W' ∩ ↑_D(s)`, `genCost f W D s` attains `f` on every
+nonempty `W ∩ ↑_D(s)`, and `f w ≠ ⊤` on `W'`, `f_W ⊒ g_{W'}` implies
 `genCost f W D ⊒ genCost g W' D`. -/
-theorem moreInformative_genCost_of_finite {f g : R → EReal} {W W' D : Set R}
+theorem moreInformative_genCost_of_attained {f g : R → EReal} {W W' D : Set R}
     (hD : RT.IsDownwardClosed D)
     (hDom : ∀ s : R, W ∩ RT.relPreimage D s = W' ∩ RT.relPreimage D s)
     (hInf : MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
       (fun x : RT.Res ↦ g x.val) (RT.toRes '' W'))
-    (hFin : ∀ s : R, (W ∩ RT.relPreimage D s).Finite)
+    (hAtt : ∀ s : R, (W ∩ RT.relPreimage D s).Nonempty →
+      ∃ s₂ ∈ W ∩ RT.relPreimage D s, RT.genCost f W D s = f s₂)
     (hTop : ∀ w ∈ W', f w ≠ ⊤) :
     MoreInformativeMonotone (RT.genCost f W D) (RT.genCost g W' D) := by
   rintro ⟨r, s⟩ hg
@@ -399,7 +432,7 @@ theorem moreInformative_genCost_of_finite {f g : R → EReal} {W W' D : Set R}
   have hw₀WMem : w₀ ∈ W ∩ RT.relPreimage D r := (hDom r).symm ▸ hw₀Mem
   have hSfr : RT.genCost f W D r ≤ f w₀ := RT.genCost_le_of_mem hw₀WMem.2 hw₀WMem.1
   by_cases hSs : (W ∩ RT.relPreimage D s).Nonempty
-  · obtain ⟨s₂, hs₂Mem, hEqs⟩ := exists_eq_genCost_of_finite RT (hFin s) hSs
+  · obtain ⟨s₂, hs₂Mem, hEqs⟩ := hAtt s hSs
     have hs₂W'Mem : s₂ ∈ W' ∩ RT.relPreimage D s := hDom s ▸ hs₂Mem
     have hs₂W' : s₂ ∈ W' := hs₂W'Mem.1
     have hs₂Ds : s₂ ∈ RT.relPreimage D s := hs₂Mem.2
@@ -426,8 +459,22 @@ theorem moreInformative_genCost_of_finite {f g : R → EReal} {W W' D : Set R}
     rw [hEqTop]
     exact lt_of_le_of_lt hSfr (lt_top_iff_ne_top.mpr (hTop w₀ hw₀W'))
 
+/-- **Repaired forward direction of Proposition 64 (generalized cost, finite intersections)**
+(Eq. (129b)): specialization of `moreInformative_genCost_of_attained` when `W ∩ ↑_D(s)` is finite
+for every `s`. -/
+theorem moreInformative_genCost_of_finite {f g : R → EReal} {W W' D : Set R}
+    (hD : RT.IsDownwardClosed D)
+    (hDom : ∀ s : R, W ∩ RT.relPreimage D s = W' ∩ RT.relPreimage D s)
+    (hInf : MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
+      (fun x : RT.Res ↦ g x.val) (RT.toRes '' W'))
+    (hFin : ∀ s : R, (W ∩ RT.relPreimage D s).Finite)
+    (hTop : ∀ w ∈ W', f w ≠ ⊤) :
+    MoreInformativeMonotone (RT.genCost f W D) (RT.genCost g W' D) :=
+  RT.moreInformative_genCost_of_attained hD hDom hInf
+    (fun s hNe ↦ exists_eq_genCost_of_finite RT (hFin s) hNe) hTop
+
 /-- Unconditional converse for `yieldOn` when `f` and `g` are monotone on `W`
-(`eq:yield from more informative monotones`). -/
+(Proposition 64, Eq. (130a)). -/
 theorem moreInformativePartial_of_moreInformative_yieldOn {f g : R → EReal} {W : Set R}
     (hf : MonotoneOn (fun x : RT.Res ↦ f x.val) (RT.toRes '' W))
     (hg : MonotoneOn (fun x : RT.Res ↦ g x.val) (RT.toRes '' W))
@@ -445,7 +492,7 @@ theorem moreInformativePartial_of_moreInformative_yieldOn {f g : R → EReal} {W
   exact ⟨mem_image_of_mem _ hr, mem_image_of_mem _ hs, hyF, hNotLe⟩
 
 /-- Unconditional converse for `costOn` when `f` and `g` are monotone on `W`
-(`eq:cost from more informative monotones`). -/
+(Proposition 64, Eq. (130b)). -/
 theorem moreInformativePartial_of_moreInformative_costOn {f g : R → EReal} {W : Set R}
     (hf : MonotoneOn (fun x : RT.Res ↦ f x.val) (RT.toRes '' W))
     (hg : MonotoneOn (fun x : RT.Res ↦ g x.val) (RT.toRes '' W))
@@ -462,12 +509,13 @@ theorem moreInformativePartial_of_moreInformative_costOn {f g : R → EReal} {W 
     RT.costOn_eq_of_monotoneOn hf hs] at hcF
   exact ⟨mem_image_of_mem _ hr, mem_image_of_mem _ hs, hcF, hNotLe⟩
 
-/-- Full equivalence `f_W ⊒ g_W ↔ yieldOn f W ⊒ yieldOn g W` for monotones `f, g` on `W`
-(Proposition 64, Eq. (130a)). -/
-theorem moreInformative_yieldOn_iff {f g : R → EReal} {W : Set R}
+/-- Full equivalence `f_W ⊒ g_W ↔ yieldOn f W ⊒ yieldOn g W` for monotones `f, g` on `W` under
+supremum attainment of `yieldOn f W` on nonempty `W ∩ ↓(r)` (Proposition 64, Eq. (130a)). -/
+theorem moreInformative_yieldOn_iff_of_attained {f g : R → EReal} {W : Set R}
     (hf : MonotoneOn (fun x : RT.Res ↦ f x.val) (RT.toRes '' W))
     (hg : MonotoneOn (fun x : RT.Res ↦ g x.val) (RT.toRes '' W))
-    (hFin : ∀ r : R, (W ∩ RT.relImage RT.free r).Finite)
+    (hAtt : ∀ r : R, (W ∩ RT.relImage RT.free r).Nonempty →
+      ∃ r₂ ∈ W ∩ RT.relImage RT.free r, RT.yieldOn f W r = f r₂)
     (hBot : ∀ w ∈ W, f w ≠ ⊥) :
     MoreInformativeMonotone (RT.yieldOn f W) (RT.yieldOn g W) ↔
       MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
@@ -477,14 +525,34 @@ theorem moreInformative_yieldOn_iff {f g : R → EReal} {W : Set R}
     rw [← RT.genYield_free_eq, ← RT.genYield_free_eq]
     have hFreeDC : RT.IsDownwardClosed RT.free :=
       (RT.exists_comb_free_iff_isDownwardClosed RT.free).mpr ⟨RT.neutral, (RT.comb_neutral _).symm⟩
-    exact RT.moreInformative_genYield_of_finite hFreeDC (fun _ ↦ rfl) h hFin hBot
+    have hAttGen : ∀ r : R, (W ∩ RT.relImage RT.free r).Nonempty →
+        ∃ r₂ ∈ W ∩ RT.relImage RT.free r, RT.genYield f W RT.free r = f r₂ := by
+      intro r hNe
+      simpa only [RT.genYield_free_eq] using hAtt r hNe
+    exact RT.moreInformative_genYield_of_attained hFreeDC (fun _ ↦ rfl) h hAttGen hBot
 
-/-- Full equivalence `f_W ⊒ g_W ↔ costOn f W ⊒ costOn g W` for monotones `f, g` on `W`
-(Proposition 64, Eq. (130b)). -/
-theorem moreInformative_costOn_iff {f g : R → EReal} {W : Set R}
+/-- Full equivalence `f_W ⊒ g_W ↔ yieldOn f W ⊒ yieldOn g W` for monotones `f, g` on `W` when
+`W ∩ ↓(r)` is finite (Proposition 64, Eq. (130a)). -/
+theorem moreInformative_yieldOn_iff {f g : R → EReal} {W : Set R}
     (hf : MonotoneOn (fun x : RT.Res ↦ f x.val) (RT.toRes '' W))
     (hg : MonotoneOn (fun x : RT.Res ↦ g x.val) (RT.toRes '' W))
-    (hFin : ∀ s : R, (W ∩ RT.relPreimage RT.free s).Finite)
+    (hFin : ∀ r : R, (W ∩ RT.relImage RT.free r).Finite)
+    (hBot : ∀ w ∈ W, f w ≠ ⊥) :
+    MoreInformativeMonotone (RT.yieldOn f W) (RT.yieldOn g W) ↔
+      MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
+        (fun x : RT.Res ↦ g x.val) (RT.toRes '' W) :=
+  RT.moreInformative_yieldOn_iff_of_attained hf hg
+    (fun r hNe ↦ by
+      rw [← RT.genYield_free_eq]
+      exact exists_eq_genYield_of_finite RT (hFin r) hNe) hBot
+
+/-- Full equivalence `f_W ⊒ g_W ↔ costOn f W ⊒ costOn g W` for monotones `f, g` on `W` under
+infimum attainment of `costOn f W` on nonempty `W ∩ ↑(s)` (Proposition 64, Eq. (130b)). -/
+theorem moreInformative_costOn_iff_of_attained {f g : R → EReal} {W : Set R}
+    (hf : MonotoneOn (fun x : RT.Res ↦ f x.val) (RT.toRes '' W))
+    (hg : MonotoneOn (fun x : RT.Res ↦ g x.val) (RT.toRes '' W))
+    (hAtt : ∀ s : R, (W ∩ RT.relPreimage RT.free s).Nonempty →
+      ∃ s₂ ∈ W ∩ RT.relPreimage RT.free s, RT.costOn f W s = f s₂)
     (hTop : ∀ w ∈ W, f w ≠ ⊤) :
     MoreInformativeMonotone (RT.costOn f W) (RT.costOn g W) ↔
       MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
@@ -494,7 +562,26 @@ theorem moreInformative_costOn_iff {f g : R → EReal} {W : Set R}
     rw [← RT.genCost_free_eq, ← RT.genCost_free_eq]
     have hFreeDC : RT.IsDownwardClosed RT.free :=
       (RT.exists_comb_free_iff_isDownwardClosed RT.free).mpr ⟨RT.neutral, (RT.comb_neutral _).symm⟩
-    exact RT.moreInformative_genCost_of_finite hFreeDC (fun _ ↦ rfl) h hFin hTop
+    have hAttGen : ∀ s : R, (W ∩ RT.relPreimage RT.free s).Nonempty →
+        ∃ s₂ ∈ W ∩ RT.relPreimage RT.free s, RT.genCost f W RT.free s = f s₂ := by
+      intro s hNe
+      simpa only [RT.genCost_free_eq] using hAtt s hNe
+    exact RT.moreInformative_genCost_of_attained hFreeDC (fun _ ↦ rfl) h hAttGen hTop
+
+/-- Full equivalence `f_W ⊒ g_W ↔ costOn f W ⊒ costOn g W` for monotones `f, g` on `W` when
+`W ∩ ↑(s)` is finite (Proposition 64, Eq. (130b)). -/
+theorem moreInformative_costOn_iff {f g : R → EReal} {W : Set R}
+    (hf : MonotoneOn (fun x : RT.Res ↦ f x.val) (RT.toRes '' W))
+    (hg : MonotoneOn (fun x : RT.Res ↦ g x.val) (RT.toRes '' W))
+    (hFin : ∀ s : R, (W ∩ RT.relPreimage RT.free s).Finite)
+    (hTop : ∀ w ∈ W, f w ≠ ⊤) :
+    MoreInformativeMonotone (RT.costOn f W) (RT.costOn g W) ↔
+      MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
+        (fun x : RT.Res ↦ g x.val) (RT.toRes '' W) :=
+  RT.moreInformative_costOn_iff_of_attained hf hg
+    (fun s hNe ↦ by
+      rw [← RT.genCost_free_eq]
+      exact exists_eq_genCost_of_finite RT (hFin s) hNe) hTop
 
 /-- Idempotence of `yieldOn` when enlarging the domain from `W` to `W ∪ W'`. -/
 theorem yieldOn_yieldOn_union_left (f : R → EReal) (W W' : Set R) :
@@ -532,8 +619,7 @@ theorem costOn_costOn_union_left (f : R → EReal) (W W' : Set R) :
     rintro y ⟨t, ⟨hrt, _⟩, rfl⟩
     exact hMono ((RT.convGe_def t r).mpr hrt)
 
-/-- Unconditional restriction implication of Corollary
-Corollary 66 (Eqs. (137a)–(137b)) for `yieldOn`. -/
+/-- Unconditional restriction implication of Corollary 66 (Eqs. (137a)–(137b)) for `yieldOn`. -/
 theorem moreInformative_yieldOn_restrict_union {f g : R → EReal} {W W' : Set R}
     (h : MoreInformativeMonotone (RT.yieldOn f W) (RT.yieldOn g W')) :
     ∀ r ∈ W ∪ W', ∀ s ∈ W ∪ W',
@@ -541,8 +627,7 @@ theorem moreInformative_yieldOn_restrict_union {f g : R → EReal} {W W' : Set R
   fun r _ s _ hlt ↦ (mem_interestingPairs_iff _ (r, s)).mp
     (h ((mem_interestingPairs_iff _ (r, s)).mpr hlt))
 
-/-- Unconditional restriction implication of Corollary
-Corollary 66 (Eqs. (137a)–(137b)) for `costOn`. -/
+/-- Unconditional restriction implication of Corollary 66 (Eqs. (137a)–(137b)) for `costOn`. -/
 theorem moreInformative_costOn_restrict_union {f g : R → EReal} {W W' : Set R}
     (h : MoreInformativeMonotone (RT.costOn f W) (RT.costOn g W')) :
     ∀ r ∈ W ∪ W', ∀ s ∈ W ∪ W',
@@ -550,11 +635,69 @@ theorem moreInformative_costOn_restrict_union {f g : R → EReal} {W W' : Set R}
   fun r _ s _ hlt ↦ (mem_interestingPairs_iff _ (r, s)).mp
     (h ((mem_interestingPairs_iff _ (r, s)).mpr hlt))
 
-/-- Repaired equivalence
-Corollary 66 (Eqs. (137a)–(137b)) for `yieldOn` when
-`(W ∪ W') ∩ ↓(r)` is finite and `yieldOn f W` avoids `⊥` on `W ∪ W'`. -/
-theorem moreInformative_yieldOn_iff_on_union {f g : R → EReal} {W W' : Set R}
-    (hFin : ∀ r : R, ((W ∪ W') ∩ RT.relImage RT.free r).Finite)
+/-- Attainment of `yieldOn f W` on nonempty `W ∩ ↓(r)` together with `yieldOn f W u ≠ ⊥` on
+`W ∪ W'` implies attainment of `yieldOn f W` on nonempty `(W ∪ W') ∩ ↓(r)`. -/
+theorem yieldOn_attained_union_of_attained {f : R → EReal} {W W' : Set R}
+    (hAtt : ∀ r : R, (W ∩ RT.relImage RT.free r).Nonempty →
+      ∃ r₂ ∈ W ∩ RT.relImage RT.free r, RT.yieldOn f W r = f r₂)
+    (hBot : ∀ u ∈ W ∪ W', RT.yieldOn f W u ≠ ⊥) :
+    ∀ r : R, ((W ∪ W') ∩ RT.relImage RT.free r).Nonempty →
+      ∃ r₂ ∈ (W ∪ W') ∩ RT.relImage RT.free r, RT.yieldOn f W r = RT.yieldOn f W r₂ := by
+  intro r ⟨u, huU, huDr⟩
+  have hWNe : (W ∩ RT.relImage RT.free r).Nonempty := by
+    by_contra hEmpty
+    rw [not_nonempty_iff_eq_empty] at hEmpty
+    have hEqBot : RT.yieldOn f W r = ⊥ := by
+      rw [← RT.genYield_free_eq]
+      exact RT.genYield_empty_inter (by rwa [inter_comm])
+    have hLe : RT.yieldOn f W u ≤ RT.yieldOn f W r :=
+      (RT.resourceMonotone_iff_monotone _).mp (RT.yieldOn_resourceMonotone f W)
+        ((RT.res_le_iff (RT.toRes u) (RT.toRes r)).mpr
+          ((RT.convGe_def r u).mpr ((RT.mem_relImage_iff RT.free r u).mp huDr)))
+    rw [hEqBot, le_bot_iff] at hLe
+    exact hBot u huU hLe
+  obtain ⟨r₂, hr₂Mem, hEq⟩ := hAtt r hWNe
+  refine ⟨r₂, ⟨Or.inl hr₂Mem.1, hr₂Mem.2⟩, le_antisymm ?_ ?_⟩
+  · rw [hEq]
+    exact RT.le_yieldOn_self f hr₂Mem.1
+  · exact (RT.resourceMonotone_iff_monotone _).mp (RT.yieldOn_resourceMonotone f W)
+      ((RT.res_le_iff (RT.toRes r₂) (RT.toRes r)).mpr
+        ((RT.convGe_def r r₂).mpr ((RT.mem_relImage_iff RT.free r r₂).mp hr₂Mem.2)))
+
+/-- Attainment of `costOn f W` on nonempty `W ∩ ↑(s)` together with `costOn f W u ≠ ⊤` on
+`W ∪ W'` implies attainment of `costOn f W` on nonempty `(W ∪ W') ∩ ↑(s)`. -/
+theorem costOn_attained_union_of_attained {f : R → EReal} {W W' : Set R}
+    (hAtt : ∀ s : R, (W ∩ RT.relPreimage RT.free s).Nonempty →
+      ∃ s₂ ∈ W ∩ RT.relPreimage RT.free s, RT.costOn f W s = f s₂)
+    (hTop : ∀ u ∈ W ∪ W', RT.costOn f W u ≠ ⊤) :
+    ∀ s : R, ((W ∪ W') ∩ RT.relPreimage RT.free s).Nonempty →
+      ∃ s₂ ∈ (W ∪ W') ∩ RT.relPreimage RT.free s, RT.costOn f W s = RT.costOn f W s₂ := by
+  intro s ⟨u, huU, huDs⟩
+  have hWNe : (W ∩ RT.relPreimage RT.free s).Nonempty := by
+    by_contra hEmpty
+    rw [not_nonempty_iff_eq_empty] at hEmpty
+    have hEqTop : RT.costOn f W s = ⊤ := by
+      rw [← RT.genCost_free_eq]
+      exact RT.genCost_empty_inter (by rwa [inter_comm])
+    have hLe : RT.costOn f W s ≤ RT.costOn f W u :=
+      (RT.resourceMonotone_iff_monotone _).mp (RT.costOn_resourceMonotone f W)
+        ((RT.res_le_iff (RT.toRes s) (RT.toRes u)).mpr
+          ((RT.convGe_def u s).mpr ((RT.mem_relPreimage_iff RT.free s u).mp huDs)))
+    rw [hEqTop, top_le_iff] at hLe
+    exact hTop u huU hLe
+  obtain ⟨s₂, hs₂Mem, hEq⟩ := hAtt s hWNe
+  refine ⟨s₂, ⟨Or.inl hs₂Mem.1, hs₂Mem.2⟩, le_antisymm ?_ ?_⟩
+  · exact (RT.resourceMonotone_iff_monotone _).mp (RT.costOn_resourceMonotone f W)
+      ((RT.res_le_iff (RT.toRes s) (RT.toRes s₂)).mpr
+        ((RT.convGe_def s₂ s).mpr ((RT.mem_relPreimage_iff RT.free s s₂).mp hs₂Mem.2)))
+  · rw [hEq]
+    exact RT.costOn_le_self f hs₂Mem.1
+
+/-- Repaired equivalence of Corollary 66 (Eqs. (137a)–(137b)) for `yieldOn` under supremum
+attainment on nonempty `(W ∪ W') ∩ ↓(r)` and `yieldOn f W u ≠ ⊥` on `W ∪ W'`. -/
+theorem moreInformative_yieldOn_iff_on_union_of_attained {f g : R → EReal} {W W' : Set R}
+    (hAtt : ∀ r : R, ((W ∪ W') ∩ RT.relImage RT.free r).Nonempty →
+      ∃ r₂ ∈ (W ∪ W') ∩ RT.relImage RT.free r, RT.yieldOn f W r = RT.yieldOn f W r₂)
     (hBot : ∀ u ∈ W ∪ W', RT.yieldOn f W u ≠ ⊥) :
     (∀ r ∈ W ∪ W', ∀ s ∈ W ∪ W',
       RT.yieldOn g W' r < RT.yieldOn g W' s → RT.yieldOn f W r < RT.yieldOn f W s) ↔
@@ -573,18 +716,43 @@ theorem moreInformative_yieldOn_iff_on_union {f g : R → EReal} {W W' : Set R}
         partialInterestingPairs_eq_of_monotoneOn hgMono]
       rintro ⟨_, _⟩ ⟨⟨r, hr, rfl⟩, ⟨s, hs, rfl⟩, hgs⟩
       exact ⟨mem_image_of_mem _ hr, mem_image_of_mem _ hs, h r hr s hs hgs⟩
-    have hFull := (RT.moreInformative_yieldOn_iff hfMono hgMono hFin hBot).mpr hPart
+    have hAtt' : ∀ r : R, ((W ∪ W') ∩ RT.relImage RT.free r).Nonempty →
+        ∃ r₂ ∈ (W ∪ W') ∩ RT.relImage RT.free r,
+          RT.yieldOn (RT.yieldOn f W) (W ∪ W') r = RT.yieldOn f W r₂ := by
+      intro r hNe
+      rw [RT.yieldOn_yieldOn_union_left f W W']
+      exact hAtt r hNe
+    have hFull := (RT.moreInformative_yieldOn_iff_of_attained hfMono hgMono hAtt' hBot).mpr hPart
     have hgUnion : RT.yieldOn (RT.yieldOn g W') (W ∪ W') = RT.yieldOn g W' := by
       rw [union_comm W W']
       exact RT.yieldOn_yieldOn_union_left g W' W
     rwa [RT.yieldOn_yieldOn_union_left f W W', hgUnion] at hFull
   mpr := RT.moreInformative_yieldOn_restrict_union
 
-/-- Repaired equivalence
-Corollary 66 (Eqs. (137a)–(137b)) for `costOn` when
-`(W ∪ W') ∩ ↑(s)` is finite and `costOn f W` avoids `⊤` on `W ∪ W'`. -/
-theorem moreInformative_costOn_iff_on_union {f g : R → EReal} {W W' : Set R}
-    (hFin : ∀ s : R, ((W ∪ W') ∩ RT.relPreimage RT.free s).Finite)
+/-- Repaired equivalence of Corollary 66 (Eqs. (137a)–(137b)) for `yieldOn` when
+`(W ∪ W') ∩ ↓(r)` is finite and `yieldOn f W` avoids `⊥` on `W ∪ W'`. -/
+theorem moreInformative_yieldOn_iff_on_union {f g : R → EReal} {W W' : Set R}
+    (hFin : ∀ r : R, ((W ∪ W') ∩ RT.relImage RT.free r).Finite)
+    (hBot : ∀ u ∈ W ∪ W', RT.yieldOn f W u ≠ ⊥) :
+    (∀ r ∈ W ∪ W', ∀ s ∈ W ∪ W',
+      RT.yieldOn g W' r < RT.yieldOn g W' s → RT.yieldOn f W r < RT.yieldOn f W s) ↔
+      MoreInformativeMonotone (RT.yieldOn f W) (RT.yieldOn g W') :=
+  RT.moreInformative_yieldOn_iff_on_union_of_attained
+    (fun r hNe ↦ by
+      obtain ⟨r₂, hr₂, hEq⟩ := exists_eq_sSup_of_finite (RT.yieldOn f W) (hFin r) hNe
+      have h1 : RT.yieldOn (RT.yieldOn f W) (W ∪ W') r = RT.yieldOn f W r₂ := by
+        rw [← RT.genYield_free_eq, RT.genYield_eq_sSup, ← RT.relImage_def,
+          inter_comm (RT.relImage RT.free r) (W ∪ W')]
+        exact hEq
+      rw [RT.yieldOn_yieldOn_union_left f W W'] at h1
+      exact ⟨r₂, hr₂, h1⟩)
+    hBot
+
+/-- Repaired equivalence of Corollary 66 (Eqs. (137a)–(137b)) for `costOn` under infimum
+attainment on nonempty `(W ∪ W') ∩ ↑(s)` and `costOn f W u ≠ ⊤` on `W ∪ W'`. -/
+theorem moreInformative_costOn_iff_on_union_of_attained {f g : R → EReal} {W W' : Set R}
+    (hAtt : ∀ s : R, ((W ∪ W') ∩ RT.relPreimage RT.free s).Nonempty →
+      ∃ s₂ ∈ (W ∪ W') ∩ RT.relPreimage RT.free s, RT.costOn f W s = RT.costOn f W s₂)
     (hTop : ∀ u ∈ W ∪ W', RT.costOn f W u ≠ ⊤) :
     (∀ r ∈ W ∪ W', ∀ s ∈ W ∪ W',
       RT.costOn g W' r < RT.costOn g W' s → RT.costOn f W r < RT.costOn f W s) ↔
@@ -603,12 +771,37 @@ theorem moreInformative_costOn_iff_on_union {f g : R → EReal} {W W' : Set R}
         partialInterestingPairs_eq_of_monotoneOn hgMono]
       rintro ⟨_, _⟩ ⟨⟨r, hr, rfl⟩, ⟨s, hs, rfl⟩, hgs⟩
       exact ⟨mem_image_of_mem _ hr, mem_image_of_mem _ hs, h r hr s hs hgs⟩
-    have hFull := (RT.moreInformative_costOn_iff hfMono hgMono hFin hTop).mpr hPart
+    have hAtt' : ∀ s : R, ((W ∪ W') ∩ RT.relPreimage RT.free s).Nonempty →
+        ∃ s₂ ∈ (W ∪ W') ∩ RT.relPreimage RT.free s,
+          RT.costOn (RT.costOn f W) (W ∪ W') s = RT.costOn f W s₂ := by
+      intro s hNe
+      rw [RT.costOn_costOn_union_left f W W']
+      exact hAtt s hNe
+    have hFull := (RT.moreInformative_costOn_iff_of_attained hfMono hgMono hAtt' hTop).mpr hPart
     have hgUnion : RT.costOn (RT.costOn g W') (W ∪ W') = RT.costOn g W' := by
       rw [union_comm W W']
       exact RT.costOn_costOn_union_left g W' W
     rwa [RT.costOn_costOn_union_left f W W', hgUnion] at hFull
   mpr := RT.moreInformative_costOn_restrict_union
+
+/-- Repaired equivalence of Corollary 66 (Eqs. (137a)–(137b)) for `costOn` when
+`(W ∪ W') ∩ ↑(s)` is finite and `costOn f W` avoids `⊤` on `W ∪ W'`. -/
+theorem moreInformative_costOn_iff_on_union {f g : R → EReal} {W W' : Set R}
+    (hFin : ∀ s : R, ((W ∪ W') ∩ RT.relPreimage RT.free s).Finite)
+    (hTop : ∀ u ∈ W ∪ W', RT.costOn f W u ≠ ⊤) :
+    (∀ r ∈ W ∪ W', ∀ s ∈ W ∪ W',
+      RT.costOn g W' r < RT.costOn g W' s → RT.costOn f W r < RT.costOn f W s) ↔
+      MoreInformativeMonotone (RT.costOn f W) (RT.costOn g W') :=
+  RT.moreInformative_costOn_iff_on_union_of_attained
+    (fun s hNe ↦ by
+      obtain ⟨s₂, hs₂, hEq⟩ := exists_eq_sInf_of_finite (RT.costOn f W) (hFin s) hNe
+      have h1 : RT.costOn (RT.costOn f W) (W ∪ W') s = RT.costOn f W s₂ := by
+        rw [← RT.genCost_free_eq, RT.genCost_eq_sInf, ← RT.relPreimage_def,
+          inter_comm (RT.relPreimage RT.free s) (W ∪ W')]
+        exact hEq
+      rw [RT.costOn_costOn_union_left f W W'] at h1
+      exact ⟨s₂, hs₂, h1⟩)
+    hTop
 
 /-- Any partial function `f : R → EReal` that strictly witnesses every nonconvertibility
 `¬ a ⪰ b → f a < f b` on `W` is at least as informative on `W` as any `g : R → EReal`. -/
@@ -620,30 +813,45 @@ theorem moreInformativePartial_of_strict_not_convGe {f : R → EReal} {W : Set R
   have hNotConv : ¬ RT.convGe a b := fun h ↦ hNotLe ((RT.res_le_iff _ _).mpr h)
   exact ⟨mem_image_of_mem _ ha, mem_image_of_mem _ hb, hfStrict a ha b hb hNotConv, hNotLe⟩
 
-/-- **Existence of a single maximally informative monotone and maximally informative generalized
-yield and cost monotones on any countable chain** (`sections/Ordering_monotones.tex`,
-lines 259–264): if `W ⊆ R` is countable and totally ordered under `⪰`
-(`∀ a ∈ W, ∀ b ∈ W, a ⪰ b ∨ b ⪰ a`), then there exists a resource monotone `f : R → EReal`
-taking finite values in `[0, 1]` (hence avoiding `⊥` and `⊤`) such that:
-1. `f` strictly witnesses every nonconvertibility in `W` and dominates every `g : R → EReal` on `W`
-   (`MoreInformativePartial`), and
-2. for every downward closed `D ⊆ R` and every `g : R → EReal`,
-   `genYield f W D ⊒ genYield g W D` and `genCost f W D ⊒ genCost g W D`. -/
-theorem exists_mostInformative_genYield_genCost_of_countable_chain {W : Set R}
-    (hCount : W.Countable) (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a) :
-    ∃ f : R → EReal,
-      RT.ResourceMonotone f ∧
-      (∀ r : R, 0 ≤ f r ∧ f r ≤ 1) ∧
-      (∀ w ∈ W, f w ≠ ⊥ ∧ f w ≠ ⊤) ∧
-      (∀ a ∈ W, ∀ b ∈ W, ¬ RT.convGe a b → f a < f b) ∧
-      (∀ g : R → EReal,
-        MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
-          (fun x : RT.Res ↦ g x.val) (RT.toRes '' W)) ∧
-      (∀ {D : Set R}, RT.IsDownwardClosed D → ∀ g : R → EReal,
-        MoreInformativeMonotone (RT.genYield f W D) (RT.genYield g W D) ∧
-          MoreInformativeMonotone (RT.genCost f W D) (RT.genCost g W D)) := by
+/-- A subset `W ⊆ R` is *order-separable* (Debreu's gap-separability condition) when it contains
+a countable order-dense subset `S ⊆ W`: whenever `a, b ∈ W` satisfy `¬ a ⪰ b`, there exists
+`s ∈ S` with `s ⪰ a` and `b ⪰ s`. -/
+@[expose]
+def IsOrderSeparable (W : Set R) : Prop :=
+  ∃ S ⊆ W, S.Countable ∧
+    ∀ a ∈ W, ∀ b ∈ W, ¬ RT.convGe a b → ∃ s ∈ S, RT.convGe s a ∧ RT.convGe b s
+
+lemma isOrderSeparable_of_countable_chain {W : Set R} (hCount : W.Countable)
+    (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a) :
+    RT.IsOrderSeparable W :=
+  ⟨W, Subset.rfl, hCount, fun a ha b hb hNotab ↦
+    ⟨b, hb, (hChain a ha b hb).resolve_left hNotab, RT.convGe_refl b⟩⟩
+
+lemma isOrderSeparable_of_countable_quotient {W : Set R}
+    (hQuot : ∃ S ⊆ W, S.Countable ∧ ∀ w ∈ W, ∃ s ∈ S, RT.convGe w s ∧ RT.convGe s w)
+    (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a) :
+    RT.IsOrderSeparable W := by
+  obtain ⟨S, hSW, hSCount, hRep⟩ := hQuot
+  refine ⟨S, hSW, hSCount, fun a ha b hb hNotab ↦ ?_⟩
+  obtain ⟨s, hsS, hbs, hsb⟩ := hRep b hb
+  have hba : RT.convGe b a := (hChain a ha b hb).resolve_left hNotab
+  exact ⟨s, hsS, RT.convGe_trans hsb hba, hbs⟩
+
+private lemma summable_ite_zero {f : ℕ → ℝ} (hf : Summable f) (hnn : ∀ n : ℕ, 0 ≤ f n)
+    (k : ℕ) : Summable (fun n : ℕ ↦ ite (n = k) 0 (f n)) :=
+  Summable.of_nonneg_of_le (fun n ↦ by split_ifs <;> [exact le_rfl; exact hnn n])
+    (fun n ↦ by split_ifs <;> [exact hnn n; exact le_rfl]) hf
+
+private lemma exists_twoSidedJump_of_countable {W S : Set R} (hSW : S ⊆ W)
+    (hS : S.Countable) (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a) :
+    ∃ fReal : R → ℝ,
+      (∀ ⦃r s : R⦄, RT.convGe r s → fReal s ≤ fReal r) ∧
+      (∀ r : R, 0 ≤ fReal r ∧ fReal r ≤ 1) ∧
+      (∀ {s : R}, s ∈ S → ∃ δ : ℝ, 0 < δ ∧
+        (∀ {u : R}, u ∈ W → ¬ RT.convGe u s → fReal u + δ ≤ fReal s) ∧
+        (∀ {u : R}, u ∈ W → ¬ RT.convGe s u → fReal s + δ ≤ fReal u)) := by
   classical
-  obtain ⟨inj, hinj⟩ := Set.countable_iff_exists_injective.mp hCount
+  obtain ⟨inj, hinj⟩ := Set.countable_iff_exists_injective.mp hS
   let wt : ℕ → ℝ := fun n ↦ ((1 : ℝ) / 2) ^ (n + 2)
   have hWtPos : ∀ n : ℕ, 0 < wt n := fun _ ↦ by dsimp only [wt]; positivity
   have hWtNonneg : ∀ n : ℕ, 0 ≤ wt n := fun n ↦ (hWtPos n).le
@@ -658,39 +866,26 @@ theorem exists_mostInformative_genYield_genCost_of_countable_chain {W : Set R}
     rw [hEq, tsum_mul_left, tsum_geometric_two]
     norm_num
   let termL : R → ℕ → ℝ := fun r n ↦
-    if ∃ w : W, inj w = n ∧ RT.convGe r w.1 then wt n else 0
+    if ∃ s : S, inj s = n ∧ RT.convGe r s.1 then wt n else 0
   let termR : R → ℕ → ℝ := fun r n ↦
-    if ∃ w : W, inj w = n ∧ RT.convGe r w.1 ∧ ¬ RT.convGe w.1 r then wt n else 0
+    if ∃ s : S, inj s = n ∧ RT.convGe r s.1 ∧ ¬ RT.convGe s.1 r then wt n else 0
   let term : R → ℕ → ℝ := fun r n ↦ termL r n + termR r n
   have hTermNonneg : ∀ r : R, ∀ n : ℕ, 0 ≤ term r n := fun r n ↦ by
     dsimp only [term, termL, termR]
-    have h1 : 0 ≤ (if ∃ w : W, inj w = n ∧ RT.convGe r w.1 then wt n else 0) := by
-      split_ifs
-      · exact hWtNonneg n
-      · exact le_rfl
-    have h2 :
-        0 ≤ (if ∃ w : W, inj w = n ∧ RT.convGe r w.1 ∧ ¬ RT.convGe w.1 r then wt n else 0) := by
-      split_ifs
-      · exact hWtNonneg n
-      · exact le_rfl
-    exact add_nonneg h1 h2
+    exact add_nonneg (by split_ifs <;> [exact hWtNonneg n; exact le_rfl])
+      (by split_ifs <;> [exact hWtNonneg n; exact le_rfl])
   have hTermBoundSummable : Summable (fun n : ℕ ↦ 2 * wt n) := hWtSummable.mul_left 2
   have hTermLe : ∀ r : R, ∀ n : ℕ, term r n ≤ 2 * wt n := fun r n ↦ by
     dsimp only [term, termL, termR]
-    have h1 : (if ∃ w : W, inj w = n ∧ RT.convGe r w.1 then wt n else 0) ≤ wt n := by
-      split_ifs
-      · exact le_rfl
-      · exact hWtNonneg n
+    have h1 : (if ∃ s : S, inj s = n ∧ RT.convGe r s.1 then wt n else 0) ≤ wt n := by
+      split_ifs <;> [exact le_rfl; exact hWtNonneg n]
     have h2 :
-        (if ∃ w : W, inj w = n ∧ RT.convGe r w.1 ∧ ¬ RT.convGe w.1 r then wt n else 0) ≤ wt n := by
-      split_ifs
-      · exact le_rfl
-      · exact hWtNonneg n
+        (if ∃ s : S, inj s = n ∧ RT.convGe r s.1 ∧ ¬ RT.convGe s.1 r then wt n else 0) ≤ wt n := by
+      split_ifs <;> [exact le_rfl; exact hWtNonneg n]
     linarith
   have hTermSummable : ∀ r : R, Summable (term r) := fun r ↦
     Summable.of_nonneg_of_le (hTermNonneg r) (hTermLe r) hTermBoundSummable
   let fReal : R → ℝ := fun r ↦ ∑' n : ℕ, term r n
-  let f : R → EReal := fun r ↦ (fReal r : EReal)
   have hTermMono : ∀ ⦃r s : R⦄, RT.convGe r s → ∀ n : ℕ, term s n ≤ term r n := by
     intro r s hrs n
     dsimp only [term]
@@ -721,148 +916,288 @@ theorem exists_mostInformative_genYield_genCost_of_countable_chain {W : Set R}
       rw [tsum_mul_left, hWtTsum]
       norm_num
     exact ((hTermSummable r).tsum_le_tsum (hTermLe r) hTermBoundSummable).trans hTsumBound.le
-  -- Left-jump bound: if `b ∈ W` and every `u ∈ S ⊆ W` satisfies `¬ u ⪰ b`, then
-  -- `fReal u + wt (inj ⟨b, hb⟩) ≤ fReal b` for every `u ∈ S`.
-  have hLeftJump : ∀ {b : R} (hb : b ∈ W) {u : R}, u ∈ W → ¬ RT.convGe u b →
-      fReal u + wt (inj ⟨b, hb⟩) ≤ fReal b := by
-    intro b hb u hu hNotUb
-    have hbu : RT.convGe b u := (hChain u hu b hb).resolve_left hNotUb
-    let nb : ℕ := inj ⟨b, hb⟩
+  refine ⟨fReal, hfMonoReal, fun r ↦ ⟨hfNonneg r, hfLeOne r⟩, ?_⟩
+  intro b hbS
+  have hbW : b ∈ W := hSW hbS
+  let nb : ℕ := inj ⟨b, hbS⟩
+  refine ⟨wt nb, hWtPos nb, ?_, ?_⟩
+  · -- Left-jump bound at `b ∈ S`: `u ∈ W → ¬ u ⪰ b → fReal u + wt nb ≤ fReal b`
+    intro u hu hNotUb
+    have hbu : RT.convGe b u := (hChain u hu b hbW).resolve_left hNotUb
     have hTermNbU : term u nb = 0 := by
       dsimp only [term, termL, termR]
-      have h1 : (if ∃ w : W, inj w = nb ∧ RT.convGe u w.1 then wt nb else 0) = 0 := by
+      have h1 : (if ∃ w : S, inj w = nb ∧ RT.convGe u w.1 then wt nb else 0) = 0 := by
         rw [ite_eq_right]
         rintro ⟨w, hwn, huw⟩
-        have hwEq : w = ⟨b, hb⟩ := hinj hwn
+        have hwEq : w = ⟨b, hbS⟩ := hinj hwn
         subst hwEq
         exact hNotUb huw
       have h2 :
-          (if ∃ w : W, inj w = nb ∧ RT.convGe u w.1 ∧ ¬ RT.convGe w.1 u then wt nb else 0) =
+          (if ∃ w : S, inj w = nb ∧ RT.convGe u w.1 ∧ ¬ RT.convGe w.1 u then wt nb else 0) =
             0 := by
         rw [ite_eq_right]
         rintro ⟨w, hwn, huw, _⟩
-        have hwEq : w = ⟨b, hb⟩ := hinj hwn
+        have hwEq : w = ⟨b, hbS⟩ := hinj hwn
         subst hwEq
         exact hNotUb huw
       rw [h1, h2, add_zero]
     have hTermNbB : wt nb ≤ term b nb := by
       dsimp only [term, termL, termR]
-      have h1 : (if ∃ w : W, inj w = nb ∧ RT.convGe b w.1 then wt nb else 0) = wt nb :=
-        ite_eq_left ⟨⟨b, hb⟩, rfl, RT.convGe_refl b⟩
+      have h1 : (if ∃ w : S, inj w = nb ∧ RT.convGe b w.1 then wt nb else 0) = wt nb :=
+        ite_eq_left ⟨⟨b, hbS⟩, rfl, RT.convGe_refl b⟩
       have h2 :
-          0 ≤ (if ∃ w : W, inj w = nb ∧ RT.convGe b w.1 ∧ ¬ RT.convGe w.1 b then wt nb else 0) := by
-        split_ifs
-        · exact hWtNonneg nb
-        · exact le_rfl
+          0 ≤ (if ∃ w : S, inj w = nb ∧ RT.convGe b w.1 ∧ ¬ RT.convGe w.1 b then wt nb else 0) := by
+        split_ifs <;> [exact hWtNonneg nb; exact le_rfl]
       linarith
     have hSplitU := (hTermSummable u).tsum_eq_add_tsum_ite nb
     have hSplitB := (hTermSummable b).tsum_eq_add_tsum_ite nb
-    have hRestU : Summable (fun n : ℕ ↦ ite (n = nb) 0 (term u n)) :=
-      Summable.of_nonneg_of_le
-        (fun n ↦ by
-          split_ifs
-          · exact le_rfl
-          · exact hTermNonneg u n)
-        (fun n ↦ by
-          split_ifs
-          · exact hTermNonneg u n
-          · exact le_rfl)
-        (hTermSummable u)
-    have hRestB : Summable (fun n : ℕ ↦ ite (n = nb) 0 (term b n)) :=
-      Summable.of_nonneg_of_le
-        (fun n ↦ by
-          split_ifs
-          · exact le_rfl
-          · exact hTermNonneg b n)
-        (fun n ↦ by
-          split_ifs
-          · exact hTermNonneg b n
-          · exact le_rfl)
-        (hTermSummable b)
+    have hRestU := summable_ite_zero (hTermSummable u) (hTermNonneg u) nb
+    have hRestB := summable_ite_zero (hTermSummable b) (hTermNonneg b) nb
     have hRestLe :
         (∑' n : ℕ, ite (n = nb) 0 (term u n)) ≤ ∑' n : ℕ, ite (n = nb) 0 (term b n) :=
       hRestU.tsum_le_tsum
-        (fun n ↦ by
-          split_ifs
-          · exact le_rfl
-          · exact hTermMono hbu n) hRestB
+        (fun n ↦ by split_ifs <;> [exact le_rfl; exact hTermMono hbu n]) hRestB
     change (∑' n : ℕ, term u n) + wt nb ≤ ∑' n : ℕ, term b n
     rw [hSplitU, hSplitB, hTermNbU]
     linarith
-  -- Right-jump bound: if `a ∈ W` and `u ∈ W` satisfies `¬ a ⪰ u`, then
-  -- `fReal a + wt (inj ⟨a, ha⟩) ≤ fReal u`.
-  have hRightJump : ∀ {a : R} (ha : a ∈ W) {u : R}, u ∈ W → ¬ RT.convGe a u →
-      fReal a + wt (inj ⟨a, ha⟩) ≤ fReal u := by
-    intro a ha u hu hNotAu
-    have hua : RT.convGe u a := (hChain a ha u hu).resolve_left hNotAu
-    let na : ℕ := inj ⟨a, ha⟩
-    have hTermNaA : term a na = wt na := by
+  · -- Right-jump bound at `b ∈ S`: `u ∈ W → ¬ b ⪰ u → fReal b + wt nb ≤ fReal u`
+    intro u hu hNotBu
+    have hub : RT.convGe u b := (hChain b hbW u hu).resolve_left hNotBu
+    have hTermNbB : term b nb = wt nb := by
       dsimp only [term, termL, termR]
-      have h1 : (if ∃ w : W, inj w = na ∧ RT.convGe a w.1 then wt na else 0) = wt na :=
-        ite_eq_left ⟨⟨a, ha⟩, rfl, RT.convGe_refl a⟩
+      have h1 : (if ∃ w : S, inj w = nb ∧ RT.convGe b w.1 then wt nb else 0) = wt nb :=
+        ite_eq_left ⟨⟨b, hbS⟩, rfl, RT.convGe_refl b⟩
       have h2 :
-          (if ∃ w : W, inj w = na ∧ RT.convGe a w.1 ∧ ¬ RT.convGe w.1 a then wt na else 0) =
+          (if ∃ w : S, inj w = nb ∧ RT.convGe b w.1 ∧ ¬ RT.convGe w.1 b then wt nb else 0) =
             0 := by
         rw [ite_eq_right]
-        rintro ⟨w, hwn, _, hNotWa⟩
-        have hwEq : w = ⟨a, ha⟩ := hinj hwn
+        rintro ⟨w, hwn, _, hNotWb⟩
+        have hwEq : w = ⟨b, hbS⟩ := hinj hwn
         subst hwEq
-        exact hNotWa (RT.convGe_refl a)
+        exact hNotWb (RT.convGe_refl b)
       rw [h1, h2, add_zero]
-    have hTermNaU : term u na = wt na + wt na := by
+    have hTermNbU : term u nb = wt nb + wt nb := by
       dsimp only [term, termL, termR]
-      have h1 : (if ∃ w : W, inj w = na ∧ RT.convGe u w.1 then wt na else 0) = wt na :=
-        ite_eq_left ⟨⟨a, ha⟩, rfl, hua⟩
+      have h1 : (if ∃ w : S, inj w = nb ∧ RT.convGe u w.1 then wt nb else 0) = wt nb :=
+        ite_eq_left ⟨⟨b, hbS⟩, rfl, hub⟩
       have h2 :
-          (if ∃ w : W, inj w = na ∧ RT.convGe u w.1 ∧ ¬ RT.convGe w.1 u then wt na else 0) =
-            wt na :=
-        ite_eq_left ⟨⟨a, ha⟩, rfl, hua, hNotAu⟩
+          (if ∃ w : S, inj w = nb ∧ RT.convGe u w.1 ∧ ¬ RT.convGe w.1 u then wt nb else 0) =
+            wt nb :=
+        ite_eq_left ⟨⟨b, hbS⟩, rfl, hub, hNotBu⟩
       rw [h1, h2]
-    have hSplitA := (hTermSummable a).tsum_eq_add_tsum_ite na
-    have hSplitU := (hTermSummable u).tsum_eq_add_tsum_ite na
-    have hRestA : Summable (fun n : ℕ ↦ ite (n = na) 0 (term a n)) :=
-      Summable.of_nonneg_of_le
-        (fun n ↦ by
-          split_ifs
-          · exact le_rfl
-          · exact hTermNonneg a n)
-        (fun n ↦ by
-          split_ifs
-          · exact hTermNonneg a n
-          · exact le_rfl)
-        (hTermSummable a)
-    have hRestU : Summable (fun n : ℕ ↦ ite (n = na) 0 (term u n)) :=
-      Summable.of_nonneg_of_le
-        (fun n ↦ by
-          split_ifs
-          · exact le_rfl
-          · exact hTermNonneg u n)
-        (fun n ↦ by
-          split_ifs
-          · exact hTermNonneg u n
-          · exact le_rfl)
-        (hTermSummable u)
+    have hSplitB := (hTermSummable b).tsum_eq_add_tsum_ite nb
+    have hSplitU := (hTermSummable u).tsum_eq_add_tsum_ite nb
+    have hRestB := summable_ite_zero (hTermSummable b) (hTermNonneg b) nb
+    have hRestU := summable_ite_zero (hTermSummable u) (hTermNonneg u) nb
     have hRestLe :
-        (∑' n : ℕ, ite (n = na) 0 (term a n)) ≤ ∑' n : ℕ, ite (n = na) 0 (term u n) :=
-      hRestA.tsum_le_tsum
-        (fun n ↦ by
-          split_ifs
-          · exact le_rfl
-          · exact hTermMono hua n) hRestU
-    change (∑' n : ℕ, term a n) + wt na ≤ ∑' n : ℕ, term u n
-    rw [hSplitA, hSplitU, hTermNaA, hTermNaU]
+        (∑' n : ℕ, ite (n = nb) 0 (term b n)) ≤ ∑' n : ℕ, ite (n = nb) 0 (term u n) :=
+      hRestB.tsum_le_tsum
+        (fun n ↦ by split_ifs <;> [exact le_rfl; exact hTermMono hub n]) hRestU
+    change (∑' n : ℕ, term b n) + wt nb ≤ ∑' n : ℕ, term u n
+    rw [hSplitB, hSplitU, hTermNbB, hTermNbU]
     linarith
+
+/-- **Existence of a single maximally informative monotone on any order-separable chain**
+(`sections/Ordering_monotones.tex`, lines 259–261): if `W ⊆ R` is an order-separable chain under
+`⪰`, then there exists a global resource monotone `f : R → EReal` taking finite values in `[0, 1]`
+that strictly witnesses every nonconvertibility in `W` and dominates every `g : R → EReal` on `W`
+(`MoreInformativePartial`). -/
+theorem exists_mostInformative_monotone_of_orderSeparable_chain {W : Set R}
+    (hSep : RT.IsOrderSeparable W)
+    (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a) :
+    ∃ f : R → EReal,
+      RT.ResourceMonotone f ∧
+      (∀ r : R, 0 ≤ f r ∧ f r ≤ 1) ∧
+      (∀ w ∈ W, f w ≠ ⊥ ∧ f w ≠ ⊤) ∧
+      (∀ a ∈ W, ∀ b ∈ W, ¬ RT.convGe a b → f a < f b) ∧
+      ∀ g : R → EReal,
+        MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
+          (fun x : RT.Res ↦ g x.val) (RT.toRes '' W) := by
+  obtain ⟨S, hSW, hSCount, hDense⟩ := hSep
+  obtain ⟨fReal, hfMonoReal, hfBounds, hJumps⟩ :=
+    exists_twoSidedJump_of_countable RT hSW hSCount hChain
+  let f : R → EReal := fun r ↦ (fReal r : EReal)
   have hfStrict : ∀ a ∈ W, ∀ b ∈ W, ¬ RT.convGe a b → f a < f b := by
     intro a ha b hb hNotab
-    have hJump := hLeftJump hb ha hNotab
-    have hPos := hWtPos (inj ⟨b, hb⟩)
+    obtain ⟨s, hsS, hsa, hbs⟩ := hDense a ha b hb hNotab
+    obtain ⟨δ, _, hLeft, hRight⟩ := hJumps hsS
+    have hOr : ¬ RT.convGe a s ∨ ¬ RT.convGe s b := by
+      by_contra hBoth
+      push Not at hBoth
+      exact hNotab (RT.convGe_trans hBoth.1 hBoth.2)
+    have hLt : fReal a < fReal b := by
+      rcases hOr with hNotAs | hNotSb
+      · have h1 := hLeft ha hNotAs; have h2 := hfMonoReal hbs; linarith
+      · have h1 := hfMonoReal hsa; have h2 := hRight hb hNotSb; linarith
+    exact EReal.coe_lt_coe_iff.mpr hLt
+  refine ⟨f, ?_, ?_, ?_, hfStrict, RT.moreInformativePartial_of_strict_not_convGe hfStrict⟩
+  · rw [RT.resourceMonotone_iff_monotone]
+    intro r s hrs
+    exact EReal.coe_le_coe_iff.mpr (hfMonoReal hrs)
+  · intro r
+    exact ⟨EReal.coe_nonneg.mpr (hfBounds r).1, EReal.coe_le_coe_iff.mpr (hfBounds r).2⟩
+  · intro w _
+    exact ⟨EReal.coe_ne_bot (fReal w), EReal.coe_ne_top (fReal w)⟩
+
+private lemma ereal_exists_rat_btwn {x y : EReal} (h : x < y) :
+    ∃ q : ℚ, x < ((q : ℝ) : EReal) ∧ ((q : ℝ) : EReal) < y := by
+  induction x using EReal.rec with
+  | bot =>
+    induction y using EReal.rec with
+    | bot => exact absurd h (lt_irrefl ⊥)
+    | coe r =>
+      obtain ⟨q, hq⟩ := exists_rat_lt r
+      exact ⟨q, EReal.bot_lt_coe (q : ℝ), EReal.coe_lt_coe_iff.mpr hq⟩
+    | top => exact ⟨0, by simp, by simp⟩
+  | coe r₁ =>
+    induction y using EReal.rec with
+    | bot => exact absurd h not_lt_bot
+    | coe r₂ =>
+      obtain ⟨q, h1, h2⟩ := exists_rat_btwn (EReal.coe_lt_coe_iff.mp h)
+      exact ⟨q, EReal.coe_lt_coe_iff.mpr h1, EReal.coe_lt_coe_iff.mpr h2⟩
+    | top =>
+      obtain ⟨q, hq⟩ := exists_rat_gt r₁
+      exact ⟨q, EReal.coe_lt_coe_iff.mpr hq, EReal.coe_lt_top (q : ℝ)⟩
+  | top => exact absurd h not_top_lt
+
+/-- **Necessity of order-separability (Debreu's theorem)** for chains: if a chain `W ⊆ R` admits
+a function `f : R → EReal` monotone on `W` that dominates every `g : R → EReal` on `W`, then `W`
+is order-separable (`RT.IsOrderSeparable W`). -/
+theorem isOrderSeparable_of_exists_mostInformative_monotone_chain {W : Set R}
+    (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a)
+    (hEx : ∃ f : R → EReal,
+      MonotoneOn (fun x : RT.Res ↦ f x.val) (RT.toRes '' W) ∧
+      ∀ g : R → EReal,
+        MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
+          (fun x : RT.Res ↦ g x.val) (RT.toRes '' W)) :
+    RT.IsOrderSeparable W := by
+  classical
+  obtain ⟨f, hfMono, hfDom⟩ := hEx
+  have hfStrict : ∀ a ∈ W, ∀ b ∈ W, ¬ RT.convGe a b → f a < f b := by
+    intro a ha b hb hNotab
+    let g : R → EReal := fun x ↦ if RT.convGe x b then 1 else 0
+    have hgMem : (RT.toRes a, RT.toRes b) ∈
+        partialInterestingPairs (fun x : RT.Res ↦ g x.val) (RT.toRes '' W) := by
+      refine ⟨mem_image_of_mem _ ha, mem_image_of_mem _ hb, ?_, ?_⟩
+      · dsimp only [g, toRes_apply]
+        have h1 : (if RT.convGe a b then (1 : EReal) else 0) = 0 := by simp [hNotab]
+        have h2 : (if RT.convGe b b then (1 : EReal) else 0) = 1 := by simp [RT.convGe_refl b]
+        rw [h1, h2]
+        exact zero_lt_one
+      · intro hle
+        exact hNotab ((RT.res_le_iff (RT.toRes b) (RT.toRes a)).mp hle)
+    obtain ⟨_, _, hlt, _⟩ := hfDom g hgMem
+    exact hlt
+  have hConvLe : ∀ a ∈ W, ∀ b ∈ W, f a < f b → ¬ RT.convGe a b := by
+    intro a ha b hb hlt hab
+    have hle : RT.toRes b ≤ RT.toRes a := (RT.res_le_iff (RT.toRes b) (RT.toRes a)).mpr hab
+    exact not_lt_of_ge (hfMono (mem_image_of_mem _ hb) (mem_image_of_mem _ ha) hle) hlt
+  let P : Set (ℚ × ℚ) :=
+    {p | ∃ w ∈ W, ((p.1 : ℝ) : EReal) < f w ∧ f w < ((p.2 : ℝ) : EReal)}
+  let Qjump : Set ℚ :=
+    {q | ∃ a ∈ W, ∃ b ∈ W,
+      f a < ((q : ℝ) : EReal) ∧ ((q : ℝ) : EReal) < f b ∧
+      ¬ ∃ w ∈ W, f a < f w ∧ f w < f b}
+  let pickPair : P → R := fun p ↦ Classical.choose p.2
+  let pickJump : Qjump → R := fun q ↦ Classical.choose q.2
+  let S : Set R := Set.range pickPair ∪ Set.range pickJump
+  refine ⟨S, ?_, (Set.countable_range pickPair).union (Set.countable_range pickJump), ?_⟩
+  · rintro _ (⟨p, rfl⟩ | ⟨q, rfl⟩)
+    · exact (Classical.choose_spec p.2).1
+    · exact (Classical.choose_spec q.2).1
+  · intro a ha b hb hNotab
+    have hFab : f a < f b := hfStrict a ha b hb hNotab
+    by_cases hMid : ∃ w ∈ W, f a < f w ∧ f w < f b
+    · obtain ⟨w₀, hw₀W, haw, hwb⟩ := hMid
+      obtain ⟨q₁, hq₁L, hq₁R⟩ := ereal_exists_rat_btwn haw
+      obtain ⟨q₂, hq₂L, hq₂R⟩ := ereal_exists_rat_btwn hwb
+      have hp : (q₁, q₂) ∈ P := ⟨w₀, hw₀W, hq₁R, hq₂L⟩
+      let s : R := pickPair ⟨(q₁, q₂), hp⟩
+      have hsS : s ∈ S := Or.inl ⟨⟨(q₁, q₂), hp⟩, rfl⟩
+      obtain ⟨hsW, hsq₁, hsq₂⟩ := Classical.choose_spec hp
+      have hNotAs : ¬ RT.convGe a s := hConvLe a ha s hsW (hq₁L.trans hsq₁)
+      have hNotSb : ¬ RT.convGe s b := hConvLe s hsW b hb (hsq₂.trans hq₂R)
+      exact ⟨s, hsS, (hChain a ha s hsW).resolve_left hNotAs,
+        (hChain s hsW b hb).resolve_left hNotSb⟩
+    · obtain ⟨q, hqa, hqb⟩ := ereal_exists_rat_btwn hFab
+      have hq : q ∈ Qjump := ⟨a, ha, b, hb, hqa, hqb, hMid⟩
+      let a' : R := pickJump ⟨q, hq⟩
+      have ha'S : a' ∈ S := Or.inr ⟨⟨q, hq⟩, rfl⟩
+      obtain ⟨ha'W, b', hb'W, hqa', hqb', hNoMid'⟩ := Classical.choose_spec hq
+      have hEq : f a' = f a := by
+        rcases lt_trichotomy (f a') (f a) with hlt | heq | hgt
+        · exact absurd ⟨a, ha, hlt, hqa.trans hqb'⟩ hNoMid'
+        · exact heq
+        · exact absurd ⟨a', ha'W, hgt, hqa'.trans hqb⟩ hMid
+      have hCa'a : RT.convGe a' a := by
+        by_contra hNot
+        exact absurd hEq (ne_of_lt (hfStrict a' ha'W a ha hNot))
+      have hNotA'b : ¬ RT.convGe a' b := by
+        refine hConvLe a' ha'W b hb ?_
+        rwa [hEq]
+      exact ⟨a', ha'S, hCa'a, (hChain a' ha'W b hb).resolve_left hNotA'b⟩
+
+/-- **Exact order-separability characterization for chains** (`sections/Ordering_monotones.tex`,
+lines 259–261): a chain `W ⊆ R` admits a single maximally informative resource monotone if and only
+if `W` is order-separable (`RT.IsOrderSeparable W`). -/
+theorem exists_mostInformative_monotone_chain_iff_isOrderSeparable {W : Set R}
+    (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a) :
+    (∃ f : R → EReal,
+      RT.ResourceMonotone f ∧
+      ∀ g : R → EReal,
+        MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
+          (fun x : RT.Res ↦ g x.val) (RT.toRes '' W)) ↔
+      RT.IsOrderSeparable W where
+  mp h := by
+    obtain ⟨f, hfMono, hfPart⟩ := h
+    exact RT.isOrderSeparable_of_exists_mostInformative_monotone_chain hChain
+      ⟨f, fun _ _ _ _ hle ↦ (RT.resourceMonotone_iff_monotone f).mp hfMono hle, hfPart⟩
+  mpr hSep := by
+    obtain ⟨f, hfMono, _, _, _, hfPart⟩ :=
+      RT.exists_mostInformative_monotone_of_orderSeparable_chain hSep hChain
+    exact ⟨f, hfMono, hfPart⟩
+
+/-- **Existence of a single maximally informative monotone and maximally informative generalized
+yield and cost monotones on any chain with countable quotient `W / ~`**
+(`sections/Ordering_monotones.tex`, lines 259–264): if `W ⊆ R` is totally ordered under `⪰` and
+admits a countable set of `~`-representatives `S ⊆ W`, then there exists a resource monotone
+`f : R → EReal` taking finite values in `[0, 1]` such that:
+1. `f` strictly witnesses every nonconvertibility in `W` and dominates every `g : R → EReal` on `W`
+   (`MoreInformativePartial`), and
+2. for every downward closed `D ⊆ R` and every `g : R → EReal`,
+   `genYield f W D ⊒ genYield g W D` and `genCost f W D ⊒ genCost g W D`. -/
+theorem exists_mostInformative_genYield_genCost_of_countable_quotient {W : Set R}
+    (hQuot : ∃ S ⊆ W, S.Countable ∧ ∀ w ∈ W, ∃ s ∈ S, RT.convGe w s ∧ RT.convGe s w)
+    (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a) :
+    ∃ f : R → EReal,
+      RT.ResourceMonotone f ∧
+      (∀ r : R, 0 ≤ f r ∧ f r ≤ 1) ∧
+      (∀ w ∈ W, f w ≠ ⊥ ∧ f w ≠ ⊤) ∧
+      (∀ a ∈ W, ∀ b ∈ W, ¬ RT.convGe a b → f a < f b) ∧
+      (∀ g : R → EReal,
+        MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
+          (fun x : RT.Res ↦ g x.val) (RT.toRes '' W)) ∧
+      (∀ {D : Set R}, RT.IsDownwardClosed D → ∀ g : R → EReal,
+        MoreInformativeMonotone (RT.genYield f W D) (RT.genYield g W D) ∧
+          MoreInformativeMonotone (RT.genCost f W D) (RT.genCost g W D)) := by
+  obtain ⟨S, hSW, hSCount, hRep⟩ := hQuot
+  obtain ⟨fReal, hfMonoReal, hfBounds, hJumps⟩ :=
+    exists_twoSidedJump_of_countable RT hSW hSCount hChain
+  let f : R → EReal := fun r ↦ (fReal r : EReal)
+  have hfStrict : ∀ a ∈ W, ∀ b ∈ W, ¬ RT.convGe a b → f a < f b := by
+    intro a ha b hb hNotab
+    obtain ⟨s, hsS, hbs, hsb⟩ := hRep b hb
+    obtain ⟨δ, hδPos, hLeft, _⟩ := hJumps hsS
+    have hNotAs : ¬ RT.convGe a s := fun has ↦ hNotab (RT.convGe_trans has hsb)
+    have hJump := hLeft ha hNotAs
+    have hLe : fReal s ≤ fReal b := hfMonoReal hbs
     exact EReal.coe_lt_coe_iff.mpr (by linarith)
   refine ⟨f, ?_, ?_, ?_, hfStrict, RT.moreInformativePartial_of_strict_not_convGe hfStrict, ?_⟩
   · rw [RT.resourceMonotone_iff_monotone]
     intro r s hrs
     exact EReal.coe_le_coe_iff.mpr (hfMonoReal hrs)
   · intro r
-    exact ⟨EReal.coe_nonneg.mpr (hfNonneg r), EReal.coe_le_coe_iff.mpr (hfLeOne r)⟩
+    exact ⟨EReal.coe_nonneg.mpr (hfBounds r).1, EReal.coe_le_coe_iff.mpr (hfBounds r).2⟩
   · intro w _
     exact ⟨EReal.coe_ne_bot (fReal w), EReal.coe_ne_top (fReal w)⟩
   · intro D hD g
@@ -881,17 +1216,21 @@ theorem exists_mostInformative_genYield_genCost_of_countable_chain {W : Set R}
         have hs₂Dr : s₂ ∈ RT.relImage D r := RT.mem_relImage_of_convGe hD huDr hle
         exact not_lt_of_ge (RT.le_genYield_of_mem hs₂Dr hs₂W) hgs₂
       by_cases hNe : (RT.comb D {r} ∩ W).Nonempty
-      · let c : ℝ := fReal s₂ - wt (inj ⟨s₂, hs₂W⟩)
+      · obtain ⟨q, hqS, hs₂q, hqs₂⟩ := hRep s₂ hs₂W
+        obtain ⟨δ, hδPos, hLeft, _⟩ := hJumps hqS
+        let c : ℝ := fReal s₂ - δ
         have hSupLeC : RT.genYield f W D r ≤ (c : EReal) := by
           rw [RT.genYield_eq_sSup f W D r]
           refine sSup_le ?_
           rintro _ ⟨u, ⟨huDr, huW⟩, rfl⟩
           have huDr' : u ∈ RT.relImage D r := (RT.mem_relImage_iff D r u).mpr huDr
-          have hJump := hLeftJump hs₂W huW (hNotInDr u huW huDr')
-          exact EReal.coe_le_coe_iff.mpr (by linarith)
-        have hCLtFs₂ : (c : EReal) < f s₂ := by
-          have hPos := hWtPos (inj ⟨s₂, hs₂W⟩)
-          exact EReal.coe_lt_coe_iff.mpr (by dsimp only [c]; linarith)
+          have hNotUq : ¬ RT.convGe u q := fun huq ↦
+            hNotInDr u huW huDr' (RT.convGe_trans huq hqs₂)
+          have hJump := hLeft huW hNotUq
+          have hLe : fReal q ≤ fReal s₂ := hfMonoReal hs₂q
+          exact EReal.coe_le_coe_iff.mpr (by dsimp only [c]; linarith)
+        have hCLtFs₂ : (c : EReal) < f s₂ :=
+          EReal.coe_lt_coe_iff.mpr (by dsimp only [c]; linarith)
         exact (hSupLeC.trans_lt hCLtFs₂).trans_le (RT.le_genYield_of_mem (f := f) hs₂Ds' hs₂W)
       · rw [not_nonempty_iff_eq_empty] at hNe
         have hEqBot : RT.genYield f W D r = ⊥ := by
@@ -913,17 +1252,21 @@ theorem exists_mostInformative_genYield_genCost_of_countable_chain {W : Set R}
         have hr₂Ds : r₂ ∈ RT.relPreimage D s := RT.mem_relPreimage_of_convGe hD huDs hle
         exact not_lt_of_ge (RT.genCost_le_of_mem hr₂Ds hr₂W) hgr₂
       by_cases hNe : ({u : R | s ∈ RT.comb D {u}} ∩ W).Nonempty
-      · let c : ℝ := fReal r₂ + wt (inj ⟨r₂, hr₂W⟩)
+      · obtain ⟨q, hqS, hr₂q, hqr₂⟩ := hRep r₂ hr₂W
+        obtain ⟨δ, hδPos, _, hRight⟩ := hJumps hqS
+        let c : ℝ := fReal r₂ + δ
         have hCLeInf : (c : EReal) ≤ RT.genCost f W D s := by
           rw [RT.genCost_eq_sInf f W D s]
           refine le_sInf ?_
           rintro _ ⟨u, ⟨huDs, huW⟩, rfl⟩
           have huDs' : u ∈ RT.relPreimage D s := (RT.mem_relPreimage_iff D s u).mpr huDs
-          have hJump := hRightJump hr₂W huW (hNotInDs u huW huDs')
+          have hNotQu : ¬ RT.convGe q u := fun hqu ↦
+            hNotInDs u huW huDs' (RT.convGe_trans hr₂q hqu)
+          have hJump := hRight huW hNotQu
+          have hLe : fReal r₂ ≤ fReal q := hfMonoReal hqr₂
           exact EReal.coe_le_coe_iff.mpr (by dsimp only [c]; linarith)
-        have hFr₂LtC : f r₂ < (c : EReal) := by
-          have hPos := hWtPos (inj ⟨r₂, hr₂W⟩)
-          exact EReal.coe_lt_coe_iff.mpr (by dsimp only [c]; linarith)
+        have hFr₂LtC : f r₂ < (c : EReal) :=
+          EReal.coe_lt_coe_iff.mpr (by dsimp only [c]; linarith)
         exact (RT.genCost_le_of_mem (f := f) hr₂Dr' hr₂W).trans_lt (hFr₂LtC.trans_le hCLeInf)
       · rw [not_nonempty_iff_eq_empty] at hNe
         have hEqTop : RT.genCost f W D s = ⊤ := by
@@ -932,10 +1275,29 @@ theorem exists_mostInformative_genYield_genCost_of_countable_chain {W : Set R}
         have hFr₂Top : f r₂ < ⊤ := lt_top_iff_ne_top.mpr (EReal.coe_ne_top (fReal r₂))
         exact (RT.genCost_le_of_mem (f := f) hr₂Dr' hr₂W).trans_lt hFr₂Top
 
+/-- **Existence of a single maximally informative monotone and maximally informative generalized
+yield and cost monotones on any countable chain** (`sections/Ordering_monotones.tex`,
+lines 259–264): specialization of `exists_mostInformative_genYield_genCost_of_countable_quotient`
+to countable chains `W.Countable`. -/
+theorem exists_mostInformative_genYield_genCost_of_countable_chain {W : Set R}
+    (hCount : W.Countable) (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a) :
+    ∃ f : R → EReal,
+      RT.ResourceMonotone f ∧
+      (∀ r : R, 0 ≤ f r ∧ f r ≤ 1) ∧
+      (∀ w ∈ W, f w ≠ ⊥ ∧ f w ≠ ⊤) ∧
+      (∀ a ∈ W, ∀ b ∈ W, ¬ RT.convGe a b → f a < f b) ∧
+      (∀ g : R → EReal,
+        MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
+          (fun x : RT.Res ↦ g x.val) (RT.toRes '' W)) ∧
+      (∀ {D : Set R}, RT.IsDownwardClosed D → ∀ g : R → EReal,
+        MoreInformativeMonotone (RT.genYield f W D) (RT.genYield g W D) ∧
+          MoreInformativeMonotone (RT.genCost f W D) (RT.genCost g W D)) :=
+  RT.exists_mostInformative_genYield_genCost_of_countable_quotient
+    ⟨W, Subset.rfl, hCount, fun w hw ↦ ⟨w, hw, RT.convGe_refl w, RT.convGe_refl w⟩⟩ hChain
+
 /-- **Existence of a single maximally informative monotone on a countable chain**
-(`sections/Ordering_monotones.tex`, lines 259–261): projection of
-`exists_mostInformative_genYield_genCost_of_countable_chain` to the partial-function preorder on
-`W`. -/
+(`sections/Ordering_monotones.tex`, lines 259–261): specialization of
+`exists_mostInformative_monotone_of_orderSeparable_chain` to countable chains. -/
 theorem exists_mostInformative_monotone_of_countable_chain {W : Set R}
     (hCount : W.Countable) (hChain : ∀ a ∈ W, ∀ b ∈ W, RT.convGe a b ∨ RT.convGe b a) :
     ∃ f : R → EReal,
@@ -945,10 +1307,9 @@ theorem exists_mostInformative_monotone_of_countable_chain {W : Set R}
       (∀ a ∈ W, ∀ b ∈ W, ¬ RT.convGe a b → f a < f b) ∧
       ∀ g : R → EReal,
         MoreInformativePartial (fun x : RT.Res ↦ f x.val) (RT.toRes '' W)
-          (fun x : RT.Res ↦ g x.val) (RT.toRes '' W) := by
-  obtain ⟨f, hfMono, hfRange, hfBounds, hfStrict, hfPart, _⟩ :=
-    RT.exists_mostInformative_genYield_genCost_of_countable_chain hCount hChain
-  exact ⟨f, hfMono, hfRange, hfBounds, hfStrict, hfPart⟩
+          (fun x : RT.Res ↦ g x.val) (RT.toRes '' W) :=
+  RT.exists_mostInformative_monotone_of_orderSeparable_chain
+    (RT.isOrderSeparable_of_countable_chain hCount hChain) hChain
 
 end ExtensionAndInformativeness
 
@@ -976,8 +1337,8 @@ private lemma mul4_assoc (a b c : Fin 4) :
     (⋃ x ∈ mul4 a b, mul4 x c) = ⋃ y ∈ mul4 b c, mul4 a y := by
   fin_cases a <;> fin_cases b <;> fin_cases c <;> simp [mul4]
 
-/-- Concrete 4-element resource theory (Eq. (138)) with `r₁ = 0 > r₂ = 1` and
-`s₁ = 2 > s₂ = 3` and no other non-trivial conversions. -/
+/-- Concrete 4-element resource theory (Eq. (138)) with `r₁ = 0 > r₂ = 1` and `s₁ = 2 > s₂ = 3`
+and no other non-trivial conversions. -/
 def fourElemRT : UniversallyCombinableResourceTheory (Fin 4) where
   free := univ
   comb S T := ⋃ s ∈ S, ⋃ t ∈ T, mul4 s t

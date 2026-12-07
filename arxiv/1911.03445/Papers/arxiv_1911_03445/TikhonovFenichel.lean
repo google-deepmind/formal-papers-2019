@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Justin Eilertsen, Santiago Schnell, "The
    Quasi-Steady-State Approximations revisited: Timescales, small parameters, singularities, and
-   normal forms in enzyme kinetic", arXiv:1911.03445 (v1), https://arxiv.org/abs/1911.03445, DOI:
+   normal forms in enzyme kinetic", arXiv:1911.03445 (v3), https://arxiv.org/abs/1911.03445, DOI:
    https://doi.org/10.1016/j.mbs.2020.108339. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -21,39 +21,39 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 /-!
 # Tikhonov--Fenichel Parameter Manifolds, rQSSA Persistence, and Transcritical Normal Form
 
-Formalization of Sections 4.1--4.3 and 5.1 of Eilertsen and Schnell (`arXiv:1911.03445v1`):
+Formalization of Sections 4.1--4.3 and 5.1 of Eilertsen and Schnell (`arXiv:1911.03445v3`):
 
 1. **Tikhonov--Fenichel parameter manifolds (`MMParams.rQSSASPField`, `MMParams.sQSSAK1Field`,
    `MMParams.sQSSASPDimlessField`)**: normal hyperbolicity and local Fenichel persistence of
-   $s = 0$ for $p > s_0 - e_0$ at $k_{-1} = k_2 = 0$ (\ref{eq:sp12})--(\ref{eq:sp22}), $c = 0$
-   at $k_1 = 0$ (repaired (\ref{eq:ns1})--(\ref{eq:ns2})), and $\bar{p} = 1 - \bar{s}$ on
+   $s = 0$ for $p > s_0 - e_0$ at $k_{-1} = k_2 = 0$ Eqs. (62a)--(62b), $c = 0$
+   at $k_1 = 0$ (repaired Eqs. (65a)--(65b)), and $\bar{p} = 1 - \bar{s}$ on
    $\bar{s} > -1/\sigma$ at $\varepsilon_{SS} = 0$ for the dimensionless $(\bar{s}, \bar{p})$
-   system (\ref{eq:Seps})--(\ref{eq:Peps}).
+   system Eqs. (67a)--(67b).
 2. **Reverse QSSA in $(\bar{p}, \hat{c})$ coordinates, transcritical singularity, and normal form
    (`rQSSAPCFastField`, `not_isCkSubmanifold_rQSSACritSetOne`, `rQSSATranscritical_normalForm`)**:
    normal hyperbolicity and local persistence of $1 - \hat{c} - \bar{p} = 0$ for $s_0 < e_0$,
-   failure of the $e_0 = s_0$ critical set (\ref{eq:SET}) and $e_0 < s_0$ crossing to be $C^1$
+   failure of the $e_0 = s_0$ critical set Eq. (93) and $e_0 < s_0$ crossing to be $C^1$
    submanifolds, stability exchange across $\bar{p} = 0$, and exact transformation to the
-   transcritical normal form (\ref{eq:NF}).
+   transcritical normal form Eq. (97).
 
 ## Source correspondence
 
-* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v1`).
-* Section 4.1--4.3 (`\label{eq:sp12}`--`\label{eq:sp22}`, `\label{eq:Seps}`--`\label{eq:Peps}`):
+* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v3`).
+* Section 4.1--4.3 (Eqs. (62a)--(62b), Eqs. (67a)--(67b)):
   TFP critical manifolds and $(\bar{s}, \bar{p})$ scaling, persistence via
   `MMParams.isNormallyHyperbolicEquilSet_sQSSASPDimless` and
   `MMParams.fenichel_localPersistence_sQSSASPDimless`.
-* Section 5.1 (`\label{eq:SET}`, `\label{eq:fastsub1}`--`\label{eq:NF}`): rQSSA
+* Section 5.1 (Eq. (93), Eqs. (96a)--(97)): rQSSA
   $(\bar{p}, \hat{c})$ persistence, transcritical singularity, and normal form.
 
 ## Formalization notes
 
-* Lines 1181--1182 (`\label{eq:ns1}`--`\label{eq:ns2}`) contain reversed signs on the linear
+* Lines 1181--1182 (Eqs. (65a)--(65b)) contain reversed signs on the linear
   $c$ terms; see `Papers/arxiv_1911_03445/Errata.lean` and `README.md#formalization-notes`.
   Here we formalize the mass-action consistent system.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1911_03445
 
@@ -160,15 +160,16 @@ section TikhonovFenichelParameters
 
 variable (P : MMParams)
 
-/-- Reverse-QSSA Tikhonov--Fenichel parameter vector field (\ref{eq:sp12})--(\ref{eq:sp22}) in
+/-- Reverse-QSSA Tikhonov--Fenichel parameter vector field Eqs. (62a)--(62b) in
 $(s, p)$ coordinates with perturbation parameters $(\varepsilon_1, \varepsilon_2)$ scaling
 $k_{-1} = \varepsilon_1 k_{-1}^\star$ and $k_2 = \varepsilon_2 k_2^\star$. -/
+@[expose]
 noncomputable def rQSSASPField (eps1 eps2 : ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
   (-P.k₁ * (P.e₀ - (P.s₀ - q.1 - q.2)) * q.1 + eps1 * (P.s₀ - q.1 - q.2),
     eps2 * (P.s₀ - q.1 - q.2))
 
 /-- Equivalence between `IsMMTrajectory` with total substrate $s(0)+c(0)+p(0) = s_0$ and the
-$(s, p)$ ODE system (\ref{eq:sp1})--(\ref{eq:sp2}) (`P.rQSSASPField P.km₁ P.k₂`). -/
+$(s, p)$ ODE system Eqs. (61a)--(61b) (`P.rQSSASPField P.km₁ P.k₂`). -/
 theorem isMMTrajectory_iff_sp_field {s c p : ℝ → ℝ} (hc_def : ∀ t ≥ 0, c t = P.s₀ - s t - p t) :
     IsMMTrajectory P s c p ↔
       (∀ t ≥ 0, HasDerivAt s ((P.rQSSASPField P.km₁ P.k₂ (s t, p t)).1) t) ∧
@@ -533,11 +534,12 @@ theorem fenichel_localPersistence_rQSSASP {a b : ℝ} (ha : P.s₀ - P.e₀ < a)
     ⟨y.1, y.2⟩
   exact ⟨M', K', hM'1, hM'2, hM'3, hM'4, hM'5, hK'_ne, ⟨e⟩⟩
 
-/-- Standard-QSSA Tikhonov--Fenichel vector field (repaired (\ref{eq:ns1})--(\ref{eq:ns2}), lines
+/-- Standard-QSSA Tikhonov--Fenichel vector field (repaired Eqs. (65a)--(65b), lines
 1181--1182) with $k_1 = \varepsilon$:
 $\dot{s} = -\varepsilon (e_0 - c) s + k_{-1} c$,
 $\dot{c} = \varepsilon (e_0 - c) s - (k_{-1} + k_2) c$.
 (The source manuscript prints reversed signs on the linear $c$ terms; see `Errata.lean`.) -/
+@[expose]
 def sQSSAK1Field (eps : ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
   (-eps * (P.e₀ - q.2) * q.1 + P.km₁ * q.2,
     eps * (P.e₀ - q.2) * q.1 - (P.km₁ + P.k₂) * q.2)
@@ -685,8 +687,9 @@ theorem fenichel_localPersistence_sQSSAK1 {a b : ℝ} (hab : a ≤ b) :
     hK_sub hK_comp hK_int fun eps ↦ ?_
   ext q <;> (simp [sQSSAK1Field, G]; ring)
 
-/-- Dimensionless $(\bar{s}, \bar{p})$ fast-slow vector field (\ref{eq:Seps})--(\ref{eq:Peps})
+/-- Dimensionless $(\bar{s}, \bar{p})$ fast-slow vector field Eqs. (67a)--(67b)
 from Section 4.3 (lines 1234--1236). -/
+@[expose]
 noncomputable def sQSSASPDimlessField (eps : ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
   (-eps * q.1 + P.mu * q.1 * (1 - q.1 - q.2) + P.alpha * P.beta * (1 - q.1 - q.2),
     P.beta * (1 - P.alpha) * (1 - q.1 - q.2))
@@ -962,11 +965,12 @@ end MMParams
 
 section ReverseQSSABifurcation
 
-/-- Fast-timescale $(\bar{p}, \hat{c})$ vector field (\ref{eq:fastsub1})--(\ref{eq:fastsub2})
+/-- Fast-timescale $(\bar{p}, \hat{c})$ vector field Eqs. (96a)--(96b)
 parameterized by $\ell = s_0 / e_0$, $\varepsilon^* = K_M / e_0$, and $\nu$:
 $\mathrm{d}\bar{p}/\mathrm{d}\tau^* = \varepsilon^* \nu \hat{c}$,
 $\mathrm{d}\hat{c}/\mathrm{d}\tau^* =
 (1 - \ell\hat{c})(1 - \hat{c} - \bar{p}) - \varepsilon^* \hat{c}$. -/
+@[expose]
 def rQSSAPCFastField (ell epsStar nu : ℝ) (q : ℝ × ℝ) : ℝ × ℝ :=
   (epsStar * nu * q.2, (1 - ell * q.2) * (1 - q.2 - q.1) - epsStar * q.2)
 
@@ -976,7 +980,7 @@ theorem contDiff_rQSSAPCFastField (ell epsStar nu : ℝ) :
   fun_prop
 
 /-- Exact equivalence between `IsPCTrajectory` and the $(\bar{p}, \hat{c})$ fast-time system
-(\ref{eq:fastsub1})--(\ref{eq:fastsub2}) with $\bar{p} = p/s_0$, $\hat{c} = c/s_0$, and
+Eqs. (96a)--(96b) with $\bar{p} = p/s_0$, $\hat{c} = c/s_0$, and
 $\tau^* = \tilde{T}/(\varepsilon^* \nu) = k_1 e_0 t$ (Section 5.1, lines 1379--1380 &
 1414--1415). -/
 theorem MMParams.isPCTrajectory_iff_pbar_chat_fast (P : MMParams) (p c : ℝ → ℝ) :
@@ -1125,18 +1129,20 @@ theorem fenichel_localPersistence_rQSSAPC {ell nu a b : ℝ} (hell_pos : 0 < ell
     (isNormallyHyperbolicEquilSet_rQSSAPC hell_pos) hK_sub hK_comp hK_int fun epsStar ↦ ?_
   ext q <;> (simp [rQSSAPCFastField, G]; ring)
 
-/-- Critical set (\ref{eq:SET}, line 1402) of the rQSSA in $\mathbb{R}^2_+$ when $e_0 = s_0$
+/-- Critical set (Eq. (93), line 1402) of the rQSSA in $\mathbb{R}^2_+$ when $e_0 = s_0$
 ($\ell = 1$, $\varepsilon^* = 0$): $\mathcal{M}_0 = \{(\bar{p}, \hat{c}) \in \mathbb{R}^2_+ \mid
 (1 - \hat{c})(1 - \hat{c} - \bar{p}) = 0\}$. -/
+@[expose]
 def rQSSACritSetOne : Set (ℝ × ℝ) :=
   {q : ℝ × ℝ | 0 ≤ q.1 ∧ 0 ≤ q.2 ∧ (1 - q.2) * (1 - q.2 - q.1) = 0}
 
 /-- Unrestricted planar critical set $\{(\bar{p}, \hat{c}) \in \mathbb{R}^2 \mid
 (1 - \hat{c})(1 - \hat{c} - \bar{p}) = 0\}$ at $\ell = 1$. -/
+@[expose]
 def rQSSACritSetOneFull : Set (ℝ × ℝ) :=
   {q : ℝ × ℝ | (1 - q.2) * (1 - q.2 - q.1) = 0}
 
-/-- **Failure of the $e_0 = s_0$ critical set (\ref{eq:SET}) to be a $1$-dimensional $C^1$
+/-- **Failure of the $e_0 = s_0$ critical set Eq. (93) to be a $1$-dimensional $C^1$
 submanifold at $(\bar{p}, \hat{c}) = (0, 1)$** (Section 5.1, lines 1404--1406). -/
 theorem not_isCkSubmanifold_rQSSACritSetOne :
     ¬ IsCkSubmanifold 1 Set.univ rQSSACritSetOne 1 := by
@@ -1240,7 +1246,7 @@ theorem not_isCkSubmanifold_rQSSACritSetOneFull :
   norm_num at hfin
 
 /-- **Loss of normal hyperbolicity and exchange of stability across $(\bar{p}, \hat{c}) = (0, 1)$**
-(Section 5.1, lines 1407--1411) and **exact transcritical normal form (\ref{eq:NF})** (lines
+(Section 5.1, lines 1407--1411) and **exact transcritical normal form Eq. (97)** (lines
 1429--1432): under $u = 1 - \hat{c}$, $\mathrm{d}\hat{c}/\mathrm{d}\tau^* =
 (1 - \hat{c})(1 - \hat{c} - \bar{p})$ transforms identically to
 $\mathrm{d}u/\mathrm{d}\tau^* = \bar{p} u - u^2$. -/

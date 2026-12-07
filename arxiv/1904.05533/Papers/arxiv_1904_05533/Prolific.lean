@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Murray Tannock, Michael Albert, "Prolific
-   Compositions", arXiv:1904.05533 (v2), https://arxiv.org/abs/1904.05533v2, DOI:
+   Compositions", arXiv:1904.05533 (v4), https://arxiv.org/abs/1904.05533v4, DOI:
    https://doi.org/10.23638/DMTCS-21-2-10. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -18,7 +18,7 @@ public import PaperLib.Combinatorics.Enumerative.CompositionOrder.Prolific
 
 Formalization under standard Lean axioms of Section 1 (`introduction.tex`), the structural theorems
 of Section 3 (`prolific.tex:1-125`), and the Section 5 covering reformulation (`future.tex:3-9`) of
-Michael Albert and Murray Tannock, *Prolific Compositions* (`arXiv:1904.05533v2`,
+Michael Albert and Murray Tannock, *Prolific Compositions* (`arXiv:1904.05533v4`,
 `DMTCS 21(2):10, 2019`).
 
 ## Main declarations
@@ -56,7 +56,7 @@ Michael Albert and Murray Tannock, *Prolific Compositions* (`arXiv:1904.05533v2`
 ## Formalization notes
 
 See `Papers/arxiv_1904_05533/README.md` (`## Formalization Notes`, Item 1): the Corollary to
-Theorem 3.3 (`prolific.tex:108-124`, `arXiv:1904.05533v2`) omits the standing boundary condition
+Theorem 3.3 (`prolific.tex:108-124`, `arXiv:1904.05533v4`) omits the standing boundary condition
 `u.first = 1 ∧ u.last = 1`; `u = v = mkComp [2, 1, 2]` provides a non-degenerate counterexample
 (`corollary_coveringprolific_counterexample`), and both the `u.first = 1 ∧ u.last = 1` version and
 the unconditional characterisation are proved.
@@ -1112,7 +1112,7 @@ theorem isProlific_iff_endpoints_covered_and_factor (u v : Comp) :
     exact (isProlific_iff_covered_and_factor_of_endpoints hu₁ huₖ v).mpr ⟨hcov, hfac⟩
 
 /-- Non-degenerate counterexample (`README.md` Formalization Notes, Item 1) to the unamended
-Corollary to Theorem 3.3 (`prolific.tex:108-124`, `arXiv:1904.05533v2`): `u = v = [2, 1, 2]` is
+Corollary to Theorem 3.3 (`prolific.tex:108-124`, `arXiv:1904.05533v4`): `u = v = [2, 1, 2]` is
 covered by `u` and has no factorisation `α x y β` with `x, y > 1`, yet `v` is not `u`-prolific.
 -/
 theorem corollary_coveringprolific_counterexample :

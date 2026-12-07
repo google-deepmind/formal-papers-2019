@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pamela Fleischmann, Mitja Kulczynski, Dirk
-   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v1),
+   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v2),
    https://arxiv.org/abs/1905.11847. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,10 +15,10 @@ public import Papers.arxiv_1905_11847.Defs
 import Mathlib.Data.List.Lex
 
 /-!
-# Properties of Least Representatives and Prefix Normal Palindromes (`arXiv:1905.11847v1`, Sec. 3)
+# Properties of Least Representatives and Prefix Normal Palindromes (`arXiv:1905.11847v2`, Sec. 3)
 
 This module formalizes Section 3 (`least.tex`) of Fleischmann, Kulczynski, Nowotka, and Poulsen
-(`arXiv:1905.11847v1`):
+(`arXiv:1905.11847v2`):
 - prefix/suffix counting identities (`prefOnes_add_suffOnes`, `suffOnes_eq_rev_prefOnes_step`),
 - Lemma `\ref{leastsuffix}`: characterization of prefix-normal forms as lexicographically greatest
   and least representatives (`isLeastRep`) as suffix-normal words, plus equivalence of

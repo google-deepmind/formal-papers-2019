@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1910.06645"
     source_category: "arxiv"
     arxiv: "1910.06645"
+    arxiv_version: "v1"
     submitted_date: "2019-10-15"
 
 classification:

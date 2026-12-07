@@ -23,7 +23,7 @@ This module formalizes the uniform eventual sub-capacity link-flow threshold `ti
 trajectory-wise derivative/Lipschitz bounds on density errors, and the general (possibly cyclic)
 multigraph Lemma 5 (`lemma_limitatezzay` and `lemma_limitatezzay_traj`) for Giacomo Como and
 Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation Networks*
-(`arXiv:1902.00946v1`), under standard Lean axioms.
+(`arXiv:1902.00946v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,16 +43,16 @@ Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation Net
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 4, Lemma 5 (`\label{limitatezzay}`, lines 1403–1460): `tildeC`, `tildeC_pos`,
+* Section IV, Lemma 5 (lines 1403–1460): `tildeC`, `tildeC_pos`,
   `tildeC_mem_subCapacity`, `overlineC_lt_tildeC`, `lemma_limitatezzay`,
   `lemma_limitatezzay_traj`.
 
 ## Formalization Notes
 
-In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`, Section 4, Lemma 5
-`\label{limitatezzay}` lines 1403–1409 and 1440–1460):
+In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`, Section IV, Lemma 5,
+lines 1403–1409 and 1440–1460):
 1. The proof invokes a uniform constant `\varsigma > 0` satisfying
    `\nabla_x W(x, z)' H(y, z) \le -\varsigma V(y, z)` from Lemma 3, which
    does not hold for unweighted `W` (`not_forall_gradW_x_dot_flowDrift_le_neg_pos_mul_lyapV`).
@@ -403,7 +403,7 @@ private lemma neg_gradW_x_dot_flowDrift_eq {φ : Link Q → ℝ → ℝ} [∀ e,
     let y := flowVec φ x;
     let δ : Link Q → ℝ := fun i ↦ y i - eqFlow Q o d z i;
     let σ : Link Q → ℝ := fun i ↦ Real.sign (x i - eqDensity φ o d z i);
-    - gradW_x_dot φ o d x (flowDrift Q o d lam y z) z =
+    - gradWXDot φ o d x (flowDrift Q o d lam y z) z =
       (∑ j ∈ inLinks Q d, |δ j|) +
         ∑ j ∈ Finset.univ.filter (fun e : Link Q ↦ e.2.1 ≠ d),
           ∑ i ∈ outLinks Q j.2.1, localChoice Q o d z i * (|δ j| - σ i * δ j) := by
@@ -418,7 +418,7 @@ private lemma neg_gradW_x_dot_flowDrift_eq {φ : Link Q → ℝ → ℝ} [∀ e,
         localChoice Q o d z i * (∑ k ∈ inLinks Q i.1, δ k) - δ i := fun i ↦ by
     have hfix := localChoice_mul_inflow_eq_eqFlow hz_sim i
     dsimp [δ]; rw [flowDrift_apply, Finset.sum_sub_distrib]; linear_combination hfix
-  have hgrad : gradW_x_dot φ o d x (flowDrift Q o d lam y z) z =
+  have hgrad : gradWXDot φ o d x (flowDrift Q o d lam y z) z =
       (∑ i : Link Q, ∑ j ∈ inLinks Q i.1, localChoice Q o d z i * (σ i * δ j)) -
         ∑ j : Link Q, |δ j| := by
     rw [gradW_x_dot_def, ← Finset.sum_sub_distrib]
@@ -466,7 +466,7 @@ private lemma sum_subset_inLinks_dissipation_le {φ : Link Q → ℝ → ℝ} [�
     let δ : Link Q → ℝ := fun i ↦ y i - eqFlow Q o d z i;
     let σ : Link Q → ℝ := fun i ↦ Real.sign (x i - eqDensity φ o d z i);
     (∑ i ∈ S, ∑ k ∈ inLinks Q i.1, localChoice Q o d z i * (|δ k| - σ i * δ k)) ≤
-      - gradW_x_dot φ o d x (flowDrift Q o d lam y z) z := by
+      - gradWXDot φ o d x (flowDrift Q o d lam y z) z := by
   intro y δ σ
   have hz_nn : ∀ γ, 0 ≤ z γ :=
     ((mem_pathSimplex_iff Q o d lam z).mp (((mem_feasiblePathPrefs_iff Q _ o d lam z).mp hz).1)).1
@@ -572,12 +572,12 @@ lemma u_vec_hasDeriv_and_bdd {o d : V} [IsTrafficNetwork Q o d]
       exact mul_le_mul hinv_le heq_le (abs_nonneg _) (maxInvDerivEq_pos φ h).le
     exact (abs_sub _ _).trans (add_le_add hx_b hp_b)
 
-/-- **Uniform eventual sub-capacity link-flow and $\ell_1$ Lyapunov bound**: on any (possibly
-cyclic) multigraph traffic network with `0 ≤ lam`, there exists `η₁_star > 0` (independent of
-`ωLink`, `x₀`, `z₀`) such that for every `0 < η < η₁_star`, any `t₀ ≥ 0` above which
-`eqFlow Q o d (z t) e ≤ overlineC φ h e`, and every closed-loop trajectory `(x, z)`, there exists
-`t₁ ≥ t₀` such that `lyapW φ o d (x t) (z t) ≤ 1` and `flowVec φ (x t) e ≤ tildeC φ h e` for all
-`t ≥ t₁` and all links `e`. -/
+/-- **Lemma 5 (label: `limitatezzay`, uniform eventual sub-capacity link-flow and $\ell_1$
+Lyapunov bound)**: on any (possibly cyclic) multigraph traffic network with `0 ≤ lam`, there exists
+`η₁_star > 0` (independent of `ωLink`, `x₀`, `z₀`) such that for every `0 < η < η₁_star`, any
+`t₀ ≥ 0` above which `eqFlow Q o d (z t) e ≤ overlineC φ h e`, and every closed-loop trajectory
+`(x, z)`, there exists `t₁ ≥ t₀` such that `lyapW φ o d (x t) (z t) ≤ 1` and
+`flowVec φ (x t) e ≤ tildeC φ h e` for all `t ≥ t₁` and all links `e`. -/
 theorem lemma_limitatezzay {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)
     (h : AdmissiblePerturbation Q (netCap φ) o d lam) :
@@ -643,7 +643,7 @@ theorem lemma_limitatezzay {o d : V} [IsTrafficNetwork Q o d]
   let u_vec : Link Q → ℝ → ℝ := fun i s ↦ x s i - eqDensity φ o d (z s) i
   let u' : Link Q → ℝ → ℝ := fun i s ↦ x' s i -
     (derivWithin (φ i) (Set.Ici 0) (eqDensity φ o d (z s) i))⁻¹ * eqFlow Q o d (z' s) i
-  let D_W : ℝ → ℝ := fun s ↦ - gradW_x_dot φ o d (x s) (x' s) (z s)
+  let D_W : ℝ → ℝ := fun s ↦ - gradWXDot φ o d (x s) (x' s) (z s)
   have hz_feas : ∀ s ≥ 0, z s ∈ feasiblePathPrefs Q (fun e ↦ linkCapacity (φ e)) o d lam :=
     fun s hs ↦ by simpa [netCap_def] using htraj.z_mem_feasiblePathPrefs hs
   have hDW_nn : ∀ s ≥ 0, 0 ≤ D_W s := fun s hs ↦ by
@@ -710,7 +710,7 @@ theorem lemma_limitatezzay {o d : V} [IsTrafficNetwork Q o d]
     have hmono := intervalIntegral.integral_mono_on hab hlhs_int hrhs_int fun s hs ↦ by
       change (∑ i : Link Q, Real.sign (u_vec i s) * u' i s) ≤ - D_W s + 2 * lam * ℓ * E * η
       have hsplit : (∑ i : Link Q, Real.sign (u_vec i s) * u' i s) =
-          gradW_x_dot φ o d (x s) (x' s) (z s) +
+          gradWXDot φ o d (x s) (x' s) (z s) +
             ∑ i : Link Q, (- Real.sign (u_vec i s)) *
               ((derivWithin (φ i) (Set.Ici 0) (eqDensity φ o d (z s) i))⁻¹ *
                 eqFlow Q o d (z' s) i) := by
@@ -1220,9 +1220,10 @@ theorem lemma_limitatezzay {o d : V} [IsTrafficNetwork Q o d]
   exact (IsFlowDensity.strictMonoOn (φ := φ e)).monotoneOn (htraj.x_nonneg ht0_nn e)
     (add_nonneg (invFlowDensity_nonneg (overlineC_mem_subCapacity φ h e)) zero_le_one) hxe_le
 
-/-- **Global `[0, ∞)` trajectory sub-capacity link-flow bound**: for `0 < η < η₁_star`, along any
-closed-loop trajectory `(x, z)` there exist strictly positive sub-capacity link bounds `hatC e`
-bounding `flowVec φ (x t) e` for all `t ≥ 0` and all links `e`. -/
+/-- **Lemma 5 (label: `limitatezzay`, global `[0, ∞)` trajectory sub-capacity link-flow bound)**:
+for `0 < η < η₁_star`, along any closed-loop trajectory `(x, z)` there exist strictly positive
+sub-capacity link bounds `hatC e` bounding `flowVec φ (x t) e` for all `t ≥ 0` and all links `e`.
+-/
 theorem lemma_limitatezzay_traj {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)
     (h : AdmissiblePerturbation Q (netCap φ) o d lam) :

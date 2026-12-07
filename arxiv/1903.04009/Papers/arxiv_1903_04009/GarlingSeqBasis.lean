@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ben Wallis, "Subrearrangement-invariant
-   function spaces", arXiv:1903.04009, https://arxiv.org/abs/1903.04009. Original paper
-   copyright (c) 2019 the author(s), licensed under CC BY 4.0
+   function spaces", arXiv:1903.04009v2, https://arxiv.org/abs/1903.04009v2. Original paper
+   copyright (c) 2019-2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -23,7 +23,7 @@ import Mathlib.Data.Finset.Sort
 Formalization of `c₀` decay, finite-prefix norm approximation, and the canonical unit-vector
 unconditional Schauder basis of the Garling sequence space `g(w, p)` (`[AALW18]` Lemma 3.1,
 `[AAW18]` Proposition 2.4) supporting Section 3 of Ben Wallis, *"Subrearrangement-invariant
-function spaces"* (`arXiv:1903.04009`), proved under standard Lean axioms:
+function spaces"* (`arXiv:1903.04009v2`), proved under standard Lean axioms:
 
 - **`c₀` decay and finite-prefix approximation**: `tendsto_norm_apply_atTop_zero` and
   `tendsto_norm_sub_indicator_atTop_zero`.

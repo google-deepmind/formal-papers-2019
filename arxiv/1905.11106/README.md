@@ -1,18 +1,20 @@
-# Singular Value Decomposition of (Skew-)Involutory and (Skew-)Coninvolutory Matrices (`arXiv:1905.11106v1`)
+# Singular Value Decomposition of (Skew-)Involutory and (Skew-)Coninvolutory Matrices (`arXiv:1905.11106v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *A note on the singular value decomposition of (skew-)involutory and (skew-)coninvolutory matrices*
 - **Author(s)**: Heike Faßbender, Martin Halwaß
 - **Copyright**: Copyright © 2019 Heike Faßbender, Martin Halwaß (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1905.11106 (`arXiv:1905.11106v1`); arXiv math.NA (2019)
+- **Source**: https://arxiv.org/abs/1905.11106 (`arXiv:1905.11106v2`); arXiv math.NA (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and their [Formalization Notes](#formalization-notes) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Overview & Scope
 
-This directory formalizes the compiled LaTeX preprint `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v1`, titled in TeX *"On the singular value decomposition of (skew-)involutory and (skew-)coninvolutory matrices"*).
+This directory formalizes the compiled LaTeX preprint `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v2`, titled in TeX *"On the singular value decomposition of (skew-)involutory and (skew-)coninvolutory matrices"*).
 
 - **Namespace**: Every declaration lives in `namespace Papers.arxiv_1905_11106` across the 16 submodules under `Papers/arxiv_1905_11106/`.
 - **Axioms**: Every theorem and lemma is proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s, zero external axioms, and zero conditional conjecture hypotheses. In particular, cited external results—including the Householder–Carpenter singular-value theorem, the matrix exponential representation $A = e^{i R}$ of coninvolutory matrices, and Horn–Sergeichuk Theorems 7.1 and 7.2 (with uniqueness)—are proved directly in Lean under standard Lean axioms.
@@ -42,7 +44,7 @@ This directory formalizes the compiled LaTeX preprint `svd_invol_matrices_rev1.t
 
 ## Formalization Notes
 
-The following five minor discrepancies were identified in the compiled LaTeX source `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v1`). Each is paired with a formal counterexample on canonical matrices in `Papers/arxiv_1905_11106/Errata.lean` and a sharp repair proved under standard Lean axioms in the corresponding module.
+The following five minor discrepancies were identified in the compiled LaTeX source `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v2`). Each is paired with a formal counterexample on canonical matrices in `Papers/arxiv_1905_11106/Errata.lean` and a sharp repair proved under standard Lean axioms in the corresponding module.
 
 ### 1. Householder–Carpenter Theorem (Theorem 1, `svd_invol_matrices_rev1.tex:221-235`)
 

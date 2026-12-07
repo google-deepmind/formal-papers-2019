@@ -12,6 +12,7 @@ statements and proofs translated and formalized in Lean 4; no endorsement by the
 is implied. See README.md. -/
 
 public import Papers.arxiv_1912_13154.BregmanAdaptation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -21,6 +22,7 @@ import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Implicit Regularization of Natural Gradient and Mirror-Descent Adaptation Laws
@@ -102,7 +104,7 @@ All references are to `arXiv:1912.13154v7`:
   `implicit_reg_higherOrder_min_potential`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -115,8 +117,9 @@ section InterpolatingSet
 
 variable {n p : ℕ} {α : Type*}
 
-/-- **Trajectory interpolation set**: the set of parameter vectors `θ` whose dynamics
-`f (x t) θ t` matches the true dynamics `f (x t) a t` for all `t ≥ 0`. -/
+/-- **Trajectory interpolation set** (Section 3.1, label: `set:A`): the set of parameter vectors
+`θ` whose dynamics `f (x t) θ t` matches the true dynamics `f (x t) a t` for all `t ≥ 0`. -/
+@[expose]
 def interpolatingSet
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → α)
     (x : ℝ → EuclideanSpace ℝ (Fin n)) (a : EuclideanSpace ℝ (Fin p)) :
@@ -230,9 +233,10 @@ theorem bregmanDivergence_pos_of_strictConvexOn {E : Type*}
   linarith
 
 /-- **Implicit regularization for linearly parameterized natural gradient / mirror-descent
-adaptation**: consider $f(x, \theta, t) = \langle Y(x, t), \theta \rangle$ and the natural
-adaptation law $\frac{d}{dt}\nabla\psi(\hat{a}(t)) = -s(t) Y(x(t), t)$ for a strictly convex
-differentiable potential $\psi$ (with continuous gradient at $\hat{a}_\infty$). Assume
+adaptation** (Proposition 3.1, label: `prop:implicit_reg`): consider
+$f(x, \theta, t) = \langle Y(x, t), \theta \rangle$ and the natural adaptation law
+$\frac{d}{dt}\nabla\psi(\hat{a}(t)) = -s(t) Y(x(t), t)$ for a strictly convex differentiable
+potential $\psi$ (with continuous gradient at $\hat{a}_\infty$). Assume
 $\hat{a}(t) \to \hat{a}_\infty \in \mathcal{A}$. Then $\hat{a}_\infty$ is the **unique** minimizer
 of $D_\psi(\theta, \hat{a}(0))$ over $\theta \in \mathcal{A}$. -/
 theorem implicit_reg_linear
@@ -312,9 +316,9 @@ theorem implicit_reg_linear
     · linarith [hdiff θ hθ, bregmanDivergence_pos_of_strictConvexOn hψ_sc hψ_diff_inf heq]
   · linarith [hdiff θ hθ, bregmanDivergence_pos_of_strictConvexOn hψ_sc hψ_diff_inf hne]
 
-/-- **Potential-minimization specialization for linear implicit regularization**: if in addition
-`a_hat 0` is a global minimizer of `ψ`, then `a_inf` is the unique minimizer of `ψ` over the
-interpolating set `interpolatingSet`. -/
+/-- **Potential-minimization specialization for linear implicit regularization** (Proposition 3.1,
+label: `prop:implicit_reg`): if in addition `a_hat 0` is a global minimizer of `ψ`, then `a_inf` is
+the unique minimizer of `ψ` over the interpolating set `interpolatingSet`. -/
 theorem implicit_reg_linear_min_potential
     {ψ : EuclideanSpace ℝ (Fin p) → ℝ}
     {Y : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p)}
@@ -345,10 +349,10 @@ theorem implicit_reg_linear_min_potential
   · have h := hmin θ hθ; rw [hD0, hD0] at h; linarith
   · have h := hstrict θ hθ hne; rw [hD0, hD0] at h; linarith
 
-/-- **Single-layer sufficient condition for trajectory invertibility**:
-for `f(x, θ, t) = λ(x, t) * f_m(x, ⟪φ(x, t), θ⟫, t)` and `α(x, t) = λ(x, t) • φ(x, t)`,
-if `λ(x(t), t) ≠ 0` and `u ↦ f_m(x(t), u, t)` is injective for every `t`, then
-`IsInvertibleOnTrajectory` holds along `x`. -/
+/-- **Single-layer sufficient condition for trajectory invertibility** (Assumption 3.1,
+label: `assmp:invert`): for `f(x, θ, t) = λ(x, t) * f_m(x, ⟪φ(x, t), θ⟫, t)` and
+`α(x, t) = λ(x, t) • φ(x, t)`, if `λ(x(t), t) ≠ 0` and `u ↦ f_m(x(t), u, t)` is injective for
+every `t`, then `IsInvertibleOnTrajectory` holds along `x`. -/
 theorem isInvertibleOnTrajectory_of_singleLayer
     {lam : EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {φ : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p)}
@@ -367,7 +371,8 @@ theorem isInvertibleOnTrajectory_of_singleLayer
   rw [inner_smul_left, inner_smul_left, hproj]
 
 /-- **Implicit regularization for nonlinearly parameterized natural gradient / mirror-descent
-adaptation**: under `IsInvertibleOnTrajectory f α x a`, consider the adaptation law
+adaptation (Proposition 3.2, label: `prop:tyukin_reg`)**: under
+`IsInvertibleOnTrajectory f α x a`, consider the adaptation law
 $\frac{d}{dt}\nabla\psi(\hat{a}(t)) = -\tilde{f}(x(t), \hat{a}(t), a, t)\,\alpha(x(t), t)$
 with strictly convex potential $\psi$. Assume $\hat{a}(t) \to \hat{a}_\infty \in \mathcal{A}$.
 Then $\hat{a}_\infty$ is the **unique** minimizer of $D_\psi(\theta, \hat{a}(0))$ over
@@ -452,9 +457,9 @@ theorem implicit_reg_nonlinear
     · linarith [hdiff θ hθ, bregmanDivergence_pos_of_strictConvexOn hψ_sc hψ_diff_inf heq]
   · linarith [hdiff θ hθ, bregmanDivergence_pos_of_strictConvexOn hψ_sc hψ_diff_inf hne]
 
-/-- **Potential-minimization specialization for nonlinear implicit regularization**: if `a_hat 0`
-globally minimizes `ψ`, then `a_inf` is the unique minimizer of `ψ` over `interpolatingSet f x a`.
--/
+/-- **Potential-minimization specialization for nonlinear implicit regularization (Proposition 3.2,
+label: `prop:tyukin_reg`)**: if `a_hat 0` globally minimizes `ψ`, then `a_inf` is the unique
+minimizer of `ψ` over `interpolatingSet f x a`. -/
 theorem implicit_reg_nonlinear_min_potential
     {ψ : EuclideanSpace ℝ (Fin p) → ℝ}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → ℝ}
@@ -810,7 +815,8 @@ theorem tendsto_of_mirror_deriv_coupling
       linarith [(abs_lt.mp hb1).2, (abs_lt.mp hb2).1]
     linarith [mul_pos hβ hκ_pos]
 
-/-- **Implicit regularization for higher-order natural adaptation laws**:
+/-- **Implicit regularization for higher-order natural adaptation laws (Proposition G.1,
+label: `prop:implicit_reg_app`)**:
 consider the linearly parameterized closed-loop error dynamics
 $s' = -\eta s + \langle Y(x(t), t), \hat{a}(t) - a \rangle$ ($\eta > 0$) with bounded regressor
 $\|Y(x(t), t)\| \le M_Y$, coupled to the higher-order natural adaptation law
@@ -901,7 +907,8 @@ theorem implicit_reg_higherOrder
     (hψ_diff a_inf) hgrad_cont.continuousAt hv_deriv hlaw hsY_cont hlim_v hinf_mem
   exact ⟨hlim_v, hmin, hstrict⟩
 
-/-- **Potential-minimization specialization for higher-order implicit regularization**:
+/-- **Potential-minimization specialization for higher-order implicit regularization
+(Proposition G.1, label: `prop:implicit_reg_app`)**:
 if in addition `v_hat 0` globally minimizes `ψ`, then `a_inf` is the unique minimizer of `ψ`
 over `interpolatingSet`. -/
 theorem implicit_reg_higherOrder_min_potential
@@ -939,7 +946,8 @@ theorem implicit_reg_higherOrder_min_potential
   · have h := hstrict θ hθ hne; rw [hD0, hD0] at h; linarith
 
 /-- **Implicit regularization for general linearly-parameterized velocity-gradient momentum laws
-(Proposition G.1)**: consider the general velocity-gradient momentum mirror-descent law
+(Proposition G.1, label: `prop:implicit_reg_app`)**: consider the general velocity-gradient
+momentum mirror-descent law
 $\dot{\hat{a}} = \beta \mathcal{N}(t)(\hat{v} - \hat{a})$ ($\beta > 0$, $\mathcal{N}(t) \ge 1$)
 and $\frac{d}{dt} \nabla \psi(\hat{v}(t)) = -Y(x(t), t)^\top w(t)$ (where
 $Y(x, t) \in \mathbb{R}^{m \times p}$ and $w(t) = \frac{\partial Q}{\partial x}(x(t), t) \in
@@ -1074,8 +1082,9 @@ theorem implicit_reg_velocityGradient_momentum {m : ℕ}
     linarith [hdiff θ hθ, bregmanDivergence_pos_of_strictConvexOn hψ_sc (hψ_diff a_inf) hne]
 
 /-- **Potential-minimization specialization for general velocity-gradient momentum implicit
-regularization (Proposition G.1)**: if in addition `v_hat 0` globally minimizes `ψ`, then `a_inf`
-is the unique minimizer of `ψ` over the matrix-regressor interpolation set. -/
+regularization (Proposition G.1, label: `prop:implicit_reg_app`)**: if in addition `v_hat 0`
+globally minimizes `ψ`, then `a_inf` is the unique minimizer of `ψ` over the matrix-regressor
+interpolation set. -/
 theorem implicit_reg_velocityGradient_momentum_min_potential {m : ℕ}
     {ψ : EuclideanSpace ℝ (Fin p) → ℝ}
     {Y : EuclideanSpace ℝ (Fin n) → ℝ → Matrix (Fin m) (Fin p) ℝ}

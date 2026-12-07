@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amanda Burcroff, Eric Winsor, "Generalized
-   Lyndon Factorizations of Infinite Words", arXiv:1905.04746 (v1),
-   https://arxiv.org/abs/1905.04746v1. Original paper copyright (c) 2019 the author(s), licensed
+   Lyndon Factorizations of Infinite Words", arXiv:1905.04746 (v2),
+   https://arxiv.org/abs/1905.04746v2. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -60,7 +60,7 @@ Corresponds to `main.tex` Section 5:
 
 ## Formalization notes
 
-Lemma 9 (, `main.tex:272–274`, `arXiv:1905.04746v1`) omits the hypothesis `|u| ≥ |v|`
+Lemma 9 (, `main.tex:272–274`, `arXiv:1905.04746v2`) omits the hypothesis `|u| ≥ |v|`
 (which is invoked in its own proof on `main.tex:276`). Under `List.altLexOrder` on `Fin 2`,
 `l₀ = [0, 1, 0, 1, 0, 0]`, `v = [0, 1, 0, 0]`, `ls = [[0, 1]]`, `l_last = [0, 1]`, and `u = [0]`
 satisfy all stated hypotheses yet `[0, 1] ≠ [0, 1, 0, 0]` (`factorOverlap_all_eq_counterexample`,
@@ -770,7 +770,7 @@ theorem factorOverlap_all_eq_counterexample :
   · have hmem := h [0, 1] (by simp [ls]); revert hmem; decide
 
 /-- Explicit disproof of the literal statement of Lemma 9 (, `main.tex:272–274`,
-`arXiv:1905.04746v1`): omitting the length hypothesis `v.length ≤ u.length` from Lemma 8 renders
+`arXiv:1905.04746v2`): omitting the length hypothesis `v.length ≤ u.length` from Lemma 8 renders
 the statement false, as witnessed by `factorOverlap_all_eq_counterexample`.
 -/
 theorem lemma9_literal_false :

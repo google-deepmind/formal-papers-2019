@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Sunil Tiwari, Masih Fadaki, and Anuj Kumar
 Sharma, "Comments on the 'Optimal strategy of deteriorating items with capacity constraints under
-two-levels of trade credit policy'", arXiv:1910.06594 (v1), https://arxiv.org/abs/1910.06594.
+two-levels of trade credit policy'", arXiv:1910.06594 (v2), https://arxiv.org/abs/1910.06594.
 Original paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -23,7 +23,7 @@ This module establishes the first- and second-order calculus, convexity, strict 
 decision rule, interior global minimizer existence, and numerical benchmark analysis for the
 capacity-exceeding Case 2 annual cost function $TC_3(T)$
 (`Papers.arxiv_1910_06594.DeterioratingInventory.totalCost3`) in the two-level trade-credit
-deteriorating inventory model of `arXiv:1910.06594v1`.
+deteriorating inventory model of `arXiv:1910.06594v2`.
 
 ## Main declarations
 
@@ -76,7 +76,7 @@ deteriorating inventory model of `arXiv:1910.06594v1`.
 
 ## Source correspondence
 
-- Source preprint: `arXiv:1910.06594v1` (`Optimal_Inventory.tex`):
+- Source preprint: `arXiv:1910.06594v2` (`Optimal_Inventory.tex`):
   - Section 3.3, Lemma 3.2 and Eq. (8):
     `Papers.arxiv_1910_06594.DeterioratingInventory.auxCubic_eq_sum`,
     `Papers.arxiv_1910_06594.DeterioratingInventory.hasDerivAt_auxCubic`,

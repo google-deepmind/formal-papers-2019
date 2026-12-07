@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1908.07350v1`
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Alaa H. El-Qadeem and Mohamed A. Mamon, *"Upper bound of second Hankel determinant of subclass of bi-univalent functions defined by subordination"* (`arXiv:1908.07350v1`, 2019-08-08), verified with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

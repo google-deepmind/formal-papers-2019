@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Asahi Takaoka, "Linear-semiorders and their
-   incomparability graphs", arXiv:1907.07845 (v1), https://arxiv.org/abs/1907.07845v1. Original
+   incomparability graphs", arXiv:1907.07845 (v2), https://arxiv.org/abs/1907.07845v2. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ import Mathlib.Data.List.Rotate
 
 Formalization of critical edges, critical-path expansion, Claims 3-3 to 3-5, and Lemma 13
 (`lemma:recognition:3`) in Section 4 of Asahi Takaoka, *"Linear-semiorders and their
-incomparability graphs"* (`arXiv:1907.07845v1`), under standard Lean axioms (`propext`,
+incomparability graphs"* (`arXiv:1907.07845v2`), under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`):
 
 1. **Critical edges (`figs/lemma3/type{1,2,3}`)**: `IsType1Critical`, `IsType2Critical`,

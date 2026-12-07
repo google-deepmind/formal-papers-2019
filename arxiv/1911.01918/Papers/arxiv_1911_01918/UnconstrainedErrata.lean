@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hu Qiang, Gao Feifei, Zhang Hao, Jin Shi,
    Li Geoffrey Ye, "Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and
-   Comparison", arXiv:1911.01918 (v1), https://arxiv.org/abs/1911.01918. Original paper
+   Comparison", arXiv:1911.01918 (v3), https://arxiv.org/abs/1911.01918. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ import Papers.arxiv_1911_01918.ParamBallAndAffine
 
 Formalizes rigorous counterexamples showing why the unconstrained optimization domain `\Theta` and
 pointwise finiteness hypotheses (`\|\theta_o\|_2, \|\theta_{\mathcal{Z}}\|_2 < \infty`) in
-`inference.tex` (`arXiv:1911.01918v1`) fail without a uniform
+`inference.tex` (`arXiv:1911.01918v3`) fail without a uniform
 compact norm bound `paramBall \Phi_0 B`:
 
 - `unconstrained_population_argmin_nonexistence`: non-existence of an unconstrained population

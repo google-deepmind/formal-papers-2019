@@ -23,7 +23,7 @@ import TauCeti.LinearAlgebra.Matrix.Diagonal
 
 Counterexamples and discrepancy proofs on canonical complex and real matrix carriers for the five
 source discrepancies in `svd_invol_matrices_rev1.tex`
-(`arXiv:1905.11106v1`) under standard Lean axioms: (1) Householder–Carpenter
+(`arXiv:1905.11106v2`) under standard Lean axioms: (1) Householder–Carpenter
 (Theorem 1, lines 226–235); (2) idempotent-projector SVD remark (lines 542–548 &
 570–574); (3) Horn–Sergeichuk unitary diagonalizability (lines 632–634); (4) skew-involutory `T`
 sign error (lines 659–680); and (5) coninvolutory `1 × 1` `λ = ±1` remark (line 827).

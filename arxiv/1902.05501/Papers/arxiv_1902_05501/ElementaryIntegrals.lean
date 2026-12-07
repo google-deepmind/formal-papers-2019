@@ -55,12 +55,15 @@ potential integrals in the Boundary Element Method" (`arXiv:1902.05501`).
 
 ## Source correspondence
 
-* Appendix A ("Basic integrals", Eqs. (22)–(33)) of `arXiv:1902.05501v1`:
-  - Eq. (22): binomial expansion of $(\Delta/\cos\theta - \alpha)^q (\Delta/\cos\theta)^{-s}$.
-  - Eqs. (23)–(26): first-family reduction and algebraic recursion/seeds via $u = \tan\theta$.
-  - Eqs. (27)–(32): first-family trigonometric seeds for $0 < \alpha < 1$ and $\alpha = 0$.
-  - Eq. (33) and unnumbered seeds: second-family reduction and seeds for $0 < \alpha < 1$ and
+* Appendix A (`sec:basic:integrals`, "Basic integrals", Eqs. (22)–(33)) of `arXiv:1902.05501v1`:
+  - Eq. (22) (lines 1025–1045): binomial expansion of
+    $(\Delta/\cos\theta - \alpha)^q (\Delta/\cos\theta)^{-s}$.
+  - Eqs. (23)–(26) (`equ:basic:one`, lines 1053–1090): first-family reduction and algebraic
+    recursion/seeds via $u = \tan\theta$.
+  - Eqs. (27)–(32) (lines 1091–1132): first-family trigonometric seeds for $0 < \alpha < 1$ and
     $\alpha = 0$.
+  - Eq. (33) (`equ:basic:tan`, lines 1136–1204) and unnumbered seeds: second-family reduction and
+    seeds for $0 < \alpha < 1$ and $\alpha = 0$.
 
 ## Formalization notes
 
@@ -74,7 +77,7 @@ potential integrals in the Boundary Element Method" (`arXiv:1902.05501`).
   (`integral_secDeltaRatio_neg_three`).
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Real Set
 open scoped Real Interval Topology
@@ -89,7 +92,7 @@ noncomputable section
 def alphaPrime (α : ℝ) : ℝ := √(1 - α ^ 2)
 
 /-- Unfolding identity for `alphaPrime`. -/
-lemma alphaPrime_def (α : ℝ) : alphaPrime α = √(1 - α ^ 2) := rfl
+lemma alphaPrime_def (α : ℝ) : alphaPrime α = √(1 - α ^ 2) := by rfl
 
 @[simp, grind =] lemma alphaPrime_zero : alphaPrime 0 = 1 := by simp [alphaPrime]
 @[simp, grind =] lemma alphaPrime_one : alphaPrime 1 = 0 := by simp [alphaPrime]
@@ -100,7 +103,7 @@ lemma alphaPrime_def (α : ℝ) : alphaPrime α = √(1 - α ^ 2) := rfl
 def deltaFactor (α θ : ℝ) : ℝ := √(1 - α ^ 2 * Real.sin θ ^ 2)
 
 /-- Unfolding identity for `deltaFactor`. -/
-lemma deltaFactor_def (α θ : ℝ) : deltaFactor α θ = √(1 - α ^ 2 * Real.sin θ ^ 2) := rfl
+lemma deltaFactor_def (α θ : ℝ) : deltaFactor α θ = √(1 - α ^ 2 * Real.sin θ ^ 2) := by rfl
 
 @[simp, grind =] lemma deltaFactor_zero_left (θ : ℝ) : deltaFactor 0 θ = 1 := by simp [deltaFactor]
 @[simp, grind =] lemma deltaFactor_zero_right (α : ℝ) : deltaFactor α 0 = 1 := by
@@ -114,7 +117,7 @@ lemma deltaFactor_def (α θ : ℝ) : deltaFactor α θ = √(1 - α ^ 2 * Real.
 def secDeltaRatio (α θ : ℝ) : ℝ := deltaFactor α θ / Real.cos θ
 
 /-- Unfolding identity for `secDeltaRatio`. -/
-lemma secDeltaRatio_def (α θ : ℝ) : secDeltaRatio α θ = deltaFactor α θ / Real.cos θ := rfl
+lemma secDeltaRatio_def (α θ : ℝ) : secDeltaRatio α θ = deltaFactor α θ / Real.cos θ := by rfl
 
 @[simp, grind =] lemma secDeltaRatio_zero_right (α : ℝ) : secDeltaRatio α 0 = 1 := by
   simp [secDeltaRatio]
@@ -127,7 +130,7 @@ lemma secDeltaRatio_def (α θ : ℝ) : secDeltaRatio α θ = deltaFactor α θ 
 def tanAlgFactor (α' u : ℝ) : ℝ := 1 + α' ^ 2 * u ^ 2
 
 /-- Unfolding identity for `tanAlgFactor`. -/
-lemma tanAlgFactor_def (α' u : ℝ) : tanAlgFactor α' u = 1 + α' ^ 2 * u ^ 2 := rfl
+lemma tanAlgFactor_def (α' u : ℝ) : tanAlgFactor α' u = 1 + α' ^ 2 * u ^ 2 := by rfl
 
 @[simp, grind =] lemma tanAlgFactor_zero_left (u : ℝ) : tanAlgFactor 0 u = 1 := by
   simp [tanAlgFactor]

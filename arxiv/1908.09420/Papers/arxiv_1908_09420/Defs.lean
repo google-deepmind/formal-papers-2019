@@ -39,6 +39,7 @@ perfect number* (`arXiv:1908.09420v3`, `main.tex`).
   `Papers.arxiv_1908_09420.sigma_one_prime_eq`,
   `Papers.arxiv_1908_09420.sigma_one_prime_sq_eq`,
   `Papers.arxiv_1908_09420.isExactDivisor_prime_pow_iff_dvd_and_not_dvd_succ`,
+  `Papers.arxiv_1908_09420.isExactDivisor_prime_iff_dvd_and_not_sq_dvd`,
   `Papers.arxiv_1908_09420.sigma_one_two_components_mul_eq`,
   `Papers.arxiv_1908_09420.sigma_one_three_components_mul_eq`,
   `Papers.arxiv_1908_09420.exists_component_dvd_sigma_of_exact_properDivisor`,

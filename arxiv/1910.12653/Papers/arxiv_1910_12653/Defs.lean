@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tim Zander, Jürgen Beyerer, "The Mueller
-   matrix cone and its application to filtering", arXiv:1910.12653 (v1),
-   https://arxiv.org/abs/1910.12653v1. Original paper copyright (c) 2019 the author(s), licensed
+   matrix cone and its application to filtering", arXiv:1910.12653 (v2),
+   https://arxiv.org/abs/1910.12653v2. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -16,10 +16,10 @@ public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.LinearAlgebra.Matrix.Pauli
 
 /-!
-# Core Definitions for Zander–Beyerer (arXiv:1910.12653v1)
+# Core Definitions for Zander–Beyerer (arXiv:1910.12653v2)
 
 Formalizes the foundational optical and matrix-analytic definitions of *The Mueller matrix cone
-and its application to filtering* (`arXiv:1910.12653v1`):
+and its application to filtering* (`arXiv:1910.12653v2`):
 
 - **Pauli basis**: `pauliBasis` built directly on `1` and `TauCeti.pauli`.
 - **Stokes vectors & cone**: `stokesCone`, `stokesOfJones`, `SatisfiesStokesCriterion`.
@@ -161,7 +161,7 @@ theorem mem_normalizedMuellerSet_iff {M : Matrix (Fin 4) (Fin 4) ℝ} :
 
 /-- The complex-linear Cloude transform `T : M₄(ℂ) →ₗ[ℂ] M₄(ℂ)`:
 `T(M)_{ab} = (1/4) ∑_{i,j} M_{ij} Tr(σ_a σ_i σ_b σ_j)`.
-This implements Equations (1)–(4) of `arXiv:1910.12653v1` with the missing `I` factors and
+This implements Equations (1)–(4) of `arXiv:1910.12653v2` with the missing `I` factors and
 cyclic `(1, 3)` sign/indices corrected. -/
 def cloudeTransformC : Matrix (Fin 4) (Fin 4) ℂ →ₗ[ℂ] Matrix (Fin 4) (Fin 4) ℂ where
   toFun M := Matrix.of fun a b ↦

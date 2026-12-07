@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Enriched categories and
-   tropical mathematics", arXiv:1909.07620 (v1), https://arxiv.org/abs/1909.07620v1. Original paper
+   tropical mathematics", arXiv:1909.07620 (v2), https://arxiv.org/abs/1909.07620v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ import Mathlib.Order.GaloisConnection.Basic
 
 This module develops locale/frame quantales, the nonnegative min-max quantale, the truth-value
 quantale, free quantales over monoids, and binary-relation quantales from Section 2 of Soichiro
-Fujii, *Enriched categories and tropical mathematics*, `arXiv:1909.07620v1`, proved under standard
+Fujii, *Enriched categories and tropical mathematics*, `arXiv:1909.07620v2`, proved under standard
 Lean axioms.
 
 ## Main declarations
@@ -42,7 +42,7 @@ Lean axioms.
 
 ## Source correspondence
 
-Formalizes Section 2 (`sec:quantale`, lines 447–492 of `0paper.tex`) of `arXiv:1909.07620v1`:
+Formalizes Section 2 (`sec:quantale`, lines 447–492 of `0paper.tex`) of `arXiv:1909.07620v2`:
 the nonnegative min-max quantale and locales, the truth-value quantale, free quantales over
 monoids, and `ex:quantale_binary_rel`.
 

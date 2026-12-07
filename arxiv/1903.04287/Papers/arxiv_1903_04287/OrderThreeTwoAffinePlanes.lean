@@ -12,7 +12,7 @@ parallel-class line decompositions, reciprocal generator equivalences, slope–i
 coordinatizations, Theorem 9 affine plane structures and enumeration of all `q(q + 1)²` distinct
 `2`-affine planes, and Figure 2 (`𝔽₃`) and `𝔽₂` intended-domain witnesses from Section 4
 (lines 1217–1379) of Edyta Bartnicka and Metod Saniga, *Affine and Projective Planes Linked with
-Projective Lines over Certain Rings of Lower Triangular Matrices* (`arXiv:1903.04287v1`).
+Projective Lines over Certain Rings of Lower Triangular Matrices* (`arXiv:1903.04287v2`).
 
 ## Main declarations
 * **`2`-affine carriers**: `orderThreeTwoAffinePointSet`, `orderThreeTwoAffineLineSet`,

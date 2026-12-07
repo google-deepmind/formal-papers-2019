@@ -24,7 +24,7 @@ implied. See README.md.
 -/
 
 public import Papers.arxiv_1911_06379.Convergence
-public import Papers.arxiv_1911_06379.NeuralNetworks
+import Papers.arxiv_1911_06379.NeuralNetworks
 
 /-!
 # Section 3 MNIST Instantiations and Intended-Domain Non-Vacuity Witnesses
@@ -112,7 +112,7 @@ noncomputable def exactIsotropicDecoder (n k : ℕ) (γ : ℝ) (hγ : 0 < γ) :
 
 /-- Matching exact-posterior Gaussian encoder $q_\phi(z \mid x) = \mathcal{N}(z; 0, I_k)$ with
 marginal log-prior matching Equation (10) for `exactIsotropicDecoder n k γ hγ`. -/
-noncomputable def exactIsotropicEncoder (n k : ℕ) (γ : ℝ) (hγ : 0 < γ) :
+noncomputable def exactIsotropicEncoder (n k : ℕ) (γ : ℝ) (_hγ : 0 < γ) :
     GaussianEncoder n k where
   μ := fun _ ↦ 0
   continuous_μ := continuous_const
@@ -123,7 +123,7 @@ noncomputable def exactIsotropicEncoder (n k : ℕ) (γ : ℝ) (hγ : 0 < γ) :
   logPrior := fun x ↦
     (1 / 2 : ℝ) * ((k : ℝ) * Real.log (2 * Real.pi)) -
       (1 / 2 : ℝ) * ((n : ℝ) * Real.log (2 * Real.pi) +
-        Real.log (exactIsotropicDecoder n k γ hγ).detLowerBound + γ⁻¹ * ‖x‖ ^ 2)
+        Real.log (γ ^ n) + γ⁻¹ * ‖x‖ ^ 2)
   continuous_logPrior :=
     continuous_const.sub (continuous_const.mul
       (continuous_const.add (continuous_const.mul (continuous_norm.pow 2))))
@@ -167,7 +167,7 @@ theorem exactIsotropicEncoder_logPrior (n k : ℕ) (γ : ℝ) (hγ : 0 < γ)
     (exactIsotropicEncoder n k γ hγ).logPrior x =
       (1 / 2 : ℝ) * ((k : ℝ) * Real.log (2 * Real.pi)) -
         (1 / 2 : ℝ) * ((n : ℝ) * Real.log (2 * Real.pi) +
-          Real.log (exactIsotropicDecoder n k γ hγ).detLowerBound + γ⁻¹ * ‖x‖ ^ 2) := by
+          Real.log (γ ^ n) + γ⁻¹ * ‖x‖ ^ 2) := by
   unfold exactIsotropicEncoder; rfl
 
 /-- The Gaussian VAE pair `(exactIsotropicDecoder n k γ hγ, exactIsotropicEncoder n k γ hγ)`
@@ -197,10 +197,7 @@ theorem exactApproximation_exactIsotropic (M : LinearDegradationModel n m) (k : 
       ‖(exactIsotropicEncoder n k γ hγ).covInvHalf x
         (z - (exactIsotropicEncoder n k γ hγ).μ x)‖ ^ 2 = ‖z‖ ^ 2 := by
     rw [exactIsotropicEncoder_covInvHalf_apply, exactIsotropicEncoder_μ, sub_zero]
-  have hlb : (exactIsotropicDecoder n k γ hγ).detLowerBound = γ ^ n := by
-    unfold exactIsotropicDecoder
-    rw [isotropicGaussianDecoder_detLowerBound]
-  rw [hdet_dec, hnorm_dec, hdet_enc, hnorm_enc, exactIsotropicEncoder_logPrior, hlb, Real.log_one]
+  rw [hdet_dec, hnorm_dec, hdet_enc, hnorm_enc, exactIsotropicEncoder_logPrior, Real.log_one]
   ring
 
 /-- `(exactIsotropicDecoder n k γ hγ, exactIsotropicEncoder n k γ hγ)` with `gd := fun _ _ ↦ 0`
@@ -398,9 +395,13 @@ theorem coupled_nonzero_convergence_witness {d : ℕ} (hd : 0 < d) (nMin : ℕ) 
     unfold dec coupledLinearDecoder
     exact contDiff_jpmapEnergy1Prod_isotropicGaussianDecoder M id continuous_id contDiff_id
       1 one_pos
-  have hP1 := convergence_exact_init hExact (hC1.differentiable one_ne_zero) 0
-  have hP2_2 := convergence_approx_alg2 h2A h2B hC1 0 0
-  have hP2_3 := convergence_approx_alg3 h2A h2B hC1 nMin 0 0
+  have hcoerc :
+      Tendsto (fun z ↦ Real.log (dec.covDet z) + ‖z‖ ^ 2) (cocompact _) atTop := by
+    unfold dec coupledLinearDecoder
+    exact tendsto_log_covDet_add_norm_sq_isotropic id continuous_id 1 one_pos
+  have hP1 := convergence_exact_init hExact hcoerc (hC1.differentiable one_ne_zero) 0
+  have hP2_2 := convergence_approx_alg2 h2A h2B hcoerc hC1 0 0
+  have hP2_3 := convergence_approx_alg3 h2A h2B hcoerc hC1 nMin 0 0
   refine ⟨hA_ne, hy_ne, hdec_nc, henc_nc, hx1_ne, hExact, h2A, h2B, hC1,
     ⟨hP1.1, hP1.2.2.1, fun p hp ↦ ⟨hP1.2.2.2.1 p hp, hP1.2.2.2.2.1 p hp⟩,
       hP1.2.2.2.2.2.2.1, hP1.2.2.2.2.2.2.2⟩,
@@ -495,7 +496,9 @@ theorem contDiff_and_coercive_mnistEluGaussianDecoder
       ((mnistDecoderNetwork W₁ W₂ W₃).continuous_eval continuous_eluOne)
       (mnistDecoderNetwork W₁ W₂ W₃).contDiff_eval_eluOne γ hγ
   exact ⟨hC1, hC1.differentiable one_ne_zero,
-    isCompact_sublevel_jpmapEnergy1Prod M (mnistEluGaussianDecoder W₁ W₂ W₃ γ hγ),
+    isCompact_sublevel_jpmapEnergy1Prod M (mnistEluGaussianDecoder W₁ W₂ W₃ γ hγ)
+      (tendsto_log_covDet_add_norm_sq_isotropic (mnistDecoderNetwork W₁ W₂ W₃).eval
+        ((mnistDecoderNetwork W₁ W₂ W₃).continuous_eval continuous_eluOne) γ hγ),
     fun z ↦ ⟨strictConvexOn_jpmapEnergy1_fst M (mnistEluGaussianDecoder W₁ W₂ W₃ γ hγ) z,
       hasUniqueXMinOn_univ_jpmapEnergy1Prod M (mnistEluGaussianDecoder W₁ W₂ W₃ γ hγ) z⟩⟩
 
@@ -539,8 +542,13 @@ theorem mnist_elu_tikhonov_init_and_convergence
           IsStationaryPoint (jpmapEnergy1Prod M dec) p) := by
   intro M dec enc x₀
   have hC1 := (contDiff_and_coercive_mnistEluGaussianDecoder M Wd₁ Wd₂ Wd₃ γ hγ).1
-  have h2 := convergence_approx_alg2 h2A h2B hC1 x₀ z₀
-  have h3 := convergence_approx_alg3 h2A h2B hC1 5 x₀ z₀
+  have hcoerc :
+      Tendsto (fun z ↦ Real.log (dec.covDet z) + ‖z‖ ^ 2) (cocompact _) atTop := by
+    unfold dec mnistEluGaussianDecoder
+    exact tendsto_log_covDet_add_norm_sq_isotropic (mnistDecoderNetwork Wd₁ Wd₂ Wd₃).eval
+      ((mnistDecoderNetwork Wd₁ Wd₂ Wd₃).continuous_eval continuous_eluOne) γ hγ
+  have h2 := convergence_approx_alg2 h2A h2B hcoerc hC1 x₀ z₀
+  have h3 := convergence_approx_alg3 h2A h2B hcoerc hC1 5 x₀ z₀
   refine ⟨(isMinOn_univ_tikhonovObjective_iff M ε hε x₀).mpr rfl,
     fun p hp ↦ ⟨h2.2.2.2.1 p hp, h2.2.2.2.2.1 p hp⟩,
     fun p hp ↦ ⟨h3.2.2.2.1 p hp, h3.2.2.2.2.1 p hp⟩⟩

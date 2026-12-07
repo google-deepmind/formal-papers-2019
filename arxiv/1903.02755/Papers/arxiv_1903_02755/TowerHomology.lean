@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bishal Deb, Ankita Sarkar, Nupur Kumari,
    Akash Rupela, Piyush Gupta, Balaji Krishnamurthy, "Multimapper: Data Density Sensitive
-   Topological Visualization", arXiv:1903.02755 (v1), https://arxiv.org/abs/1903.02755v1, DOI:
+   Topological Visualization", arXiv:1903.02755 (v2), https://arxiv.org/abs/1903.02755v2, DOI:
    https://doi.org/10.1109/ICDMW.2018.00153. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -35,7 +35,7 @@ and Multiscale Mapper, under standard Lean axioms.
 
 Supports Section `sec:det bad`, Subsection  ("Our Algorithm:
 Clustering-Independent Version") of `main.tex`
-(`arXiv:1903.02755v1`), providing the persistent homology and Betti-number pipeline on Multiscale
+(`arXiv:1903.02755v2`), providing the persistent homology and Betti-number pipeline on Multiscale
 Mapper.
 -/
 

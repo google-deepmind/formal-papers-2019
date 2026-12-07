@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Achraf Bahamou, Donald Goldfarb, "A Dynamic
-   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v1),
+   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v2),
    https://arxiv.org/abs/1912.13357. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 Formalizes the deterministic descent and alignment lemmas for Adaptive-SGD from Achraf Bahamou and
 Donald Goldfarb, *A Dynamic Sampling Adaptive-SGD Method for Machine Learning*
-(`arXiv:1912.13357v1`):
+(`arXiv:1912.13357v2`):
 
 1. **Line upper bound and Gao–Goldfarb step-decrease function**:
    `selfConcordant_line_upper_bound`, `gaoStepDecrease` ($\Delta(\delta, \rho, t)$),
@@ -60,7 +60,7 @@ Donald Goldfarb, *A Dynamic Sampling Adaptive-SGD Method for Machine Learning*
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:1912.13357v1`):
+Read against `main.tex` (`arXiv:1912.13357v2`):
 
 * Section 4.3, Lemma 1 and Equation `(4)` (`main.tex:343-356`):
   `selfConcordant_line_upper_bound`, `gaoStepDecrease`, `gaoStepDecrease_exactStepSize`.

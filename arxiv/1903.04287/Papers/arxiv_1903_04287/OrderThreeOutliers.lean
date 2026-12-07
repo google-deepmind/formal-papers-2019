@@ -11,7 +11,7 @@ This module formalizes the lower-right `2 × 2` block bridge for `OrderThreeRing
 classification and enumeration of all outlier-avoiding non-free cyclic submodules of
 `OrderThreeRing F × OrderThreeRing F` (Proposition 3, lines 639–870 of Edyta Bartnicka and Metod
 Saniga, *Affine and Projective Planes Linked with Projective Lines over Certain Rings of Lower
-Triangular Matrices*, `arXiv:1903.04287v1`), under standard Lean axioms.
+Triangular Matrices*, `arXiv:1903.04287v2`), under standard Lean axioms.
 
 ## Main declarations
 

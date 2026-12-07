@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jonathan Boretsky, Jenna Zomback, "A tiling
    property for actions of amenable groups along Tempelman Følner sequences",
-   arXiv:1904.10031 (v1), https://arxiv.org/abs/1904.10031. Original paper copyright (c) 2019 the
+   arXiv:1904.10031 (v4), https://arxiv.org/abs/1904.10031. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -29,7 +29,7 @@ import Mathlib.Topology.Instances.AddCircle.DenseSubgroup
 Formalization of the main pointwise ergodic theorem, the single-scale Vitali weak-type $(1, 1)$
 maximal inequality, almost-everywhere $\Gamma$-invariance of upper and lower orbit averages, and
 rank-$2$ torus witnesses and counterexamples for Boretsky and Zomback, *A tiling property for
-actions of amenable groups along Tempelman Følner sequences* (`arXiv:1904.10031v1`), proved under
+actions of amenable groups along Tempelman Følner sequences* (`arXiv:1904.10031v4`), proved under
 standard Lean axioms.
 
 ## Main declarations
@@ -62,7 +62,7 @@ standard Lean axioms.
 
 ## Formalization notes
 
-In Section 3 (Theorem 4, line 271) of `arXiv:1904.10031v1`, Tserunyan's reduction invokes
+In Section 3 (Theorem 4, line 271) of `arXiv:1904.10031v4`, Tserunyan's reduction invokes
 $\Gamma$-invariance of $f^*(x) := \limsup_{n \to \infty} A_f[F_n \cdot x]$ assuming only
 `HasTilingProperty`. Strengthening `exists_counterexample_tserunyan_without_folner` (`F_n = {1}`),
 `exists_counterexample_tserunyan_growing_without_folner` constructs a strictly growing increasing

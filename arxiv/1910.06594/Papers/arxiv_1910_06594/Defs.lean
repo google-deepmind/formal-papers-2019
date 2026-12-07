@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Sunil Tiwari, Masih Fadaki, and Anuj Kumar
 Sharma, "Comments on the 'Optimal strategy of deteriorating items with capacity constraints under
-two-levels of trade credit policy'", arXiv:1910.06594 (v1), https://arxiv.org/abs/1910.06594.
+two-levels of trade credit policy'", arXiv:1910.06594 (v2), https://arxiv.org/abs/1910.06594.
 Original paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -18,9 +18,9 @@ This module defines the inventory trajectories, order quantities, owned-warehous
 annual cost components, Case 2 interest-earned terms, capacity-exceeding total annual cost
 $TC_3(T)$, auxiliary cubic polynomial, and boundary decision threshold $\Delta_3$ for an economic
 order quantity model of exponentially deteriorating items under limited owned-warehouse capacity and
-two-level permissible delay in payments (`arXiv:1910.06594v1`). Alongside the corrected expressions
+two-level permissible delay in payments (`arXiv:1910.06594v2`). Alongside the corrected expressions
 and true derivative boundary threshold, we also record the baseline expressions from Liao (2014) and
-the intermediate derivative formulas printed in `arXiv:1910.06594v1` for formal comparison.
+the intermediate derivative formulas printed in `arXiv:1910.06594v2` for formal comparison.
 
 ## Main declarations
 
@@ -57,7 +57,7 @@ the intermediate derivative formulas printed in `arXiv:1910.06594v1` for formal 
 
 ## Source correspondence
 
-- Source preprint: `arXiv:1910.06594v1` (`Optimal_Inventory.tex`):
+- Source preprint: `arXiv:1910.06594v2` (`Optimal_Inventory.tex`):
   - Section 2 (Notations): `Papers.arxiv_1910_06594.DeterioratingInventory.creditThreshold`.
   - Section 3, Eq. (3) and Eq. (4):
     `Papers.arxiv_1910_06594.DeterioratingInventory.inventoryLevel`,

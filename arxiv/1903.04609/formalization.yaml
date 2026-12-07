@@ -25,6 +25,7 @@ sources:
     url: "https://arxiv.org/abs/1903.04609"
     source_category: "arxiv"
     arxiv: "1903.04609"
+    arxiv_version: "v1"
     submitted_date: "2019-03-07"
     venue: "Vierteljahrsschrift der Naturforschenden Gesellschaft in Zurich, 1950, 115-147"
     note: "English translation by Martin Dowd of Heinz Bachmann (1950); staged arXiv preprint version is unrecorded in offline provenance, so arxiv_version is intentionally omitted rather than guessed."

@@ -1,12 +1,14 @@
 # Clifford Recompilation for Faster Classical Simulation of Quantum Circuits (`arXiv:1902.02359`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`) of Hammam Qassim, Joel J. Wallman, and Joseph Emerson,
-*Clifford recompilation for faster classical simulation of quantum circuits* (`arXiv:1902.02359v3`,
+*Clifford recompilation for faster classical simulation of quantum circuits* (`arXiv:1902.02359v2`,
 DOI `10.22331/q-2019-08-05-170`), proved unconditionally under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
 
-All declarations live in `namespace Papers.arxiv_1902_02359` and are exported through the root
-module `Papers/arxiv_1902_02359.lean`. The paper's open conjecture on tensor-product
+All declarations live in `namespace Papers.arxiv_1902_02359` across the modules under
+`Papers/arxiv_1902_02359/`. The paper's open conjecture on tensor-product
 multiplicativity of the Clifford extent (Section 2, `main.tex:443-444`) is stated strictly as a
 `Prop` definition (`Papers.arxiv_1902_02359.TensorMultiplicativityConjecture`).
 
@@ -15,7 +17,7 @@ multiplicativity of the Clifford extent (Section 2, `main.tex:443-444`) is state
 - **Title**: *Clifford recompilation for faster classical simulation of quantum circuits*
 - **Author(s)**: Hammam Qassim, Joel J. Wallman, Joseph Emerson
 - **Copyright**: Copyright © 2019 Hammam Qassim, Joel J. Wallman, Joseph Emerson (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1902.02359 (`arXiv:1902.02359v3`); DOI: https://doi.org/10.22331/q-2019-08-05-170
+- **Source**: https://arxiv.org/abs/1902.02359 (`arXiv:1902.02359v2`); DOI: https://doi.org/10.22331/q-2019-08-05-170
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -41,7 +43,6 @@ carriers without duplicating them:
 
 ## Module Overview
 
-- `Papers/arxiv_1902_02359.lean` — root export module.
 - `Papers/arxiv_1902_02359/Defs.lean` — $n$-qubit states, Hermitian Paulis, Pauli exponentials
   via `NormedSpace.exp`, Clifford group $\mathcal{C}_n$, Clifford extent $\Omega(A)$, and
   Kronecker products.
@@ -100,12 +101,12 @@ carriers without duplicating them:
 
 ## Formalization Notes
 
-During formalization of `arXiv:1902.02359v3` (`main.tex`), four
+During formalization of `arXiv:1902.02359v2` (`main.tex`), four
 minor statement-level discrepancies were identified in compiled expressions. In each case, we
 commit a public counterexample theorem under standard Lean axioms together with the sharp
 repaired statement and its full proof:
 
-1. **Algorithm 2 output scaling (Section 2, Algorithm 2, line 8, `main.tex:389`, `arXiv:1902.02359v3`)**:
+1. **Algorithm 2 output scaling (Section 2, Algorithm 2, line 8, `main.tex:389`, `arXiv:1902.02359v2`)**:
    Line 8 of Algorithm 2 outputs $\ket{z} = \|b\|_1 \omega U_C U_H \ket{s}$ using the fixed
    non-adaptive norm $\|b\|_1$, whereas the subsequent analysis (`main.tex:409-412`) refers to the
    trajectory-dependent adaptive norm $\|a'(\tau)\|_1$. Whenever collinear merging strictly
@@ -120,7 +121,7 @@ repaired statement and its full proof:
    `Papers.arxiv_1902_02359.alg2_repaired_delta_le`,
    `Papers.arxiv_1902_02359.alg2_repaired_markov_bound`).
 
-2. **Two-gate Clifford membership for $PQ = -I$ (Section 3, `main.tex:511`, `arXiv:1902.02359v3`)**:
+2. **Two-gate Clifford membership for $PQ = -I$ (Section 3, `main.tex:511`, `arXiv:1902.02359v2`)**:
    `main.tex:511` states that for $\theta, \phi \in (0, \pi/4)$, the product
    $e^{i\theta P} e^{i\phi Q}$ is Clifford iff $PQ = \pm I$ and $\theta + \phi \in (\pi/4)\mathbb{Z}$.
    When $PQ = -I$ (i.e., $P = -Q$), the product equals $e^{i(\theta - \phi) P}$, so both
@@ -134,7 +135,7 @@ repaired statement and its full proof:
    (`Papers.arxiv_1902_02359.two_pauliExp_mem_cliffordGroup_iff`).
 
 3. **Generator ordering in the footnote three-gate expansion (Section 3, footnote 2, Eq. (26),
-   `main.tex:534-536`, `arXiv:1902.02359v3`)**: Footnote 2 (`main.tex:534-536`) equates
+   `main.tex:534-536`, `arXiv:1902.02359v2`)**: Footnote 2 (`main.tex:534-536`) equates
    $e^{i\theta X} e^{i\theta Y} e^{i\theta Z}$ for $\theta \in [0, \pi/8]$ to a 4-term Clifford
    sum involving $I, SH, HX, SHS$. At $\theta = \pi/8$, the $(0, 0)$ entry of the left-hand side
    differs from the right-hand side by $2\sin^3(\pi/8) > 0$
@@ -147,7 +148,7 @@ repaired statement and its full proof:
    full interval $[0, \pi/4]$ (`Papers.arxiv_1902_02359.footnote_three_gate_xyz_optimal`).
 
 4. **Exponent typo in the CPHASE product-gate decomposition (Section 4, Eq. (32), `main.tex:593`,
-   `arXiv:1902.02359v3`)**: The TeX source writes `\frac{e^{i\pi4}}{\sqrt{2}}(S_1^\dagger S_2^\dagger - i S_1 S_2)`
+   `arXiv:1902.02359v2`)**: The TeX source writes `\frac{e^{i\pi4}}{\sqrt{2}}(S_1^\dagger S_2^\dagger - i S_1 S_2)`
    without the division slash in $\pi/4$. Read literally with $e^{i 4\pi} = 1$, the matrix does
    not equal $\mathrm{CPHASE}$
    (`Papers.arxiv_1902_02359.cphase_literal_typo_counterexample`). With the intended factor

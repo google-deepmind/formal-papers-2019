@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Cao, Jianfeng Lu, "Tensorization of the
-   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v1),
-   https://arxiv.org/abs/1904.06562v1, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
+   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v2),
+   https://arxiv.org/abs/1904.06562v2, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ inequality (SDPI) constant $\sqrt{\eta_{\chi^2_{\kappa_{1/2}}}(\mathcal{E}, \sig
 quantum maximal correlation $\mu_{\kappa_{1/2}}((\mathbb{I}_n \otimes \mathcal{E})(|\psi\rangle
 \langle\psi|))$ for any purification $|\psi\rangle$ of $\sigma$, from Yu Cao and Jianfeng Lu,
 *Tensorization of the strong data processing inequality for quantum chi-square divergences*
-(`arXiv:1904.06562v1`, §4 lines 1183–1267):
+(`arXiv:1904.06562v2`, §4 lines 1183–1267):
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ quantum maximal correlation $\mu_{\kappa_{1/2}}((\mathbb{I}_n \otimes \mathcal{E
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1904.06562v1`):
+Cites `main.tex` (`arXiv:1904.06562v2`):
 -  (lines 1200–1204):
   `canonicalPurification_channel_partialTraceRight`,
   `canonicalPurification_channel_partialTraceLeft`.

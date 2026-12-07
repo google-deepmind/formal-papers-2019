@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1903.12390"
     source_category: "arxiv"
     arxiv: "1903.12390"
+    arxiv_version: "v1"
     submitted_date: "2019-03-29"
 
 classification:

@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1909.11184v3` — *Fuzzy Generalizations Of Automorphism and Inner Automorphism of Groups*
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 **Source Paper**: Shiv Narain, Sunil Kumar, Sandeep Kumar, and Gaurav Mittal, *Fuzzy Generalizations
 Of Automorphism and Inner Automorphism of Groups* (`main.tex`, `arXiv:1909.11184v3`, submitted
 2019-09-20, revised 2024-05-17; listed in arXiv metadata under its earlier v1 title *A Note on Fuzzy

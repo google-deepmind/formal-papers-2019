@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Asahi Takaoka, "Linear-semiorders and their
-   incomparability graphs", arXiv:1907.07845 (v1), https://arxiv.org/abs/1907.07845v1. Original
+   incomparability graphs", arXiv:1907.07845 (v2), https://arxiv.org/abs/1907.07845v2. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,14 +18,14 @@ import Mathlib.Tactic.FinCases
 # Linear-Semiorders: Recognition Setup, $E_o$, and 2-SAT Orientation (Section 4, Part 1)
 
 Formalization of Section 4 (Part 1) of Asahi Takaoka, *"Linear-semiorders and their
-incomparability graphs"* (`arXiv:1907.07845v1`), under standard Lean axioms (`propext`,
+incomparability graphs"* (`arXiv:1907.07845v2`), under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`): Props 6, 8, 9, `edgeSetEo`, Lemma 7 (`lemma:recognition:1`),
 Props 11–12, neighborhoods/Claims 2-1..2-4 and Algorithm 1 (`computeEo`, `algo:E_o`), a verified
 2-SAT solver (`solveTwoSat`), Algorithm 2 (`buildTwoSatFormula`, `algoTwoOrientation`,
 `algo:lemma2`), and repaired Lemma 10 (`lemma:recognition:2`).
 
 ## Formalization Notes
-- Lemma 10 in `arXiv:1907.07845v1`: omitted satisfiability
+- Lemma 10 in `arXiv:1907.07845v2`: omitted satisfiability
   precondition on $\varphi$ when $P$ is not a linear-semiorder (repaired here via `Option`).
 -/
 

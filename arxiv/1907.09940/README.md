@@ -1,5 +1,7 @@
 # Formalization of *On Critical Point for Functions with Bounded Parameters* (`arXiv:1907.09940v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Priyanka Roy and Geetanjali Panda, *On Critical Point for Functions with Bounded Parameters* (`arXiv:1907.09940v1`), covering interval arithmetic, Markov differentiation, multivariate descent directions, critical points, convex exact line search, and the worked numerical example.
 
 ## Source & Attribution

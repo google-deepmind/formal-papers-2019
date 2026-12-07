@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/1907.08086"
     source_category: "arxiv"
     arxiv: "1907.08086"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2019-07-18"
     updated_date: "2021-06-11"
     doi: "10.19086/aic.24581"

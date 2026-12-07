@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lars Siemer, Ivan Ovsyannikov, Jens D. M.
    Rademacher, "Inhomogeneous domain walls in spintronic nanowires", arXiv:1907.07470,
-   https://arxiv.org/abs/1907.07470v1, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
+   https://arxiv.org/abs/1907.07470v2, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module proves the complex rectangular Cauchy residue identities on `(-∞, ξ]` and `ℝ` for
 `exp(λ x) / (1 + exp(k x))` using `dslope` removable-singularity subtraction at the simple pole
 `z₀ = (π / k) i`, forming the shared contour-integration backbone for Appendices 6.1 and 6.2 of
-`arXiv:1907.07470v1` under standard Lean axioms.
+`arXiv:1907.07470v2` under standard Lean axioms.
 -/
 
 public section

@@ -1,44 +1,46 @@
 # Multimapper: Data Density Sensitive Topological Visualization
 
-Lean 4 formalization of *Multimapper: Data Density Sensitive Topological Visualization* (`arXiv:1903.02755v1`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *Multimapper: Data Density Sensitive Topological Visualization* (`arXiv:1903.02755v2`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Multimapper: Data Density Sensitive Topological Visualization*
 - **Author(s)**: Bishal Deb, Ankita Sarkar, Nupur Kumari, Akash Rupela, Piyush Gupta, Balaji Krishnamurthy
 - **Copyright**: Copyright © 2019 Bishal Deb, Ankita Sarkar, Nupur Kumari, Akash Rupela, Piyush Gupta, Balaji Krishnamurthy (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1903.02755 (`arXiv:1903.02755v1`); DOI: https://doi.org/10.1109/ICDMW.2018.00153; 2018 IEEE International Conference on Data Mining Workshops (ICDMW)
+- **Source**: https://arxiv.org/abs/1903.02755 (`arXiv:1903.02755v2`); DOI: https://doi.org/10.1109/ICDMW.2018.00153; 2018 IEEE International Conference on Data Mining Workshops (ICDMW)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Formalized scope**: All mathematical definitions, constructions, and theoretical claims in Sections 2–5 of the compiled source (`main.tex`, `arXiv:1903.02755v1`), including a complete proof of Hatcher's Homotopy Nerve Theorem (Corollary 4G.3) for good open covers of paracompact normal (in particular paracompact Hausdorff and pseudometric) spaces (`AbstractSimplicialComplex.nerveHomotopyEquiv`), cover slicing and two-step refinement, glued and piecewise Multimapper with Dey–Mémoli–Wang contiguity and tower stability, Reeb spaces and non-contractibility violation detection, persistent `ZMod 2` simplicial homology on Multiscale Mapper towers, refinement cover towers, and the 2D Brick Cover optimality proof. Empirical Dota 2 Keplermapper plots and clustering experiments (Figures 1 and 3) are empirical visualizations rather than mathematical theorems and are outside formal proof scope.
+- **Formalized scope**: All mathematical definitions, constructions, and theoretical claims in Sections 2–5 of the compiled source (`main.tex`, `arXiv:1903.02755v2`), including a complete proof of Hatcher's Homotopy Nerve Theorem (Corollary 4G.3) for good open covers of paracompact normal (in particular paracompact Hausdorff and pseudometric) spaces (`AbstractSimplicialComplex.nerveHomotopyEquiv`), cover slicing and two-step refinement, glued and piecewise Multimapper with Dey–Mémoli–Wang contiguity and tower stability, Reeb spaces and non-contractibility violation detection, persistent `ZMod 2` simplicial homology on Multiscale Mapper towers, refinement cover towers, and the 2D Brick Cover optimality proof. Empirical Dota 2 Keplermapper plots and clustering experiments (Figures 1 and 3) are empirical visualizations rather than mathematical theorems and are outside formal proof scope.
 
 ## Formalization Notes
 
-Four minor statement discrepancies in `arXiv:1903.02755v1` (`main.tex`) are accompanied by formal counterexamples on genuine topological carriers satisfying all standing assumptions and by sharp repaired statements proved under standard Lean axioms:
+Four minor statement discrepancies in `arXiv:1903.02755v2` (`main.tex`) are accompanied by formal counterexamples on genuine topological carriers satisfying all standing assumptions and by sharp repaired statements proved under standard Lean axioms:
 
-1. **One-step glued Multimapper retained vertex set (`main.tex:361`, Section 3.2, Step 5, `arXiv:1903.02755v1`)**:
+1. **One-step glued Multimapper retained vertex set (`main.tex:361`, Section 3.2, Step 5, `arXiv:1903.02755v2`)**:
    - After setting $\tilde{X} = \bigcup_{w \in S} C_w$, $X' = X \setminus \tilde{X}$, and $\mathcal{C}' = \{C \in \mathcal{C} : C \cap X' \neq \emptyset\}$ (Step 2), Step 5 states that the glued nerve $\hat{M} = N(\mathcal{C}' \cup \tilde{\mathcal{C}})$ *"matches $M$ on $V \setminus S$, via nerve computation on $\mathcal{C}'$"*.
    - An unselected node $v \in V \setminus S$ can satisfy $C_v \subseteq \tilde{X}$, in which case $C_v$ is discarded from $\mathcal{C}'$ in Step 2 and the retained index set is a proper subset of $V \setminus S$.
    - **Formal counterexample**: `Papers.arxiv_1903_02755.exists_retainedIdx_ssubset_compl` in [`Multimapper.lean`](Papers/arxiv_1903_02755/Multimapper.lean) uses the three-interval open cover $\{(-\infty, 1), (-1, 1), (0, \infty)\}$ of $\mathbb{R}$ with $S = \{0\}$, where $(-1, 1) \subseteq (-\infty, 1) = \tilde{X}$ yields `retainedIdx C S ⊂ Sᶜ`.
    - **Sharp repair**: `Papers.arxiv_1903_02755.gluedMapper_restrict_retained` establishes a canonical face-poset order isomorphism between $\hat{M}$ restricted to retained vertices and $M$ restricted to `retainedIdx C S`, while `Papers.arxiv_1903_02755.retainedIdx_eq_compl_iff` proves `retainedIdx C S = Sᶜ ↔ ∀ v ∉ S, ¬ (C v ⊆ magnifiedSubset C S)`, under which `Papers.arxiv_1903_02755.gluedMapper_restrict_compl` recovers the restriction to $V \setminus S$.
 
-2. **Fiberwise connected vs. path-connected components for $Y = \mathbb{R}^n$ (`main.tex:382`, Section 4, `arXiv:1903.02755v1`)**:
+2. **Fiberwise connected vs. path-connected components for $Y = \mathbb{R}^n$ (`main.tex:382`, Section 4, `arXiv:1903.02755v2`)**:
    - Following Definition , the text states: *"When $Y = \mathbb{R}^n$, the connected components are same as path connected components [Sutherland], and this is sufficient for our real-world setting."*
    - Having codomain $Y = \mathbb{R}^n$ does not imply that connected components of a fiber $f^{-1}(c) \subseteq X$ coincide with its path-connected components; that equivalence holds for locally path-connected spaces (e.g. open subsets of $\mathbb{R}^n$), not arbitrary fibers of maps into $\mathbb{R}^n$.
    - **Formal counterexample**: `Papers.arxiv_1903_02755.exists_reebRel_not_joined_real_codomain` in [`ReebSpace.lean`](Papers/arxiv_1903_02755/ReebSpace.lean) takes $X \subseteq \mathbb{R}^2$ to be the closed topologist's sine curve (a connected metric, hence paracompact, subspace of $\mathbb{R}^2$) and $f \equiv 0 : X \to \mathbb{R}$, showing that $(0, 0)$ and $(1/\pi, 0)$ satisfy `reebRel` in $f^{-1}(0) = X$ without being joined by a continuous path (`Papers.arxiv_1903_02755.not_joinedIn_topologistsSineCurve`).
    - **Sharp repair**: `Papers.arxiv_1903_02755.reebRel_iff_joined_of_locallyPathConnected` proves that Reeb equivalence coincides with fiberwise path-connectedness whenever every fiber $f^{-1}(c)$ is locally path-connected.
 
-3. **Literal integer-grid cover tower (`main.tex:428`, Section 4.2, eq. `(19)`, `arXiv:1903.02755v1`)**:
+3. **Literal integer-grid cover tower (`main.tex:428`, Section 4.2, eq. `(19)`, `arXiv:1903.02755v2`)**:
    - For a cuboidal cover $\mathcal{U}$ with bin diameter $\varepsilon_0$, eq. `(19)` defines $\mathfrak{U}' = \{\mathcal{U}_\varepsilon\}_{\varepsilon \in \mathbb{N},\, 0.5\varepsilon_0 \le \varepsilon \le \varepsilon_0}$ using the same cuboidal partition rule at bin size $\varepsilon$.
    - A cover tower requires a refinement `CoverMap` sending every bin of $\mathcal{U}_\varepsilon$ into a single bin of $\mathcal{U}_{\varepsilon'}$ whenever $\varepsilon \le \varepsilon'$. When $\varepsilon \nmid \varepsilon'$ (e.g. $\varepsilon_0 = 4$, $\varepsilon = 3$, overlap $0 < g < 1$), bins at scale $3$ straddle grid boundaries of scale $4$.
    - **Formal counterexample**: `Papers.arxiv_1903_02755.three_mem_refinementScaleWindow_four` and `Papers.arxiv_1903_02755.not_exists_coverMap_uniformGridCover1D_three_four` (with subset-restriction strengthening `Papers.arxiv_1903_02755.not_subset_uniformGridOpenBin_four_Icc`) in [`RefinementTower.lean`](Papers/arxiv_1903_02755/RefinementTower.lean) prove that for all $0 < g < 1$ there is no `CoverMap` from `uniformGridCover1D S 3 g` to `uniformGridCover1D S 4 g`.
    - **Sharp repair**: `Papers.arxiv_1903_02755.uniformGridCoverMap_of_dvd` constructs canonical cover maps for exact integer subdivisions $m \cdot \varepsilon = \varepsilon'$ (`1 ≤ m`), and `Papers.arxiv_1903_02755.twoScaleRefinementTower` constructs a genuine two-scale refinement tower $\{U_{\varepsilon_0/2}, U_{\varepsilon_0}\}$ (instantiated end-to-end on $S^1$ in `Papers.arxiv_1903_02755.circleOverlap_edge_violation`).
 
-4. **Nerve dimension of an $n$-cuboidal cover (`main.tex:442`, Section 5, `arXiv:1903.02755v1`)**:
+4. **Nerve dimension of an $n$-cuboidal cover (`main.tex:442`, Section 5, `arXiv:1903.02755v2`)**:
    - For standard $n$-cuboidal covers of $\mathbb{R}^n$, the text states: *"In such a setup, $2^n$ bins can intersect where $2^n$ pieces of the partition meet; hence simplices in the nerve can have dimension up to $2^n$."*
    - By the nerve definition, $k + 1$ mutually intersecting bins span a $k$-simplex of dimension $k$, so a maximum simultaneous intersection of $2^n$ bins yields simplices of dimension at most $2^n - 1 < 2^n$.
    - **Formal counterexample**: `Papers.arxiv_1903_02755.dimension_coverNerve_nCuboidBin_lt_two_pow` and `Papers.arxiv_1903_02755.not_exists_nCuboid_simplex_card_two_pow_add_one` in [`BrickCover.lean`](Papers/arxiv_1903_02755/BrickCover.lean) prove that for every $n \in \mathbb{N}$ and $0 < g < 1$, the nerve dimension of `nCuboidBin n g` is strictly less than $2^n$ and no simplex of cardinality $2^n + 1$ exists.

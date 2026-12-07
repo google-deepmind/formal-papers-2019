@@ -25,7 +25,7 @@ import TauCeti.LinearAlgebra.Matrix.Diagonal
 Canonical direct-sum carrier (Eq. (2.4)), existence/equivalence proof, and uniqueness up to
 block permutation for Theorem 6 (complex square matrices with normal
 square), from Heike Faßbender and Martin Halwaß, *"A note on the singular value decomposition of
-(skew-)involutory and (skew-)coninvolutory matrices"* (`arXiv:1905.11106v1`), formalized under
+(skew-)involutory and (skew-)coninvolutory matrices"* (`arXiv:1905.11106v2`), formalized under
 standard Lean axioms.
 
 ## Main declarations
@@ -42,7 +42,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-- `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v1`), Section 2
+- `svd_invol_matrices_rev1.tex` (`arXiv:1905.11106v2`), Section 2
   lines 581–592 (Theorem 6 and Eq. (2.4)).
 -/
 

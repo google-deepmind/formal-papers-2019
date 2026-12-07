@@ -11,7 +11,8 @@ M. Boffi and Jean-Jacques E. Slotine, licensed under CC BY 4.0
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
 is implied. See README.md. -/
 
-public import Papers.arxiv_1912_13154.SlidingBootstrap
+public import Papers.arxiv_1912_13154.BregmanAdaptation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -20,6 +21,8 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Papers.arxiv_1912_13154.SlidingBootstrap
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Regularized Hamiltonian Dynamics Prediction
@@ -93,7 +96,7 @@ negative definiteness (`separable_hamiltonian_contraction_ineq`) and global pred
 convergence (`separable_hamiltonian_predictor_convergence`).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -245,7 +248,8 @@ section HamiltonianContraction
 
 variable {n : ℕ}
 
-/-- **Coupled block-Jacobian contraction inequality**:
+/-- **Coupled block-Jacobian contraction inequality** (Proposition 4.2,
+label: `prop:ham_estimate`):
 for diagonal contraction rates `α_p > 0`, `α_q > 0` and coupling bound `M` satisfying
 `M^2 < 4 * α_p * α_q`, there exists an explicit `c > 0` such that whenever symmetric `H_pp`
 and off-diagonal blocks satisfy
@@ -313,12 +317,12 @@ theorem hamiltonian_block_contraction_ineq {α_p α_q M : ℝ}
     rw [hvec, inner_add_right]
   linarith
 
-/-- **Two-point separable Hamiltonian block-contraction inequality**:
-for positive feedback gains `k_p, k_q > 0` and an operator-norm bound `M` satisfying the repaired
-contraction condition `M^2 < 4 * k_p * k_q`, there exists `c > 0` such that for any two distinct
-mean-value Hessians `M_T, M_U : Matrix (Fin n) (Fin n) ℝ` with `M_T` symmetric and
-`∀ v, ‖Matrix.toEuclideanLin (M_T - M_U) v‖ ≤ M * ‖v‖`, the separable Hamiltonian error-Jacobian
-quadratic form obeys
+/-- **Two-point separable Hamiltonian block-contraction inequality** (Equation (30),
+label: `eqn:contr_sep`): for positive feedback gains `k_p, k_q > 0` and an operator-norm bound `M`
+satisfying the repaired contraction condition `M^2 < 4 * k_p * k_q`, there exists `c > 0` such that
+for any two distinct mean-value Hessians `M_T, M_U : Matrix (Fin n) (Fin n) ℝ` with `M_T` symmetric
+and `∀ v, ‖Matrix.toEuclideanLin (M_T - M_U) v‖ ≤ M * ‖v‖`, the separable Hamiltonian
+error-Jacobian quadratic form obeys
 `⟪p_tilde, -k_p • p_tilde - Matrix.toEuclideanLin M_U q_tilde⟫ +
   ⟪q_tilde, Matrix.toEuclideanLin M_T p_tilde - k_q • q_tilde⟫ ≤
   -c * (‖p_tilde‖^2 + ‖q_tilde‖^2)`. -/
@@ -339,9 +343,9 @@ theorem separable_hamiltonian_contraction_ineq {k_p k_q M : ℝ}
       q_tilde⟫ ≤ -k_q * ‖q_tilde‖ ^ 2 := by simp [inner_neg_right, inner_smul_right]
   simpa using hc_spec p_tilde q_tilde 0 0 M_T M_U k_p k_q hMT_sym hp_bd hq_bd hdiff
 
-/-- **Counterexample to the signed-eigenvalue condition for separable Hamiltonian contraction**:
-on `EuclideanSpace ℝ (Fin 2)` with positive-definite quadratic Hessians `H_T = I_2` and
-`H_U = diag(1/4, 11/2)` and gains `k_p = k_q = 1`:
+/-- **Counterexample to the signed-eigenvalue condition for separable Hamiltonian contraction**
+(Equation (30), label: `eqn:contr_sep`): on `EuclideanSpace ℝ (Fin 2)` with positive-definite
+quadratic Hessians `H_T = I_2` and `H_U = diag(1/4, 11/2)` and gains `k_p = k_q = 1`:
 1. Both `H_T` and `H_U` are symmetric positive definite (`Matrix.PosDef`),
 2. The signed maximum eigenvalue of `H_T - H_U = diag(3/4, -9/2)` is `3/4`
    (`∀ w, ‖w‖ = 1 → quadForm (H_T - H_U) w ≤ 3/4`, attained at `e₀ = (1, 0)`), strictly satisfying
@@ -405,7 +409,8 @@ section HamiltonianPredictors
 
 variable {n p p_T p_U : ℕ}
 
-/-- **Lyapunov derivative for robotic Hamiltonian dynamics prediction**:
+/-- **Lyapunov derivative for robotic Hamiltonian dynamics prediction (Appendix G,
+label: `app2:ham`)**:
 for $\mathcal{H}(p, q) = T(p, q) + U(q) = \langle Y_T(p, q), a_T \rangle +
 \langle Y_U(q), a_U \rangle$ with kinetic partial-gradient matrices `Y_Tp, Y_Tq`, potential
 gradient matrix `Y_Uq`, decoupled mirror potentials `(ψ_T, ψ_U)`, and adaptation laws
@@ -651,7 +656,7 @@ private lemma robotic_hamiltonian_lyapunov_cont
   exact (hquad_c.sub ((hph_c.sub hpt_c).inner (hTq_diff_c.add hUq_diff_c))).add
     ((hqh_c.sub hqt_c).inner hTp_diff_c)
 
-/-- **Convergence of robotic Hamiltonian dynamics prediction**:
+/-- **Convergence of robotic Hamiltonian dynamics prediction (Appendix G, label: `app2:ham`)**:
 for $\mathcal{H}(p, q) = T(p, q) + U(q) = \langle Y_T(p, q), a_T \rangle +
 \langle Y_U(q), a_U \rangle$ with continuous partial-gradient matrices `(Y_Tp, Y_Tq, Y_Uq)`,
 bounded true trajectory `(p_true, q_true)`, radially coercive convex potentials `(ψ_T, ψ_U)`,
@@ -805,7 +810,8 @@ theorem robotic_hamiltonian_predictor_convergence
       (haU_bd t ht).trans ((le_max_right R_T R_U).trans (le_max_right _ _))⟩⟩,
     hp_int, hq_int, hp_lim, hq_lim⟩
 
-/-- **Lyapunov derivative for coupled Hamiltonian dynamics prediction**:
+/-- **Lyapunov derivative for coupled Hamiltonian dynamics prediction (Proposition 4.2,
+label: `prop:ham_estimate`)**:
 for $\mathcal{H}(p, q) = \langle Y(p, q), a \rangle$ with partial-gradient matrices
 `Y_p, Y_q` and mirror adaptation law
 $\frac{d}{dt}\nabla\psi(\hat{a}) = \gamma (Y_q(\hat{p}, \hat{q})^\top \tilde{p} -
@@ -848,7 +854,8 @@ theorem hamiltonian_predictor_lyapunov
     fun _ ↦ by simp
   simpa [hD0] using hmain
 
-/-- **Convergence of coupled Hamiltonian dynamics prediction**:
+/-- **Convergence of coupled Hamiltonian dynamics prediction (Proposition 4.2,
+label: `prop:ham_estimate`)**:
 for $\mathcal{H}(p, q) = \langle Y(p, q), a \rangle$ with continuous partial-gradient matrices
 `Y_p, Y_q`, bounded true trajectory `(p_true, q_true)`, radially coercive convex potential `ψ`,
 and uniform phase-space contraction rate `c > 0`, the errors `(p_hat - p_true, q_hat - q_true)`
@@ -927,7 +934,8 @@ theorem hamiltonian_predictor_convergence
   exact ⟨⟨B, hB_nn, fun t ht ↦ ⟨(hB_bd t ht).1, (hB_bd t ht).2.1, (hB_bd t ht).2.2.1⟩⟩,
     hp_int, hq_int, hp_lim, hq_lim⟩
 
-/-- **Lyapunov derivative for separable Hamiltonian dynamics prediction**:
+/-- **Lyapunov derivative for separable Hamiltonian dynamics prediction (Equation (30),
+label: `eqn:contr_sep`; Appendix G, label: `app2:ham`)**:
 for $\mathcal{H}(p, q) = T(p) + U(q) = \langle Y_T(p), a_T \rangle + \langle Y_U(q), a_U \rangle$
 with decoupled adaptation laws
 $\frac{d}{dt}\nabla\psi_T(\hat{a}_T) = -\gamma_T Y_{Tp}(\hat{p})^\top \tilde{q}$ and
@@ -978,7 +986,8 @@ theorem separable_hamiltonian_predictor_lyapunov
     haT_deriv haU_deriv hlaw_T' hlaw_U
   simpa using hmain
 
-/-- **Convergence of separable Hamiltonian dynamics prediction (repaired operator-norm bound)**:
+/-- **Convergence of separable Hamiltonian dynamics prediction (repaired operator-norm bound;
+Equation (30), label: `eqn:contr_sep`; Appendix G, label: `app2:ham`)**:
 for $\mathcal{H}(p, q) = T(p) + U(q) = \langle Y_T(p), a_T \rangle + \langle Y_U(q), a_U \rangle$
 with positive gains `k_p, k_q > 0`, mean-value representations
 `Y_Tp(p₁) a_T - Y_Tp(p₂) a_T = M_T(p₁, p₂) (p₁ - p₂)` and

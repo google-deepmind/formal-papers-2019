@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Enriched categories and
-   tropical mathematics", arXiv:1909.07620 (v1), https://arxiv.org/abs/1909.07620v1. Original paper
+   tropical mathematics", arXiv:1909.07620 (v2), https://arxiv.org/abs/1909.07620v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -57,7 +57,7 @@ Formalizes the directed tight-span metric discussion in Section 4 (`ex:d_tight_s
 1019–1022 of `0paper.tex`) and the MacNeille completion and realization results in Section 6
 (`sec:Q-cat`, lines 1274–1297 of `0paper.tex`, citing Garner Definition 7.2 / Proposition 7.6 and
 Shen Definition 5.5.2 / Proposition 5.5.5) of Soichiro Fujii, *Enriched categories and tropical
-mathematics*, `arXiv:1909.07620v1`.
+mathematics*, `arXiv:1909.07620v2`.
 
 ## Formalization Notes
 

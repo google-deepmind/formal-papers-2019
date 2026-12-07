@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Asahi Takaoka, "Linear-semiorders and their
-   incomparability graphs", arXiv:1907.07845 (v1), https://arxiv.org/abs/1907.07845v1. Original
+   incomparability graphs", arXiv:1907.07845 (v2), https://arxiv.org/abs/1907.07845v2. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Tactic.NormNum
 Formalization of Section 6.1 (`sec:byproducts`, vertex ordering characterization Corollary and
 `figs/forbidden/{cpc,p1,p2,k1,k2}.tex`) and the counterexample for Algorithm 3 (`algo:lemma4`,
 `figs/algo3.tex:21`) in Asahi Takaoka, *"Linear-semiorders and their incomparability graphs"*
-(`arXiv:1907.07845v1`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
+(`arXiv:1907.07845v2`), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`):
 
 1. **Forbidden vertex-ordering patterns (`figs/forbidden/{cpc,p1,p2,k1,k2}.tex`)**:
    `HasCPCPattern`, `HasP1Pattern`, `HasP2Pattern`, `HasK1Pattern`, `HasK2Pattern`,
@@ -40,7 +40,7 @@ Formalization of Section 6.1 (`sec:byproducts`, vertex ordering characterization
    `algo3RemoveObstructions` removes all obstructions and renders `P ⊔ F''` acyclic.
 
 ## Formalization Notes
-- Algorithm 3 (, `figs/algo3.tex:21`) in `arXiv:1907.07845v1`: Phase 2 scans
+- Algorithm 3 (, `figs/algo3.tex:21`) in `arXiv:1907.07845v2`: Phase 2 scans
   `(v₅, v₂) ∈ F` instead of `(v₂, v₅) ∈ F`. Witnessed here by `(skewObstructionPoset,
   skewObstructionOrient)` on `Fin 7`.
 - Minor figure label typo in `figs/forbidden/cpc.tex`: the rightmost vertex is labeled `$x$` while

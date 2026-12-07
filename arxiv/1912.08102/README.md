@@ -1,5 +1,7 @@
 # Turing Patterns in a Diffusive Holling–Tanner Predator-Prey Model with an Alternative Food Source for the Predator (`arXiv:1912.08102v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the analytical theory of the temporal and spatio-temporal modified
 Holling–Tanner predator-prey model with an alternative food source (`arXiv:1912.08102v1`).
 

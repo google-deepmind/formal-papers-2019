@@ -22,7 +22,7 @@ Formalization of Lemmas 5.5 and 5.6 of Nir Lev and Máté Matolcsi, *The Fuglede
 convex domains is true in all dimensions* (`arXiv:1904.12262v4`), under standard Lean axioms:
 - Symmetric-difference volume asymptotic $m(P_\delta \triangle Q_\delta) / \delta \to 0$ as
   $\delta \to 0^+$ between facet slabs and prisms (`tendsto_volume_symmDiff_slab_prism_div_zero`,
-  Figure `fig:img0924`).
+  Figure 5.1).
 - Orthogonal infimum distance identities (`infDist_vadd_orthogonal_affineSpan`,
   `mem_affineSpan_add_orthogonal_closedBall_iff_infDist_le`).
 - Positive quadratic volume scaling of dihedral subfacet wedges
@@ -43,7 +43,7 @@ convex domains is true in all dimensions* (`arXiv:1904.12262v4`), under standard
 
 ## Source correspondence
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 5.3–5.4 (lines
-1821–2018, `\label{lemJ2.15}`, `\label{fig:img0924}`, `\label{lemJ2.13}`).
+1821–2018, Lemma 5.5, Figure 5.1, Lemma 5.6).
 -/
 
 public section

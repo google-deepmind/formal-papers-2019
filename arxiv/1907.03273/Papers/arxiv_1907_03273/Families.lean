@@ -17,7 +17,7 @@ public import PaperLib.Topology.TopologicalSpace.BishopSpace.Setoid
 # Set-Indexed Families of Sets, Directed Sets, and Direct Families
 
 This module formalizes the Bishop set theory ($\mathrm{BST}$) foundations from Sections 2–5 of
-Iosif Petrakis, "Direct spectra of Bishop spaces and their limits" (`arXiv:1907.03273v2`):
+Iosif Petrakis, "Direct spectra of Bishop spaces and their limits" (`arXiv:1907.03273v4`):
 canonical finite subsets `oneSet` and `twoSet`, set-indexed families of Bishop sets
 (`BishopFamily`), family maps (`BishopFamilyMap`) and equivalence of families, pullback reindexing
 (`BishopFamily.reIndex`), exterior sums (`exteriorSum`) and dependent sections
@@ -50,7 +50,7 @@ example, and covariant and contravariant direct families of Bishop sets (`Direct
 
 ## Source correspondence
 
-- `arXiv:1907.03273v2` (`submission.tex`):
+- `arXiv:1907.03273v4` (`submission.tex`):
   - Section 2 (`oneSet`, `twoSet`, extending
     `PaperLib.Topology.TopologicalSpace.BishopSpace.Setoid`).
   - Definition 3.1 (`BishopFamily`, `BishopFamily.IsSetOfSets`, `BishopFamily.constFamily`).

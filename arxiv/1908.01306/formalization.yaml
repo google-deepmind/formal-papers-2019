@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1908.01306"
     source_category: "arxiv"
     arxiv: "1908.01306"
+    arxiv_version: "v1"
     submitted_date: "2019-08-04"
 
 classification:

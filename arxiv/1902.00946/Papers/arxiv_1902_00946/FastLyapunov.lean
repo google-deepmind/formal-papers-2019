@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Giacomo Como, Rosario Maggistro,
-   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v1),
+   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v3),
    https://arxiv.org/abs/1902.00946. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -31,7 +31,7 @@ This module formalizes the equilibrium link-density map, unweighted and weighted
 functions, fast-scale dissipation inequalities on general cyclic multigraphs and acyclic networks,
 and absolutely continuous trajectory integral chain-rule identities and bounds from Giacomo Como
 and Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation Networks*
-(`arXiv:1902.00946v1`), under standard Lean axioms.
+(`arXiv:1902.00946v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -39,10 +39,10 @@ and Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation
   `Papers.arxiv_1902_00946.eqDensity`, `Papers.arxiv_1902_00946.eqDensity_nonneg`,
   `Papers.arxiv_1902_00946.hasFDerivWithinAt_eqDensity`,
   `Papers.arxiv_1902_00946.hasDerivWithinAt_eqDensity_comp`, `Papers.arxiv_1902_00946.lyapV`,
-  `Papers.arxiv_1902_00946.lyapW`, `Papers.arxiv_1902_00946.gradW_x_dot`,
+  `Papers.arxiv_1902_00946.lyapW`, `Papers.arxiv_1902_00946.gradWXDot`,
   `Papers.arxiv_1902_00946.sign_sub_eqDensity_eq_sign_flow_sub`.
 * **Weighted $\ell_1$ dissipation, unweighted sharp bounds, cyclic and acyclic weights**:
-  `Papers.arxiv_1902_00946.weightedLyapW`, `Papers.arxiv_1902_00946.gradWeightedW_x_dot`,
+  `Papers.arxiv_1902_00946.weightedLyapW`, `Papers.arxiv_1902_00946.gradWeightedWXDot`,
   `Papers.arxiv_1902_00946.gradWeightedW_x_dot_flowDrift_le_activeSet`,
   `Papers.arxiv_1902_00946.gradWeightedW_x_dot_flowDrift_le`,
   `Papers.arxiv_1902_00946.gradWeightedW_x_dot_flowDrift_le_neg_lyapV`,
@@ -63,21 +63,21 @@ and Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
-* Section 1.1 (`\mathrm{sgn}`, lines 627–628) and Section 4 (`\eqref{Lyapfunz}`, lines 1256–1265):
-  `eqDensity`, `lyapV`, `lyapW`, `gradW_x_dot`, `sign_sub_eqDensity_eq_sign_flow_sub`.
-* Section 4, Lemma 3 (`\label{gradienteW}`, `\eqref{differenzaV}`, `\eqref{minorazione}`,
-  lines 1312–1370): `weightedLyapW`, `gradWeightedW_x_dot`, `gradW_x_dot_flowDrift_nonpos`,
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
+* Section 1.1 (`sgn`, lines 627–628) and Section IV (Eq. (34), lines 1256–1265):
+  `eqDensity`, `lyapV`, `lyapW`, `gradWXDot`, `sign_sub_eqDensity_eq_sign_flow_sub`.
+* Section IV, Lemma 3 (Eqs. (40)–(41), lines 1312–1370):
+  `weightedLyapW`, `gradWeightedWXDot`, `gradW_x_dot_flowDrift_nonpos`,
   `gradW_x_dot_flowDrift_le_neg_inf`, `gradW_x_dot_flowDrift_le_neg_inf_of_pos`,
   `exists_cyclicLyapWeight`, `gradWeightedW_dagWeight_flowDrift_le_neg_lyapV`.
-* Section 4 (`\eqref{stimeintegrali}`, Lemma 7 `\label{gradienteWpi}`, lines 1440–1497):
+* Section IV (Eq. (45), Lemma 7, lines 1440–1497):
   `weightedLyapW_sub_eq_integral`, `lyapW_sub_eq_integral`, `weightedLyapW_sub_le_integral`,
   `lyapW_sub_le_integral`, `sum_weight_inv_derivWithin_abs_eqFlow_sub_le`.
 
 ## Formalization notes
 
-In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`, Section 4, Lemma 3
-`\label{gradienteW}`, line 1342): the proof writes
+In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`, Section IV, Lemma 3, line 1342):
+the proof writes
 `\min_{k \in \overline{\mathcal{E}}} \delta_k \ge \|\delta\|_1 / |\mathcal{E}|`, conflating `\min`
 with `\max`. On the two-link series network `0 → 1 → 2` with `expFlowDensity 3` and `\lambda = 1`,
 no `\varsigma > 0` satisfies `\nabla_x W(x, z)' H(y, z) \le -\varsigma V(y, z)` for unweighted
@@ -296,14 +296,14 @@ theorem abs_sub_eqDensity_le_lyapW (φ : Link Q → ℝ → ℝ) (o d : V)
     (fun _ _ ↦ abs_nonneg _) (Finset.mem_univ i)
 
 /-- Unweighted directional pairing `∇_x W(x, z)' v = ∑_i sgn(x_i - x_i^z) v_i`. -/
-noncomputable def gradW_x_dot (φ : Link Q → ℝ → ℝ) (o d : V)
+noncomputable def gradWXDot (φ : Link Q → ℝ → ℝ) (o d : V)
     (x v : EuclideanSpace ℝ (Link Q)) (z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)) : ℝ :=
   ∑ i : Link Q, Real.sign (x i - eqDensity φ o d z i) * v i
 
-/-- Definitional expansion of `gradW_x_dot`. -/
+/-- Definitional expansion of `gradWXDot`. -/
 theorem gradW_x_dot_def (φ : Link Q → ℝ → ℝ) (o d : V)
     (x v : EuclideanSpace ℝ (Link Q)) (z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)) :
-    gradW_x_dot φ o d x v z = ∑ i : Link Q, Real.sign (x i - eqDensity φ o d z i) * v i := by rfl
+    gradWXDot φ o d x v z = ∑ i : Link Q, Real.sign (x i - eqDensity φ o d z i) * v i := by rfl
 
 /-- Strict monotonicity of `φ i` equates `sgn(x_i - x_i^z)` and `sgn(φ_i(x_i) - y_i^z)`. -/
 theorem sign_sub_eqDensity_eq_sign_flow_sub {φ : Link Q → ℝ → ℝ} {o d : V}
@@ -373,21 +373,21 @@ theorem weightedLyapW_le_mul_lyapW {w : Link Q → ℝ} {W : ℝ} (hw : ∀ i, w
   exact Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_right (hw i) (abs_nonneg _)
 
 /-- Weighted directional pairing `∇_x W_w(x, z)' v = ∑_i w_i sgn(x_i - x_i^z) v_i`. -/
-noncomputable def gradWeightedW_x_dot (w : Link Q → ℝ) (φ : Link Q → ℝ → ℝ) (o d : V)
+noncomputable def gradWeightedWXDot (w : Link Q → ℝ) (φ : Link Q → ℝ → ℝ) (o d : V)
     (x v : EuclideanSpace ℝ (Link Q)) (z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)) : ℝ :=
   ∑ i : Link Q, w i * Real.sign (x i - eqDensity φ o d z i) * v i
 
-/-- Definitional expansion of `gradWeightedW_x_dot`. -/
+/-- Definitional expansion of `gradWeightedWXDot`. -/
 theorem gradWeightedW_x_dot_def (w : Link Q → ℝ) (φ : Link Q → ℝ → ℝ) (o d : V)
     (x v : EuclideanSpace ℝ (Link Q)) (z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)) :
-    gradWeightedW_x_dot w φ o d x v z =
+    gradWeightedWXDot w φ o d x v z =
       ∑ i : Link Q, w i * Real.sign (x i - eqDensity φ o d z i) * v i := by rfl
 
-/-- Unit weights reduce `gradWeightedW_x_dot` to `gradW_x_dot`. -/
+/-- Unit weights reduce `gradWeightedWXDot` to `gradWXDot`. -/
 @[simp]
 theorem gradWeightedW_x_dot_one (φ : Link Q → ℝ → ℝ) (o d : V)
     (x v : EuclideanSpace ℝ (Link Q)) (z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)) :
-    gradWeightedW_x_dot (fun _ ↦ 1) φ o d x v z = gradW_x_dot φ o d x v z := by
+    gradWeightedWXDot (fun _ ↦ 1) φ o d x v z = gradWXDot φ o d x v z := by
   simp [gradWeightedW_x_dot_def, gradW_x_dot_def]
 
 end UnweightedAndWeightedDefs
@@ -477,7 +477,7 @@ theorem gradWeightedW_x_dot_flowDrift_le_activeSet {φ : Link Q → ℝ → ℝ}
     (hz : z ∈ feasiblePathPrefs Q (fun e ↦ linkCapacity (φ e)) o d lam) :
     let y : EuclideanSpace ℝ (Link Q) := WithLp.toLp 2 fun i ↦ φ i (x i)
     let Ebar := Finset.univ.filter (fun i : Link Q ↦ x i ≠ eqDensity φ o d z i)
-    gradWeightedW_x_dot w φ o d x (flowDrift Q o d lam y z) z ≤
+    gradWeightedWXDot w φ o d x (flowDrift Q o d lam y z) z ≤
       - ∑ j ∈ Ebar, |φ j (x j) - eqFlow Q o d z j| *
           (w j - ∑ i ∈ Ebar.filter (fun e ↦ e.1 = j.2.1), localChoice Q o d z i * w i) := by
   intro y Ebar
@@ -486,7 +486,7 @@ theorem gradWeightedW_x_dot_flowDrift_le_activeSet {φ : Link Q → ℝ → ℝ}
     ext i; simp only [Ebar, y, Finset.mem_filter, Finset.mem_univ, true_and]
     exact ne_eqDensity_iff_flow_ne_eqFlow (hx i)
       (eqFlow_mem_subCapacity_of_mem_feasiblePathPrefs hz i)
-  have hgrad : gradWeightedW_x_dot w φ o d x (flowDrift Q o d lam y z) z =
+  have hgrad : gradWeightedWXDot w φ o d x (flowDrift Q o d lam y z) z =
       ∑ i : Link Q, w i * Real.sign (y i - eqFlow Q o d z i) * flowDrift Q o d lam y z i :=
     Finset.sum_congr rfl fun i _ ↦ by
       rw [sign_sub_eqDensity_eq_sign_flow_sub (hx i)
@@ -500,7 +500,7 @@ theorem gradWeightedW_x_dot_flowDrift_le {φ : Link Q → ℝ → ℝ} [∀ i, I
     {x : EuclideanSpace ℝ (Link Q)} (hx : ∀ i, 0 ≤ x i)
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)}
     (hz : z ∈ feasiblePathPrefs Q (fun e ↦ linkCapacity (φ e)) o d lam) :
-    gradWeightedW_x_dot w φ o d x
+    gradWeightedWXDot w φ o d x
         (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤
       - ∑ j : Link Q, |φ j (x j) - eqFlow Q o d z j| *
           (w j - ∑ i ∈ outLinks Q j.2.1, localChoice Q o d z i * w i) := by
@@ -519,15 +519,15 @@ theorem gradWeightedW_x_dot_flowDrift_le {φ : Link Q → ℝ → ℝ} [∀ i, I
       by_contra hne; exact hj_not (Finset.mem_filter.2 ⟨Finset.mem_univ j, hne⟩)
     rw [hx_eq, flow_eqDensity_eq_eqFlow hz j, sub_self, abs_zero, zero_mul]
 
-/-- Strict M-matrix margin `1 ≤ w j - ∑ i ∈ outLinks Q j.2.1, G_i(z) w_i` yields `- lyapV`
-dissipation. -/
+/-- **Lemma 3 (label: `gradienteW`, weighted form)**: strict M-matrix margin
+`1 ≤ w j - ∑ i ∈ outLinks Q j.2.1, G_i(z) w_i` yields `- lyapV` dissipation. -/
 theorem gradWeightedW_x_dot_flowDrift_le_neg_lyapV {φ : Link Q → ℝ → ℝ} [∀ i, IsFlowDensity (φ i)]
     {o d : V} [IsTrafficNetwork Q o d] {lam : ℝ} {w : Link Q → ℝ} (hw : ∀ i, 0 ≤ w i)
     {x : EuclideanSpace ℝ (Link Q)} (hx : ∀ i, 0 ≤ x i)
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)}
     (hz : z ∈ feasiblePathPrefs Q (fun e ↦ linkCapacity (φ e)) o d lam)
     (hmargin : ∀ j : Link Q, 1 ≤ w j - ∑ i ∈ outLinks Q j.2.1, localChoice Q o d z i * w i) :
-    gradWeightedW_x_dot w φ o d x
+    gradWeightedWXDot w φ o d x
         (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤
       - lyapV Q o d (WithLp.toLp 2 fun i ↦ φ i (x i)) z := by
   refine (gradWeightedW_x_dot_flowDrift_le hw hx hz).trans ?_
@@ -535,12 +535,13 @@ theorem gradWeightedW_x_dot_flowDrift_le_neg_lyapV {φ : Link Q → ℝ → ℝ}
   exact Finset.sum_le_sum fun j _ ↦ by
     simpa only [mul_one] using mul_le_mul_of_nonneg_left (hmargin j) (abs_nonneg _)
 
-/-- For unweighted `lyapW`, the fast-scale Lyapunov pairing is nonpositive on feasible states. -/
+/-- **Lemma 3 (label: `gradienteW`, unweighted nonpositivity)**: for unweighted `lyapW`, the
+fast-scale Lyapunov pairing is nonpositive on feasible states. -/
 theorem gradW_x_dot_flowDrift_nonpos {φ : Link Q → ℝ → ℝ} [∀ i, IsFlowDensity (φ i)]
     {o d : V} [IsTrafficNetwork Q o d] {lam : ℝ} {x : EuclideanSpace ℝ (Link Q)}
     (hx : ∀ i, 0 ≤ x i) {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)}
     (hz : z ∈ feasiblePathPrefs Q (fun e ↦ linkCapacity (φ e)) o d lam) :
-    gradW_x_dot φ o d x (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤ 0 := by
+    gradWXDot φ o d x (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤ 0 := by
   rw [← gradWeightedW_x_dot_one]
   refine (gradWeightedW_x_dot_flowDrift_le (fun _ ↦ zero_le_one) hx hz).trans ?_
   rw [Right.neg_nonpos_iff]
@@ -559,7 +560,7 @@ private theorem gradW_x_dot_flowDrift_le_neg_inf_of_sup {φ : Link Q → ℝ →
     (hE : Ebar.Nonempty)
     (hsup : B⁻¹ ≤ Ebar.sup' hE (fun j ↦ 1 - ∑ i ∈ Ebar.filter (fun e ↦ e.1 = j.2.1),
       localChoice Q o d z i)) :
-    gradW_x_dot φ o d x (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤
+    gradWXDot φ o d x (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤
       - B⁻¹ * Ebar.inf' hE (fun k ↦ |φ k (x k) - eqFlow Q o d z k|) := by
   subst hEbar
   have hz_nn : ∀ γ, 0 ≤ z γ := ((mem_pathSimplex_iff Q o d lam z).1
@@ -594,14 +595,15 @@ private theorem gradW_x_dot_flowDrift_le_neg_inf_of_sup {φ : Link Q → ℝ →
         Finset.single_le_sum (f := fun j ↦ |φ j (x j) - eqFlow Q o d z j| * g j)
           (fun j hj ↦ mul_nonneg (abs_nonneg _) (hg_nn j hj)) hj₀
 
-/-- Active-set minimum dissipation bound for unweighted `lyapW` across all feasible `z`. -/
+/-- **Lemma 3 (label: `gradienteW`, active-set minimum)**: active-set minimum dissipation bound
+for unweighted `lyapW` across all feasible `z`. -/
 theorem gradW_x_dot_flowDrift_le_neg_inf {φ : Link Q → ℝ → ℝ} [∀ i, IsFlowDensity (φ i)]
     {o d : V} [IsTrafficNetwork Q o d] {lam : ℝ} {x : EuclideanSpace ℝ (Link Q)}
     (hx : ∀ i, 0 ≤ x i) {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)}
     (hz : z ∈ feasiblePathPrefs Q (fun e ↦ linkCapacity (φ e)) o d lam)
     (hE : (Finset.univ.filter (fun i : Link Q ↦ x i ≠ eqDensity φ o d z i)).Nonempty) :
     let Ebar := Finset.univ.filter (fun i : Link Q ↦ x i ≠ eqDensity φ o d z i)
-    gradW_x_dot φ o d x (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤
+    gradWXDot φ o d x (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤
       - (max (Fintype.card V) (Fintype.card (Link Q)) : ℝ)⁻¹ *
           Ebar.inf' hE (fun k ↦ |φ k (x k) - eqFlow Q o d z k|) :=
   gradW_x_dot_flowDrift_le_neg_inf_of_sup hx hz
@@ -609,14 +611,15 @@ theorem gradW_x_dot_flowDrift_le_neg_inf {φ : Link Q → ℝ → ℝ} [∀ i, I
     (lemma_l1_pathSimplex
       (((mem_feasiblePathPrefs_iff Q (fun e ↦ linkCapacity (φ e)) o d lam z).1 hz).1) hE)
 
-/-- Sharp `|V|⁻¹` active-set minimum dissipation bound for unweighted `lyapW` on `openPathPrefs`. -/
+/-- **Lemma 3 (label: `gradienteW`, sharp `|V|⁻¹` active-set)**: sharp `|V|⁻¹` active-set
+minimum dissipation bound for unweighted `lyapW` on `openPathPrefs`. -/
 theorem gradW_x_dot_flowDrift_le_neg_inf_of_pos {φ : Link Q → ℝ → ℝ} [∀ i, IsFlowDensity (φ i)]
     {o d : V} [IsTrafficNetwork Q o d] {lam : ℝ} {x : EuclideanSpace ℝ (Link Q)}
     (hx : ∀ i, 0 ≤ x i) {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)}
     (hz : z ∈ openPathPrefs Q (fun e ↦ linkCapacity (φ e)) o d lam)
     (hE : (Finset.univ.filter (fun i : Link Q ↦ x i ≠ eqDensity φ o d z i)).Nonempty) :
     let Ebar := Finset.univ.filter (fun i : Link Q ↦ x i ≠ eqDensity φ o d z i)
-    gradW_x_dot φ o d x (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤
+    gradWXDot φ o d x (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤
       - (Fintype.card V : ℝ)⁻¹ * Ebar.inf' hE (fun k ↦ |φ k (x k) - eqFlow Q o d z k|) :=
   gradW_x_dot_flowDrift_le_neg_inf_of_sup hx
     (((mem_openPathPrefs_iff Q (fun e ↦ linkCapacity (φ e)) o d lam z).1 hz).1)
@@ -690,8 +693,9 @@ noncomputable def cyclicLyapWeight (Q : V → V → Type*) [Fintype V] [Decidabl
   ((max (Fintype.card V) (Fintype.card (Link Q)) : ℝ) ^ Fintype.card (Link Q)) *
     ∑ k ∈ Finset.range (Fintype.card (Link Q)), routingSurvProb o d z k j
 
-/-- Explicit M-matrix bounds and strict unit dissipation margin of `cyclicLyapWeight Q o d z`
-for any `z ∈ pathSimplex Q o d lam` on any (possibly cyclic) multigraph traffic network. -/
+/-- **Lemma 3 (label: `gradienteW`, cyclic M-matrix weights)**: explicit M-matrix bounds and
+strict unit dissipation margin of `cyclicLyapWeight Q o d z` for any `z ∈ pathSimplex Q o d lam`
+on any (possibly cyclic) multigraph traffic network. -/
 theorem cyclicLyapWeight_spec {Q : V → V → Type*} [Fintype V] [DecidableEq V]
     [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] {o d : V} [IsTrafficNetwork Q o d]
     {lam : ℝ} {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)} (hz : z ∈ pathSimplex Q o d lam) :
@@ -904,15 +908,16 @@ private lemma seriesPath_unique (γ : TauCeti.SimplePath SeriesArrows 0 2) : γ 
     · exact absurd h (by decide)
     · rw [seriesWalk01 q]
 
-/-- On the two-link series network `0 → 1 → 2` with `expFlowDensity 3` and throughput `1`, no
-`ς > 0` satisfies `gradW_x_dot φ 0 2 x (flowDrift SeriesArrows 0 2 1 y z) z ≤ - ς * lyapV ...`
-for all nonnegative densities `x` and strictly positive feasible path preferences `z`. -/
+/-- **Lemma 3 (label: `gradienteW`, unweighted counterexample)**: on the two-link series network
+`0 → 1 → 2` with `expFlowDensity 3` and throughput `1`, no `ς > 0` satisfies
+`gradWXDot φ 0 2 x (flowDrift SeriesArrows 0 2 1 y z) z ≤ - ς * lyapV ...` for all nonnegative
+densities `x` and strictly positive feasible path preferences `z`. -/
 theorem not_forall_gradW_x_dot_flowDrift_le_neg_pos_mul_lyapV :
     ¬ ∃ ς : ℝ, 0 < ς ∧
       ∀ (x : EuclideanSpace ℝ (Link SeriesArrows)) (_ : ∀ i, 0 ≤ x i)
         (z : EuclideanSpace ℝ (TauCeti.SimplePath SeriesArrows 0 2)),
         z ∈ openPathPrefs SeriesArrows (fun _ ↦ linkCapacity (expFlowDensity 3)) 0 2 1 →
-        gradW_x_dot (fun _ ↦ expFlowDensity 3) 0 2 x
+        gradWXDot (fun _ ↦ expFlowDensity 3) 0 2 x
           (flowDrift SeriesArrows 0 2 1 (WithLp.toLp 2 fun i ↦ expFlowDensity 3 (x i)) z) z ≤
           - ς * lyapV SeriesArrows 0 2 (WithLp.toLp 2 fun i ↦ expFlowDensity 3 (x i)) z := by
   rintro ⟨ς, hς, hbound⟩
@@ -976,7 +981,7 @@ theorem not_forall_gradW_x_dot_flowDrift_le_neg_pos_mul_lyapV :
     rw [lyapV_def, hlink_univ, Finset.sum_pair hne01, hy01, hy12, heqFlow_one, heqFlow_one,
       show (2 : ℝ) - 1 = 1 by ring, show 1 + ε - 1 = ε by ring,
       abs_of_pos zero_lt_one, abs_of_pos hε_pos]
-  have hgrad_val : gradW_x_dot (fun _ ↦ φ₀) 0 2 x (flowDrift SeriesArrows 0 2 1 y z) z = - ε := by
+  have hgrad_val : gradWXDot (fun _ ↦ φ₀) 0 2 x (flowDrift SeriesArrows 0 2 1 y z) z = - ε := by
     have hz_feas := ((mem_openPathPrefs_iff _ _ (0 : Fin 3) 2 1 z).1 hz_open).1
     rw [gradW_x_dot_def, hlink_univ, Finset.sum_pair hne01,
       sign_sub_eqDensity_eq_sign_flow_sub (hφ := hφ) (hx_nn s01)
@@ -1010,15 +1015,16 @@ section AcyclicDissipation
 
 variable {V : Type*}
 
-/-- Uniform strict $\ell_1$ dissipation `gradWeightedW_x_dot (dagWeight Q) ... ≤ - lyapV` on any
-acyclic traffic network across all feasible path preferences `z`. -/
+/-- **Lemma 3 (label: `gradienteW`, acyclic uniform weight)**: uniform strict $\ell_1$ dissipation
+`gradWeightedWXDot (dagWeight Q) ... ≤ - lyapV` on any acyclic traffic network across all
+feasible path preferences `z`. -/
 theorem gradWeightedW_dagWeight_flowDrift_le_neg_lyapV {Q : V → V → Type*} [Fintype V]
     [DecidableEq V] [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] {φ : Link Q → ℝ → ℝ}
     [∀ i, IsFlowDensity (φ i)] {o d : V} [IsTrafficNetwork Q o d] [IsAcyclicNetwork Q] {lam : ℝ}
     {x : EuclideanSpace ℝ (Link Q)} (hx : ∀ i, 0 ≤ x i)
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)}
     (hz : z ∈ feasiblePathPrefs Q (fun e ↦ linkCapacity (φ e)) o d lam) :
-    gradWeightedW_x_dot (dagWeight Q) φ o d x
+    gradWeightedWXDot (dagWeight Q) φ o d x
         (flowDrift Q o d lam (WithLp.toLp 2 fun i ↦ φ i (x i)) z) z ≤
       - lyapV Q o d (WithLp.toLp 2 fun i ↦ φ i (x i)) z :=
   gradWeightedW_x_dot_flowDrift_le_neg_lyapV
@@ -1090,8 +1096,19 @@ theorem abs_sub_abs_eq_integral_sign_mul {u t : ℝ} (hut : u ≤ t) {g g' : ℝ
         _ ≤ K * dist x y := hlip_g.dist_le_mul x hx y hy
     have hac : AbsolutelyContinuousOnInterval (fun s ↦ |g s|) u t :=
       hlip_abs.absolutelyContinuousOnInterval
-    have hderiv_Ioo : ∀ s ∈ Set.Ioo u t, deriv (fun r ↦ |g r|) s = Real.sign (g s) * g' s := by
-      intro s hs
+    obtain ⟨p, q, hp, hq, hpq⟩ :=
+      hac.boundedVariationOn.locallyBoundedVariationOn.exists_monotoneOn_sub_monotoneOn
+    have hae_diff : ∀ᵐ s ∂volume, s ∈ Set.Ioo u t → DifferentiableAt ℝ (fun r ↦ |g r|) s := by
+      filter_upwards [hp.ae_differentiableWithinAt_of_mem,
+        hq.ae_differentiableWithinAt_of_mem] with s hps hqs hs
+      have hmem : s ∈ Set.uIcc u t := by
+        rw [Set.uIcc_of_le hlt.le]; exact Set.Ioo_subset_Icc_self hs
+      have hnhds : Set.uIcc u t ∈ 𝓝 s := by
+        rw [Set.uIcc_of_le hlt.le]; exact Icc_mem_nhds hs.1 hs.2
+      simpa [hpq] using ((hps hmem).differentiableAt hnhds).sub ((hqs hmem).differentiableAt hnhds)
+    have hderiv_Ioo : ∀ s ∈ Set.Ioo u t, DifferentiableAt ℝ (fun r ↦ |g r|) s →
+        deriv (fun r ↦ |g r|) s = Real.sign (g s) * g' s := by
+      intro s hs hdiff
       have hds : HasDerivAt g (g' s) s :=
         (hd s (Set.Ioo_subset_Icc_self hs)).hasDerivAt (Icc_mem_nhds hs.1 hs.2)
       rcases lt_trichotomy (g s) 0 with hneg | hzero | hpos
@@ -1100,11 +1117,9 @@ theorem abs_sub_abs_eq_integral_sign_mul {u t : ℝ} (hut : u ≤ t) {g g' : ℝ
           exact abs_of_neg hr
         rw [(hds.neg.congr_of_eventuallyEq hev).deriv, Real.sign_of_neg hneg]; ring
       · rw [hzero, Real.sign_zero, zero_mul]
-        by_cases hdiff : DifferentiableAt ℝ (fun r ↦ |g r|) s
-        · have hmin : IsLocalMin (fun r ↦ |g r|) s := Filter.Eventually.of_forall fun r ↦ by
-            dsimp only; rw [hzero, abs_zero]; exact abs_nonneg _
-          exact hmin.deriv_eq_zero
-        · exact deriv_zero_of_not_differentiableAt hdiff
+        have hmin : IsLocalMin (fun r ↦ |g r|) s := Filter.Eventually.of_forall fun r ↦ by
+          dsimp only; rw [hzero, abs_zero]; exact abs_nonneg _
+        exact hdiff.hasDerivAt.deriv.trans (hmin.hasDerivAt_eq_zero hdiff.hasDerivAt)
       · have hev : (fun r ↦ |g r|) =ᶠ[𝓝 s] g := by
           filter_upwards [hds.continuousAt.eventually (lt_mem_nhds hpos)] with r hr
           exact abs_of_pos hr
@@ -1112,8 +1127,9 @@ theorem abs_sub_abs_eq_integral_sign_mul {u t : ℝ} (hut : u ≤ t) {g g' : ℝ
     have hae_Ioc : ∀ᵐ s ∂volume, s ∈ Set.uIoc u t →
         deriv (fun r ↦ |g r|) s = Real.sign (g s) * g' s := by
       rw [Set.uIoc_of_le hlt.le]
-      filter_upwards [Ioo_ae_eq_Ioc.symm] with s hs hmem
-      exact hderiv_Ioo s (hs.mp hmem)
+      filter_upwards [Ioo_ae_eq_Ioc.symm, hae_diff] with s hs hdiff hmem
+      have hs_oo := hs.mp hmem
+      exact hderiv_Ioo s hs_oo (hdiff hs_oo)
     exact ⟨hac.integral_deriv_eq_sub.symm.trans (intervalIntegral.integral_congr_ae hae_Ioc),
       hac.intervalIntegrable_deriv.congr_ae ((ae_restrict_iff' measurableSet_uIoc).2 hae_Ioc)⟩
 
@@ -1164,7 +1180,7 @@ private lemma intervalIntegrable_weight_sign_mul {φ : Link Q → ℝ → ℝ} [
   simpa only [mul_assoc] using
     ((intervalIntegrable_sign_comp hut hg).mul_continuousOn hvi).const_mul (w i)
 
-/-- Interval integrability of `s ↦ gradWeightedW_x_dot w φ o d (x s) (v s) (z s)` on `[u, t]`. -/
+/-- Interval integrability of `s ↦ gradWeightedWXDot w φ o d (x s) (v s) (z s)` on `[u, t]`. -/
 theorem intervalIntegrable_gradWeightedW_x_dot (w : Link Q → ℝ) {φ : Link Q → ℝ → ℝ}
     [∀ i, IsFlowDensity (φ i)] {o d : V} {lam u t : ℝ} (hut : u ≤ t)
     {x v : ℝ → EuclideanSpace ℝ (Link Q)} {z : ℝ → EuclideanSpace ℝ (TauCeti.SimplePath Q o d)}
@@ -1172,7 +1188,7 @@ theorem intervalIntegrable_gradWeightedW_x_dot (w : Link Q → ℝ) {φ : Link Q
     (hz : ContinuousOn z (Set.Icc u t))
     (hz_feas : ∀ s ∈ Set.Icc u t,
       z s ∈ feasiblePathPrefs Q (fun e ↦ linkCapacity (φ e)) o d lam) :
-    IntervalIntegrable (fun s ↦ gradWeightedW_x_dot w φ o d (x s) (v s) (z s)) volume u t :=
+    IntervalIntegrable (fun s ↦ gradWeightedWXDot w φ o d (x s) (v s) (z s)) volume u t :=
   intervalIntegrable_weight_sign_mul hut w hx hz hz_feas fun i ↦
     (EuclideanSpace.proj (𝕜 := ℝ) i).continuous.comp_continuousOn hv
 
@@ -1232,7 +1248,7 @@ theorem lyapW_sub_eq_integral {φ : Link Q → ℝ → ℝ} [∀ i, IsFlowDensit
   simpa only [weightedLyapW_one, one_mul] using
     weightedLyapW_sub_eq_integral (fun _ ↦ 1) hut hz_feas hx'_cont hx_deriv hz'_cont hz_deriv
 
-/-- Trajectory integral upper bound splitting fast-scale dissipation `gradWeightedW_x_dot` and
+/-- Trajectory integral upper bound splitting fast-scale dissipation `gradWeightedWXDot` and
 slow-scale path-preference drift magnitude on `[u, t]` for `w ≥ 0`. -/
 theorem weightedLyapW_sub_le_integral {w : Link Q → ℝ} (hw : ∀ i, 0 ≤ w i) {φ : Link Q → ℝ → ℝ}
     [∀ i, IsFlowDensity (φ i)] {o d : V} {lam u t : ℝ} (hut : u ≤ t)
@@ -1244,7 +1260,7 @@ theorem weightedLyapW_sub_le_integral {w : Link Q → ℝ} (hw : ∀ i, 0 ≤ w 
     (hz'_cont : ContinuousOn z' (Set.Icc u t))
     (hz_deriv : ∀ s ∈ Set.Icc u t, HasDerivWithinAt z (z' s) (Set.Icc u t) s) :
     weightedLyapW w φ o d (x t) (z t) - weightedLyapW w φ o d (x u) (z u) ≤
-      (∫ s in u..t, gradWeightedW_x_dot w φ o d (x s) (x' s) (z s)) +
+      (∫ s in u..t, gradWeightedWXDot w φ o d (x s) (x' s) (z s)) +
         ∫ s in u..t, ∑ i : Link Q, w i *
           (derivWithin (φ i) (Set.Ici 0) (eqDensity φ o d (z s) i))⁻¹ *
             |eqFlow Q o d (z' s) i| := by
@@ -1294,7 +1310,7 @@ theorem lyapW_sub_le_integral {φ : Link Q → ℝ → ℝ} [∀ i, IsFlowDensit
     (hz'_cont : ContinuousOn z' (Set.Icc u t))
     (hz_deriv : ∀ s ∈ Set.Icc u t, HasDerivWithinAt z (z' s) (Set.Icc u t) s) :
     lyapW φ o d (x t) (z t) - lyapW φ o d (x u) (z u) ≤
-      (∫ s in u..t, gradW_x_dot φ o d (x s) (x' s) (z s)) +
+      (∫ s in u..t, gradWXDot φ o d (x s) (x' s) (z s)) +
         ∫ s in u..t, ∑ i : Link Q,
           (derivWithin (φ i) (Set.Ici 0) (eqDensity φ o d (z s) i))⁻¹ *
             |eqFlow Q o d (z' s) i| := by

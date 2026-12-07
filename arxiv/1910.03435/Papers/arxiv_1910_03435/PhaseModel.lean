@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell, "A
-   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v2,
+   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v4,
    https://arxiv.org/abs/1910.03435, DOI: https://doi.org/10.1016/j.physd.2020.132559. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -35,7 +35,7 @@ import Mathlib.Topology.Order.IntermediateValue
 
 This module formalizes Sections 1--2 (Eqs. (13)--(28), Proposition 2.1, and Remark 2.1) of Isam
 Al-Darabsah and Sue Ann Campbell, *"A Phase Model with Large Time Delayed Coupling"*
-(`arXiv:1910.03435v2`), in Lean with standard Lean axioms. The Appendix A perturbation and
+(`arXiv:1910.03435v4`), in Lean with standard Lean axioms. The Appendix A perturbation and
 Fredholm-orthogonality phase reduction is formalized in `Papers.arxiv_1910_03435.PhaseReduction`.
 
 ## Main declarations
@@ -78,7 +78,7 @@ Fredholm-orthogonality phase reduction is formalized in `Papers.arxiv_1910_03435
 
 ## Source correspondence
 
-Corresponds to Sections 1--2 of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`):
+Corresponds to Sections 1--2 of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`):
 - Eqs. (13)--(14): `totalOscillatorPhase`, `totalOscillatorPhase_sub`,
   `hasDerivAt_totalOscillatorPhase`, `isPhaseModelSol_iff_totalPhaseSol`.
 - Eq. (16): `IsUncoupledOscillatorSol`, `isUncoupledOscillatorSol_iff`.

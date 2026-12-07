@@ -21,12 +21,12 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 This module formalizes the Section 4 generalizations beyond stabilizer/Clifford simulation
 (`main.tex:575-603`):
-* **Matchgates & SWAP** (`\label{eq: matchgate decomposition}`, `main.tex:581-588`):
+* **Matchgates & SWAP** (Eq. (31), `main.tex:581-588`):
   exact 2-term matchgate decomposition of `SWAP` and analytical dual-witness proof that
   $\Omega_{\mathrm{matchgate}}(\mathrm{SWAP}) = \sqrt{2}$.
 * **Product gates & CPHASE** (`main.tex:591-603`):
-  Case-1 disproof of the literal `e^{i\pi 4}` typo at `main.tex:593`, exact 2-term product-gate
-  decomposition of `CPHASE` with $e^{i\pi/4}$, analytical proof that
+  formal counterexample for the literal `e^{i\pi 4}` typo at `main.tex:593`, exact 2-term
+  product-gate decomposition of `CPHASE` with $e^{i\pi/4}$, analytical proof that
   $\Omega_{\mathrm{prod}}(\mathrm{CPHASE}) = \sqrt{2}$, and the $k$-fold exact optimality
   $\Omega_{\mathrm{prod}}(\mathrm{CPHASE}^{\otimes k}) = (\sqrt{2})^k = 2^{k/2}$ for all $k$,
   answering the question posed at `main.tex:598-603`.
@@ -38,9 +38,8 @@ This module formalizes the Section 4 generalizations beyond stabilizer/Clifford 
 
 ## Main results
 
-* `swap_matchgate_decomp` & `matchgateExtent_swap_eq_sqrt_two` — eq.
-  `\label{eq: matchgate decomposition}` (`main.tex:583-588`).
-* `cphase_literal_typo_counterexample` — Case-1 disproof of literal `e^{i\pi 4}` at `main.tex:593`.
+* `swap_matchgate_decomp` & `matchgateExtent_swap_eq_sqrt_two` — Eq. (31) (`main.tex:583-588`).
+* `cphase_literal_typo_counterexample` — counterexample to literal `e^{i\pi 4}` at `main.tex:593`.
 * `cphase_product_decomp` & `productExtent_cphase_eq_sqrt_two` (`main.tex:593-595`).
 * `productExtent_cphaseKron_eq` — $\Omega_{\mathrm{prod}}(\mathrm{CPHASE}^{\otimes k}) =
   (\sqrt{2})^k$ for all $k \in \mathbb{N}$ (`main.tex:598-603`).
@@ -181,7 +180,7 @@ def MatchgateDecomp.l1Norm {A : QubitMatrix 2} (d : MatchgateDecomp A) : ℝ :=
 def matchgateExtent (A : QubitMatrix 2) : ℝ :=
   sInf {r : ℝ | ∃ d : MatchgateDecomp A, d.l1Norm = r}
 
-/-- Eq. `\label{eq: matchgate decomposition}` (`main.tex:583-585`):
+/-- Eq. (31) (`main.tex:583-585`):
 $\mathrm{SWAP} = \frac{e^{i\pi/4}}{\sqrt{2}} G(I, -iX) + \frac{e^{-i\pi/4}}{\sqrt{2}} G(I, iX)$
 with $\ell^1$-norm $\sqrt{2}$. -/
 theorem swap_matchgate_decomp :
@@ -490,7 +489,7 @@ def cphaseKron (k : ℕ) : QubitUnitary (2 * k) :=
       · subst huv; simp [h1 u]
       · simp [Matrix.diagonal_apply_ne _ huv, Matrix.one_apply_ne huv]⟩
 
-/-- **Case-1 Disproof of the literal `e^{i\pi 4}` typo at `main.tex:593`**:
+/-- **Counterexample to the literal `e^{i\pi 4}` typo at `main.tex:593`**:
 With literal exponent $i\pi \cdot 4$ (missing `/`),
 $\frac{e^{i 4\pi}}{\sqrt{2}}(S_1^\dagger S_2^\dagger - i S_1 S_2) \neq \mathrm{CPHASE}$
 (at entry $(00, 00)$, LHS equals $\frac{1 - i}{\sqrt{2}} \neq 1$). -/

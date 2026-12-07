@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1905.12174"
-  description: "Lean 4 formalization of \"A rational trigonometric relationship between the dihedral angles of a tetrahedron and its circumradius\" (arXiv:1905.12174v2)."
+  description: "Lean 4 formalization of \"A rational trigonometric relationship between the dihedral angles of a tetrahedron and its circumradius\" (arXiv:1905.12174v4)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -22,7 +22,7 @@ sources:
     url: "https://arxiv.org/abs/1905.12174"
     source_category: "arxiv"
     arxiv: "1905.12174"
-    arxiv_version: "v2"
+    arxiv_version: "v4"
     submitted_date: "2019-05-28"
     updated_date: "2021-01-27"
     venue: "JGG, 24(2), 2020, 207-216"

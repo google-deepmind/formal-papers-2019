@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Enriched categories and
-   tropical mathematics", arXiv:1909.07620 (v1), https://arxiv.org/abs/1909.07620v1. Original paper
+   tropical mathematics", arXiv:1909.07620 (v2), https://arxiv.org/abs/1909.07620v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -47,7 +47,7 @@ left complete `Q`-semimodule structure, proved under standard Lean axioms.
 Formalizes Section 4 (`def:Isbell_hull`, `prop:Isbell_hull_alternatively`, `cor:Isbell_hull_cor`,
 lines 858–974 of `0paper.tex`) and the Isbell-hull complete-semimodule theorem of Section 5
 (`prop:Isbell_hull_as_hull`, lines 1113–1144 of `0paper.tex`) of Soichiro Fujii, *Enriched
-categories and tropical mathematics*, `arXiv:1909.07620v1`.
+categories and tropical mathematics*, `arXiv:1909.07620v2`.
 
 ## Formalization Notes
 

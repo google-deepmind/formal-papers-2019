@@ -539,6 +539,12 @@ section LikelihoodRatioCounterexamples
 noncomputable def gaussianCauchyConvPDF (m t : ℝ) : ℝ :=
   ∫ x : ℝ, gaussianPDFReal m 1 x * cauchyPDFReal 0 1 (t - x)
 
+/-- Definitional unfolding of `gaussianCauchyConvPDF`. -/
+theorem gaussianCauchyConvPDF_def (m t : ℝ) :
+    gaussianCauchyConvPDF m t =
+      ∫ x : ℝ, gaussianPDFReal m 1 x * cauchyPDFReal 0 1 (t - x) := by
+  rfl
+
 private lemma cauchyPDFReal_zero_one_eq (y : ℝ) :
     cauchyPDFReal 0 1 y = Real.pi⁻¹ * (y ^ 2 + 1)⁻¹ := by
   rw [cauchyPDFReal_def]

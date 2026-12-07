@@ -1,5 +1,7 @@
 # Coefficient and Fekete–Szegö Problem Estimates for Certain Subclasses of Analytic and Bi-Univalent Functions
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All notes below refer strictly to the compiled TeX source `main.tex` (`arXiv:1905.08600v1`, submitted 2019-05-21, stopping at `\end{document}`) and are proved under standard Lean axioms.

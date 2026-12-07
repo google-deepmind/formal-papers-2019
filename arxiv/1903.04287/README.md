@@ -1,12 +1,14 @@
 # Affine and Projective Planes Linked with Projective Lines over Certain Rings of Lower Triangular Matrices
 
-Lean 4 formalization of the paper by **Edyta Bartnicka** and **Metod Saniga** (`arXiv:1903.04287v1`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of the paper by **Edyta Bartnicka** and **Metod Saniga** (`arXiv:1903.04287v2`).
 
 ## Formalization Notes
 
 The notes below record verified statement discrepancies in the compiled source of Edyta Bartnicka and
 Metod Saniga, *Affine and Projective Planes Linked with Projective Lines over Certain Rings of
-Lower Triangular Matrices* (`arXiv:1903.04287v1`, file
+Lower Triangular Matrices* (`arXiv:1903.04287v2`, file
 `Affine_and_Projective_Planes_Linked_with_Projective_Lines_over_Certain_Rings_of_Lower_Triangular_Matrices.tex`).
 
 All nine statement discrepancies share a single algebraic origin: in Theorems 2
@@ -21,7 +23,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 ---
 
-### 1. Corollary 1 (, lines 322–328 of `arXiv:1903.04287v1`)
+### 1. Corollary 1 (, lines 322–328 of `arXiv:1903.04287v2`)
 
 - **Compiled statement**: Two unimodular free cyclic submodules $T(q)(X, Y)$ and $T(q)(W, Z)$ of
   $\mathbb{P}(T(q))$ belong to distinct point sets of Theorem 2 if and only if
@@ -41,7 +43,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 ---
 
-### 2. Corollary 2(1) (, lines 468–472 of `arXiv:1903.04287v1`)
+### 2. Corollary 2(1) (, lines 468–472 of `arXiv:1903.04287v2`)
 
 - **Compiled statement**: Two unimodular free cyclic submodules $T(q)(X, Y)$ and $T(q)(W, Z)$
   represent lines of the same ternion affine plane if and only if $x_{22} = w_{22}$ and
@@ -60,7 +62,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 ---
 
-### 3. Corollary 2(2) (, lines 473–478 of `arXiv:1903.04287v1`)
+### 3. Corollary 2(2) (, lines 473–478 of `arXiv:1903.04287v2`)
 
 - **Compiled statement**: Two unimodular free cyclic submodules $T(q)(X, Y)$ and $T(q)(W, Z)$ with
   $(w_{22}, z_{22}) = (x_{22}, y_{22})$ represent parallel lines of a ternion affine plane if and
@@ -80,7 +82,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 ---
 
-### 4. Corollary 2(3) (, lines 479–483 of `arXiv:1903.04287v1`)
+### 4. Corollary 2(3) (, lines 479–483 of `arXiv:1903.04287v2`)
 
 - **Compiled statement**: Two unimodular free cyclic submodules $T(q)(X, Y)$ and $T(q)(W, Z)$
   sharing all four diagonal entries $(x_{11}, y_{11}, x_{22}, y_{22})$ represent distinct parallel
@@ -100,7 +102,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 ---
 
-### 5. Corollary 3, First Sentence (, lines 924–930 of `arXiv:1903.04287v1`)
+### 5. Corollary 3, First Sentence (, lines 924–930 of `arXiv:1903.04287v2`)
 
 - **Compiled statement**: Two unimodular free cyclic submodules $T_3(q)(X, Y)$ and $T_3(q)(W, Z)$
   of $\mathbb{P}(T_3(q))$ belong to the same point set of Theorem 6 if and only
@@ -118,7 +120,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 ---
 
-### 6. Corollary 3, Second Sentence (, lines 931–936 of `arXiv:1903.04287v1`)
+### 6. Corollary 3, Second Sentence (, lines 931–936 of `arXiv:1903.04287v2`)
 
 - **Compiled statement**: Two unimodular free cyclic submodules $T_3(q)(X, Y)$ and $T_3(q)(W, Z)$
   with $(w_{22}, z_{22}) = (x_{22}, y_{22})$ belong to the same point subset of $\mathbb{P}(T_3(q))$
@@ -140,7 +142,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 ---
 
-### 7. Proposition 4 (, lines 938–956 of `arXiv:1903.04287v1`)
+### 7. Proposition 4 (, lines 938–956 of `arXiv:1903.04287v2`)
 
 - **Compiled statement**: For an outlier-avoiding non-free cyclic submodule $T_3(q)(P, R)$ with
   vanishing $(1, 1)$ entries and a point $T_3(q)(X, Y) \in \mathbb{P}(T_3(q))$ with $(X, Y)$ in the
@@ -166,7 +168,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 ---
 
-### 8. Corollary 5(1) (, lines 1123–1131 of `arXiv:1903.04287v1`)
+### 8. Corollary 5(1) (, lines 1123–1131 of `arXiv:1903.04287v2`)
 
 - **Compiled statement**: Two unimodular free cyclic submodules $T_3(q)(X, Y)$ and $T_3(q)(W, Z)$
   represent lines of affine planes of the same subset if and only if
@@ -187,7 +189,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 ---
 
-### 9. Corollary 5(3), Second Sentence (, lines 1157–1168 of `arXiv:1903.04287v1`)
+### 9. Corollary 5(3), Second Sentence (, lines 1157–1168 of `arXiv:1903.04287v2`)
 
 - **Compiled statement**: Two unimodular free cyclic submodules $T_3(q)(X, Y)$ and $T_3(q)(W, Z)$
   sharing lower-right $2 \times 2$ blocks represent parallel lines of an affine plane if and only if
@@ -234,7 +236,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 - **Title**: *Affine and projective planes linked with projective lines over certain rings of lower triangular matrices*
 - **Author(s)**: Edyta Bartnicka, Metod Saniga
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1903.04287 (`arXiv:1903.04287v1`, formalized version `arXiv:1903.04287v1`); DOI: https://doi.org/10.1016/j.laa.2019.10.012; Linear Algebra and its Applications (Rank #116)
+- **Source**: https://arxiv.org/abs/1903.04287 (`arXiv:1903.04287v2`, formalized version `arXiv:1903.04287v2`); DOI: https://doi.org/10.1016/j.laa.2019.10.012; Linear Algebra and its Applications (Rank #116)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -245,7 +247,7 @@ theorems covering both canonical representatives and arbitrary unnormalized gene
 
 Every compiled definition, remark, proposition, theorem, corollary, worked example, and finite-field
 figure configuration (`Figure 1` over $\mathbb{F}_2$ and `Figure 2` over $\mathbb{F}_3$) of
-`arXiv:1903.04287v1` is formalized and proved under standard Lean axioms (`propext`,
+`arXiv:1903.04287v2` is formalized and proved under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`), with no imported megatheorems and no conditional or conjectural
 hypotheses.
 
@@ -264,7 +266,7 @@ hypotheses.
 
 ## Section-to-Module Mapping
 
-| Paper Section & Results (`arXiv:1903.04287v1`) | Lean Module | Key Formalized Results |
+| Paper Section & Results (`arXiv:1903.04287v2`) | Lean Module | Key Formalized Results |
 |:--- |:--- |:--- |
 | General ring theory of $L_n(R)$, strictly lower ideals $N_n(R)$, units & Jacobson radical | `PaperLib/LinearAlgebra/Matrix/LowerTriangularSubring.lean` | `Matrix.lowerTriangularSubring`, `Matrix.lowerTriangularOrderDualEquiv`, `Matrix.isUnit_lowerTriangularSubring_iff`, `Matrix.jacobson_lowerTriangularSubring_eq_strictLowerIdeal`, `Matrix.card_lowerTriangularSubring` |
 | **Section 2**: Preliminaries, Remark 1, Definition 1, $|\mathbb{P}(T_n(q))|$ & outlier characterizations | `Papers/arxiv_1903_04287/ProjectiveLine.lean` | `cyclicSubmodule`, `IsFreeCyclicSubmodule`, `isFreeCyclicSubmodule_tfae`, `IsUnimodularPair`, `LowerTriangularProjectiveLine`, `card_lowerTriangularProjectiveLine`, `IsOutlier`, `IsFreeCyclicSubmodule.exists_isOutlier_iff_exists_not_isUnimodularPair`, `isoCoordAffinePlaneOfSlopeIntercept`, `isoCompletionOfSlopeIntercept` |

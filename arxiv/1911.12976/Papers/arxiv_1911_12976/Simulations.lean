@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 Formalization of finite-horizon optimal learning and exploration-bonus control policy existence
 (Section 5) and the analytical TVMDP models, drift bounds, uncertainty scaling, and theoretical
 instantiations for the simulation scenarios (Sections 6.1–6.3) of *Learning and Planning for
-Time-Varying MDPs Using Maximum Likelihood Estimation* (`arXiv:1911.12976v1`), proved under
+Time-Varying MDPs Using Maximum Likelihood Estimation* (`arXiv:1911.12976v2`), proved under
 standard Lean axioms.
 
 ## Main declarations

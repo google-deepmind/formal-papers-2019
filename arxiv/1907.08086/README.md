@@ -1,20 +1,22 @@
 # The Size-Ramsey Number of $3$-Uniform Tight Paths
 
-Lean 4 formalization of *The Size-Ramsey Number of $3$-uniform Tight Paths* by Jie Han, Yoshiharu Kohayakawa, Shoham Letzter, Guilherme Oliveira Mota, and Olaf Parczyk (`arXiv:1907.08086v2`; originally submitted 2019-07-18, published in *Advances in Combinatorics* 2021:5 on 2021-06-11, DOI `10.19086/aic.24581`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *The Size-Ramsey Number of $3$-uniform Tight Paths* by Jie Han, Yoshiharu Kohayakawa, Shoham Letzter, Guilherme Oliveira Mota, and Olaf Parczyk (`arXiv:1907.08086v3`; originally submitted 2019-07-18, published in *Advances in Combinatorics* 2021:5 on 2021-06-11, DOI `10.19086/aic.24581`).
 
 ## Source & Attribution
 
 - **Title**: *The size-Ramsey number of 3-uniform tight paths*
 - **Author(s)**: Jie Han, Yoshiharu Kohayakawa, Shoham Letzter, Guilherme Oliveira Mota, Olaf Parczyk
 - **Copyright**: Copyright © 2019–2021 Jie Han, Yoshiharu Kohayakawa, Shoham Letzter, Guilherme Oliveira Mota, Olaf Parczyk (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1907.08086 (`arXiv:1907.08086v2`, submitted 2019-07-18; published in *Advances in Combinatorics*, 2021:5, 12 pp, 2021-06-11); DOI: https://doi.org/10.19086/aic.24581
+- **Source**: https://arxiv.org/abs/1907.08086 (`arXiv:1907.08086v3`, submitted 2019-07-18; published in *Advances in Combinatorics*, 2021:5, 12 pp, 2021-06-11); DOI: https://doi.org/10.19086/aic.24581
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source article. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Formalization Notes
 
-This section records two localized invariant discrepancies encountered while formalizing *The Size-Ramsey Number of $3$-uniform Tight Paths* by Jie Han, Yoshiharu Kohayakawa, Shoham Letzter, Guilherme Oliveira Mota, and Olaf Parczyk (`arXiv:1907.08086v2`, *Advances in Combinatorics* 2021:5, DOI `10.19086/aic.24581`, `tight.tex`). Neither affects the validity of the main theorems (Theorem 1, Corollary 2, Lemma 6, or Claim 7); both are resolved by minor refinements to internal loop/inductive invariants.
+This section records two localized invariant discrepancies encountered while formalizing *The Size-Ramsey Number of $3$-uniform Tight Paths* by Jie Han, Yoshiharu Kohayakawa, Shoham Letzter, Guilherme Oliveira Mota, and Olaf Parczyk (`arXiv:1907.08086v3`, *Advances in Combinatorics* 2021:5, DOI `10.19086/aic.24581`, `tight.tex`). Neither affects the validity of the main theorems (Theorem 1, Corollary 2, Lemma 6, or Claim 7); both are resolved by minor refinements to internal loop/inductive invariants.
 
 ---
 
@@ -22,7 +24,7 @@ This section records two localized invariant discrepancies encountered while for
 
 #### Source statement
 
-In Section 3 (`arXiv:1907.08086v2`, `tight.tex` line 385) and the proof of Lemma 5 (`tight.tex` line 457), invariant `(A2)` states that after each iteration of the `while` loop of Algorithm 1,
+In Section 3 (`arXiv:1907.08086v3`, `tight.tex` line 385) and the proof of Lemma 5 (`tight.tex` line 457), invariant `(A2)` states that after each iteration of the `while` loop of Algorithm 1,
 $$W_U \subseteq T_1 \cup \dots \cup T_{k-1}.$$
 
 #### Note
@@ -47,7 +49,7 @@ together with pairwise disjointness of $S$, $U$, $W_S$, $W_U$, and $\bigcup_{i=1
 
 #### Source statement
 
-In Section 4 (`arXiv:1907.08086v2`, `tight.tex` lines 722–734), Definition 8 defines property $Q_i$ ($1 \le i \le n - 1$) for a quadruple $(u_1, u_2, w_1, w_2)$ by requiring:
+In Section 4 (`arXiv:1907.08086v3`, `tight.tex` lines 722–734), Definition 8 defines property $Q_i$ ($1 \le i \le n - 1$) for a quadruple $(u_1, u_2, w_1, w_2)$ by requiring:
 1. $u_1, u_2, w_1, w_2$ are distinct vertices with $u_1, u_2 \in H_r$ and $w_1, w_2 \in H_s$ for distinct clusters $H_r, H_s \in \{H^*(v_{(i-1)\ell + 1}), \dots, H^*(v_{i\ell})\}$; and
 2. each of $(u_1, u_2)$ and $(w_1, w_2)$ is an end-tuple of a red tight path of length at least $i + 1$ with vertices in $H^*(v_1) \cup \dots \cup H^*(v_{i\ell})$.
 
@@ -71,11 +73,11 @@ For an $r$-uniform hypergraph $H$ and $s \ge 1$ colors, the $s$-color size-Ramse
 $$\hat{r}_2(P^{(3)}_n) = O(n),$$
 and deduce via $(r/3)$-fold vertex inflation that for every integer $r$ divisible by $3$, the $r$-uniform $(2r/3)$-path $P^{(r)}_{n, 2r/3}$ likewise satisfies $\hat{r}_2(P^{(r)}_{n, 2r/3}) = O(n)$.
 
-All definitions, lemmas, algorithmic invariants, claims, theorems, and corollaries of `arXiv:1907.08086v2` (*Advances in Combinatorics* 2021:5, DOI `10.19086/aic.24581`) — including the two random-graph and alternating-path preliminaries cited from Clemens, Jenssen, Kohayakawa, Morrison, Mota, Reding, and Roberts (2019) — are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no custom axioms or unproved external pillars. All paper-specific declarations live inside `namespace Papers.arxiv_1907_08086`.
+All definitions, lemmas, algorithmic invariants, claims, theorems, and corollaries of `arXiv:1907.08086v3` (*Advances in Combinatorics* 2021:5, DOI `10.19086/aic.24581`) — including the two random-graph and alternating-path preliminaries cited from Clemens, Jenssen, Kohayakawa, Morrison, Mota, Reding, and Roberts (2019) — are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with no custom axioms or unproved external pillars. All paper-specific declarations live inside `namespace Papers.arxiv_1907_08086`.
 
 ## Section-to-Module Mapping
 
-| Paper section (`tight.tex`, `arXiv:1907.08086v2`) | Lean module | Principal declarations |
+| Paper section (`tight.tex`, `arXiv:1907.08086v3`) | Lean module | Principal declarations |
 |:--- |:--- |:--- |
 | Foundational hypergraph degrees, embeddings, tight paths $P^{(r)}_n$, graph powers $G^k$, and hypergraph Ramsey numbers $r_s(K_t^{(r)})$ | `Papers/arxiv_1907_08086/Hypergraph.lean` | `incEdges`, `hypergraphDegree`, `hypergraphMaxDegree`, `IsEmbed`, `Embeds`, `HypergraphIso`, `tightPathEdge`, `tightPath`, `graphPower`, `IsUniformMono`, `IsHypergraphRamsey`, `IsHypergraphRamsey₂`, `hypergraphRamsey₂`, `exists_isHypergraphRamsey` |
 | §1 Introduction: size-Ramsey numbers $\hat{r}_s(H)$, $\ell$-paths $P^{(r)}_{n,\ell}$, vertex inflation (`lines 151–221`), §4 Figure 1 connectors (`lines 566–630`) | `Papers/arxiv_1907_08086/Defs.lean` | `colorSubhypergraph`, `IsSizeRamsey`, `sizeRamsey`, `sub_two_le_sizeRamsey_tightPath_three`, `IsEllPath`, `ellPath`, `ellPath_pred`, `isEllPath_ellPath`, `inflateHypergraph`, `sizeRamsey_ellPath_two_thirds_le`, `Conn22`, `Conn212`, `HasConn22`, `HasConn212`, `HasConn66`, `HasConn636` |

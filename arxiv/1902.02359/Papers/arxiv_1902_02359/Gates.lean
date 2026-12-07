@@ -20,7 +20,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 # Elementary Clifford Gates and Stabilizer CH-Form (`arXiv:1902.02359`)
 
 This module constructs the elementary Clifford gates ($H$, $S$, $CZ$, $CNOT$), proves the
-Pauli-exponential decompositions of eq. `\label{eq: Clifford exp form}` (`main.tex:282-284`),
+Pauli-exponential decompositions of Eq. (8) (`main.tex:282-284`),
 and defines stabilizer states, C-type and H-type Cliffords, C-type stabilizer tableaux, and the
 CH-form $\ket{\phi} = \omega U_C U_H \ket{s}$ (`main.tex:227-237`).
 
@@ -35,8 +35,8 @@ CH-form $\ket{\phi} = \omega U_C U_H \ket{s}$ (`main.tex:227-237`).
 
 ## Main results
 
-* `hadamardGate_eq_pauliExp`, `phaseGate_eq_pauliExp`, `czGate_eq_pauliExp` — eq.
-  `\label{eq: Clifford exp form}` (`main.tex:282-284`).
+* `hadamardGate_eq_pauliExp`, `phaseGate_eq_pauliExp`, `czGate_eq_pauliExp` — Eq. (8)
+  (`main.tex:282-284`).
 * `hTypeUnitary_apply` — exact product entry formula for $U_H(v)$.
 * `CHForm.isStabilizerState_of_norm_eq_one` — unit-modulus CH-forms yield stabilizer states.
 -/
@@ -229,7 +229,7 @@ theorem cnotGate_apply {n : ℕ} {q r : Fin n} (hqr : q ≠ r) (u v : Fin n → 
       if u = Function.update v r (v r + v q) then 1 else 0 := by
   rfl
 
-/-! ### 2. Eq. `\label{eq: Clifford exp form}` (`main.tex:282-284`) and Clifford Membership -/
+/-! ### 2. Eq. (8) (`main.tex:282-284`) and Clifford Membership -/
 
 private lemma exp_I_pi_div_two : Complex.exp (Complex.I * (Real.pi / 2 : ℝ)) = Complex.I := by
   rw [mul_comm, Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
@@ -290,7 +290,7 @@ private lemma pauliYAt_toMatrix_apply {n : ℕ} (q : Fin n) (u v : Fin n → ZMo
     · intro h; exact (h (Finset.mem_univ q)).elim
   · simp [huv]
 
-/-- Eq. `\label{eq: Clifford exp form}` (1) (`main.tex:282`):
+/-- Eq. (8) (1) (`main.tex:282`):
 $H_q = e^{i\pi/2} e^{-i\frac{\pi}{2} Z_q} e^{i\frac{\pi}{4} Y_q}$. -/
 theorem hadamardGate_eq_pauliExp {n : ℕ} (q : Fin n) :
     (hadamardGate q : QubitMatrix n) =
@@ -353,7 +353,7 @@ theorem hadamardGate_eq_pauliExp {n : ℕ} (q : Fin n) :
   · intro x _ hxu; simp [Ne.symm hxu]
   · intro h; exact (h (Finset.mem_univ u)).elim
 
-/-- Eq. `\label{eq: Clifford exp form}` (2) (`main.tex:283`):
+/-- Eq. (8) (2) (`main.tex:283`):
 $S_q = e^{i\pi/4} e^{-i\frac{\pi}{4} Z_q}$. -/
 theorem phaseGate_eq_pauliExp {n : ℕ} (q : Fin n) :
     (phaseGate q : QubitMatrix n) =
@@ -421,7 +421,7 @@ private lemma pauliExp_pauliZ_diagonal {n : ℕ} (z : Fin n → ZMod 2) (θ : �
         Real.sin_neg]; push_cast; ring
   · simp [huv, PauliOp.toMatrix_apply]
 
-/-- Eq. `\label{eq: Clifford exp form}` (3) (`main.tex:284`):
+/-- Eq. (8) (3) (`main.tex:284`):
 $CZ_{q,r} = e^{i\pi/4} e^{i\frac{\pi}{4} Z_q Z_r}
   e^{-i\frac{\pi}{4} Z_q} e^{-i\frac{\pi}{4} Z_r}$. -/
 theorem czGate_eq_pauliExp {n : ℕ} {q r : Fin n} (hqr : q ≠ r) :
@@ -927,11 +927,11 @@ def CHForm.toState {n : ℕ} (ch : CHForm n) : QubitState n :=
 
 theorem CHForm.toState_eq {n : ℕ} (ch : CHForm n) :
     ch.toState = ch.omega •
-      applyUnitary ch.tableau.uC (applyUnitary (hTypeUnitary ch.hMask) (compBasis ch.sVec)) := by
-  rfl
+      applyUnitary ch.tableau.uC (applyUnitary (hTypeUnitary ch.hMask) (compBasis ch.sVec)) :=
+  by rfl
 
 theorem CHForm.norm_toState {n : ℕ} (ch : CHForm n) : ‖ch.toState‖ = ‖ch.omega‖ := by
-  rw [CHForm.toState_eq, norm_smul, norm_applyUnitary, norm_applyUnitary, norm_compBasis, mul_one]
+  rw [ch.toState_eq, norm_smul, norm_applyUnitary, norm_applyUnitary, norm_compBasis, mul_one]
 
 /-- Standard CH-form of the computational zero state $\ket{0^n}$. -/
 def CHForm.zero (n : ℕ) : CHForm n where

@@ -1,8 +1,10 @@
-# Formalization of `arXiv:1905.01225v1`
+# Formalization of `arXiv:1905.01225v4`
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 of Abdelmalek Azizi, Mohamed Mahmoud Chems-Eddin, and Abdelkader Zekhnini,
 *"On the rank of the $2$-class group of some imaginary triquadratic number fields"*
-(`arXiv:1905.01225v1`, dated `2019-05-03`; published in *Rendiconti del Circolo Matematico di
+(`arXiv:1905.01225v4`, dated `2019-05-03`; published in *Rendiconti del Circolo Matematico di
 Palermo Series 2*, 2021, DOI `10.1007/s12215-020-00589-0`), strictly inside
 `namespace Papers.arxiv_1905_01225`.
 
@@ -11,14 +13,14 @@ Palermo Series 2*, 2021, DOI `10.1007/s12215-020-00589-0`), strictly inside
 - **Title**: *On the rank of the $2$-class group of some imaginary triquadratic number fields*
 - **Author(s)**: Abdelmalek Azizi, Mohamed Mahmoud Chems-Eddin, Abdelkader Zekhnini
 - **Copyright**: Copyright © 2019 Abdelmalek Azizi, Mohamed Mahmoud Chems-Eddin, Abdelkader Zekhnini (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1905.01225 (`arXiv:1905.01225v1`); DOI: https://doi.org/10.1007/s12215-020-00589-0; Rendiconti del Circolo Matematico di Palermo Series 2 (2021)
+- **Source**: https://arxiv.org/abs/1905.01225 (`arXiv:1905.01225v4`); DOI: https://doi.org/10.1007/s12215-020-00589-0; Rendiconti del Circolo Matematico di Palermo Series 2 (2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Coverage (`arXiv:1905.01225v1`)**: Covers all mathematical definitions, propositions, lemmas,
+- **Coverage (`arXiv:1905.01225v4`)**: Covers all mathematical definitions, propositions, lemmas,
   theorems, corollaries, and numerical examples in `main.tex`
   (Sections 1–5, excluding only the informal open-direction remark `Remark 5.18` on future
   generalizations to $\mathbb{Q}(\zeta_{2^m}, \sqrt{d})$).

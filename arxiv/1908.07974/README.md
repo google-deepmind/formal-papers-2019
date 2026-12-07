@@ -1,11 +1,13 @@
-# Formalization of `arXiv:1908.07974v1`
+# Formalization of `arXiv:1908.07974v2`
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *Deterministic Epidemic Models For Ebola Infection With Time-dependent Controls*
 - **Author(s)**: E. Okyere, J. D. Ankamah, A. K. Hunkpe, D. Mensah
 - **Copyright**: Copyright © 2019 E. Okyere, J. D. Ankamah, A. K. Hunkpe, D. Mensah (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1908.07974v1 (`arXiv:1908.07974v1`, submitted 2019-08-21, announced 2019-08-22); arXiv math.DS (2019)
+- **Source**: https://arxiv.org/abs/1908.07974v2 (`arXiv:1908.07974v2`, submitted 2019-08-21, announced 2019-08-22); arXiv math.DS (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -24,13 +26,13 @@ All declarations live in `namespace Papers.arxiv_1908_07974` and are proved unde
 
 ## Formalization Scope
 
-All mathematical definitions, scaling reductions (Sections 2 and 3, Eqs. (1)–(3) and (19)–(21)), state-invariance and existence properties, and Theorems 1–5 (including the omitted Pontryagin derivations for Theorems 2–5 noted in Remark 1 of Section 2.2) of `arXiv:1908.07974v1` (`ERIC_DEGOO_STUDENTS.tex`) are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Sections 2.3 and 3.4 present fourth-order Runge–Kutta forward–backward sweep numerical simulation plots rather than mathematical theorem statements and are represented by the parameter-regime non-vacuity witnesses `sir_optimal_control_nonvacuous`, `sir_optimal_control_joint_nonvacuous`, `seir_optimal_control_nonvacuous`, and `seir_optimal_control_joint_nonvacuous`.
+All mathematical definitions, scaling reductions (Sections 2 and 3, Eqs. (1)–(3) and (19)–(21)), state-invariance and existence properties, and Theorems 1–5 (including the omitted Pontryagin derivations for Theorems 2–5 noted in Remark 1 of Section 2.2) of `arXiv:1908.07974v2` (`ERIC_DEGOO_STUDENTS.tex`) are formalized and proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Sections 2.3 and 3.4 present fourth-order Runge–Kutta forward–backward sweep numerical simulation plots rather than mathematical theorem statements and are represented by the parameter-regime non-vacuity witnesses `sir_optimal_control_nonvacuous`, `sir_optimal_control_joint_nonvacuous`, `seir_optimal_control_nonvacuous`, and `seir_optimal_control_joint_nonvacuous`.
 
 ## Formalization Notes
 
 - **Carathéodory almost-everywhere formulation (Theorems 1–5)**: Because admissible controls in $\mathcal{G}_1$–$\mathcal{G}_5$ are general $[0, 1]$-valued Lebesgue-measurable functions on $[0, t_f]$, controlled state trajectories are formalized as Carathéodory integral solutions (`IsCaratheodorySIRTraj`, `IsCaratheodorySEIRTraj`). Correspondingly, the adjoint variables $\varphi_k$ are absolutely continuous on $[0, t_f]$ satisfying the adjoint ODE systems (Eqs. (8), (17), (26), (32), and (38)) almost everywhere (`∀ᵐ`), and the optimal control characterizations (Eqs. (9), (18), (27), (33), and (39)) hold almost everywhere (`∀ᵐ`) with respect to Lebesgue measure on $[0, t_f]$. Pointwise equality at every $t \in [0, t_f]$ cannot hold in general over $\mathcal{G}_1$–$\mathcal{G}_5$, since modifying an optimal control on a Lebesgue-null set (for example, at a single point) preserves admissibility, the Carathéodory trajectory, and global optimality of the integral objective while changing the control's value at that point.
 - **Explicit standing parameter and domain hypotheses**: The Lean statements make explicit the standing positivity and domain conventions implicit in the source preprint: positive population size $N > 0$ and $0 \le t_f$ for the scaling equivalences and conservation theorems; positive horizon $0 < t_f$, nonnegative epidemic rates $\nu, \rho, \delta \ge 0$, positive quadratic control cost weights ($B > 0$ in Theorem 1; $C_2, C_3 > 0$ in Theorem 2; $D > 0$ in Theorem 3; $K_3 > 0$ in Theorem 4; $D_2, D_3 > 0$ in Theorem 5), and initial proportions in the probability simplex ($s_0, i_0, r_0 \ge 0$ with $s_0 + i_0 + r_0 = 1$, and $s_0, e_0, i_0, r_0 \ge 0$ with $s_0 + e_0 + i_0 + r_0 = 1$). The linear state-cost weights $C_1, K_1, K_2, D_1 \in \mathbb{R}$ are stated in full generality without requiring positivity.
-- **Minor typographical adjustments in `arXiv:1908.07974v1` (`ERIC_DEGOO_STUDENTS.tex`)**:
+- **Minor typographical adjustments in `arXiv:1908.07974v2` (`ERIC_DEGOO_STUDENTS.tex`)**:
   - **Eq. (5)** (Section 2.1): The infected-compartment ODE is typeset as $\frac{di(t)}{dt} = \nu s(t)s(t) - \delta i(t)$; the formalization uses $\nu s(t)i(t) - \delta i(t)$, matching the scaled SIR model in Eq. (3), the Hamiltonian in Eq. (6), and the adjoint system in Theorem 1.
   - **Section 2.1 prose and Section 2.3**: The vaccination cost weight denoted $B$ in Eq. (4), Eq. (6), and Theorem 1 is referred to as $A$ in the prose below Eq. (5) and as $D$ in Section 2.3; the formalization uses $B$ consistently throughout Strategy 1.
   - **Section 2.2**: The sentence preceding Theorem 2 references Hamiltonian Eq. (6) instead of Strategy 2's Hamiltonian Eq. (15); the formalization uses Eq. (15).

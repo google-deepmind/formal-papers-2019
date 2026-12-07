@@ -1,6 +1,8 @@
-# Total graph of a signed graph (`arXiv:1908.02001v2`)
+# Total graph of a signed graph (`arXiv:1908.02001v3`)
 
-Lean 4 formalization of *"Total graph of a signed graph"* by Francesco Belardo, Zoran Stanić, and Thomas Zaslavsky (`arXiv:1908.02001v2`, updated 2021-06-18; initial submission `arXiv:1908.02001v1`, 2019-08-06). All declarations in `Papers/arxiv_1908_02001/` live in `namespace Papers.arxiv_1908_02001`, are re-exported by `Papers/arxiv_1908_02001.lean`, and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of *"Total graph of a signed graph"* by Francesco Belardo, Zoran Stanić, and Thomas Zaslavsky (`arXiv:1908.02001v3`, updated 2021-06-18; initial submission `arXiv:1908.02001v1`, 2019-08-06). All declarations in `Papers/arxiv_1908_02001/` live in `namespace Papers.arxiv_1908_02001`, are re-exported by `Papers/arxiv_1908_02001.lean`, and are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 In Section 4.1, Corollary 4.2(i) (`main.tex:658–659, 666`), the printed spectral interval omits the factor of `2` multiplying $\lambda_n$ and $\lambda_1$ from Theorem 4.1(i). We formalize a counterexample on $-K_5$ (`r = 4`) in `Papers.arxiv_1908_02001.printed_cor42_combTotalSign_disproof` and `Papers.arxiv_1908_02001.not_printed_cor42_combTotalSign`, and prove the repaired interval (valid for all $r \ge 3$) in `Papers.arxiv_1908_02001.spectrum_combTotalSignOf_subset_Icc` and `Papers.arxiv_1908_02001.spectrum_combTotalSign_subset_Icc`; see `## Formalization Notes` for details.
 
@@ -8,13 +10,13 @@ In Section 4.1, Corollary 4.2(i) (`main.tex:658–659, 666`), the printed spectr
 
 - **Title**: *Total graph of a signed graph*
 - **Authors**: Francesco Belardo, Zoran Stanić, Thomas Zaslavsky
-- **Source**: `arXiv:1908.02001v2` (updated 2021-06-18; `v1` submitted 2019-08-06; `https://arxiv.org/abs/1908.02001`, `main.tex`)
+- **Source**: `arXiv:1908.02001v3` (updated 2021-06-18; `v1` submitted 2019-08-06; `https://arxiv.org/abs/1908.02001`, `main.tex`)
 
 ---
 
 ### 1. Corollary 4.2(i) — Missing Factor of `2` on `\lambda_n` and `\lambda_1` (`main.tex:658–659, 666`)
 
-### Printed statement in `arXiv:1908.02001v2`
+### Printed statement in `arXiv:1908.02001v3`
 
 In Section 4.1 (`main.tex:655–660`), Corollary 4.2(i) states that for an $r$-regular signed graph $\Sigma$ on $n$ vertices with eigenvalues $\lambda_1 \ge \lambda_2 \ge \cdots \ge \lambda_n$, if $r \ge 4$, the spectrum of $\mathcal{T}_C(\Sigma)$ lies in the interval
 
@@ -52,7 +54,7 @@ Both the counterexample and the repaired interval are formalized under standard 
 - **Title**: *Total graph of a signed graph*
 - **Author(s)**: Francesco Belardo, Zoran Stanić, Thomas Zaslavsky
 - **Copyright**: Copyright © 2019 Francesco Belardo, Zoran Stanić, Thomas Zaslavsky (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1908.02001 (`arXiv:1908.02001v2`, updated 2021-06-18; `v1` submitted 2019-08-06); arXiv math.CO (2019)
+- **Source**: https://arxiv.org/abs/1908.02001 (`arXiv:1908.02001v3`, updated 2021-06-18; `v1` submitted 2019-08-06); arXiv math.CO (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

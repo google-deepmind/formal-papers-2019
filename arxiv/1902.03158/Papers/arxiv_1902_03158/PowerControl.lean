@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhaohui Yang, Cunhua Pan, Kezhi Wang,
    Mohammad Shikh-Bahaei, "Energy Efficient Resource Allocation in UAV-Enabled Mobile Edge
-   Computing Networks", arXiv:1902.03158 (v1), https://arxiv.org/abs/1902.03158. Original paper
+   Computing Networks", arXiv:1902.03158 (v2), https://arxiv.org/abs/1902.03158. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -19,7 +19,7 @@ public import Papers.arxiv_1902_03158.SystemModel
 This module formalizes the optimal uplink power control subproblem (Section III-B, Lemma 1, Eq.
 (38), and Appendix B, Eq. (B.1)) from Zhaohui Yang, Cunhua Pan, Kezhi Wang, and Mohammad
 Shikh-Bahaei, *"Energy Efficient Resource Allocation in UAV-Enabled Mobile Edge Computing
-Networks"* (`arXiv:1902.03158v1`), under standard Lean axioms.
+Networks"* (`arXiv:1902.03158v2`), under standard Lean axioms.
 
 ## Main declarations
 

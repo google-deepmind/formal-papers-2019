@@ -11,11 +11,15 @@ M. Boffi and Jean-Jacques E. Slotine, licensed under CC BY 4.0
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
 is implied. See README.md. -/
 
-public import Papers.arxiv_1912_13154.BregmanAdaptation
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Papers.arxiv_1912_13154.BregmanAdaptation
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Sliding-Variable Filter Hierarchy, Local Boundedness, and Error-Model Bootstrap
@@ -80,7 +84,7 @@ All references are to `arXiv:1912.13154v7`:
   `errorModel_convergence_of_integrableOn`, `linearSliding_bootstrap`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace
@@ -93,9 +97,10 @@ section LocalBoundedness
 
 variable {n p : ℕ}
 
-/-- **Uniform-in-time local boundedness** of a parameterized scalar plant dynamics
-`f : ℝⁿ → ℝᵖ → ℝ → ℝ`: on every bounded ball `‖x‖ ≤ R`, `‖θ‖ ≤ R`,
-`|f x θ t|` is uniformly bounded over all `t ≥ 0`. -/
+/-- **Uniform-in-time local boundedness** (Assumption 2.1, label: `assmp:bound`) of a
+parameterized scalar plant dynamics `f : ℝⁿ → ℝᵖ → ℝ → ℝ`: on every bounded ball `‖x‖ ≤ R`,
+`‖θ‖ ≤ R`, `|f x θ t|` is uniformly bounded over all `t ≥ 0`. -/
+@[expose]
 def IsLocallyBoundedUniformlyInTime
     (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → ℝ) : Prop :=
   ∀ R ≥ (0 : ℝ), ∃ M ≥ (0 : ℝ), ∀ (x : EuclideanSpace ℝ (Fin n))
@@ -117,8 +122,10 @@ theorem isLocallyBoundedUniformlyInTime_iff
         (θ : EuclideanSpace ℝ (Fin p)), ‖x‖ ≤ R → ‖θ‖ ≤ R → ∀ t ≥ (0 : ℝ), |f x θ t| ≤ M :=
   Iff.rfl
 
-/-- **Uniform-in-time local boundedness** of a linear regressor `Y : ℝⁿ → ℝ → ℝᵖ`:
-on every bounded state ball `‖x‖ ≤ R`, `‖Y x t‖` is uniformly bounded over all `t ≥ 0`. -/
+/-- **Uniform-in-time local boundedness** (Assumption 2.1, label: `assmp:bound`) of a linear
+regressor `Y : ℝⁿ → ℝ → ℝᵖ`: on every bounded state ball `‖x‖ ≤ R`, `‖Y x t‖` is uniformly
+bounded over all `t ≥ 0`. -/
+@[expose]
 def IsRegressorLocallyBounded
     (Y : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p)) : Prop :=
   ∀ R ≥ (0 : ℝ), ∃ M ≥ (0 : ℝ), ∀ (x : EuclideanSpace ℝ (Fin n)),
@@ -238,6 +245,7 @@ to the scalar sliding variable `s = (d/dt + λ)^m (x₀ - x_{d,0})`:
 1. `0 < lam`,
 2. `d/dt (x - x_d)_k = (x - x_d)_{k+1}` for each `k : Fin m` and `t ≥ 0`,
 3. `s(t) = ∑_{j=0}^m C(m, j) λ^{m - j} (x(t) - x_d(t))_j` for all `t ≥ 0`. -/
+@[expose]
 def IsSlidingSystem {m : ℕ} (lam : ℝ)
     (x x_d : ℝ → EuclideanSpace ℝ (Fin (m + 1))) (s : ℝ → ℝ) : Prop :=
   0 < lam ∧
@@ -258,7 +266,7 @@ theorem isSlidingSystem_def {m : ℕ} (lam : ℝ)
             (m.choose j.val : ℝ) * lam ^ (m - j.val) * (x t - x_d t) j)) :=
   rfl
 
-@[simp, grind =]
+@[grind =]
 theorem isSlidingSystem_iff {m : ℕ} {lam : ℝ}
     {x x_d : ℝ → EuclideanSpace ℝ (Fin (m + 1))} {s : ℝ → ℝ} :
     IsSlidingSystem lam x x_d s ↔
@@ -566,12 +574,13 @@ private noncomputable def stageBddAux (z₀ : ℕ → ℝ) (M_s lam : ℝ) (m : 
   | 0 => M_s
   | d + 1 => |z₀ (m - (d + 1))| + stageBddAux z₀ M_s lam m d / lam
 
-/-- **Finite-horizon `T`-independent a priori bound for sliding error dynamics**:
-given `m`, `lam > 0`, `η > 0`, `C`, `B_d ≥ 0`, and initial error/sliding values `(e₀, s₀)`,
-there exists a state bound `B_x ≥ 0` **independent of the existence horizon `T`** such that
-for any `[0, T)` solution `(x, x_d, s, f_tilde)` with `x 0 - x_d 0 = e₀`, `s 0 = s₀`,
-`∫₀ᵗ f_tilde^2 ≤ C`, and `‖x_d t‖ ≤ B_d` on `[0, T)`, both `|s t| ≤ |s₀| + √(C / (2 η))` and
-`‖x t‖ ≤ B_x` hold across all `t ∈ [0, T)` (ruling out finite-time escape). -/
+/-- **Finite-horizon `T`-independent a priori bound for sliding error dynamics**
+(Lemma C.2, label: `lem:conv`): given `m`, `lam > 0`, `η > 0`, `C`, `B_d ≥ 0`, and initial
+error/sliding values `(e₀, s₀)`, there exists a state bound `B_x ≥ 0` **independent of the
+existence horizon `T`** such that for any `[0, T)` solution `(x, x_d, s, f_tilde)` with
+`x 0 - x_d 0 = e₀`, `s 0 = s₀`, `∫₀ᵗ f_tilde^2 ≤ C`, and `‖x_d t‖ ≤ B_d` on `[0, T)`, both
+`|s t| ≤ |s₀| + √(C / (2 η))` and `‖x t‖ ≤ B_x` hold across all `t ∈ [0, T)` (ruling out
+finite-time escape). -/
 theorem errorModel_finiteHorizon_bdd (m : ℕ) {lam η C B_d : ℝ}
     (hlam : 0 < lam) (hη : 0 < η) (hB_d : 0 ≤ B_d)
     (e₀ : EuclideanSpace ℝ (Fin (m + 1))) (s₀ : ℝ) :
@@ -701,9 +710,9 @@ theorem errorModel_finiteHorizon_bdd (m : ℕ) {lam η C B_d : ℝ}
     _ ≤ ‖x t - x_d t‖ + ‖x_d t‖ := norm_add_le _ _
     _ ≤ B_e + B_d := add_le_add he_norm (hx_d t ht)
 
-/-- **Sliding error-model bootstrap from `L²` function-approximation error**:
-consider the `(m + 1)`-st order sliding system `(x, x_d, s)` coupled to the
-first-order sliding filter `s' = -η s + (f(x, a_hat, t) - f(x, a, t))` (`η > 0`)
+/-- **Sliding error-model bootstrap from `L²` function-approximation error**
+(Lemma C.2, label: `lem:conv`): consider the `(m + 1)`-st order sliding system `(x, x_d, s)`
+coupled to the first-order sliding filter `s' = -η s + (f(x, a_hat, t) - f(x, a, t))` (`η > 0`)
 under uniform-in-time local boundedness (`IsLocallyBoundedUniformlyInTime f`), bounded desired
 trajectory `x_d`, bounded parameter estimate `a_hat`, and bounded finite-horizon `L²` energy
 `∫₀ᵗ (f(x τ, a_hat τ, τ) - f(x τ, a, τ))^2 dτ ≤ C`. Then:
@@ -780,7 +789,7 @@ theorem errorModel_convergence {m p : ℕ} {lam η C B_d B_a : ℝ}
   exact ⟨hs_bd, ⟨B_x, hB_x_nn, hx_bd⟩, ⟨2 * M_f, by positivity, hf_bd⟩,
     hf_int, hs_int, hs_lim, hx_lim⟩
 
-/-- **`IntegrableOn` wrapper for sliding error-model convergence**:
+/-- **`IntegrableOn` wrapper for sliding error-model convergence** (Lemma C.2, label: `lem:conv`):
 deduces `s ∈ L^∞ ∩ L²`, `x ∈ L^∞`, `f̃ ∈ L^∞`, `s → 0`, and `x - x_d → 0` directly from
 `IntegrableOn (fun t ↦ (f (x t) (a_hat t) t - f (x t) a t) ^ 2) (Ici 0) volume` and
 `∀ t ≥ 0, ‖a_hat t - a‖ ≤ B_a`. -/
@@ -819,7 +828,7 @@ theorem errorModel_convergence_of_integrableOn {m p : ℕ} {lam η B_d B_a : ℝ
   exact ⟨⟨|s 0| + Real.sqrt ((1 / (2 * η)) * C), by positivity, hs_bd⟩,
     hx_bd, hf_bd, hs_int, hs_lim, hx_lim⟩
 
-/-- **Linearly parameterized sliding bootstrap**:
+/-- **Linearly parameterized sliding bootstrap (Lemma C.2, label: `lem:conv`)**:
 for a linearly parameterized plant `s' = -η s + ⟪Y(x, t), a_hat - a⟫` (`η > 0`) coupled to
 `IsSlidingSystem lam x x_d s` with `IsRegressorLocallyBounded Y` and bounded `x_d`, once a Lyapunov
 function establishes `|s t| ≤ B_s`, `‖a_hat t - a‖ ≤ B_a`, and `s^2 ∈ L¹([0, ∞))`, it follows

@@ -24,9 +24,9 @@ import TauCeti.Analysis.Fourier.PoissonSummation
 /-!
 # Examples of Autocorrelation, Diffraction, and Weak Tilings: Shared Utilities and Lattice Tiles
 
-Formalization of Section 3.3 (`\label{expA8.1}`) of Nir Lev and Máté Matolcsi, *The Fuglede
+Formalization of Section 3.3 (Example 3.2) of Nir Lev and Máté Matolcsi, *The Fuglede
 conjecture for convex domains is true in all dimensions* (`arXiv:1904.12262v4`), under standard
-Lean axioms (`\label{expA8.2}` and `\label{expA8.3}` are formalized in `TwoIntervalExample.lean`,
+Lean axioms (Examples 3.3 and 3.4 are formalized in `TwoIntervalExample.lean`,
 `QuadraticShearTiling.lean`, and `QuadraticShearExample.lean`):
 
 1. **Shared counting-measure convolution, coordinate, and 1D Fourier utilities** (`e₁`, `e₂`,
@@ -34,7 +34,7 @@ Lean axioms (`\label{expA8.2}` and `\label{expA8.3}` are formalized in `TwoInter
    `ae_eq_zero_Ico_of_forall_integral_fourier_eq_zero`).
 2. **Lattice tiles** (`hasLebesgueSpectrum_dual_of_isLatticeTile`,
    `latticeDual_truncation_conv_eq_countingOn`,
-   `latticeTile_autocorrelation_diffraction_properTiling`, `\label{expA8.1}`):
+   `latticeTile_autocorrelation_diffraction_properTiling`):
    for a full lattice tile `Ω` with translation lattice `L` and dual spectrum `Λ = L^*`, the
    finite-average autocorrelation measures equal `γ = δ_Λ`, the diffraction measure is
    `σ = m(Ω) • δ_L`, and the weak tiling measure `μ = δ_{L \ {0}}` is a proper tiling measure.
@@ -53,7 +53,7 @@ Lean axioms (`\label{expA8.2}` and `\label{expA8.3}` are formalized in `TwoInter
 ## Source correspondence
 
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 3.3 (lines
-1034–1056, `\label{expA8.1}`).
+1034–1056, Example 3.2).
 -/
 
 public section
@@ -410,9 +410,9 @@ theorem ae_eq_zero_Ico_of_forall_integral_fourier_eq_zero
 
 end SharedUtilities
 
-/-! ### 2. Example 3.2 (`\label{expA8.1}`): Lattice tiles -/
+/-! ### 2. Example 3.2: Lattice tiles -/
 
-section Example31
+section Example32
 
 variable {d : ℕ}
 
@@ -465,7 +465,7 @@ theorem latticeDual_truncation_conv_eq_countingOn
     ENNReal.inv_mul_cancel (Nat.cast_ne_zero.mpr hF_ne.card_pos.ne') (ENNReal.natCast_ne_top _),
     one_smul]
 
-/-- **Example 3.2 (`\label{expA8.1}`)**: for a bounded measurable lattice tile `Ω ⊆ ℝ^d` with
+/-- **Example 3.2**: for a bounded measurable lattice tile `Ω ⊆ ℝ^d` with
 lattice `L` and dual spectrum `Λ = L^*`, all ball-averaged autocorrelations equal `γ = δ_Λ`, the
 diffraction measure is `σ = m(Ω) • δ_L` by Poisson summation, and the resulting weak tiling measure
 `μ = δ_{L \ {0}}` of `Ωᶜ` is a proper tiling measure. -/
@@ -654,7 +654,7 @@ theorem latticeTile_autocorrelation_diffraction_properTiling
   exact ⟨hspec, fun _ hr ↦ latticeDual_truncation_conv_eq_countingOn L hr,
     hγ_tb, hσ_tb, hsupp_γ, hγ_ball, hFT, hσ_posDiff, hμ_eq, hμ_proper⟩
 
-end Example31
+end Example32
 
 end Papers.arxiv_1904_12262
 

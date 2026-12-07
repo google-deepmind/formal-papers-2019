@@ -1,5 +1,7 @@
 # Inverse Norm Estimation of Perturbed Laplace Operators (`arXiv:1910.02200`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Kouta Sekine, Kazuaki Tanaka, and Shin'ichi Oishi, *Inverse norm
 estimation of perturbed Laplace operators and corresponding eigenvalue problems*
 (`arXiv:1910.02200v2`, 2021-03-30 revision; DOI: `10.1016/j.camwa.2021.12.002`), proving all

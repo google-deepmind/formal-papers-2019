@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillaume Staerman, Pavlo Mozharovskyi, and Stephan Clémençon, "The Area of the Convex Hull of
 Sampled Curves: a Robust Functional Statistical Depth Measure", arXiv:1910.04085 (v1, 2019),
-https://arxiv.org/abs/1910.04085v1. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
+https://arxiv.org/abs/1910.04085v2. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
 Mozharovskyi, and Stephan Clémençon, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -22,9 +22,10 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 This module establishes the foundational analytical, geometric, and invariance properties of the
 ACH depth kernel `achKernel` from Staerman, Mozharovskyi, and Clémençon
-(`arXiv:1910.04085v1`):
+(`arXiv:1910.04085v2`):
 
-- **Hausdorff continuity of bands and hulls (Lemma A.1, )**:
+- **Hausdorff continuity of bands and hulls
+  (Lemma A.1, `Robust_FSD_arxiv.tex:576-581`)**:
   `hausdorffDist_curveGraph_le`, `hausdorffDist_hullGraphSet_le`,
   `lipschitzWith_one_hullGraphBody`, `hausdorffDist_planarBandSet_le`,
   `lipschitzWith_one_planarBand_append`, and
@@ -35,21 +36,21 @@ ACH depth kernel `achKernel` from Staerman, Mozharovskyi, and Clémençon
   `continuous_achKernel_curve`, `measurable_achKernel`,
   `volumeReal_hullGraphBody_append_pos`, and
   `continuousAt_achKernel_of_ne`.
-- **Scalar affine invariance (Proposition 3.1, )**:
+- **Scalar affine invariance (Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`)**:
   `achKernel_affine`, `achDepth_affine`,
   `avgAchDepth_affine`, `isScalarAffineInvariantDepth_achDepth`, and
   `isScalarAffineInvariantDepth_avgAchDepth`.
 
 ## Source correspondence
 
-Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
+Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v2`).
 
-- Proposition 3.1 (, scalar affine invariance), Appendix A.1.1:
+- Proposition 3.1 (scalar affine invariance), Appendix A.1.1:
   `achKernel_affine`, `achDepth_affine`, `avgAchDepth_affine`,
   `isScalarAffineInvariantDepth_achDepth`, `isScalarAffineInvariantDepth_avgAchDepth`.
 - Appendix A.2: `continuous_achKernel_curve`,
   `measurable_achKernel`, `continuousAt_achKernel_of_ne`.
-- Lemma A.1 (, Appendix A.6): `hausdorffDist_planarBandSet_le`,
+- Lemma A.1 (Appendix A.6): `hausdorffDist_planarBandSet_le`,
   `lipschitzWith_one_planarBand_append`, `hausdorffDist_bandCurveSet_le`.
 
 ## Formalization Notes
@@ -57,7 +58,7 @@ Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
 See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal Pointwise Topology
@@ -185,8 +186,9 @@ private lemma clamp_abs_sub_le {a b y d : ℝ} (hd : 0 ≤ d) (hab : a ≤ b)
     · rw [min_eq_left hby, max_eq_right hab, abs_of_nonneg (sub_nonneg.mpr hby)]
       linarith
 
-/-- **Hausdorff Continuity of Planar Bands (Lemma A.1, )**: the planar band
-`planarBandSet hj xs` is `1`-Lipschitz in `xs` with respect to the Hausdorff distance. -/
+/-- **Hausdorff Continuity of Planar Bands (Lemma A.1, `Robust_FSD_arxiv.tex:576-581`)**:
+the planar band `planarBandSet hj xs` is `1`-Lipschitz in `xs` with respect to the Hausdorff
+distance. -/
 theorem hausdorffDist_planarBandSet_le {j : ℕ} (hj : 1 ≤ j) (xs ys : Fin j → Curve) :
     Metric.hausdorffDist (planarBandSet hj xs) (planarBandSet hj ys) ≤ dist xs ys := by
   have hdir : ∀ u v : Fin j → Curve, ∀ p ∈ planarBandSet hj u,
@@ -224,7 +226,8 @@ theorem hausdorffDist_planarBandSet_le {j : ℕ} (hj : 1 ≤ j) (xs ys : Fin j �
     exact hdir ys xs p hp)
 
 /-- The planar band `x ↦ planarBandNonemptyCompact (Nat.succ_pos j) (appendCurve xs x)` is
-`1`-Lipschitz in `x : Curve` with respect to the Hausdorff distance (Lemma A.1, ). -/
+`1`-Lipschitz in `x : Curve` with respect to the Hausdorff distance (Lemma A.1,
+`Robust_FSD_arxiv.tex:576-581`). -/
 theorem lipschitzWith_one_planarBand_append {j : ℕ} (xs : Fin j → Curve) :
     LipschitzWith 1
       (fun x : Curve ↦ planarBandNonemptyCompact (Nat.succ_pos j) (appendCurve xs x)) := by
@@ -236,8 +239,8 @@ theorem lipschitzWith_one_planarBand_append {j : ℕ} (xs : Fin j → Curve) :
     (appendCurve xs y)).trans ?_
   simpa using (lipschitzWith_one_appendCurve xs).dist_le_mul x y
 
-/-- **Hausdorff Continuity of Functional Bands (Lemma A.1, )**: in the Banach space
-`Curve`, the functional band `bandCurveSet hj xs` satisfies
+/-- **Hausdorff Continuity of Functional Bands (Lemma A.1, `Robust_FSD_arxiv.tex:576-581`)**:
+in the Banach space `Curve`, the functional band `bandCurveSet hj xs` satisfies
 `Metric.hausdorffDist (bandCurveSet hj xs) (bandCurveSet hj ys) ≤ dist xs ys`. -/
 theorem hausdorffDist_bandCurveSet_le {j : ℕ} (hj : 1 ≤ j) (xs ys : Fin j → Curve) :
     Metric.hausdorffDist (bandCurveSet hj xs) (bandCurveSet hj ys) ≤ dist xs ys := by
@@ -549,8 +552,8 @@ private lemma map_piProb {j : ℕ} (f : Curve → Curve) (hf : Continuous f)
   refine Finset.prod_congr rfl fun k _ ↦ ?_
   rw [coe_pushforwardProb, Measure.map_apply hf.measurable (hs k)]
 
-/-- Scalar affine invariance of population ACH depth `achDepth` (Proposition 3.1, ).
--/
+/-- Scalar affine invariance of population ACH depth `achDepth`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem achDepth_affine (J : ℕ) (x : Curve) (P : ProbabilityMeasure Curve)
     {a : ℝ} (ha : a ≠ 0) (b : ℝ) :
     achDepth J x P = achDepth J (affineCurve a b x)
@@ -563,8 +566,8 @@ theorem achDepth_affine (J : ℕ) (x : Curve) (P : ProbabilityMeasure Curve)
   refine integral_congr_ae (ae_of_all _ fun xs ↦ ?_)
   exact (achKernel_affine J x xs ha b).symm
 
-/-- Scalar affine invariance of average ACH depth `avgAchDepth` (Proposition 3.1, ).
--/
+/-- Scalar affine invariance of average ACH depth `avgAchDepth`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem avgAchDepth_affine (J : ℕ) (x : Curve) (P : ProbabilityMeasure Curve)
     {a : ℝ} (ha : a ≠ 0) (b : ℝ) :
     avgAchDepth J x P = avgAchDepth J (affineCurve a b x)
@@ -573,14 +576,16 @@ theorem avgAchDepth_affine (J : ℕ) (x : Curve) (P : ProbabilityMeasure Curve)
   congr 1
   exact Finset.sum_congr rfl fun j _ ↦ achDepth_affine j x P ha b
 
-/-- `achDepth J` satisfies `IsScalarAffineInvariantDepth` for every `J : ℕ`. -/
+/-- `achDepth J` satisfies `IsScalarAffineInvariantDepth` for every `J : ℕ`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem isScalarAffineInvariantDepth_achDepth (J : ℕ) :
     IsScalarAffineInvariantDepth (achDepth J) := by
   rw [isScalarAffineInvariantDepth_def]
   intro x P a b ha
   exact achDepth_affine J x P ha b
 
-/-- `avgAchDepth J` satisfies `IsScalarAffineInvariantDepth` for every `J : ℕ`. -/
+/-- `avgAchDepth J` satisfies `IsScalarAffineInvariantDepth` for every `J : ℕ`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem isScalarAffineInvariantDepth_avgAchDepth (J : ℕ) :
     IsScalarAffineInvariantDepth (avgAchDepth J) := by
   rw [isScalarAffineInvariantDepth_def]

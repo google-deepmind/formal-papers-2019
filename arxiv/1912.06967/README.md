@@ -1,5 +1,7 @@
 # A Generalized Eigenvector-Eigenvalue Identity from the Viewpoint of Exterior Algebra (`arXiv:1912.06967v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Malgorzata Stawiska, *"A generalized eigenvector-eigenvalue identity from the viewpoint of exterior algebra"*, *Advances in Applied Clifford Algebras* (2025) 35:15 (`arXiv:1912.06967v2`). All definitions, lemmas, propositions, and theorems are formalized in `namespace Papers.arxiv_1912_06967` under standard Lean axioms.
 
 ## Source & Attribution

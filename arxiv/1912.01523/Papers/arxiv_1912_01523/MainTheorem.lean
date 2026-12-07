@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pablo Shmerkin, Han Yu, "On sets containing
-   a unit distance in every direction", arXiv:1912.01523, https://arxiv.org/abs/1912.01523v2.
+   a unit distance in every direction", arXiv:1912.01523, https://arxiv.org/abs/1912.01523v3.
    Original paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_1912_01523.UpperBoxDimension
 # Main Theorem and Dimension Profiles for Dipole Kakeya Sets
 
 This module synthesizes the main results of Pablo Shmerkin and Han Yu, *On sets containing a unit
-distance in every direction* (`arXiv:1912.01523`, `arXiv:1912.01523v2`, Discrete Analysis 2021:5,
+distance in every direction* (`arXiv:1912.01523`, `arXiv:1912.01523v3`, Discrete Analysis 2021:5,
 DOI `10.19086/da.22058`), combining the planar lower bounds
 $\underline{\dim}_{\mathrm{B}}(A) \ge 4 / 7$ and $\dim_{\mathrm{A}}(A) \ge 2 / 3$ for all
 $A \in \mathcal{DK}_2$, the general-dimension compact constructions with

@@ -64,17 +64,17 @@ estimates, and trajectory integral chain-rule bounds are formalized in
 
 `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946`):
 
-* Section 2.3 (`\eqref{mass-cons}`, `\eqref{Rij=Gj}`, `\eqref{localchoice}`, `\eqref{H}`,
-  lines 834–932): `outLinks`, `inLinks`, `localChoice`, `routingMatrix`, `flowDrift`.
-* Section 4, Lemma 2 (`\label{lemma:l1}`, `\eqref{maxv}`, lines 1267–1311) and acyclic graph
+* Section II.3 (Eqs. (12), (14)–(15), (20), lines 834–932):
+  `outLinks`, `inLinks`, `localChoice`, `routingMatrix`, `flowDrift`.
+* Section IV, Lemma 2 (Eq. (35), lines 1267–1311) and acyclic graph
   weights (Lemma 3, lines 1312–1370): `lemma_l1_of_pos`, `lemma_l1_openPathPrefs`,
   `lemma_l1_simple`, `lemma_l1_multigraph`, `lemma_l1_pathSimplex`, `IsAcyclicNetwork`,
   `dagWeight`, `upstreamRank`.
 
 ## Formalization Notes
 
-In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946`, Section 4, Lemma 2
-`\label{lemma:l1}`, lines 1267–1311): dividing `\eqref{2step}` by total inflow `\alpha` requires
+In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`, Section IV, Lemma 2,
+lines 1267–1311): dividing Eq. (37) by total inflow `\alpha` requires
 `\alpha > 0` (which holds whenever `z_\gamma > 0` for all `\gamma`, hence on `\mathcal{Z}^\circ`,
 `lemma_l1_of_pos`). When `\alpha = 0` on the boundary of `\mathcal{S}_\lambda`, the uniform
 fallback `(outLinks Q v).card⁻¹` satisfies `\ge |\mathcal{V}|⁻¹` on simple graphs
@@ -998,8 +998,9 @@ private theorem lemma_l1_core {Q : V → V → Type*} [Fintype V] [DecidableEq V
           _ ≤ B * Ebar.sup' hE g := mul_le_mul_of_nonneg_right hBV hsup_nn
       exact (inv_le_iff_one_le_mul₀' hBpos).2 hmul_le
 
-/-- For strictly positive path preferences `∀ γ, 0 < z γ`, every nonempty link subset `Ebar`
-contains a link `j` whose downstream fraction outside `Ebar` is at least `|V|⁻¹`. -/
+/-- **Lemma 2 (label: `lemma:l1`, label: `valorecostante`, label: `maxv`, Eq. (35))**: for
+strictly positive path preferences `∀ γ, 0 < z γ`, every nonempty link subset `Ebar` contains a
+link `j` whose downstream fraction outside `Ebar` is at least `|V|⁻¹`. -/
 theorem lemma_l1_of_pos {Q : V → V → Type*} [Fintype V] [DecidableEq V]
     [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] {o d : V} [IsTrafficNetwork Q o d]
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)} (hz : ∀ γ, 0 < z γ)
@@ -1008,7 +1009,8 @@ theorem lemma_l1_of_pos {Q : V → V → Type*} [Fintype V] [DecidableEq V]
       1 - ∑ i ∈ Ebar.filter (fun e ↦ e.1 = j.2.1), localChoice Q o d z i) :=
   lemma_l1_core (fun γ ↦ (hz γ).le) hE le_rfl (Or.inl hz)
 
-/-- Specialization of `lemma_l1_of_pos` to `z ∈ openPathPrefs Q C o d lam`. -/
+/-- **Lemma 2 (label: `lemma:l1`, open path preferences)**: specialization of `lemma_l1_of_pos`
+to `z ∈ openPathPrefs Q C o d lam`. -/
 theorem lemma_l1_openPathPrefs {Q : V → V → Type*} [Fintype V] [DecidableEq V]
     [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] {C : Link Q → ℝ≥0∞} {o d : V}
     [IsTrafficNetwork Q o d] {lam : ℝ}
@@ -1018,8 +1020,9 @@ theorem lemma_l1_openPathPrefs {Q : V → V → Type*} [Fintype V] [DecidableEq 
       1 - ∑ i ∈ Ebar.filter (fun e ↦ e.1 = j.2.1), localChoice Q o d z i) :=
   lemma_l1_of_pos ((mem_openPathPrefs_iff Q C o d lam z).1 hz).2 hE
 
-/-- On any simple traffic network (`∀ u v, Subsingleton (Q u v)`), the exact `|V|⁻¹` bound holds
-for all nonnegative path preferences `∀ γ, 0 ≤ z γ` (including `lam = 0` and boundary points). -/
+/-- **Lemma 2 (label: `lemma:l1`, simple graph)**: on any simple traffic network
+(`∀ u v, Subsingleton (Q u v)`), the exact `|V|⁻¹` bound holds for all nonnegative path preferences
+`∀ γ, 0 ≤ z γ` (including `lam = 0` and boundary points). -/
 theorem lemma_l1_simple {Q : V → V → Type*} [Fintype V] [DecidableEq V]
     [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] [∀ u v, Subsingleton (Q u v)]
     {o d : V} [IsTrafficNetwork Q o d]
@@ -1030,9 +1033,9 @@ theorem lemma_l1_simple {Q : V → V → Type*} [Fintype V] [DecidableEq V]
   lemma_l1_core hz hE le_rfl (Or.inr fun v ↦
     Nat.cast_le.2 (card_outLinks_le_card_of_subsingleton (o := o) (d := d) v))
 
-/-- Unconditional bound on arbitrary multigraph traffic networks for all nonnegative path
-preferences `∀ γ, 0 ≤ z γ`: the maximum downstream fraction outside `Ebar` is at least
-`(max (Fintype.card V) (Fintype.card (Link Q)) : ℝ)⁻¹`. -/
+/-- **Lemma 2 (label: `lemma:l1`, multigraph)**: unconditional bound on arbitrary multigraph
+traffic networks for all nonnegative path preferences `∀ γ, 0 ≤ z γ`: the maximum downstream
+fraction outside `Ebar` is at least `(max (Fintype.card V) (Fintype.card (Link Q)) : ℝ)⁻¹`. -/
 theorem lemma_l1_multigraph {Q : V → V → Type*} [Fintype V] [DecidableEq V]
     [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] {o d : V} [IsTrafficNetwork Q o d]
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)} (hz : ∀ γ, 0 ≤ z γ)
@@ -1042,7 +1045,8 @@ theorem lemma_l1_multigraph {Q : V → V → Type*} [Fintype V] [DecidableEq V]
   lemma_l1_core hz hE (le_max_left _ _) (Or.inr fun v ↦
     (Nat.cast_le.2 (card_outLinks_le_card_link v)).trans (le_max_right _ _))
 
-/-- Specialization of `lemma_l1_multigraph` to `z ∈ pathSimplex Q o d lam`. -/
+/-- **Lemma 2 (label: `lemma:l1`)**: specialization of `lemma_l1_multigraph` to
+`z ∈ pathSimplex Q o d lam`. -/
 theorem lemma_l1_pathSimplex {Q : V → V → Type*} [Fintype V] [DecidableEq V]
     [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] {o d : V} [IsTrafficNetwork Q o d]
     {lam : ℝ} {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)} (hz : z ∈ pathSimplex Q o d lam)

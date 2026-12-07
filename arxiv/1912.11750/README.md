@@ -1,5 +1,7 @@
 # Formalization of *A new proof of Legendre's theorem on the Diophantine equation $ax^2+by^2+cz^2=0$* (`arXiv:1912.11750`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Jingbo Liu and Bruce McOsker's proof of Legendre's theorem on diagonal ternary Diophantine equations $a x^2 + b y^2 + c z^2 = 0$ via the Hasse invariant, the Hasse–Minkowski principle over $\mathbb{Q}$, and the Jacobi symbol, together with the conic examples of Section 4.
 
 ## Source & Attribution

@@ -1,5 +1,7 @@
 # Non-Abelian Gauge-Invariant Cellular Automata (`arXiv:1908.01229`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Non-Abelian Gauge-Invariant Cellular Automata* by Pablo Arrighi, Giuseppe Di Molfetta, and Nathanaël Eon (`arXiv:1908.01229`).
 
 All definitions, theorems, examples, and counterexamples compile with zero `sorry`s under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Every compiled definition, equation, proposition, and spacetime-diagram claim from Sections 2–4 of `arXiv:1908.01229` is formalized; as detailed in [Formalization Notes](#formalization-notes), the Proposition in Section 4 (*Characterization of equivalence of theories*) requires the additional hypothesis that the simulating theory `T'` is gauge-invariant with respect to a reversible (or surjective) automaton `Z'`, which the paper's own proof implicitly invokes.
@@ -9,7 +11,7 @@ All definitions, theorems, examples, and counterexamples compile with zero `sorr
 - **Title**: *Non-Abelian Gauge-Invariant Cellular Automata*
 - **Author(s)**: Pablo Arrighi, Giuseppe Di Molfetta, Nathanaël Eon
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1908.01229 (`arXiv:1908.01229`); DOI: https://doi.org/10.1007/978-3-030-34500-6_15
+- **Source**: https://arxiv.org/abs/1908.01229 (`arXiv:1908.01229v2`); DOI: https://doi.org/10.1007/978-3-030-34500-6_15
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

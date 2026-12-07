@@ -1,14 +1,16 @@
-# The Holographic Fishchain (`arXiv:1903.10508v1`)
+# The Holographic Fishchain (`arXiv:1903.10508v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Nikolay Gromov and Amit Sever, *"The Holographic Fishchain"*,
-`arXiv:1903.10508v1` (Phys. Rev. Lett. 123, 081602 (2019)).
+`arXiv:1903.10508v3` (Phys. Rev. Lett. 123, 081602 (2019)).
 
 ## Source & Attribution
 
 - **Title**: *The Holographic Fishchain*
 - **Author(s)**: Nikolay Gromov, Amit Sever
 - **Copyright**: Copyright © 2019 Nikolay Gromov, Amit Sever (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1903.10508 (`arXiv:1903.10508v1`); DOI: https://doi.org/10.1103/PhysRevLett.123.081602; Phys. Rev. Lett. 123, 081602 (2019)
+- **Source**: https://arxiv.org/abs/1903.10508 (`arXiv:1903.10508v3`); DOI: https://doi.org/10.1103/PhysRevLett.123.081602; Phys. Rev. Lett. 123, 081602 (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion [Formalization Notes](#formalization-notes) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -19,7 +21,7 @@ All compiled mathematical derivations, symmetries, variational equations of moti
 integrability constructions in both the vector (`6`) and spinor (`4`) representations,
 quasi-momentum asymptotics, conformal cross-ratio counts, the explicit `J = 2` test, and the
 Section 4 continuum-limit expansion in `main.tex`
-(`arXiv:1903.10508v1`) are formalized in `namespace Papers.arxiv_1903_10508` under standard Lean
+(`arXiv:1903.10508v3`) are formalized in `namespace Papers.arxiv_1903_10508` under standard Lean
 axioms (`propext`, `Classical.choice`, `Quot.sound`) with no additional axioms or external
 megatheorems.
 
@@ -64,7 +66,7 @@ in Sections 1 and 4 carry no separate formal theorem obligations.
 ## Formalization Notes
 
 This file records local mathematical discrepancies identified in the compiled source
-`main.tex` (`arXiv:1903.10508v1`, Nikolay Gromov and Amit Sever,
+`main.tex` (`arXiv:1903.10508v3`, Nikolay Gromov and Amit Sever,
 *"The Holographic Fishchain"*, Phys. Rev. Lett. 123, 081602 (2019)). Each item below is backed by
 a compiling counterexample theorem and a sharp repair proved in `Papers/arxiv_1903_10508/` under
 standard Lean axioms.
@@ -73,7 +75,7 @@ standard Lean axioms.
 
 ### 1. Coefficient in the dynamical evolution equation for `R²(t)` (`main.tex:284`)
 
-- **Source statement (`main.tex:284`, `arXiv:1903.10508v1`)**:
+- **Source statement (`main.tex:284`, `arXiv:1903.10508v3`)**:
   Contracting the equation of motion Eq. (12) with $X_i$ under $X_i^2 = -R^2$ is stated to
   yield $2\partial_t^2 R^2 = \eta_i R^2$ and, after summing with $\sum_{i=1}^J \eta_i = J$,
   $2\partial_t^2 R^2 = R^2$.
@@ -105,7 +107,7 @@ standard Lean axioms.
 
 ### 2. Sign of `𝕋⁶(0)` on the positive Virasoro branch (`main.tex:295`)
 
-- **Source statement (`main.tex:295`, `arXiv:1903.10508v1`)**:
+- **Source statement (`main.tex:295`, `arXiv:1903.10508v3`)**:
   The source states that the Virasoro constraint Eq. (11) ($\dot X_i^2 = \mathcal{L} =
   2\prod_k (-X_k \cdot X_{k+1})^{-1/J}$) results in $\mathbb{T}^{\bf 6}(0) = (-1)^J$.
 - **Exact identity and sharp repair**:
@@ -134,7 +136,7 @@ standard Lean axioms.
 
 ### 3. Relative sign in the `J = 2` Virasoro charge relation (`main.tex:320`)
 
-- **Source statement (`main.tex:320`, `arXiv:1903.10508v1`)**:
+- **Source statement (`main.tex:320`, `arXiv:1903.10508v3`)**:
   With $\mathcal{D} = i r^2 \dot s$ and $\mathcal{S}_1 = r^2 \dot\phi$, the text writes the
   Virasoro constraint Eq. (11) as
   $$\pm 4 = r^4(\dot s^2 + \dot\phi^2) = \mathcal{D}^2 + \mathcal{S}_1^2.$$

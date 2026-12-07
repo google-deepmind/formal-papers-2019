@@ -1,5 +1,7 @@
 # Quantile Inverse Optimization: Improving Stability in Inverse Linear Programming (`arXiv:1908.02376v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical results, algorithms, complexity reductions, and worked numerical examples from Zahed Shahmoradi and Taewoo Lee, *Quantile Inverse Optimization: Improving Stability in Inverse Linear Programming* (`arXiv:1908.02376v2`, revised 2020-07-04; published in *Operations Research*, DOI `10.1287/opre.2021.2143`).
 
 ## Source & Attribution

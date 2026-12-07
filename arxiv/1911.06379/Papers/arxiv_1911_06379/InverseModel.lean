@@ -59,16 +59,16 @@ Maximization with a VAE Prior* (`arXiv:1911.06379v1`).
 
 ## Source correspondence
 
-* Section 1, Eq. (1) (, `body.tex:8–10`) ↔
+* Section 1, Eq. (1) (`eq:data-term`, `body.tex:8–10`) ↔
   `Papers.arxiv_1911_06379.LinearDegradationModel`,
   `Papers.arxiv_1911_06379.LinearDegradationModel.dataFidelity`.
-* Section 1, Eq. (2) (, `body.tex:12–14`) ↔
+* Section 1, Eq. (2) (`eq:MAP`, `body.tex:12–14`) ↔
   `Papers.arxiv_1911_06379.LinearDegradationModel.mapObjective`,
   `Papers.arxiv_1911_06379.LinearDegradationModel.isMaxOn_exp_neg_mapObjective_iff_isMinOn`.
-* Section 1, Eq. (3) (, `body.tex:38–44`) ↔
+* Section 1, Eq. (3) (`eq:Bora`, `body.tex:38–44`) ↔
   `Papers.arxiv_1911_06379.LinearDegradationModel.boraLatentObjective`,
   `Papers.arxiv_1911_06379.LinearDegradationModel.isMinOn_image_boraLatentObjective_iff`.
-* Section 2.1, Eq. (4) (, `body.tex:78–82`) ↔
+* Section 2.1, Eq. (4) (`eq:approx-prior`, `body.tex:78–82`) ↔
   `Papers.arxiv_1911_06379.prior_eq_mul_div_posterior`.
 * Section 3.3 (`body.tex:360`) ↔ `Papers.arxiv_1911_06379.tikhonovObjective`,
   `Papers.arxiv_1911_06379.regPseudoInverse`,
@@ -113,8 +113,8 @@ private theorem norm_affine_combo_sq_add_mul_norm_sub_sq {E F : Type*}
   rw [h1, ← h2]
   exact norm_combo_sq_add_mul_norm_sub_sq (L x₁ - y₀) (L x₂ - y₀) hab
 
-/-- Any strictly coercive continuous linear endomorphism on `EuclideanSpace ℝ (Fin n)` is
-injective. -/
+/-- Any strictly positive-definite continuous linear endomorphism on `EuclideanSpace ℝ (Fin n)`
+is injective. -/
 theorem injective_of_pos_le_inner {n : ℕ}
     (T : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n))
     (hT : ∃ c > 0, ∀ u, c * ‖u‖ ^ 2 ≤ ⟪u, T u⟫) :
@@ -131,7 +131,7 @@ theorem injective_of_pos_le_inner {n : ℕ}
 
 /-- Linear degradation model $y = A x + \text{noise}$ for an inverse problem estimating a signal
 $x \in \mathbb{R}^n$ from degraded measurements $y \in \mathbb{R}^m$ with Gaussian noise standard
-deviation $\sigma > 0$ (Section 1, Equation (1), ). -/
+deviation $\sigma > 0$ (Section 1, Equation (1), `eq:data-term`, `body.tex:8–10`). -/
 @[ext]
 structure LinearDegradationModel (n m : ℕ) where
   /-- Forward linear degradation operator $A : \mathbb{R}^n \to \mathbb{R}^m$. -/
@@ -174,8 +174,8 @@ theorem LinearDegradationModel.conjTranspose_matrix_toEuclideanLin_apply
     M.matrix_toEuclideanLin_apply, ContinuousLinearMap.adjoint_inner_right]
 
 /-- Quadratic negative log-likelihood data-fidelity functional
-$F_{\mathrm{data}}(x, y) = \frac{1}{2\sigma^2}\|A x - y\|^2$ (Equation (1),
-). -/
+$F_{\mathrm{data}}(x, y) = \frac{1}{2\sigma^2}\|A x - y\|^2$ (Equation (1), `eq:data-term`,
+`body.tex:8–10`). -/
 @[expose] noncomputable def LinearDegradationModel.dataFidelity
     (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   (1 / (2 * M.σ ^ 2)) * ‖M.A x - M.y‖ ^ 2
@@ -202,7 +202,7 @@ theorem LinearDegradationModel.contDiff_dataFidelity :
   exact contDiff_const.mul ((contDiff_norm_sq ℝ).comp (M.A.contDiff.sub contDiff_const))
 
 /-- The quadratic data-fidelity functional $x \mapsto F_{\mathrm{data}}(x, y)$ is convex on
-$\mathbb{R}^n$ (Section 1, Equation (1), ). -/
+$\mathbb{R}^n$ (Section 1, Equation (1), `eq:data-term`, `body.tex:8–10`). -/
 theorem LinearDegradationModel.convexOn_dataFidelity :
     ConvexOn ℝ Set.univ M.dataFidelity := by
   refine ⟨convex_univ, fun x₁ _ x₂ _ a b ha hb hab ↦ ?_⟩
@@ -221,7 +221,8 @@ theorem LinearDegradationModel.convexOn_dataFidelity :
           b * ((1 / (2 * M.σ ^ 2)) * ‖M.A x₂ - M.y‖ ^ 2) := by ring
 
 /-- Maximum a posteriori (MAP) variational objective
-$x \mapsto F_{\mathrm{data}}(x, y) + G_{\mathrm{prior}}(x)$ (Equation (2), ). -/
+$x \mapsto F_{\mathrm{data}}(x, y) + G_{\mathrm{prior}}(x)$ (Equation (2), `eq:MAP`,
+`body.tex:12–14`). -/
 @[expose] noncomputable def LinearDegradationModel.mapObjective
     (Gprior : EuclideanSpace ℝ (Fin n) → ℝ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
   M.dataFidelity x + Gprior x
@@ -232,7 +233,8 @@ theorem LinearDegradationModel.mapObjective_def (Gprior : EuclideanSpace ℝ (Fi
 
 /-- Maximizing the unnormalized posterior density $\exp(-(F_{\mathrm{data}}(x, y) +
 G_{\mathrm{prior}}(x)))$ over a set $s$ is equivalent to minimizing the MAP variational objective
-$F_{\mathrm{data}}(x, y) + G_{\mathrm{prior}}(x)$ over $s$ (Equation (2), ). -/
+$F_{\mathrm{data}}(x, y) + G_{\mathrm{prior}}(x)$ over $s$ (Equation (2), `eq:MAP`,
+`body.tex:12–14`). -/
 theorem LinearDegradationModel.isMaxOn_exp_neg_mapObjective_iff_isMinOn
     (Gprior : EuclideanSpace ℝ (Fin n) → ℝ) (s : Set (EuclideanSpace ℝ (Fin n)))
     (x : EuclideanSpace ℝ (Fin n)) :
@@ -243,7 +245,7 @@ theorem LinearDegradationModel.isMaxOn_exp_neg_mapObjective_iff_isMinOn
 
 /-- Latent-space MAP objective $z \mapsto F_{\mathrm{data}}(G(z), y) + \frac{1}{2}\|z\|^2$ for a
 deterministic generator $G : \mathbb{R}^k \to \mathbb{R}^n$ with standard Gaussian latent prior
-$Z \sim \mathcal{N}(0, I_k)$ (Equation (3), ). -/
+$Z \sim \mathcal{N}(0, I_k)$ (Equation (3), `eq:Bora`, `body.tex:38–44`). -/
 @[expose] noncomputable def LinearDegradationModel.boraLatentObjective {k : ℕ}
     (G : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n))
     (z : EuclideanSpace ℝ (Fin k)) : ℝ :=
@@ -258,7 +260,7 @@ theorem LinearDegradationModel.boraLatentObjective_def {k : ℕ}
 $x' \mapsto F_{\mathrm{data}}(x', y) + \frac{1}{2}\|G^{-1}(x')\|^2$ over the generator range
 $\mathrm{range}(G)$ at $x = G(z)$ and minimizing the latent-space Bora objective
 $z' \mapsto F_{\mathrm{data}}(G(z'), y) + \frac{1}{2}\|z'\|^2$ over $\mathbb{R}^k$ at $z$ when
-$G^{-1} \circ G = \mathrm{id}$ (Equation (3), ). -/
+$G^{-1} \circ G = \mathrm{id}$ (Equation (3), `eq:Bora`, `body.tex:38–44`). -/
 theorem LinearDegradationModel.isMinOn_image_boraLatentObjective_iff {k : ℕ}
     (G : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n))
     (Ginv : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k))
@@ -271,7 +273,7 @@ theorem LinearDegradationModel.isMinOn_image_boraLatentObjective_iff {k : ℕ}
 
 /-- Bayes' rule identity expressing the marginal prior $p_X(x) = \frac{p_\theta(x \mid z) p_Z(z)}
 {p(z \mid x)}$ from the joint density factorization $p_\theta(x \mid z) p_Z(z) = p(z \mid x) p_X(x)$
-when $p(z \mid x) \ne 0$ (Equation (4), ). -/
+when $p(z \mid x) \ne 0$ (Equation (4), `eq:approx-prior`, `body.tex:78–82`). -/
 theorem prior_eq_mul_div_posterior {pX pTheta pZ pZGivenX : ℝ} (hpos : pZGivenX ≠ 0)
     (hJoint : pTheta * pZ = pZGivenX * pX) :
     pX = (pTheta * pZ) / pZGivenX := by
@@ -318,8 +320,9 @@ theorem inner_tikhonovCLM_self (M : LinearDegradationModel n m) (ε : ℝ)
   rw [tikhonovCLM_apply, inner_add_right, ContinuousLinearMap.adjoint_inner_right,
     inner_smul_right, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq]
 
-/-- Strict coercivity $\varepsilon \|u\|^2 \le \langle u, (A^T A + \varepsilon I) u \rangle$ for all
-$u \in \mathbb{R}^n$. -/
+/-- Quadratic-form lower bound
+$\varepsilon \|u\|^2 \le \langle u, (A^T A + \varepsilon I) u \rangle$
+for all $u \in \mathbb{R}^n$ (Section 3.3, `body.tex:360`). -/
 theorem mul_norm_sq_le_inner_tikhonovCLM (M : LinearDegradationModel n m) (ε : ℝ)
     (u : EuclideanSpace ℝ (Fin n)) :
     ε * ‖u‖ ^ 2 ≤ ⟪u, tikhonovCLM M ε u⟫ := by

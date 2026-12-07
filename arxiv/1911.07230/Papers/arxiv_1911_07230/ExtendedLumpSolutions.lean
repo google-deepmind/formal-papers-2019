@@ -87,7 +87,7 @@ in Case (VI), and
 counterexamples in `README.md` (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -108,25 +108,14 @@ private lemma hasDerivAt_integral_sub {g : ℝ → ℝ} (hg : Continuous g) (η 
     (hasDerivAt_const t η).sub (primitive_hasDerivAt_of_continuous hg 0 t)
   simpa using hd
 
-private lemma contDiff_integral_add {g : ℝ → ℝ} {k : ℕ} (hg : ContDiff ℝ k g) (η : ℝ) :
-    ContDiff ℝ (k + 1 : ℕ) (fun r : ℝ ↦ η + ∫ s in (1 : ℝ)..r, g s) :=
-  contDiff_primitive hg η
+private lemma contDiff1_integral_add {g : ℝ → ℝ} (hg : Continuous g) (η : ℝ) :
+    ContDiff ℝ 1 (fun r : ℝ ↦ η + ∫ s in (1 : ℝ)..r, g s) := by
+  simpa using contDiff_primitive (k := 0) (contDiff_zero.mpr hg) η
 
-private lemma contDiff_integral_sub {g : ℝ → ℝ} {k : ℕ} (hg : ContDiff ℝ k g) (η : ℝ) :
-    ContDiff ℝ (k + 1 : ℕ) (fun r : ℝ ↦ η - ∫ s in (1 : ℝ)..r, g s) := by
-  have hcd := (contDiff_const (c := η)).sub (contDiff_primitive hg 0)
+private lemma contDiff1_integral_sub {g : ℝ → ℝ} (hg : Continuous g) (η : ℝ) :
+    ContDiff ℝ 1 (fun r : ℝ ↦ η - ∫ s in (1 : ℝ)..r, g s) := by
+  have hcd := (contDiff_const (c := η)).sub (contDiff_primitive (k := 0) (contDiff_zero.mpr hg) 0)
   simpa using hcd
-
-private lemma coleHopfTransform_solves_bkp_of_univ (ρ : ℝ) (hρ : ρ ≠ 0) (a b : ℝ → ℝ)
-    {ξ : Spacetime → ℝ} (hξ : ContDiff ℝ 5 ξ)
-    (hsol : IsExpandedBilinearBkpOn a b ξ Set.univ)
-    {p : Spacetime} (ha : DifferentiableAt ℝ a (coordT p))
-    (hb : DifferentiableAt ℝ b (coordT p)) (hpos : 0 < ξ p) :
-    bkpResidual ρ a b (coleHopfTransform ρ ξ) p = 0 := by
-  let s : Set Spacetime := {q : Spacetime | 0 < ξ q}
-  have hs : IsOpen s := isOpen_lt continuous_const hξ.continuous
-  exact coleHopfTransform_solves_bkp_of_expanded ρ hρ a b hs hξ.contDiffOn
-    (fun _ hq ↦ hq) (fun q _ ↦ hsol q (Set.mem_univ q)) hpos ha hb
 
 private lemma cancel_two_factors {N M D A Q u C : ℝ} (hD : D ≠ 0) (hu : u ≠ 0) (hC : C ≠ 0)
     (heq : 12 * N * A * (-Q) * C = -4 * M * D * u) :
@@ -143,7 +132,7 @@ private lemma cancel_two_factors {N M D A Q u C : ℝ} (hD : D ≠ 0) (hu : u �
 /-! ### 2. Case (V) Quadratic Two-Wave Lump Solutions -/
 
 /-- Temporal phase function `ϑ₄(t)` for Case (V). -/
-def lumpCaseVTheta4 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpCaseVTheta4 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₉ - ∫ s in (1 : ℝ)..t,
     (ϑ₆ ^ 2 * ((ϑ₁ - ϑ₂ + ϑ₃) * (ϑ₁ ^ 2 + ϑ₃ ^ 2) * b s)) /
       (ϑ₁ ^ 2 * ϑ₂ ^ 2 + (ϑ₁ + ϑ₃) ^ 2 * ϑ₆ ^ 2)
@@ -155,7 +144,7 @@ theorem lumpCaseVTheta4_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ : ℝ) (b : ℝ → �
           (ϑ₁ ^ 2 * ϑ₂ ^ 2 + (ϑ₁ + ϑ₃) ^ 2 * ϑ₆ ^ 2) := rfl
 
 /-- Temporal phase function `ϑ₉(t)` for Case (V). -/
-def lumpCaseVTheta9 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₀ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpCaseVTheta9 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₀ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₁₀ - ∫ s in (1 : ℝ)..t,
     ((ϑ₁ ^ 2 + ϑ₃ ^ 2) * ϑ₆ * (ϑ₂ * ϑ₁ ^ 2 + (ϑ₁ + ϑ₃) * ϑ₆ ^ 2) * b s) /
       (ϑ₂ ^ 2 * ϑ₁ ^ 3 + (ϑ₁ + ϑ₃) ^ 2 * ϑ₆ ^ 2 * ϑ₁)
@@ -167,7 +156,7 @@ theorem lumpCaseVTheta9_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₀ : ℝ) (b : ℝ �
           (ϑ₂ ^ 2 * ϑ₁ ^ 3 + (ϑ₁ + ϑ₃) ^ 2 * ϑ₆ ^ 2 * ϑ₁) := rfl
 
 /-- Quadratic two-wave `ξ`-function for Case (V). -/
-def lumpCaseVTau (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ η₁₀ : ℝ) (b : ℝ → ℝ) (p : Spacetime) : ℝ :=
+@[expose] def lumpCaseVTau (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ η₁₀ : ℝ) (b : ℝ → ℝ) (p : Spacetime) : ℝ :=
   quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ (-ϑ₁ * ϑ₂ / ϑ₆) (ϑ₃ * ϑ₆ / ϑ₁)
     (lumpCaseVTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ b) (fun _ ↦ 0)
     (lumpCaseVTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₀ b) p
@@ -228,30 +217,25 @@ theorem isExpandedBilinearBkpOn_lumpCaseV (a b : ℝ → ℝ) (ϑ₁ ϑ₂ ϑ₃
   ring
 
 /-- Cole–Hopf transformation of `lumpCaseVTau` solves the variable-coefficient BKP equation at any
-positivity point when `ρ ≠ 0`, `b` is `C^4`, and `a` is differentiable at `coordT p`. -/
+positivity point when `ρ ≠ 0` and `b` is continuous. -/
 theorem coleHopfTransform_lumpCaseV_solves_bkp (ρ : ℝ) (hρ : ρ ≠ 0) (a b : ℝ → ℝ)
     (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ η₁₀ : ℝ)
     (hden : ϑ₂ ^ 2 * ϑ₁ ^ 3 + (ϑ₁ + ϑ₃) ^ 2 * ϑ₆ ^ 2 * ϑ₁ ≠ 0) (h6 : ϑ₆ ≠ 0)
-    (hb : ContDiff ℝ 4 b) {p : Spacetime} (ha : DifferentiableAt ℝ a (coordT p))
+    (hb : Continuous b) {p : Spacetime}
     (hpos : 0 < lumpCaseVTau ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ η₁₀ b p) :
     bkpResidual ρ a b (coleHopfTransform ρ (lumpCaseVTau ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ η₁₀ b)) p = 0 := by
-  have h4 : ContDiff ℝ 5 (lumpCaseVTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ b) :=
-    contDiff_integral_sub (by fun_prop) η₉
-  have h9 : ContDiff ℝ 5 (lumpCaseVTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₀ b) :=
-    contDiff_integral_sub (by fun_prop) η₁₀
-  have hξ : ContDiff ℝ 5 (lumpCaseVTau ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ η₁₀ b) :=
-    contDiff_quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ (-ϑ₁ * ϑ₂ / ϑ₆) (ϑ₃ * ϑ₆ / ϑ₁)
-      h4 contDiff_const h9
-  have hb_diff : DifferentiableAt ℝ b (coordT p) :=
-    (hb.differentiable (by norm_num)) (coordT p)
-  exact coleHopfTransform_solves_bkp_of_univ ρ hρ a b hξ
-    (isExpandedBilinearBkpOn_lumpCaseV a b ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ η₁₀ hden h6 hb.continuous)
-    ha hb_diff hpos
+  have h4 : ContDiff ℝ 1 (lumpCaseVTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ b) :=
+    contDiff1_integral_sub (by fun_prop) η₉
+  have h9 : ContDiff ℝ 1 (lumpCaseVTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₀ b) :=
+    contDiff1_integral_sub (by fun_prop) η₁₀
+  exact coleHopfTransform_quadraticAnsatz_solves_bkp ρ hρ a b ϑ₁ ϑ₂ ϑ₃ ϑ₆
+    (-ϑ₁ * ϑ₂ / ϑ₆) (ϑ₃ * ϑ₆ / ϑ₁) h4 contDiff_const h9
+    (isExpandedBilinearBkpOn_lumpCaseV a b ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₉ η₁₀ hden h6 hb) hpos
 
 /-! ### 3. Case (VI) Quadratic Two-Wave Lump Solutions -/
 
 /-- Wave-number parameter `ϑ₈` for Case (VI). -/
-def lumpCaseVITheta8 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ : ℝ) : ℝ :=
+@[expose] def lumpCaseVITheta8 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ : ℝ) : ℝ :=
   -ϑ₂ * (ϑ₁ + ϑ₂ + ϑ₃) / ϑ₇ - ϑ₆ - ϑ₇
 
 theorem lumpCaseVITheta8_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ : ℝ) :
@@ -259,7 +243,7 @@ theorem lumpCaseVITheta8_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ : ℝ) :
       -ϑ₂ * (ϑ₁ + ϑ₂ + ϑ₃) / ϑ₇ - ϑ₆ - ϑ₇ := rfl
 
 /-- Temporal phase function `ϑ₄(t)` for Case (VI). -/
-def lumpCaseVITheta4 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₁ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpCaseVITheta4 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₁ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₁₁ + ∫ s in (1 : ℝ)..t,
     ((ϑ₇ ^ 4 + 2 * ϑ₆ * ϑ₇ ^ 3 -
         (ϑ₁ ^ 2 - 2 * ϑ₂ * ϑ₁ - 2 * ϑ₂ ^ 2 + ϑ₃ ^ 2 - 2 * ϑ₆ ^ 2) * ϑ₇ ^ 2 +
@@ -277,7 +261,7 @@ theorem lumpCaseVITheta4_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₁ : ℝ) (b :
           ((ϑ₁ + ϑ₂ + ϑ₃) * (ϑ₂ ^ 2 + ϑ₇ ^ 2)) := rfl
 
 /-- Temporal phase function `ϑ₉(t)` for Case (VI). -/
-def lumpCaseVITheta9 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₂ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpCaseVITheta9 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₂ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₁₂ + ∫ s in (1 : ℝ)..t,
     (((ϑ₂ + 2 * ϑ₃) * ϑ₇ ^ 4 + 2 * (-ϑ₁ + ϑ₂ + ϑ₃) * ϑ₆ * ϑ₇ ^ 3 +
         ϑ₂ * (-ϑ₁ ^ 2 + 2 * (ϑ₂ + ϑ₃) * ϑ₁ + 2 * ϑ₂ ^ 2 + ϑ₃ ^ 2 + 2 * ϑ₆ ^ 2 +
@@ -297,7 +281,7 @@ theorem lumpCaseVITheta9_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₂ : ℝ) (b :
           ((ϑ₁ + ϑ₂ + ϑ₃) * ϑ₇ * (ϑ₂ ^ 2 + ϑ₇ ^ 2)) := rfl
 
 /-- Variable coefficient `a(t)` determined by Case (VI). -/
-def lumpCaseVIACoeff (ϑ₁ ϑ₂ ϑ₅ ϑ₆ ϑ₇ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpCaseVIACoeff (ϑ₁ ϑ₂ ϑ₅ ϑ₆ ϑ₇ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   -((ϑ₇ ^ 4 + 2 * ϑ₆ * ϑ₇ ^ 3 + 2 * (ϑ₆ ^ 2 + ϑ₂ * (ϑ₁ + ϑ₂)) * ϑ₇ ^ 2 +
       2 * ϑ₂ * (2 * ϑ₁ + ϑ₂) * ϑ₆ * ϑ₇ +
       ϑ₂ ^ 2 * (2 * ϑ₁ ^ 2 + 2 * ϑ₂ * ϑ₁ + ϑ₂ ^ 2)) * ϑ₅ * b t) /
@@ -311,7 +295,7 @@ theorem lumpCaseVIACoeff_def (ϑ₁ ϑ₂ ϑ₅ ϑ₆ ϑ₇ : ℝ) (b : ℝ → 
         (3 * (ϑ₁ ^ 2 + ϑ₆ ^ 2) * (ϑ₁ * ϑ₂ + ϑ₆ * ϑ₇) * (ϑ₂ ^ 2 + ϑ₇ ^ 2)) := rfl
 
 /-- Quadratic two-wave `ξ`-function for Case (VI). -/
-def lumpCaseVITau (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₇ η₁₁ η₁₂ : ℝ) (b : ℝ → ℝ) (p : Spacetime) : ℝ :=
+@[expose] def lumpCaseVITau (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₇ η₁₁ η₁₂ : ℝ) (b : ℝ → ℝ) (p : Spacetime) : ℝ :=
   quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ (lumpCaseVITheta8 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇)
     (lumpCaseVITheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₁ b) (fun _ ↦ ϑ₅)
     (lumpCaseVITheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₂ b) p
@@ -389,36 +373,27 @@ theorem isExpandedBilinearBkpOn_lumpCaseVI (b : ℝ → ℝ) (ϑ₁ ϑ₂ ϑ₃ 
   ring
 
 /-- Cole–Hopf transformation of `lumpCaseVITau` solves the variable-coefficient BKP equation at
-any positivity point when `ρ ≠ 0` and `b` is `C^4`. -/
+any positivity point when `ρ ≠ 0` and `b` is continuous. -/
 theorem coleHopfTransform_lumpCaseVI_solves_bkp (ρ : ℝ) (hρ : ρ ≠ 0) (b : ℝ → ℝ)
     (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₇ η₁₁ η₁₂ : ℝ)
     (h7 : ϑ₇ ≠ 0) (hden : (ϑ₁ + ϑ₂ + ϑ₃) * (ϑ₁ ^ 2 + ϑ₆ ^ 2) * (ϑ₁ * ϑ₂ + ϑ₆ * ϑ₇) ≠ 0)
-    (hb : ContDiff ℝ 4 b) {p : Spacetime}
+    (hb : Continuous b) {p : Spacetime}
     (hpos : 0 < lumpCaseVITau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₇ η₁₁ η₁₂ b p) :
     bkpResidual ρ (lumpCaseVIACoeff ϑ₁ ϑ₂ ϑ₅ ϑ₆ ϑ₇ b) b
       (coleHopfTransform ρ (lumpCaseVITau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₇ η₁₁ η₁₂ b)) p = 0 := by
-  have h4 : ContDiff ℝ 5 (lumpCaseVITheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₁ b) :=
-    contDiff_integral_add (by fun_prop) η₁₁
-  have h9 : ContDiff ℝ 5 (lumpCaseVITheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₂ b) :=
-    contDiff_integral_add (by fun_prop) η₁₂
-  have hξ : ContDiff ℝ 5 (lumpCaseVITau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₇ η₁₁ η₁₂ b) :=
-    contDiff_quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ (lumpCaseVITheta8 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇)
-      h4 contDiff_const h9
-  have ha_cd : ContDiff ℝ 4 (lumpCaseVIACoeff ϑ₁ ϑ₂ ϑ₅ ϑ₆ ϑ₇ b) := by
-    unfold lumpCaseVIACoeff
-    fun_prop
-  have ha_diff : DifferentiableAt ℝ (lumpCaseVIACoeff ϑ₁ ϑ₂ ϑ₅ ϑ₆ ϑ₇ b) (coordT p) :=
-    (ha_cd.differentiable (by norm_num)) (coordT p)
-  have hb_diff : DifferentiableAt ℝ b (coordT p) :=
-    (hb.differentiable (by norm_num)) (coordT p)
-  exact coleHopfTransform_solves_bkp_of_univ ρ hρ (lumpCaseVIACoeff ϑ₁ ϑ₂ ϑ₅ ϑ₆ ϑ₇ b) b hξ
-    (isExpandedBilinearBkpOn_lumpCaseVI b ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₇ η₁₁ η₁₂ h7 hden hb.continuous)
-    ha_diff hb_diff hpos
+  have h4 : ContDiff ℝ 1 (lumpCaseVITheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₁ b) :=
+    contDiff1_integral_add (by fun_prop) η₁₁
+  have h9 : ContDiff ℝ 1 (lumpCaseVITheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ η₁₂ b) :=
+    contDiff1_integral_add (by fun_prop) η₁₂
+  exact coleHopfTransform_quadraticAnsatz_solves_bkp ρ hρ
+    (lumpCaseVIACoeff ϑ₁ ϑ₂ ϑ₅ ϑ₆ ϑ₇ b) b ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ (lumpCaseVITheta8 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇)
+    h4 contDiff_const h9
+    (isExpandedBilinearBkpOn_lumpCaseVI b ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₇ η₁₁ η₁₂ h7 hden hb) hpos
 
 /-! ### 4. Case (VII) Quadratic Two-Wave Lump Solutions -/
 
 /-- Wave-number parameter `ϑ₇` for Case (VII). -/
-def lumpCaseVIITheta7 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ : ℝ) : ℝ :=
+@[expose] def lumpCaseVIITheta7 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ : ℝ) : ℝ :=
   -ϑ₃ * (ϑ₁ + ϑ₂ + ϑ₃) / ϑ₈ - ϑ₆ - ϑ₈
 
 theorem lumpCaseVIITheta7_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ : ℝ) :
@@ -426,7 +401,7 @@ theorem lumpCaseVIITheta7_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ : ℝ) :
       -ϑ₃ * (ϑ₁ + ϑ₂ + ϑ₃) / ϑ₈ - ϑ₆ - ϑ₈ := rfl
 
 /-- Temporal phase function `ϑ₄(t)` for Case (VII). -/
-def lumpCaseVIITheta4 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₃ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpCaseVIITheta4 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₃ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₁₃ + ∫ s in (1 : ℝ)..t,
     (ϑ₈ ^ 4 * b s - ϑ₈ ^ 2 * ((ϑ₁ ^ 2 - ϑ₃ ^ 2 - ϑ₆ ^ 2) * b s) +
         2 * ϑ₁ * ϑ₃ * ϑ₆ * ϑ₈ * b s) /
@@ -440,7 +415,7 @@ theorem lumpCaseVIITheta4_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₃ : ℝ) (b 
           ((ϑ₁ + ϑ₂ + ϑ₃) * (ϑ₃ ^ 2 + ϑ₈ ^ 2)) := rfl
 
 /-- Temporal phase function `ϑ₉(t)` for Case (VII). -/
-def lumpCaseVIITheta9 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₄ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpCaseVIITheta9 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₄ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₁₄ - ∫ s in (1 : ℝ)..t,
     (ϑ₈ * (ϑ₃ * ϑ₁ ^ 2 + 2 * ϑ₆ * ϑ₈ * ϑ₁ + ϑ₃ * (ϑ₃ ^ 2 - ϑ₆ ^ 2 + ϑ₈ ^ 2)) * b s) /
       ((ϑ₁ + ϑ₂ + ϑ₃) * (ϑ₃ ^ 2 + ϑ₈ ^ 2))
@@ -452,7 +427,7 @@ theorem lumpCaseVIITheta9_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₄ : ℝ) (b 
           ((ϑ₁ + ϑ₂ + ϑ₃) * (ϑ₃ ^ 2 + ϑ₈ ^ 2)) := rfl
 
 /-- Variable coefficient `a(t)` determined by Case (VII). -/
-def lumpCaseVIIACoeff (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpCaseVIIACoeff (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   (ϑ₈ * (ϑ₃ ^ 4 + ϑ₁ ^ 2 * ϑ₃ ^ 2 + 2 * ϑ₁ * ϑ₆ * ϑ₈ * ϑ₃ + ϑ₈ ^ 4 +
       (2 * ϑ₃ ^ 2 + ϑ₆ ^ 2) * ϑ₈ ^ 2) * b t * ϑ₅) /
     (3 * (ϑ₁ ^ 2 + ϑ₆ ^ 2) * (ϑ₃ ^ 2 + ϑ₈ ^ 2) *
@@ -466,7 +441,7 @@ theorem lumpCaseVIIACoeff_def (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ : ℝ) (b : �
           (ϑ₆ * ϑ₈ ^ 2 + (ϑ₆ ^ 2 - ϑ₁ * ϑ₂) * ϑ₈ + ϑ₃ * (ϑ₁ + ϑ₂ + ϑ₃) * ϑ₆)) := rfl
 
 /-- Quadratic two-wave `ξ`-function for Case (VII). -/
-def lumpCaseVIITau (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ η₁₃ η₁₄ : ℝ) (b : ℝ → ℝ) (p : Spacetime) : ℝ :=
+@[expose] def lumpCaseVIITau (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ η₁₃ η₁₄ : ℝ) (b : ℝ → ℝ) (p : Spacetime) : ℝ :=
   quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ (lumpCaseVIITheta7 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈) ϑ₈
     (lumpCaseVIITheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₃ b) (fun _ ↦ ϑ₅)
     (lumpCaseVIITheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₄ b) p
@@ -553,33 +528,24 @@ theorem isExpandedBilinearBkpOn_lumpCaseVII (b : ℝ → ℝ) (ϑ₁ ϑ₂ ϑ₃
   ring
 
 /-- Cole–Hopf transformation of `lumpCaseVIITau` solves the variable-coefficient BKP equation at
-any positivity point when `ρ ≠ 0` and `b` is `C^4`. -/
+any positivity point when `ρ ≠ 0` and `b` is continuous. -/
 theorem coleHopfTransform_lumpCaseVII_solves_bkp (ρ : ℝ) (hρ : ρ ≠ 0) (b : ℝ → ℝ)
     (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ η₁₃ η₁₄ : ℝ)
     (h8 : ϑ₈ ≠ 0)
     (hden : (ϑ₁ + ϑ₂ + ϑ₃) * (ϑ₁ ^ 2 + ϑ₆ ^ 2) *
       (ϑ₆ * ϑ₈ ^ 2 + (ϑ₆ ^ 2 - ϑ₁ * ϑ₂) * ϑ₈ + ϑ₃ * (ϑ₁ + ϑ₂ + ϑ₃) * ϑ₆) ≠ 0)
-    (hb : ContDiff ℝ 4 b) {p : Spacetime}
+    (hb : Continuous b) {p : Spacetime}
     (hpos : 0 < lumpCaseVIITau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ η₁₃ η₁₄ b p) :
     bkpResidual ρ (lumpCaseVIIACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ b) b
       (coleHopfTransform ρ (lumpCaseVIITau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ η₁₃ η₁₄ b)) p = 0 := by
-  have h4 : ContDiff ℝ 5 (lumpCaseVIITheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₃ b) :=
-    contDiff_integral_add (by fun_prop) η₁₃
-  have h9 : ContDiff ℝ 5 (lumpCaseVIITheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₄ b) :=
-    contDiff_integral_sub (by fun_prop) η₁₄
-  have hξ : ContDiff ℝ 5 (lumpCaseVIITau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ η₁₃ η₁₄ b) :=
-    contDiff_quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ (lumpCaseVIITheta7 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈) ϑ₈
-      h4 contDiff_const h9
-  have ha_cd : ContDiff ℝ 4 (lumpCaseVIIACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ b) := by
-    unfold lumpCaseVIIACoeff
-    fun_prop
-  have ha_diff : DifferentiableAt ℝ (lumpCaseVIIACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ b) (coordT p) :=
-    (ha_cd.differentiable (by norm_num)) (coordT p)
-  have hb_diff : DifferentiableAt ℝ b (coordT p) :=
-    (hb.differentiable (by norm_num)) (coordT p)
-  exact coleHopfTransform_solves_bkp_of_univ ρ hρ (lumpCaseVIIACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ b) b hξ
-    (isExpandedBilinearBkpOn_lumpCaseVII b ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ η₁₃ η₁₄ h8 hden hb.continuous)
-    ha_diff hb_diff hpos
+  have h4 : ContDiff ℝ 1 (lumpCaseVIITheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₃ b) :=
+    contDiff1_integral_add (by fun_prop) η₁₃
+  have h9 : ContDiff ℝ 1 (lumpCaseVIITheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈ η₁₄ b) :=
+    contDiff1_integral_sub (by fun_prop) η₁₄
+  exact coleHopfTransform_quadraticAnsatz_solves_bkp ρ hρ
+    (lumpCaseVIIACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ b) b ϑ₁ ϑ₂ ϑ₃ ϑ₆
+    (lumpCaseVIITheta7 ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₈) ϑ₈ h4 contDiff_const h9
+    (isExpandedBilinearBkpOn_lumpCaseVII b ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₈ η₁₃ η₁₄ h8 hden hb) hpos
 
 /-! ### 5. Non-Degenerate Intended-Domain Witnesses -/
 
@@ -604,8 +570,7 @@ theorem lumpCaseV_witness_nondegenerate :
       rw [lumpCaseVTau_def, quadraticAnsatzXi_def, lumpCaseVTheta4_def, lumpCaseVTheta9_def]
       simp [intervalIntegral.integral_same]
     exact coleHopfTransform_lumpCaseV_solves_bkp 1 one_ne_zero (fun _ ↦ 1) (fun _ ↦ 1)
-      1 1 1 1 0 0 (by norm_num) one_ne_zero contDiff_const
-      (differentiableAt_const (1 : ℝ)) hpos
+      1 1 1 1 0 0 (by norm_num) one_ne_zero continuous_const hpos
 
 /-- Non-degenerate intended-domain witness for Case (VI) with `ρ = 1`, `b(t) = 1`, and
 `(ϑ₁, ϑ₂, ϑ₃, ϑ₅, ϑ₆, ϑ₇, η₁₁, η₁₂) = (2, 1, 1, 1, -1, 1, 0, 0)`, establishing all denominator
@@ -624,7 +589,7 @@ theorem lumpCaseVI_witness_nondegenerate :
     norm_num
   · exact lumpCaseVITau_pos_of_theta5_pos 2 1 1 1 (-1) 1 0 0 zero_lt_one (fun _ ↦ 1) p
   · exact coleHopfTransform_lumpCaseVI_solves_bkp 1 one_ne_zero (fun _ ↦ 1)
-      2 1 1 1 (-1) 1 0 0 one_ne_zero (by norm_num) contDiff_const
+      2 1 1 1 (-1) 1 0 0 one_ne_zero (by norm_num) continuous_const
       (lumpCaseVITau_pos_of_theta5_pos 2 1 1 1 (-1) 1 0 0 zero_lt_one (fun _ ↦ 1) p)
 
 /-- Non-degenerate intended-domain witness for Case (VII) with `ρ = 1`, `b(t) = 1`, and
@@ -645,7 +610,7 @@ theorem lumpCaseVII_witness_nondegenerate :
     norm_num
   · exact lumpCaseVIITau_pos_of_theta5_pos 2 1 1 1 (-1) 1 0 0 zero_lt_one (fun _ ↦ 1) p
   · exact coleHopfTransform_lumpCaseVII_solves_bkp 1 one_ne_zero (fun _ ↦ 1)
-      2 1 1 1 (-1) 1 0 0 one_ne_zero (by norm_num) contDiff_const
+      2 1 1 1 (-1) 1 0 0 one_ne_zero (by norm_num) continuous_const
       (lumpCaseVIITau_pos_of_theta5_pos 2 1 1 1 (-1) 1 0 0 zero_lt_one (fun _ ↦ 1) p)
 
 end Papers.arxiv_1911_07230

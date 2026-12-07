@@ -1,16 +1,18 @@
-# Direct Spectra of Bishop Spaces and Their Limits (`arXiv:1907.03273v2`)
+# Direct Spectra of Bishop Spaces and Their Limits (`arXiv:1907.03273v4`)
 
-Lean 4 formalization of **Iosif Petrakis**, *"Direct spectra of Bishop spaces and their limits"*, *Logical Methods in Computer Science*, Volume 17, Issue 2 (April 14, 2021), lmcs:5615 (`arXiv:1907.03273v2`).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Iosif Petrakis**, *"Direct spectra of Bishop spaces and their limits"*, *Logical Methods in Computer Science*, Volume 17, Issue 2 (April 14, 2021), lmcs:5615 (`arXiv:1907.03273v4`).
 
 ## Formalization Notes
 
-### Source Statement Notes (`arXiv:1907.03273v2`)
+### Source Statement Notes (`arXiv:1907.03273v4`)
 
-Source: Iosif Petrakis, *"Direct spectra of Bishop spaces and their limits"*, *Logical Methods in Computer Science*, Volume 17, Issue 2 (April 14, 2021), lmcs:5615 (`arXiv:1907.03273v2`, `submission.tex`).
+Source: Iosif Petrakis, *"Direct spectra of Bishop spaces and their limits"*, *Logical Methods in Computer Science*, Volume 17, Issue 2 (April 14, 2021), lmcs:5615 (`arXiv:1907.03273v4`, `submission.tex`).
 
 ### 1. Remark 9.4 (`submission.tex`, lines 3033–3040): Inhabitedness of the Directed Index Set
 
-- **Compiled source statement (`arXiv:1907.03273v2`)**:
+- **Compiled source statement (`arXiv:1907.03273v4`)**:
   Remark 9.4 (`submission.tex`, lines 3033–3040) states that if $(I, \preccurlyeq)$ is a directed set, $\mathcal{G} := (Y, G)$ is a Bishop space, and $S(\Lambda^{\preccurlyeq, Y})$ is the constant direct spectrum over $(I, \preccurlyeq_I)$ with fiber $\mathcal{G}$ and transport morphism $\mathrm{id}_Y$, then the direct limit $\varinjlim \mathcal{G}$ of $S(\Lambda^{\preccurlyeq, Y})$ is Bishop-isomorphic to $\mathcal{G}$, and consequently every Bishop space is Bishop-isomorphic to the direct limit of a direct spectrum over any given directed set.
 - **Discrepancy under the paper's definitions**:
   Whereas the article explicitly specifies *"inhabited"* when nonemptiness of a set or subset is assumed (see `submission.tex`, lines 618, 1947, and Definition 6.6 at line 2075), Definition 4.1 (`submission.tex`, lines 1373–1389) defines a directed set $(I, \preccurlyeq_I)$ purely via universal clauses (extensionality, reflexivity, transitivity, and pairwise upper bounds $\forall i, j \in I,\, \exists k \in I,\, i \preccurlyeq_I k \land j \preccurlyeq_I k$), without requiring $I$ to be inhabited (contrast Dugundji, *Topology*, 1966, Appendix Two, Definition 1.1). When $I$ is the empty directed set, the direct sum $\sum_{i \in I}^{\preccurlyeq} \lambda_0(i)$ and the direct limit $\varinjlim \lambda_0(i)$ have empty carrier for every direct spectrum over $I$, so no Bishop morphism can exist from an inhabited Bishop space such as $\mathcal{R} = (\mathbb{R}, \mathrm{Bic}(\mathbb{R}))$ into $\varinjlim \mathcal{G}$.
@@ -28,14 +30,14 @@ Source: Iosif Petrakis, *"Direct spectra of Bishop spaces and their limits"*, *L
 - **Title**: *Direct spectra of Bishop spaces and their limits*
 - **Author(s)**: Iosif Petrakis
 - **Copyright**: Copyright © 2019–2021 Iosif Petrakis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1907.03273v2 (`arXiv:1907.03273v2`); DOI: https://doi.org/10.23638/LMCS-17(2:4)2021; Logical Methods in Computer Science, Volume 17, Issue 2 (April 14, 2021) lmcs:5615
+- **Source**: https://arxiv.org/abs/1907.03273v4 (`arXiv:1907.03273v4`); DOI: https://doi.org/10.23638/LMCS-17(2:4)2021; Logical Methods in Computer Science, Volume 17, Issue 2 (April 14, 2021) lmcs:5615
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
-- **Modifications / Adaptation Notice**: These Lean 4 modules and companion README.md are an AI-generated mathematical formalization adapted from the source article (`arXiv:1907.03273v2`). No endorsement by or affiliation with the original author or copyright holders is implied.
+- **Modifications / Adaptation Notice**: These Lean 4 modules and companion README.md are an AI-generated mathematical formalization adapted from the source article (`arXiv:1907.03273v4`). No endorsement by or affiliation with the original author or copyright holders is implied.
 
 ## Mathematical Scope & Source Notes
 
-All compiled definitions, lemmas, propositions, corollaries, and theorems—and all remarks in their sound form—across Sections 2–11 of `arXiv:1907.03273v2` (`submission.tex`) are formalized in Lean 4 under standard Lean axioms, with zero additional axioms, open-conjecture hypotheses, or external megatheorems.
+All compiled definitions, lemmas, propositions, corollaries, and theorems—and all remarks in their sound form—across Sections 2–11 of `arXiv:1907.03273v4` (`submission.tex`) are formalized in Lean 4 under standard Lean axioms, with zero additional axioms, open-conjecture hypotheses, or external megatheorems.
 
 One minor hypothesis refinement is documented in `## Formalization Notes`: in Remark 9.4 (`submission.tex`, lines 3033–3040), the Bishop isomorphism between a Bishop space $\mathcal{G}$ and the direct limit of the constant direct spectrum with fiber $\mathcal{G}$ over a directed set $(I, \preccurlyeq)$ (and the resulting existence of a direct spectrum over $I$ whose direct limit is isomorphic to $\mathcal{G}$) requires $I$ to be inhabited (`[Nonempty I.set]` or an explicit index `(i₀ : I.set)`), since Definition 4.1 admits the empty directed set. Both the empty-index counterexamples (`Papers.arxiv_1907_03273.not_constDirectSpectrum_directLimit_iso_empty`, `Papers.arxiv_1907_03273.not_exists_directLimit_iso_real_empty`) and the repaired inhabited-index theorems (`Papers.arxiv_1907_03273.BishopDirectSpectrum.constDirectSpectrum_directLimit_iso`, `Papers.arxiv_1907_03273.exists_directLimit_iso_of_nonempty`, witnessed on `(ℕ, ≤)` and `ℝ` by `Papers.arxiv_1907_03273.constDirectSpectrum_nat_real_directLimit_iso` and `Papers.arxiv_1907_03273.exists_directLimit_iso_nat_real`) are formalized in `Papers/arxiv_1907_03273/DirectLimit.lean`.
 

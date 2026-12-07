@@ -77,11 +77,11 @@ Read against `arXiv:1903.10884v2` (`neutronSpin.tex`):
   `spinTransportMatrix_mem_specialOrthogonalGroup`, `pntmfForwardMap_mem_specialOrthogonalGroup`,
   `pntmfForwardMap_add_smul`, `pntmfForwardMap_eq_rodriguesRotation`,
   `exists_pntmfForwardMap_ne_exp_integral`.
-- Section 5 (Section 5): `planarLarmorHiggs`,
+- Section 5: `planarLarmorHiggs`,
   `pntmfPlanarForward`, `rayPropagator_larmorPotential_affinePlaneMap`,
   `spinTransportMatrix_affinePlaneMap`, `pntmfForwardMap_affinePlaneMap`,
   `eqOn_affinePlane_of_pntmfForwardMap_eq_eventually_atTop`.
-- Section 6 (Eq. (12), Eq. (14)):
+- Section 6 (Eq. (12), Eq. (13), Eq. (14)):
   `hasDerivAt_spinTransportMatrix_transpose`,
   `exists_deriv_spinTransportMatrix_transpose_ne_neg_hodgeStar3_mul`,
   `dPntmfForwardMap`, `dPntmfForwardMap_eq_mul_integral`, `hasDerivAt_pntmfForwardMap`,
@@ -94,7 +94,7 @@ Read against `arXiv:1903.10884v2` (`neutronSpin.tex`):
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -109,7 +109,7 @@ section Definitions
 
 /-- Neutron gyromagnetic ratio
 $\gamma_N = -1.8324 \times 10^8\ \mathrm{rad}\ \mathrm{s}^{-1}\ \mathrm{T}^{-1}$. -/
-def neutronGyromagneticRatio : ℝ := -1.8324e8
+@[expose] def neutronGyromagneticRatio : ℝ := -1.8324e8
 
 lemma neutronGyromagneticRatio_def : neutronGyromagneticRatio = -1.8324e8 := rfl
 
@@ -122,6 +122,7 @@ theorem neutronGyromagneticRatio_ne_zero : neutronGyromagneticRatio ≠ 0 :=
   neutronGyromagneticRatio_lt_zero.ne
 
 /-- Pure-Higgs 3D Larmor matrix potential $(x, \xi) \mapsto (\gamma_N / v) H(B(x))$. -/
+@[expose]
 def larmorPotential (γ_N v : ℝ) (B : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 3) × EuclideanSpace ℝ (Fin 3) → Matrix (Fin 3) (Fin 3) ℝ :=
   pureHiggsPotential (fun x ↦ (γ_N / v) • hodgeStar3 (B x))
@@ -138,6 +139,7 @@ theorem larmorPotential_apply (γ_N v : ℝ)
     larmorPotential γ_N v B p = (γ_N / v) • hodgeStar3 (B p.1) := rfl
 
 /-- Incoming 3D Larmor spin transport matrix $\Sigma(x, \xi)$ along $s \mapsto x + s\xi$. -/
+@[expose]
 def spinTransportMatrix (γ_N v : ℝ) (B : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (x ξ : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 3) (Fin 3) ℝ :=
   rayFundamentalMatrix (larmorPotential γ_N v B) x ξ
@@ -154,6 +156,7 @@ theorem spinTransportMatrix_apply (γ_N v : ℝ)
 
 /-- Three-dimensional PNTMF forward map
 $\mathcal{S}(B)(x, \xi) = S((\gamma_N / v) H(B))(x, \xi)$. -/
+@[expose]
 def pntmfForwardMap (γ_N v : ℝ) (B : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (x ξ : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 3) (Fin 3) ℝ :=
   nonAbelianRadonTransform (larmorPotential γ_N v B) x ξ
@@ -171,6 +174,7 @@ theorem pntmfForwardMap_apply (γ_N v : ℝ)
 
 /-- Planar slice Larmor Higgs potential $p \mapsto (\gamma_N / v) H(B(z\eta + \varphi(p)))$ on
 `affinePlane η z`. -/
+@[expose]
 def planarLarmorHiggs (γ_N v : ℝ) (η : EuclideanSpace ℝ (Fin 3)) (hη : ‖η‖ = 1) (z : ℝ)
     (B : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 2) → Matrix (Fin 3) (Fin 3) ℝ :=
@@ -189,6 +193,7 @@ theorem planarLarmorHiggs_apply (γ_N v : ℝ) (η : EuclideanSpace ℝ (Fin 3))
 
 /-- Radon-parameterized PNTMF forward map restricted to `affinePlane η z`:
 $\mathcal{S}(B)(z\eta + s\omega, \omega^\perp)$. -/
+@[expose]
 def pntmfPlanarForward (γ_N v : ℝ) (η : EuclideanSpace ℝ (Fin 3)) (hη : ‖η‖ = 1) (z : ℝ)
     (B : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (ω : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) (s : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
@@ -969,6 +974,7 @@ theorem exists_deriv_spinTransportMatrix_transpose_ne_neg_hodgeStar3_mul :
 /-- Gateaux directional derivative of the PNTMF forward map
 $D\mathcal{S}_B(\delta B)(x, \xi) = \frac{\gamma_N}{v} \mathcal{S}(B)(x, \xi)\,
 H\!\left(\int_{-\infty}^{\infty} \Sigma(x + s\xi, \xi)^T \delta B(x + s\xi)\,ds\right)$. -/
+@[expose]
 def dPntmfForwardMap (γ_N v : ℝ) (B δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (x ξ : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 3) (Fin 3) ℝ :=
   (γ_N / v) • (pntmfForwardMap γ_N v B x ξ * hodgeStar3 (∫ s : ℝ,

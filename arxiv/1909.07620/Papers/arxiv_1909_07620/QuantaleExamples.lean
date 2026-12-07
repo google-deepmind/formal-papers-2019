@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Enriched categories and
-   tropical mathematics", arXiv:1909.07620 (v1), https://arxiv.org/abs/1909.07620v1. Original paper
+   tropical mathematics", arXiv:1909.07620 (v2), https://arxiv.org/abs/1909.07620v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.Order.GaloisConnection.Basic
 
 This module develops the Lawvere (nonnegative min-plus) quantale, its nonpositive max-plus
 counterpart, and discrete integer and natural tropical quantales from Section 2 of Soichiro Fujii,
-*Enriched categories and tropical mathematics*, `arXiv:1909.07620v1`, proved under standard Lean
+*Enriched categories and tropical mathematics*, `arXiv:1909.07620v2`, proved under standard Lean
 axioms.
 
 ## Main declarations
@@ -39,7 +39,7 @@ axioms.
 
 ## Source correspondence
 
-Formalizes Section 2 (`sec:quantale`, lines 429–445 of `0paper.tex`) of `arXiv:1909.07620v1`:
+Formalizes Section 2 (`sec:quantale`, lines 429–445 of `0paper.tex`) of `arXiv:1909.07620v2`:
 the nonnegative min-plus (Lawvere) quantale, the nonpositive max-plus quantale and impossibility
 of a nonnegative max-plus quantale, and the discrete variants of `RMax` (`≅ RMin`) and `NNRMin`.
 

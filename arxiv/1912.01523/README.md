@@ -1,13 +1,15 @@
 # On Sets Containing a Unit Distance in Every Direction
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the paper *On sets containing a unit distance in every direction* by
-Pablo Shmerkin and Han Yu (`arXiv:1912.01523v2`; staged compiled TeX `shmerkin2021.tex` corresponding
-to `arXiv:1912.01523v2` and *Discrete Analysis* 2021:5, DOI `10.19086/da.22058`).
+Pablo Shmerkin and Han Yu (`arXiv:1912.01523v3`; staged compiled TeX `shmerkin2021.tex` corresponding
+to `arXiv:1912.01523v3` and *Discrete Analysis* 2021:5, DOI `10.19086/da.22058`).
 
 ## Formalization Notes
 
 **Paper**: Pablo Shmerkin and Han Yu, *On sets containing a unit distance in every direction*,
-`arXiv:1912.01523v2` (`arXiv:1912.01523v2`, *Discrete Analysis* 2021:5, DOI `10.19086/da.22058`).
+`arXiv:1912.01523v3` (`arXiv:1912.01523v3`, *Discrete Analysis* 2021:5, DOI `10.19086/da.22058`).
 
 None.
 
@@ -16,7 +18,7 @@ None.
 - **Title**: *On sets containing a unit distance in every direction*
 - **Author(s)**: Pablo Shmerkin, Han Yu
 - **Copyright**: Copyright © 2019 Pablo Shmerkin, Han Yu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1912.01523 (`arXiv:1912.01523v2`, `arXiv:1912.01523v2`); *Discrete Analysis* 2021:5, DOI `10.19086/da.22058`; arXiv math.CA (2019)
+- **Source**: https://arxiv.org/abs/1912.01523 (`arXiv:1912.01523v3`, `arXiv:1912.01523v3`); *Discrete Analysis* 2021:5, DOI `10.19086/da.22058`; arXiv math.CA (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -67,12 +67,12 @@ Mario González, Andrés Almansa, Mauricio Delbracio, Pablo Musé, and Pauline T
 
 ## Source correspondence
 
-* Section 2.1, Eq. (8) (, `body.tex:97–100`) ↔
+* Section 2.1, Eq. (8) (`eq:xmin`, `body.tex:97–100`) ↔
   `Papers.arxiv_1911_06379.xStepCLM`, `Papers.arxiv_1911_06379.xStepOperator`,
   `Papers.arxiv_1911_06379.xStepRhs`, `Papers.arxiv_1911_06379.xMin`,
   `Papers.arxiv_1911_06379.jpmapEnergy1_sub_jpmapEnergy1_xMin`,
   `Papers.arxiv_1911_06379.isMinOn_univ_jpmapEnergy1_fst_iff`.
-* Appendix A, Lemma 1 (, `newdemo.tex:60–72`) ↔
+* Appendix A, Lemma 1 (`x-convexity`, `newdemo.tex:60–72`) ↔
   `Papers.arxiv_1911_06379.continuous_jpmapEnergy1`,
   `Papers.arxiv_1911_06379.strictConvexOn_jpmapEnergy1_fst`,
   `Papers.arxiv_1911_06379.convexOn_jpmapEnergy1_fst`,
@@ -80,8 +80,8 @@ Mario González, Andrés Almansa, Mauricio Delbracio, Pablo Musé, and Pauline T
   `Papers.arxiv_1911_06379.continuous_xMin`,
   `Papers.arxiv_1911_06379.contDiff_jpmapEnergy1`,
   `Papers.arxiv_1911_06379.fderiv_jpmapEnergy1_fst_eq_zero_iff`.
-* Section 2.1, Eq. (14) (, `body.tex:131–135`) and Appendix A, Lemma 2
-  (, `newdemo.tex:74–82`) ↔
+* Section 2.1, Eq. (14) (`eq:zmin`, `body.tex:131–135`) and Appendix A, Lemma 2
+  (`z-convexity`, `newdemo.tex:74–82`) ↔
   `Papers.arxiv_1911_06379.zMin`,
   `Papers.arxiv_1911_06379.jpmapEnergy2_sub_jpmapEnergy2_zMin`,
   `Papers.arxiv_1911_06379.isMinOn_univ_jpmapEnergy2_snd_iff`,
@@ -136,7 +136,7 @@ section XMinimization
 variable {n m k : ℕ} (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
 
 /-- Continuous linear operator $A^T A + \sigma^2 \Sigma_\theta^{-1}(z)$ on $\mathbb{R}^n$
-appearing in the closed-form $x$-step minimizer (Equation (8), ). -/
+appearing in the closed-form $x$-step minimizer (Equation (8), `eq:xmin`, `body.tex:97–100`). -/
 @[expose] noncomputable def xStepCLM (z : EuclideanSpace ℝ (Fin k)) :
     EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) :=
   M.A.adjoint.comp M.A +
@@ -170,7 +170,7 @@ theorem exists_pos_forall_le_inner_xStepCLM (z : EuclideanSpace ℝ (Fin k)) :
   linarith [sq_nonneg ‖M.A u‖]
 
 /-- The operator $A^T A + \sigma^2 \Sigma_\theta^{-1}(z)$ as a continuous linear equivalence on
-$\mathbb{R}^n$ (Equation (8), ). -/
+$\mathbb{R}^n$ (Equation (8), `eq:xmin`, `body.tex:97–100`). -/
 @[expose] noncomputable def xStepOperator (z : EuclideanSpace ℝ (Fin k)) :
     EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=
   have hinj : Function.Injective (xStepCLM M dec z).toLinearMap :=
@@ -183,7 +183,7 @@ theorem xStepOperator_apply (z : EuclideanSpace ℝ (Fin k)) (x : EuclideanSpace
     xStepOperator M dec z x = xStepCLM M dec z x := rfl
 
 /-- Right-hand side vector $A^T y + \sigma^2 \Sigma_\theta^{-1}(z) \mu_\theta(z)$ in the closed-form
-$x$-step minimization formula (Equation (8), ). -/
+$x$-step minimization formula (Equation (8), `eq:xmin`, `body.tex:97–100`). -/
 @[expose] noncomputable def xStepRhs (z : EuclideanSpace ℝ (Fin k)) : EuclideanSpace ℝ (Fin n) :=
   M.A.adjoint M.y + (M.σ ^ 2) • dec.covInv z (dec.μ z)
 
@@ -192,7 +192,7 @@ theorem xStepRhs_def (z : EuclideanSpace ℝ (Fin k)) :
 
 /-- Closed-form global minimizer of $x \mapsto J_1(x, z)$:
 $x_{\min}(z) = (A^T A + \sigma^2 \Sigma_\theta^{-1}(z))^{-1}(A^T y +
-\sigma^2 \Sigma_\theta^{-1}(z)\mu_\theta(z))$ (Equation (8), ). -/
+\sigma^2 \Sigma_\theta^{-1}(z)\mu_\theta(z))$ (Equation (8), `eq:xmin`, `body.tex:97–100`). -/
 noncomputable def xMin (z : EuclideanSpace ℝ (Fin k)) : EuclideanSpace ℝ (Fin n) :=
   (xStepOperator M dec z).symm (xStepRhs M dec z)
 
@@ -216,7 +216,8 @@ theorem xStepOperator_xMin (z : EuclideanSpace ℝ (Fin k)) :
 
 /-- Exact completion-of-squares identity for $J_1(\cdot, z)$ around $x_{\min}(z)$:
 $J_1(x, z) - J_1(x_{\min}(z), z) = \frac{1}{2\sigma^2}\|A(x - x_{\min}(z))\|^2 +
-\frac{1}{2}\|\Sigma_\theta^{-1/2}(z)(x - x_{\min}(z))\|^2$ (Equation (8), ). -/
+\frac{1}{2}\|\Sigma_\theta^{-1/2}(z)(x - x_{\min}(z))\|^2$
+(Equation (8), `eq:xmin`, `body.tex:97–100`). -/
 theorem jpmapEnergy1_sub_jpmapEnergy1_xMin (x : EuclideanSpace ℝ (Fin n))
     (z : EuclideanSpace ℝ (Fin k)) :
     jpmapEnergy1 M dec x z - jpmapEnergy1 M dec (xMin M dec z) z =
@@ -276,7 +277,7 @@ theorem jpmapEnergy1_sub_jpmapEnergy1_xMin (x : EuclideanSpace ℝ (Fin n))
   linear_combination hstat'
 
 /-- Global optimality $J_1(x_{\min}(z), z) \le J_1(x, z)$ for all $x \in \mathbb{R}^n$ and
-$z \in \mathbb{R}^k$ (Equation (8), ). -/
+$z \in \mathbb{R}^k$ (Equation (8), `eq:xmin`, `body.tex:97–100`). -/
 theorem jpmapEnergy1_xMin_le (x : EuclideanSpace ℝ (Fin n)) (z : EuclideanSpace ℝ (Fin k)) :
     jpmapEnergy1 M dec (xMin M dec z) z ≤ jpmapEnergy1 M dec x z := by
   have hdiff := jpmapEnergy1_sub_jpmapEnergy1_xMin M dec x z
@@ -300,7 +301,7 @@ theorem jpmapEnergy1_xMin_lt_of_ne {x : EuclideanSpace ℝ (Fin n)} (z : Euclide
   linarith
 
 /-- A point $x \in \mathbb{R}^n$ minimizes $x' \mapsto J_1(x', z)$ over $\mathbb{R}^n$ if and only
-if $x = x_{\min}(z)$ (Equation (8), ). -/
+if $x = x_{\min}(z)$ (Equation (8), `eq:xmin`, `body.tex:97–100`). -/
 theorem isMinOn_univ_jpmapEnergy1_fst_iff (x : EuclideanSpace ℝ (Fin n))
     (z : EuclideanSpace ℝ (Fin k)) :
     IsMinOn (fun x' ↦ jpmapEnergy1 M dec x' z) Set.univ x ↔ x = xMin M dec z := by
@@ -311,13 +312,13 @@ theorem isMinOn_univ_jpmapEnergy1_fst_iff (x : EuclideanSpace ℝ (Fin n))
   · rintro rfl x'; exact jpmapEnergy1_xMin_le M dec x' z
 
 /-- The set of global minimizers of $x' \mapsto J_1(x', z)$ is the singleton $\{x_{\min}(z)\}$,
-so $\mathrm{argmin}_x J_1(x, z)$ is single-valued (Lemma 1, ). -/
+so $\mathrm{argmin}_x J_1(x, z)$ is single-valued (Lemma 1, `x-convexity`, `newdemo.tex:60–66`). -/
 theorem setOf_isMinOn_jpmapEnergy1_fst_eq_singleton (z : EuclideanSpace ℝ (Fin k)) :
     {x | IsMinOn (fun x' ↦ jpmapEnergy1 M dec x' z) Set.univ x} = {xMin M dec z} := by
   ext x; simp [isMinOn_univ_jpmapEnergy1_fst_iff]
 
 /-- For every fixed $z \in \mathbb{R}^k$, the partial objective $x \mapsto J_1(x, z)$ is strictly
-convex on $\mathbb{R}^n$ (Lemma 1, ). -/
+convex on $\mathbb{R}^n$ (Lemma 1, `x-convexity`, `newdemo.tex:60–66`). -/
 theorem strictConvexOn_jpmapEnergy1_fst (z : EuclideanSpace ℝ (Fin k)) :
     StrictConvexOn ℝ Set.univ (fun x ↦ jpmapEnergy1 M dec x z) := by
   refine ⟨convex_univ, fun x₁ _ x₂ _ hne a b ha hb hab ↦ ?_⟩
@@ -350,13 +351,13 @@ theorem strictConvexOn_jpmapEnergy1_fst (z : EuclideanSpace ℝ (Fin k)) :
   linarith
 
 /-- For every fixed $z \in \mathbb{R}^k$, the partial objective $x \mapsto J_1(x, z)$ is convex on
-$\mathbb{R}^n$ (Lemma 1, ). -/
+$\mathbb{R}^n$ (Lemma 1, `x-convexity`, `newdemo.tex:60–66`). -/
 theorem convexOn_jpmapEnergy1_fst (z : EuclideanSpace ℝ (Fin k)) :
     ConvexOn ℝ Set.univ (fun x ↦ jpmapEnergy1 M dec x z) :=
   (strictConvexOn_jpmapEnergy1_fst M dec z).convexOn
 
 /-- The joint objective $(x, z) \mapsto J_1(x, z)$ is continuous on
-$\mathbb{R}^n \times \mathbb{R}^k$ (Lemma 1, ). -/
+$\mathbb{R}^n \times \mathbb{R}^k$ (Lemma 1, `x-convexity`, `newdemo.tex:60–66`). -/
 theorem continuous_jpmapEnergy1 :
     Continuous (fun p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k) ↦
       jpmapEnergy1 M dec p.1 p.2) := by
@@ -397,7 +398,7 @@ theorem continuous_xStepCLM_apply (u : EuclideanSpace ℝ (Fin n)) :
   exact continuous_const.add (h2.const_smul (M.σ ^ 2))
 
 /-- The closed-form partial minimizer mapping $z \mapsto x_{\min}(z)$ is continuous on
-$\mathbb{R}^k$ (Lemma 1 proof, `newdemo.tex` line 70). -/
+$\mathbb{R}^k$ (Lemma 1 proof, `x-convexity`, `newdemo.tex:70`). -/
 theorem continuous_xMin :
     Continuous (xMin M dec) := by
   rw [continuous_iff_continuousAt]
@@ -455,7 +456,7 @@ theorem continuous_xMin :
 /-- If the decoder mean $\mu_\theta$, covariance determinant $\det \Sigma_\theta$, and inverse
 covariance square root $\Sigma_\theta^{-1/2}$ are continuously differentiable ($C^1$), then the
 joint objective $J_1$ is continuously differentiable ($C^1$) on $\mathbb{R}^n \times \mathbb{R}^k$
-(Lemma 1, ). -/
+(Lemma 1, `x-convexity`, `newdemo.tex:60–66`). -/
 theorem contDiff_jpmapEnergy1
     (hμ : ContDiff ℝ 1 dec.μ)
     (hcovDet : ContDiff ℝ 1 dec.covDet)
@@ -599,18 +600,19 @@ section ZMinimization
 variable {n m k : ℕ} (M : LinearDegradationModel n m) (enc : GaussianEncoder n k)
 
 /-- Closed-form global minimizer of $z \mapsto J_2(x, z)$:
-$z_{\min}(x) = \mu_\phi(x)$ (Equation (14), ). -/
+$z_{\min}(x) = \mu_\phi(x)$ (Equation (14), `eq:zmin`, `body.tex:131–135`). -/
 noncomputable def zMin (enc : GaussianEncoder n k) (x : EuclideanSpace ℝ (Fin n)) :
     EuclideanSpace ℝ (Fin k) :=
   enc.μ x
 
 theorem zMin_def (enc : GaussianEncoder n k) (x : EuclideanSpace ℝ (Fin n)) :
     zMin enc x = enc.μ x := by
-  unfold zMin; rfl
+  unfold zMin
+  exact Eq.refl (enc.μ x)
 
 /-- Exact quadratic difference identity for $J_2(x, \cdot)$ around $z_{\min}(x) = \mu_\phi(x)$:
 $J_2(x, z) - J_2(x, z_{\min}(x)) = \frac{1}{2}\|\Sigma_\phi^{-1/2}(x)(z - z_{\min}(x))\|^2$
-(Equation (14), ). -/
+(Equation (14), `eq:zmin`, `body.tex:131–135`). -/
 theorem jpmapEnergy2_sub_jpmapEnergy2_zMin (x : EuclideanSpace ℝ (Fin n))
     (z : EuclideanSpace ℝ (Fin k)) :
     jpmapEnergy2 M enc x z - jpmapEnergy2 M enc x (zMin enc x) =
@@ -620,7 +622,7 @@ theorem jpmapEnergy2_sub_jpmapEnergy2_zMin (x : EuclideanSpace ℝ (Fin n))
   ring
 
 /-- Global optimality $J_2(x, z_{\min}(x)) \le J_2(x, z)$ for all $x \in \mathbb{R}^n$ and
-$z \in \mathbb{R}^k$ (Equation (14), ). -/
+$z \in \mathbb{R}^k$ (Equation (14), `eq:zmin`, `body.tex:131–135`). -/
 theorem jpmapEnergy2_zMin_le (x : EuclideanSpace ℝ (Fin n)) (z : EuclideanSpace ℝ (Fin k)) :
     jpmapEnergy2 M enc x (zMin enc x) ≤ jpmapEnergy2 M enc x z := by
   have hdiff := jpmapEnergy2_sub_jpmapEnergy2_zMin M enc x z
@@ -640,7 +642,7 @@ theorem jpmapEnergy2_zMin_lt_of_ne (x : EuclideanSpace ℝ (Fin n)) {z : Euclide
   linarith
 
 /-- A point $z \in \mathbb{R}^k$ minimizes $z' \mapsto J_2(x, z')$ over $\mathbb{R}^k$ if and only
-if $z = z_{\min}(x)$ (Equation (14), ). -/
+if $z = z_{\min}(x)$ (Equation (14), `eq:zmin`, `body.tex:131–135`). -/
 theorem isMinOn_univ_jpmapEnergy2_snd_iff (x : EuclideanSpace ℝ (Fin n))
     (z : EuclideanSpace ℝ (Fin k)) :
     IsMinOn (fun z' ↦ jpmapEnergy2 M enc x z') Set.univ z ↔ z = zMin enc x := by
@@ -651,13 +653,14 @@ theorem isMinOn_univ_jpmapEnergy2_snd_iff (x : EuclideanSpace ℝ (Fin n))
   · rintro rfl z'; exact jpmapEnergy2_zMin_le M enc x z'
 
 /-- The set of global minimizers of $z' \mapsto J_2(x, z')$ is the singleton $\{z_{\min}(x)\}$,
-so $\mathrm{argmin}_z J_2(x, z)$ is single-valued (Lemma 2, ). -/
+so $\mathrm{argmin}_z J_2(x, z)$ is single-valued (Lemma 2, `z-convexity`,
+`newdemo.tex:74–77`). -/
 theorem setOf_isMinOn_jpmapEnergy2_snd_eq_singleton (x : EuclideanSpace ℝ (Fin n)) :
     {z | IsMinOn (fun z' ↦ jpmapEnergy2 M enc x z') Set.univ z} = {zMin enc x} := by
   ext z; simp [isMinOn_univ_jpmapEnergy2_snd_iff]
 
 /-- For every fixed $x \in \mathbb{R}^n$, the partial objective $z \mapsto J_2(x, z)$ is strictly
-convex on $\mathbb{R}^k$ (Lemma 2, ). -/
+convex on $\mathbb{R}^k$ (Lemma 2, `z-convexity`, `newdemo.tex:74–77`). -/
 theorem strictConvexOn_jpmapEnergy2_snd (x : EuclideanSpace ℝ (Fin n)) :
     StrictConvexOn ℝ Set.univ (fun z ↦ jpmapEnergy2 M enc x z) := by
   refine ⟨convex_univ, fun z₁ _ z₂ _ hne a b ha hb hab ↦ ?_⟩
@@ -682,13 +685,13 @@ theorem strictConvexOn_jpmapEnergy2_snd (x : EuclideanSpace ℝ (Fin n)) :
   linarith
 
 /-- For every fixed $x \in \mathbb{R}^n$, the partial objective $z \mapsto J_2(x, z)$ is convex on
-$\mathbb{R}^k$ (Lemma 2, ). -/
+$\mathbb{R}^k$ (Lemma 2, `z-convexity`, `newdemo.tex:74–77`). -/
 theorem convexOn_jpmapEnergy2_snd (x : EuclideanSpace ℝ (Fin n)) :
     ConvexOn ℝ Set.univ (fun z ↦ jpmapEnergy2 M enc x z) :=
   (strictConvexOn_jpmapEnergy2_snd M enc x).convexOn
 
 /-- The approximate joint objective $(x, z) \mapsto J_2(x, z)$ is continuous on
-$\mathbb{R}^n \times \mathbb{R}^k$ (Lemma 2, ). -/
+$\mathbb{R}^n \times \mathbb{R}^k$ (Lemma 2, `z-convexity`, `newdemo.tex:74–77`). -/
 theorem continuous_jpmapEnergy2 :
     Continuous (fun p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k) ↦
       jpmapEnergy2 M enc p.1 p.2) := by
@@ -706,7 +709,7 @@ theorem continuous_jpmapEnergy2 :
     (hvec.norm.pow 2)))).sub (enc.continuous_logPrior.comp continuous_fst)
 
 /-- The closed-form partial minimizer mapping $x \mapsto z_{\min}(x) = \mu_\phi(x)$ is continuous on
-$\mathbb{R}^n$ (Lemma 2, ). -/
+$\mathbb{R}^n$ (Lemma 2, `z-convexity`, `newdemo.tex:74–77`). -/
 theorem continuous_zMin :
     Continuous (zMin enc) := by
   have h : zMin enc = enc.μ := funext (zMin_def enc)

@@ -1,5 +1,7 @@
 # On the Complexity of Symmetric Polynomials
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.ITCS.2019.47`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Markus Bläser and Gorav Jindal, *On the Complexity of Symmetric Polynomials*, 10th Innovations in Theoretical Computer Science Conference (ITCS 2019), LIPIcs Vol. 124, Article 47, pp. 47:1–47:14 (DOI `10.4230/LIPIcs.ITCS.2019.47`).
 
 All definitions, algorithms, lemmas, corollaries, and theorems in the paper—including Valiant's `VNP`-completeness of the permanent (Theorem 31 / Appendix A.1)—are proved `sorry`-free under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) in `namespace Papers.lipics_itcs_2019_47`.

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhaohui Yang, Cunhua Pan, Kezhi Wang,
    Mohammad Shikh-Bahaei, "Energy Efficient Resource Allocation in UAV-Enabled Mobile Edge
-   Computing Networks", arXiv:1902.03158 (v1), https://arxiv.org/abs/1902.03158. Original paper
+   Computing Networks", arXiv:1902.03158 (v2), https://arxiv.org/abs/1902.03158. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -26,7 +26,7 @@ computing capacity upper bound, and the relaxed convex user association and auxi
 optimization subproblem (Problem (29), including its relaxation bridge and joint convexity in
 $(\pmb A, \pmb f)$) from Zhaohui Yang, Cunhua Pan, Kezhi Wang, and Mohammad Shikh-Bahaei, *"Energy
 Efficient Resource Allocation in UAV-Enabled Mobile Edge Computing Networks"*
-(`arXiv:1902.03158v1`), under standard Lean axioms.
+(`arXiv:1902.03158v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -73,7 +73,7 @@ Efficient Resource Allocation in UAV-Enabled Mobile Edge Computing Networks"*
 
 ## Formalization notes
 
-- Section III-A, line 453 and Problem (29b) (`arXiv:1902.03158v1`): Line 453 defines
+- Section III-A, line 453 and Problem (29b) (`arXiv:1902.03158v2`): Line 453 defines
   $\mathcal{M}_i \subseteq \mathcal{M}$ without local execution $0$, while Problem (29b) writes
   $\sum_{j \in \mathcal{M}_i} a_{ij} = 1$ and Eq. (32) writes $j \in \mathcal{M}_i \setminus \{0\}$
   alongside $j = 0$. `MECNetwork.coverageSet` represents the UAV subset $\mathcal{M}_i \setminus

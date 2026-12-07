@@ -52,15 +52,15 @@ Compiled `main.tex` (`arXiv:1904.12262v4`), Section 4 (lines
 - Section 4.1 (lines 1309–1356, 1375–1377, 1402–1406): `IsExteriorUnitNormal`,
   `IsRegularBoundaryPoint`, `exteriorUnitNormal`, `exists_isExteriorUnitNormal_of_mem_frontier`,
   `dense_regularBoundaryPoints`, `eq_iInter_supportHalfspace_frontier`.
-- Lemma 4.2 (`\label{lemE1.1}`, lines 1363–1424):
+- Lemma 4.2 (lines 1363–1424):
   `exists_seq_regularBoundaryPoint_injective_normal_of_not_isPolytope`.
-- Lemma 4.3 (`\label{lemE2.1}`, lines 1430–1473):
+- Lemma 4.3 (lines 1430–1473):
   `exists_nhds_disjoint_vadd_of_notMem_nhds_supportFaceSet`.
-- Lemma 4.4 (`\label{lemE1.2}`, lines 1479–1528):
+- Lemma 4.4 (lines 1479–1528):
   `one_le_measure_vadd_neg_supportFaceSet_of_isWeakTilingMeasure`.
-- Lemma 4.5 (`\label{lemE1.3}`, lines 1534–1580):
+- Lemma 4.5 (lines 1534–1580):
   `disjoint_vadd_neg_supportFaceSet_of_ne`.
-- Theorem 4.1 (`\label{thmE5}`, lines 1296–1301, 1586–1615):
+- Theorem 4.1 (lines 1296–1301, 1586–1615):
   `isPolytope_of_admitsWeakTiling_compl`.
 -/
 
@@ -374,7 +374,7 @@ theorem isRegularBoundaryPoint_closedBall_zero_one
 
 end RegularBoundaryPoints
 
-/-! ### 2. Infinite sequence of distinct regular normals on non-polytopes (`\label{lemE1.1}`) -/
+/-! ### 2. Infinite sequence of distinct regular normals on non-polytopes (Lemma 4.2) -/
 
 section NonPolytopeSequence
 variable {d : ℕ}

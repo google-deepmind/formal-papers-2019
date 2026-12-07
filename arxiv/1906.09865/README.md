@@ -1,5 +1,7 @@
 # The Minimum Tollbooth Problem in Atomic Network Congestion Games with Unsplittable Flows
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Julian Nickerl, *The Minimum Tollbooth Problem in Atomic Network Congestion
 Games with Unsplittable Flows* (`arXiv:1906.09865`), proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
@@ -25,35 +27,10 @@ Games with Unsplittable Flows* (`arXiv:1906.09865`), proved under standard Lean 
 - **Title**: *The Minimum Tollbooth Problem in Atomic Network Congestion Games with Unsplittable Flows*
 - **Author(s)**: Julian Nickerl
 - **Copyright**: Copyright © 2019 Julian Nickerl (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1906.09865 (`arXiv:1906.09865`); arXiv:1906.09865
+- **Source**: https://arxiv.org/abs/1906.09865 (`arXiv:1906.09865v1`); arXiv:1906.09865
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
-
-## Refuted Key Results
-
-- **Theorem 2 (`main.tex:630-632`, `arXiv:1906.09865`)**:
-  `Papers.arxiv_1906_09865.seriesParallelStateMINTB_npHard` and
-  `Papers.arxiv_1906_09865.seriesParallelStateMINTB_in_P_implies_P_eq_NP` — prove unconditionally
-  that `SeriesParallelStateMINTB` (deciding whether a given state in a symmetric atomic network
-  congestion game on a simple two-terminal series-parallel graph is implementable as a pure Nash
-  equilibrium with at most `k` tollbooths) is `NP`-hard via a polynomial-time reduction from `SAT`,
-  so any polynomial-time decision algorithm implies `P = NP` across every instance encoding
-  (joint non-vacuity witness: `Papers.arxiv_1906_09865.spStateMINTB_nonvacuity`).
-- **Algorithms 1–2 (`main.tex:554-573`, `main.tex:587-622`, `arXiv:1906.09865`)**:
-  `Papers.arxiv_1906_09865.placeTolls_not_pureNash_counterexample`,
-  `Papers.arxiv_1906_09865.sp5Game_optimal_tolls_eq_three`, and
-  `Papers.arxiv_1906_09865.parallelLink_suboptimal_counterexample` — concrete simple
-  two-terminal series-parallel counterexamples showing that Algorithm 1 (`parallelLink`) places an
-  unnecessary tollbooth on a 3-vertex game already in 0-toll Nash equilibrium, and that on the
-  5-vertex, 7-edge symmetric game `sp5Game` Algorithm 2 (`computeDPTable` / `runPlaceTolls`)
-  outputs `η_min = 2` and a toll vector that fails to implement `sp5State` as a pure Nash
-  equilibrium while the true minimum is `3`.
-- **Multi-terminal series-parallel games (`main.tex:630-632`, `arXiv:1906.09865`)**:
-  `Papers.arxiv_1906_09865.multiTerminal_seriesParallel_unimplementable` — concrete 3-vertex
-  series-parallel graph (`K_3`) with two players having distinct origin–destination pairs whose
-  state is unimplementable by any nonnegative toll vector.
-Downstream results not formalized (depend on refuted Theorem 2): None.
 
 ## Paper-to-Lean Mapping
 
@@ -95,26 +72,28 @@ Downstream results not formalized (depend on refuted Theorem 2): None.
      therefore places an unnecessary tollbooth on a 3-vertex simple two-terminal series-parallel
      game whose state is already a 0-toll pure Nash equilibrium
      (`Papers.arxiv_1906_09865.parallelLink_suboptimal_counterexample`).
-   - **Algorithm 2 (`placeTolls`, `main.tex:587-622`)** assumes that a single uniform target cost
-     `c_in` suffices across a series composition of two parallel subgraphs, ignoring that atomic
-     players evaluate deviations with their own unit flow removed from their current path and
-     added to the alternative path. On the 5-vertex, 7-edge symmetric simple two-terminal
-     series-parallel game `sp5Game` (where every edge is used under `sp5State`), Algorithm 2
-     computes `η_min = 2` and outputs tolls that do not implement `sp5State` as a pure Nash
-     equilibrium (`Papers.arxiv_1906_09865.placeTolls_not_pureNash_counterexample`), whereas the
-     true optimal tollbooth count is `3`
+   - **Algorithm 2 (`placeTolls` / `computeDPTable` / `runPlaceTolls`, `main.tex:587-622`)** assumes
+     that a single uniform target cost `c_in` suffices across a series composition of two parallel
+     subgraphs, ignoring that atomic players evaluate deviations with their own unit flow removed
+     from their current path and added to the alternative path. On the 5-vertex, 7-edge symmetric
+     simple two-terminal series-parallel game `sp5Game` (where every edge is used under `sp5State`),
+     Algorithm 2 computes `η_min = 2` and outputs tolls that do not implement `sp5State` as a pure
+     Nash equilibrium (`Papers.arxiv_1906_09865.placeTolls_not_pureNash_counterexample`), whereas
+     the true optimal tollbooth count is `3`
      (`Papers.arxiv_1906_09865.sp5Game_optimal_tolls_eq_three`).
-   - **Multi-terminal games**: When players on a series-parallel graph have distinct
-     origin–destination pairs, a state may admit no nonnegative implementing toll vector at all
-     (`Papers.arxiv_1906_09865.multiTerminal_seriesParallel_unimplementable`).
-   - **Theorem 2 (`main.tex:630-632`) is irreparably false unless `P = NP`**: Even restricted to
-     symmetric (single-source, single-sink) atomic network congestion games on simple two-terminal
-     series-parallel graphs with nondecreasing nonnegative latencies and an explicit input state
-     `S`, deciding whether `S` can be implemented as a pure Nash equilibrium with at most `k`
-     tollbooths (`SeriesParallelStateMINTB`) is `NP`-hard
+   - **Multi-terminal games**: On a 3-vertex series-parallel graph (`K_3`) with two players
+     having distinct origin–destination pairs, a state may admit no nonnegative implementing toll
+     vector at all (`Papers.arxiv_1906_09865.multiTerminal_seriesParallel_unimplementable`).
+   - **Theorem 2 (`main.tex:630-632`)**: Even restricted to symmetric (single-source, single-sink)
+     atomic network congestion games on simple two-terminal series-parallel graphs with
+     nondecreasing nonnegative latencies and an explicit input state `S`, deciding whether `S` can
+     be implemented as a pure Nash equilibrium with at most `k` tollbooths
+     (`SeriesParallelStateMINTB`) is `NP`-hard via a polynomial-time reduction from `SAT`, so any
+     polynomial-time decision algorithm implies `P = NP` across every instance encoding
      (`Papers.arxiv_1906_09865.seriesParallelStateMINTB_npHard`,
      `Papers.arxiv_1906_09865.seriesParallelStateMINTB_in_P_implies_P_eq_NP`, with joint
-     non-vacuity witness `Papers.arxiv_1906_09865.spStateMINTB_nonvacuity`).
+     non-vacuity witness `Papers.arxiv_1906_09865.spStateMINTB_nonvacuity`). No downstream results
+     depend on Theorem 2.
 
 ## Module Structure
 

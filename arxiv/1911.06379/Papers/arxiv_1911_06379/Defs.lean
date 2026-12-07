@@ -55,23 +55,23 @@ Section 3.1 of Mario González, Andrés Almansa, Mauricio Delbracio, Pablo Musé
   `Papers.arxiv_1911_06379.GaussianDecoder.covMatrix`,
   `Papers.arxiv_1911_06379.GaussianDecoder.coupling`,
   `Papers.arxiv_1911_06379.jpmapEnergy1`: Gaussian decoder, exact coupling $H_\theta(x, z)$,
-  exact energy $J_1(x, z)$ (Equations (5)–(7), ), and
+  exact energy $J_1(x, z)$ (Equations (5)–(7), `eq:JPMAP`, `body.tex:84–95`), and
   `TauCeti.Probability.multivariateGaussianPDFReal` density bridge.
 * `Papers.arxiv_1911_06379.GaussianEncoder`,
   `Papers.arxiv_1911_06379.diagCLE`, `Papers.arxiv_1911_06379.diagonalGaussianEncoder`,
   `Papers.arxiv_1911_06379.GaussianEncoder.covMatrix`,
   `Papers.arxiv_1911_06379.GaussianEncoder.coupling`,
   `Papers.arxiv_1911_06379.jpmapEnergy2`: Gaussian encoder, approximate coupling $K_\phi(x, z)$,
-  and approximate energy $J_2(x, z)$ (Equations (10)–(13), ,
-  ).
+  and approximate energy $J_2(x, z)$ (Equations (10)–(13), `eq:autoencoder-approx`,
+  `eq:JPMAPapprox`, `body.tex:115–129`).
 
 ## Source correspondence
 
-* Section 2.1, Eqs. (5)–(7) (, `body.tex:84–95`) ↔
+* Section 2.1, Eqs. (5)–(7) (`eq:JPMAP`, `body.tex:84–95`) ↔
   `Papers.arxiv_1911_06379.GaussianDecoder`, `Papers.arxiv_1911_06379.GaussianDecoder.coupling`,
   `Papers.arxiv_1911_06379.jpmapEnergy1`.
-* Section 2.1, Eqs. (10)–(13) (, ,
-  `body.tex:115–129`) ↔ `Papers.arxiv_1911_06379.GaussianEncoder`,
+* Section 2.1, Eqs. (10)–(13) (`eq:autoencoder-approx`, `eq:JPMAPapprox`, `body.tex:115–129`) ↔
+  `Papers.arxiv_1911_06379.GaussianEncoder`,
   `Papers.arxiv_1911_06379.GaussianEncoder.coupling`,
   `Papers.arxiv_1911_06379.jpmapEnergy2`,
   `Papers.arxiv_1911_06379.jpmapEnergy1_eq_jpmapEnergy2_iff`.
@@ -80,9 +80,10 @@ Section 3.1 of Mario González, Andrés Almansa, Mauricio Delbracio, Pablo Musé
 
 ## Formalization Notes
 
-* Equation (6) (`body.tex:88`) absorbs the standard normal latent constant $\frac{k}{2}\log(2\pi)$
-  from $-\log p_Z(z) = \frac{1}{2}\|z\|^2 + \frac{k}{2}\log(2\pi)$ when expressing $J_1(x, z)$,
-  tracked explicitly in `Papers.arxiv_1911_06379.exp_neg_jpmapEnergy1_eq_density_prod`.
+* Equation (6) (`eq:JPMAP`, `body.tex:88`) absorbs the standard normal latent constant
+  $\frac{k}{2}\log(2\pi)$ from $-\log p_Z(z) = \frac{1}{2}\|z\|^2 + \frac{k}{2}\log(2\pi)$ when
+  expressing $J_1(x, z)$, tracked explicitly in
+  `Papers.arxiv_1911_06379.exp_neg_jpmapEnergy1_eq_density_prod`.
 -/
 
 public section
@@ -95,9 +96,9 @@ namespace Papers.arxiv_1911_06379
 /-! ### Gaussian Decoder and Exact Objective $J_1$ (Equations (5)–(7)) -/
 
 /-- Gaussian VAE decoder $p_\theta(x \mid z) = \mathcal{N}(x; \mu_\theta(z), \Sigma_\theta(z))$ with
-continuous mean $\mu_\theta : \mathbb{R}^k \to \mathbb{R}^n$, continuous symmetric invertible
-covariance square root $\Sigma_\theta^{1/2}(z)$, and uniform positive determinant lower bound
-$\det \Sigma_\theta(z) \ge \underline{d} > 0$ (Section 2.1, Equations (7)–(8), and Section 3.1). -/
+continuous mean $\mu_\theta : \mathbb{R}^k \to \mathbb{R}^n$ and continuous symmetric invertible
+covariance square root $\Sigma_\theta^{1/2}(z)$ (Section 2.1, Equations (7)–(8), and
+Section 3.1). -/
 @[ext]
 structure GaussianDecoder (n k : ℕ) where
   /-- Decoder mean mapping $\mu_\theta : \mathbb{R}^k \to \mathbb{R}^n$. -/
@@ -115,13 +116,6 @@ structure GaussianDecoder (n k : ℕ) where
   /-- Continuity of $z \mapsto \Sigma_\theta^{-1/2}(z)$ in the operator norm topology. -/
   continuous_covInvHalf : Continuous (fun z ↦ ((covHalf z).symm :
     EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)))
-  /-- Uniform positive determinant lower bound $\underline{d} > 0$ for $\det \Sigma_\theta(z)$. -/
-  detLowerBound : ℝ
-  /-- Strict positivity of the determinant lower bound $\underline{d}$. -/
-  detLowerBound_pos : 0 < detLowerBound
-  /-- Uniform lower bound $\underline{d} \le \det \Sigma_\theta(z)$ for all $z \in \mathbb{R}^k$. -/
-  detLowerBound_le : ∀ z,
-    detLowerBound ≤ LinearMap.det ((covHalf z).trans (covHalf z)).toLinearMap
 
 section GaussianDecoder
 
@@ -190,8 +184,22 @@ theorem GaussianDecoder.covDet_eq_sq (z : EuclideanSpace ℝ (Fin k)) :
 
 /-- Strict positivity $\det \Sigma_\theta(z) > 0$ for all $z \in \mathbb{R}^k$. -/
 theorem GaussianDecoder.covDet_pos (z : EuclideanSpace ℝ (Fin k)) :
-    0 < dec.covDet z :=
-  lt_of_lt_of_le dec.detLowerBound_pos (dec.detLowerBound_le z)
+    0 < dec.covDet z := by
+  rw [dec.covDet_eq_sq]
+  apply sq_pos_of_ne_zero
+  intro h0
+  have hmul : LinearMap.det (dec.covHalf z).toLinearMap *
+      LinearMap.det (dec.covHalf z).symm.toLinearMap = 1 := by
+    rw [← LinearMap.det_comp]
+    have hcomp : (dec.covHalf z).toLinearMap.comp (dec.covHalf z).symm.toLinearMap =
+        LinearMap.id := by
+      apply LinearMap.ext
+      intro u
+      exact (dec.covHalf z).apply_symm_apply u
+    rw [hcomp, LinearMap.det_id]
+  change LinearMap.det (dec.covHalf z).toLinearMap = 0 at h0
+  rw [h0, zero_mul] at hmul
+  exact zero_ne_one hmul
 
 theorem GaussianDecoder.covDet_ne_zero (z : EuclideanSpace ℝ (Fin k)) :
     dec.covDet z ≠ 0 :=
@@ -205,6 +213,15 @@ theorem GaussianDecoder.continuous_covDet :
     funext dec.covDet_eq_sq
   rw [h]
   exact (ContinuousLinearMap.continuous_det.comp dec.continuous_covHalf).pow 2
+
+/-- Infimal determinant $\inf_{z \in \mathbb{R}^k} \det \Sigma_\theta(z)$ of the decoder
+covariance. -/
+@[expose] noncomputable def GaussianDecoder.detLowerBound : ℝ :=
+  ⨅ z, dec.covDet z
+
+theorem GaussianDecoder.detLowerBound_le (z : EuclideanSpace ℝ (Fin k)) :
+    dec.detLowerBound ≤ dec.covDet z :=
+  ciInf_le ⟨0, Set.forall_mem_range.mpr fun w ↦ (dec.covDet_pos w).le⟩ z
 
 /-- Symmetry (self-adjointness) of $\Sigma_\theta^{-1/2}(z)$. -/
 theorem GaussianDecoder.isSymm_covInvHalf (z : EuclideanSpace ℝ (Fin k))
@@ -356,19 +373,6 @@ noncomputable def isotropicGaussianDecoder {n k : ℕ}
     rw [inner_smul_left, inner_smul_right, RCLike.conj_to_real]
   continuous_covHalf := continuous_const
   continuous_covInvHalf := continuous_const
-  detLowerBound := γ ^ n
-  detLowerBound_pos := pow_pos hγ n
-  detLowerBound_le := fun _ ↦ by
-    have hlin : ((ContinuousLinearEquiv.smulLeft
-        (Units.mk0 (Real.sqrt γ) (Real.sqrt_ne_zero'.mpr hγ))).trans
-        (ContinuousLinearEquiv.smulLeft
-        (Units.mk0 (Real.sqrt γ) (Real.sqrt_ne_zero'.mpr hγ)))).toLinearMap =
-        γ • (LinearMap.id : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n)) := by
-      apply LinearMap.ext
-      intro u
-      change Real.sqrt γ • (Real.sqrt γ • u) = γ • u
-      rw [smul_smul, Real.mul_self_sqrt hγ.le]
-    rw [hlin, LinearMap.det_smul, finrank_euclideanSpace_fin, LinearMap.det_id, mul_one]
 
 @[simp]
 theorem isotropicGaussianDecoder_μ
@@ -412,11 +416,11 @@ theorem isotropicGaussianDecoder_detLowerBound
     (μ : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n))
     (hμ : Continuous μ) (γ : ℝ) (hγ : 0 < γ) :
     (isotropicGaussianDecoder μ hμ γ hγ).detLowerBound = γ ^ n := by
-  unfold isotropicGaussianDecoder; rfl
+  simp [GaussianDecoder.detLowerBound, isotropicGaussianDecoder_covDet]
 
 /-- Negative log-density coupling term of the Gaussian decoder
 $H_\theta(x, z) = \frac{1}{2}\left(n \log(2\pi) + \log \det \Sigma_\theta(z) +
-\|\Sigma_\theta^{-1/2}(z)(x - \mu_\theta(z))\|^2\right)$ (Equation (7)). -/
+\|\Sigma_\theta^{-1/2}(z)(x - \mu_\theta(z))\|^2\right)$ (Equation (7), `body.tex:92–95`). -/
 @[expose] noncomputable def GaussianDecoder.coupling (x : EuclideanSpace ℝ (Fin n))
     (z : EuclideanSpace ℝ (Fin k)) : ℝ :=
   (1 / 2 : ℝ) * ((n : ℝ) * Real.log (2 * Real.pi) + Real.log (dec.covDet z) +
@@ -445,7 +449,7 @@ theorem GaussianDecoder.exp_neg_coupling_eq_multivariateGaussianPDFReal
 
 /-- Exact joint posterior negative log-density objective
 $J_1(x, z) = F_{\mathrm{data}}(x, y) + H_\theta(x, z) + \frac{1}{2}\|z\|^2$
-(Equations (5)–(6), ). -/
+(Equations (5)–(6), `eq:JPMAP`, `body.tex:84–89`). -/
 @[expose] noncomputable def jpmapEnergy1 (x : EuclideanSpace ℝ (Fin n))
     (z : EuclideanSpace ℝ (Fin k)) : ℝ :=
   M.dataFidelity x + dec.coupling x z + (1 / 2 : ℝ) * ‖z‖ ^ 2
@@ -473,7 +477,7 @@ theorem exp_neg_half_norm_sq_eq_multivariateGaussianPDFReal (z : EuclideanSpace 
 /-- Joint posterior density identity linking $\exp(-J_1(x, z))$ to the Gaussian likelihood,
 decoder density `TauCeti.Probability.multivariateGaussianPDFReal (dec.μ z) (dec.covMatrix z) x`,
 and normalized latent prior `TauCeti.Probability.multivariateGaussianPDFReal 0 1 z`
-(Equations (5)–(6), ). -/
+(Equations (5)–(6), `eq:JPMAP`, `body.tex:84–89`). -/
 theorem exp_neg_jpmapEnergy1_eq_density_prod
     (x : EuclideanSpace ℝ (Fin n)) (z : EuclideanSpace ℝ (Fin k)) :
     Real.exp (-jpmapEnergy1 M dec x z) =
@@ -868,7 +872,7 @@ theorem GaussianEncoder.exp_neg_coupling_eq_multivariateGaussianPDFReal
 
 /-- Approximate joint posterior objective
 $J_2(x, z) = F_{\mathrm{data}}(x, y) + K_\phi(x, z) - \log p_X(x)$
-(Equation (13), ). -/
+(Equation (13), `eq:JPMAPapprox`, `body.tex:126–129`). -/
 @[expose] noncomputable def jpmapEnergy2 (x : EuclideanSpace ℝ (Fin n))
     (z : EuclideanSpace ℝ (Fin k)) : ℝ :=
   M.dataFidelity x + enc.coupling x z - enc.logPrior x
@@ -892,8 +896,8 @@ theorem exp_neg_jpmapEnergy2_eq_density_prod
 
 /-- Exactness of the autoencoder approximation $J_1(x, z) = J_2(x, z)$ holds if and only if the
 decoder and encoder coupling identity $H_\theta(x, z) + \frac{1}{2}\|z\|^2 =
-K_\phi(x, z) - \log p_X(x)$ holds (Equation (10), , and
-Assumption 1, ). -/
+K_\phi(x, z) - \log p_X(x)$ holds (Equation (10), `eq:autoencoder-approx`, and
+Assumption 1, `exact-approximation`). -/
 theorem jpmapEnergy1_eq_jpmapEnergy2_iff (x : EuclideanSpace ℝ (Fin n))
     (z : EuclideanSpace ℝ (Fin k)) :
     jpmapEnergy1 M dec x z = jpmapEnergy2 M enc x z ↔

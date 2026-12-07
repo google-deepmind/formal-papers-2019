@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Han, Yoshiharu Kohayakawa, Shoham
    Letzter, Guilherme Oliveira Mota, Olaf Parczyk, "The size-Ramsey number of 3-uniform tight
-   paths", arXiv:1907.08086v2 (submitted 2019; published in Advances in Combinatorics, 2021:5),
+   paths", arXiv:1907.08086v3 (submitted 2019; published in Advances in Combinatorics, 2021:5),
    https://arxiv.org/abs/1907.08086, DOI: https://doi.org/10.19086/aic.24581. Original paper
    copyright (c) 2019–2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import Mathlib.Tactic.FinCases
 
 This module formalizes the red tight-path construction along a connector-free cluster sequence for
 *The size-Ramsey number of 3-uniform tight paths* by Han, Kohayakawa, Letzter, Mota, and Parczyk
-(`arXiv:1907.08086v2`, *Advances in Combinatorics* 2021:5) under standard Lean axioms:
+(`arXiv:1907.08086v3`, *Advances in Combinatorics* 2021:5) under standard Lean axioms:
 
 1. **$3$-uniform tight-path sequences and end-tuples**: `IsTightPathSeq`,
    `isTightPathSeq_iff_isEmbed`, `tightPathVertexSet`, `tightPathHypergraph`, `IsEndTuple`,
@@ -43,7 +43,7 @@ This module formalizes the red tight-path construction along a connector-free cl
 
 ## Source correspondence
 
-- `tight.tex` (`arXiv:1907.08086v2`):
+- `tight.tex` (`arXiv:1907.08086v3`):
   - Section 4 (lines 706–720): cleaned clusters $H^*(v_i)$ of size $\ge 5$ ($\ell = 17$, $k = 34$)
     and end-tuples of $3$-uniform tight paths (`HasRedClusterHypotheses`, `blockUnion`,
     `IsTightPathSeq`, `tightPathVertexSet`, `tightPathHypergraph`, `IsEndTuple`,
@@ -57,7 +57,7 @@ This module formalizes the red tight-path construction along a connector-free cl
 
 ## Formalization notes
 
-- In `arXiv:1907.08086v2` (`tight.tex`, Section 4, Definition 8, lines 722–734, and Fact 9,
+- In `arXiv:1907.08086v3` (`tight.tex`, Section 4, Definition 8, lines 722–734, and Fact 9,
   lines 774–776), literal $Q_{i-1}$ does not require the red tight path $P_1$ ending in
   $(u_1, u_2)$ to avoid $\{w_1, w_2\}$ (or $P_2$ ending in $(w_1, w_2)$ to avoid $\{u_1, u_2\}$).
   In Fact 9 (lines 774–776), appending $w_2$ to $P_1$ when $u_1 u_2 w_2$ is red repeats a vertex

@@ -28,7 +28,7 @@ This module formalizes eventual interior compact trapping and projected-gradient
 (Lemma 6), the slow-scale Lyapunov directional perturbation bound (Lemma 7), and exponential
 fast-scale equilibrium tracking on general (possibly cyclic) multigraph traffic networks as well
 as acyclic networks (Lemma 8) from Giacomo Como and Rosario Maggistro, *Distributed Dynamic Pricing
-of Multiscale Transportation Networks* (`arXiv:1902.00946v1`), under standard Lean axioms.
+of Multiscale Transportation Networks* (`arXiv:1902.00946v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -43,18 +43,18 @@ of Multiscale Transportation Networks* (`arXiv:1902.00946v1`), under standard Le
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 4, Lemma 6 (`\label{limitesupT}`, lines 1461–1472): `lemma_limitesupT`.
-* Section 4, Lemma 7 (`\label{gradienteWpi}`, lines 1473–1497): `lemma_gradienteWpi`.
-* Section 4, Lemma 8 (`\label{derivatatotaleW}`, lines 1499–1527) and Section 4.1
-  (`\eqref{normaf-fpi}`, lines 1615–1623): `lemma_derivatatotaleW`,
-  `eventually_norm_flowVec_sub_eqFlow_le`, `lemma_derivatatotaleW_acyclic`.
+* Section IV, Lemma 6 (lines 1461–1472): `lemma_limitesupT`.
+* Section IV, Lemma 7 (lines 1473–1497): `lemma_gradienteWpi`.
+* Section IV, Lemma 8 (lines 1499–1527) and Section IV.1 (Eq. (52), lines 1615–1623):
+  `lemma_derivatatotaleW`, `eventually_norm_flowVec_sub_eqFlow_le`,
+  `lemma_derivatatotaleW_acyclic`.
 
 ## Formalization Notes
 
-In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`, Section 4, Lemma 8
-`\label{derivatatotaleW}`, lines 1519–1526), the proof invokes a uniform constant `\varsigma > 0`
+In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`, Section IV, Lemma 8,
+lines 1519–1526), the proof invokes a uniform constant `\varsigma > 0`
 satisfying `\nabla_x W(x, z)' H(y, z) \le -\varsigma V(y, z)` from Lemma 3,
 which does not hold for unweighted `W` (`not_forall_gradW_x_dot_flowDrift_le_neg_pos_mul_lyapV`).
 `lemma_derivatatotaleW` and `eventually_norm_flowVec_sub_eqFlow_le` establish Lemma 8 across
@@ -128,12 +128,12 @@ section DomainTrappingAndTracking
 variable {V : Type*} {Q : V → V → Type*} [Fintype V] [DecidableEq V]
   [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)]
 
-/-- **Eventual interior compact trapping and projected-gradient bound**: for `0 ≤ lam` and
-continuous sub-capacity link tolls `ωLink`, there exist a compact subset `K₁ ⊆ h.intDom`,
-`η₁_star > 0`, and `K_grad > 0` (all independent of `η`, `x₀`, `z₀`) such that for every
-`0 < η < η₁_star` and every closed-loop trajectory `(x, z)`, after some `t₂ ≥ 0` one has
-`lyapW ≤ 1`, `flowVec ≤ tildeC`, `eqFlow ≤ overlineC`, `z t ∈ K₁`, and `‖h.projGrad (z t)‖ ≤ K_grad`
-for all `t ≥ t₂`. -/
+/-- **Lemma 6 (label: `limitesupT`, eventual interior compact trapping and projected-gradient
+bound)**: for `0 ≤ lam` and continuous sub-capacity link tolls `ωLink`, there exist a compact
+subset `K₁ ⊆ h.intDom`, `η₁_star > 0`, and `K_grad > 0` (all independent of `η`, `x₀`, `z₀`) such
+that for every `0 < η < η₁_star` and every closed-loop trajectory `(x, z)`, after some `t₂ ≥ 0`
+one has `lyapW ≤ 1`, `flowVec ≤ tildeC`, `eqFlow ≤ overlineC`, `z t ∈ K₁`, and
+`‖h.projGrad (z t)‖ ≤ K_grad` for all `t ≥ t₂`. -/
 theorem lemma_limitesupT {o d : V} [IsTrafficNetwork Q o d]
     (φ ωLink : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)
     (h : AdmissiblePerturbation Q (netCap φ) o d lam)
@@ -285,10 +285,11 @@ theorem lemma_limitesupT {o d : V} [IsTrafficNetwork Q o d]
       htraj.z_mem_pathSimplex (ht₀_nn.trans ht_t0)⟩
   exact ⟨hz_K₁, (hC_grad (z t) hz_K₁).trans (le_max_left _ _)⟩
 
-/-- **Slow-scale Lyapunov directional perturbation bound**: there exists `ℓ > 0` (independent of
-`η`, `ωLink`, `x₀`, `z₀`) such that along any closed-loop trajectory `(x, z)` satisfying
-`eqFlow Q o d (z t) e ≤ overlineC φ h e` for `t ≥ t₀`, the path-preference pairing with the
-perturbed best-response drift is at most `2 * lam * ℓ * |Link Q|`. -/
+/-- **Lemma 7 (label: `gradienteWpi`, slow-scale Lyapunov directional perturbation bound)**: there
+exists `ℓ > 0` (independent of `η`, `ωLink`, `x₀`, `z₀`) such that along any closed-loop
+trajectory `(x, z)` satisfying `eqFlow Q o d (z t) e ≤ overlineC φ h e` for `t ≥ t₀`, the
+path-preference pairing with the perturbed best-response drift is at most `2 * lam * ℓ * |Link Q|`.
+-/
 theorem lemma_gradienteWpi {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ}
     (h : AdmissiblePerturbation Q (netCap φ) o d lam) :
@@ -412,7 +413,7 @@ private lemma weightedLyapW_exp_decay_on_Icc {o d : V} [IsTrafficNetwork Q o d]
               (m'_fn i s * |u_vec i s| + m_fn i s * Real.sign (u_vec i s) * u' i s)) =
             Real.exp (α * (s - u)) *
               ((∑ i : Link Q, (α * w_s i + w' i s) * |u_vec i s|) +
-                gradWeightedW_x_dot w_s φ o d (x s) (x' s) (z s) +
+                gradWeightedWXDot w_s φ o d (x s) (x' s) (z s) +
                 ∑ i : Link Q, (- Real.sign (u_vec i s)) *
                   (w_s i * (derivWithin (φ i) (Set.Ici 0) (eqDensity φ o d (z s) i))⁻¹ *
                     eqFlow Q o d (z' s) i)) := by
@@ -422,7 +423,7 @@ private lemma weightedLyapW_exp_decay_on_Icc {o d : V} [IsTrafficNetwork Q o d]
           exact Finset.sum_congr rfl fun i _ ↦ by dsimp [m'_fn, m_fn, w_s, u']; ring
         rw [hsplit]
         refine mul_le_mul_of_nonneg_left ?_ (Real.exp_pos _).le
-        have hdiss : gradWeightedW_x_dot w_s φ o d (x s) (x' s) (z s) ≤
+        have hdiss : gradWeightedWXDot w_s φ o d (x s) (x' s) (z s) ≤
             - lyapV Q o d (flowVec φ (x s)) (z s) := by
           dsimp [x']; rw [flowVec_def]
           exact gradWeightedW_x_dot_flowDrift_le_neg_lyapV hw_nn (htraj.x_nonneg hs0) hz_feas
@@ -518,11 +519,12 @@ private lemma weightedLyapW_exp_decay_on_Icc {o d : V} [IsTrafficNetwork Q o d]
       rw [this, hexp1]; ring
     rw [hlhs, hrhs] at hmul; linarith
 
-/-- **Exponential fast-scale Lyapunov decay on general cyclic multigraphs**: for `0 ≤ lam` and
-continuous sub-capacity link tolls `ωLink`, there exist a compact subset `K₁ ⊆ h.intDom` and
-positive constants `η_star`, `K_grad`, `α`, `C_cyc` (all independent of `η`, `x₀`, `z₀`) such that
-for every `0 < η < η_star` and every closed-loop trajectory `(x, z)`, after some `t₂ ≥ 0` the
-weighted Lyapunov function `W_cyc(t)` decays exponentially to an `O(η)` neighborhood. -/
+/-- **Lemma 8 (label: `derivatatotaleW`, exponential fast-scale Lyapunov decay on general cyclic
+multigraphs)**: for `0 ≤ lam` and continuous sub-capacity link tolls `ωLink`, there exist a
+compact subset `K₁ ⊆ h.intDom` and positive constants `η_star`, `K_grad`, `α`, `C_cyc` (all
+independent of `η`, `x₀`, `z₀`) such that for every `0 < η < η_star` and every closed-loop
+trajectory `(x, z)`, after some `t₂ ≥ 0` the weighted Lyapunov function `W_cyc(t)` decays
+exponentially to an `O(η)` neighborhood. -/
 theorem lemma_derivatatotaleW {o d : V} [IsTrafficNetwork Q o d]
     (φ ωLink : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)
     (h : AdmissiblePerturbation Q (netCap φ) o d lam)
@@ -774,9 +776,10 @@ theorem eventually_norm_flowVec_sub_eqFlow_le {o d : V} [IsTrafficNetwork Q o d]
     _ ≤ L₀ * ((C_cyc + 1) * η) := mul_le_mul_of_nonneg_left hW_eta hL₀_pos.le
     _ = M_flow * η := by dsimp [M_flow]; ring
 
-/-- **Constant-weight exponential Lyapunov decay on acyclic traffic networks**: under
-`[IsAcyclicNetwork Q]` and `0 ≤ lam`, `weightedLyapW (dagWeight Q)` decays exponentially on
-`[t₁, ∞)` for `0 < η < η₁_star` without requiring continuity of `ωLink`. -/
+/-- **Lemma 8 (label: `derivatatotaleW`, constant-weight exponential Lyapunov decay on acyclic
+traffic networks)**: under `[IsAcyclicNetwork Q]` and `0 ≤ lam`, `weightedLyapW (dagWeight Q)`
+decays exponentially on `[t₁, ∞)` for `0 < η < η₁_star` without requiring continuity of `ωLink`.
+-/
 theorem lemma_derivatatotaleW_acyclic {o d : V} [IsTrafficNetwork Q o d] [IsAcyclicNetwork Q]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)
     (h : AdmissiblePerturbation Q (netCap φ) o d lam) :

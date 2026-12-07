@@ -12,6 +12,7 @@ statements and proofs translated and formalized in Lean 4; no endorsement by the
 is implied. See README.md. -/
 
 public import Papers.arxiv_1912_13154.BregmanAdaptation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
@@ -22,6 +23,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Topology.Algebra.Monoid
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Non-Euclidean Measures of the Tracking Error
@@ -81,7 +83,7 @@ even-power potentials), while `nonEuclidean_tracking_bregman_counterexample` ver
 weakening further to bare strict convexity fails via $\phi(s) = (s - 1)^4$.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix

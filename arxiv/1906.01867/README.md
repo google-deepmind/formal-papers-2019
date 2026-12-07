@@ -1,5 +1,7 @@
 # Non-Wire Alternatives: an Additional Value Stream for Distributed Energy Resources (`arXiv:1906.01867v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All items below refer strictly to compiled text in `arXiv:1906.01867v1` (`main_NWAs_journal.tex` and its included `.tex` files). Items 1–4 are witnessed by compiling Lean 4 counterexamples on genuine carriers together with sharp amended theorems in `Papers/arxiv_1906_01867/Errata.lean`; Item 5 documents an explicit monotonicity hypothesis required for Theorem 1's epigraph reformulation in `Papers/arxiv_1906_01867/Reformulation.lean`.

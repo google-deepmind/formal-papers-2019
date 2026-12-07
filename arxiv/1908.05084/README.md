@@ -1,5 +1,7 @@
 # Formalization of *Cosmology of Plane Geometry* (`arXiv:1908.05084v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Author**: Alexander Skutin
 - **Title**: *Cosmology of Plane Geometry*
 - **Source**: `arXiv:1908.05084v2` (submitted 14 August 2019; `v2` updated 9 June 2021; `math.MG`), https://arxiv.org/abs/1908.05084

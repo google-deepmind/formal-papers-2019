@@ -36,27 +36,30 @@ Simultaneous Polynomial Reconstruction of Interleaved Reed-Solomon Codes*
   that for `L ≥ L_GLZ` and uniformly random error evaluations `(y_{li})_{l ∈ E}`, the probability
   that `dim ker M_y > 1` is at most `(dg + e) / q` and `dim ker M_y = 1` with probability at
   least `1 - (dg + e) / q`.
-* `glz_blackbox_prob_bound`: measure-preserving pushforward from uniformly random invertible
-  black-box pairs `(A_l, b_l)_{l ∈ E} ∈ (GL_n(F) × F^n)^E` via `extractedPointwiseSol` to
-  uniform error evaluations `(y_l)_{l ∈ E}`.
+* `glz_blackbox_prob_bound`: Remark 4 measure-preserving pushforward from uniformly random
+  invertible black-box pairs `(A_l, b_l)_{l ∈ E} ∈ (GL_n(F) × F^n)^E` via
+  `extractedPointwiseSol` to uniform error evaluations `(y_l)_{l ∈ E}`.
 * `glzAlgorithmRecover`, `glzAlgorithmRecover_eq_some_of_finrank_eq_one`,
   `glzAlgorithmRecover_prob_success`: Algorithm 1 reconstruction of `(f, g)` from the minimal
   solution of `M_y` and its probabilistic success bound `1 - (dg + e) / q`.
 * `glzRectangularY`, `mem_errorSet_of_rank_augCoeffMat_eq_succ`,
-  `glz_rectangular_unique_kernel_prob_bound`: rectangular `m ≥ n` extension replacing rank-`(n + 1)`
-  augmented systems `C_l` (which occur only on `E`) by random `y_l ∈ F^n`.
+  `glzRectangularY_eq_of_not_mem_errorSet`, `glzRectangularY_eq_glzSpliceY`,
+  `glz_rectangular_unique_kernel_prob_bound`: rectangular `m ≥ n` extension combining
+  `extractedPointwiseSol` when `rank C_l = n` and uniform random fallback `y_l ∈ F^n` when
+  `rank C_l = n + 1` via measure-preserving pushforward on mixed-rank erroneous evaluations.
 
 ## Source correspondence
 
 * `arXiv:1907.04401v1` (Section 3):
-  * Proof of Theorem 4: `glzTruncEmb`, `glzTruncMatrix`,
+  * Proof of Theorem 4 (`main.tex:450-458`): `glzTruncEmb`, `glzTruncMatrix`,
     `finrank_ker_glzKeyEqMatrix_eq_one_iff_rank_trunc`.
-  * Theorem 4 and Remark 4: `glz_finset_card_bound`, `glz_unique_kernel_prob_bound`,
-    `glz_blackbox_prob_bound`.
-  * Algorithm 1: `glzAlgorithmRecover`, `glzAlgorithmRecover_eq_some_of_finrank_eq_one`,
-    `glzAlgorithmRecover_prob_success`.
-  * Rectangular extension (`m ≥ n`): `glzRectangularY`,
-    `mem_errorSet_of_rank_augCoeffMat_eq_succ`, `glz_rectangular_unique_kernel_prob_bound`.
+  * Theorem 4 (`main.tex:406-409`) and Remark 4 (`main.tex:339-341`): `glz_finset_card_bound`,
+    `glz_unique_kernel_prob_bound`, `glz_blackbox_prob_bound`.
+  * Algorithm 1 (`main.tex:464-480`): `glzAlgorithmRecover`,
+    `glzAlgorithmRecover_eq_some_of_finrank_eq_one`, `glzAlgorithmRecover_prob_success`.
+  * Rectangular extension (`m ≥ n`, `main.tex:482-484`): `glzRectangularY`,
+    `mem_errorSet_of_rank_augCoeffMat_eq_succ`, `glzRectangularY_eq_of_not_mem_errorSet`,
+    `glzRectangularY_eq_glzSpliceY`, `glz_rectangular_unique_kernel_prob_bound`.
 -/
 
 public section
@@ -225,7 +228,7 @@ private lemma isProbabilityMeasure_uniformOfFinset_univ {α : Type*} [Fintype α
   exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Finset.univ_nonempty.card_pos.ne')
     (ENNReal.natCast_ne_top _)
 
-/-- Complement identity equating `{yE | 1 < finrank (ker M_y)}ᶜ` with
+/-- Set-complement relation equating `{yE | 1 < finrank (ker M_y)}ᶜ` with
 `{yE | finrank (ker M_y) = 1}` under the GLZ polynomial assumptions. -/
 theorem compl_finrank_ker_glzKeyEqMatrix_eq_one {K : Type*} [Field K] {n L df dg e : ℕ}
     {α : Fin L → K} {E : Finset (Fin L)} {f : Fin n → K[X]} {g : K[X]}
@@ -416,11 +419,11 @@ theorem glz_finset_card_bound {F : Type*} [Field F] [Fintype F] {n L df dg e : �
       mul_comm n e]
   rwa [hcard_dom]
 
-/-- **Theorem 4**: under the GLZ assumptions (`1 ≤ n`, `α` injective,
-`GCD(f, g) = 1`, `g` monic of degree `dg`, `deg(f_i) ≤ df`, `E.card = e`, `L ≥ L_GLZ`, and
-`g(α_l) ≠ 0` for all `l`), when `(y_l)_{l ∈ E}` is drawn uniformly at random from `E → Fin n → F`,
-the failure probability that `dim ker M_y > 1` is at most `(dg + e) / q`, and `dim ker M_y = 1`
-with probability at least `1 - (dg + e) / q`. -/
+/-- **Theorem 4** (`main.tex:406-409`): under the GLZ assumptions (`1 ≤ n`,
+`α` injective, `GCD(f, g) = 1`, `g` monic of degree `dg`, `deg(f_i) ≤ df`, `E.card = e`,
+`L ≥ L_GLZ`, and `g(α_l) ≠ 0` for all `l`), when `(y_l)_{l ∈ E}` is drawn uniformly at random
+from `E → Fin n → F`, the failure probability that `dim ker M_y > 1` is at most `(dg + e) / q`,
+and `dim ker M_y = 1` with probability at least `1 - (dg + e) / q`. -/
 theorem glz_unique_kernel_prob_bound {F : Type*} [Field F] [Fintype F] {n L df dg e : ℕ}
     (hn : 1 ≤ n) {α : Fin L → F} (hα : Function.Injective α)
     {f : Fin n → F[X]} {g : F[X]}
@@ -499,7 +502,7 @@ theorem extractedPointwiseSol_gl_eq_mulVec {F : Type*} [Field F] {n : ℕ}
   ext i
   simp [v]
 
-/-- **Black-Box Pushforward Bound (Section 3, Remark 4)**: when the
+/-- **Remark 4** (`main.tex:339-341`, black-box pushforward bound): when the
 erroneous evaluations `(A_l, b_l)_{l ∈ E}` are drawn uniformly at random from
 `E → Matrix.GeneralLinearGroup (Fin n) F × (Fin n → F)`, the normalized kernel vectors
 `y_l = extractedPointwiseSol A_l b_l` (`l ∈ E`) are uniformly distributed over `E → Fin n → F`,
@@ -610,9 +613,10 @@ section AlgorithmAndRectangular
 
 variable {K : Type*} [Field K]
 
-/-- **Algorithm 1 (Eq. (9) recovery)**: checks whether `rank M_y = n*(df+e+1) + dg + e`;
-if so, extracts a nonzero kernel vector `(φ₀, ψ₀)`, normalizes `ψ` to be monic, computes
-`Λ = GCD(φ, ψ)`, and returns `some (φ / Λ, ψ / Λ)`, otherwise returning `none` (`fail`). -/
+/-- **Algorithm 1 (`main.tex:464-480`, Eq. (9) recovery)**: checks whether
+`rank M_y = n*(df+e+1) + dg + e`; if so, extracts a nonzero kernel vector `(φ₀, ψ₀)`, normalizes
+`ψ` to be monic, computes `Λ = GCD(φ, ψ)`, and returns `some (φ / Λ, ψ / Λ)`, otherwise returning
+`none` (`fail`). -/
 noncomputable def glzAlgorithmRecover {n L : ℕ} (df dg e : ℕ) (α : Fin L → K)
     (y : Fin L → Fin n → K) : Option ((Fin n → K[X]) × K[X]) :=
   let _ := Classical.decEq K
@@ -633,8 +637,9 @@ noncomputable def glzAlgorithmRecover {n L : ℕ} (df dg e : ℕ) (α : Fin L �
   else
     none
 
-/-- **Algorithm 1 Soundness**: whenever `dim ker M_y = 1` under the GLZ polynomial assumptions,
-`glzAlgorithmRecover df dg e α y` succeeds and returns the exact reduced solution `(f, g)`. -/
+/-- **Algorithm 1 (`main.tex:464-480`) Soundness**: whenever `dim ker M_y = 1` under the GLZ
+polynomial assumptions, `glzAlgorithmRecover df dg e α y` succeeds and returns the exact reduced
+solution `(f, g)`. -/
 theorem glzAlgorithmRecover_eq_some_of_finrank_eq_one {n L df dg e : ℕ}
     {α : Fin L → K} {E : Finset (Fin L)} {f : Fin n → K[X]} {g : K[X]}
     {y : Fin L → Fin n → K}
@@ -791,7 +796,8 @@ theorem glzAlgorithmRecover_eq_some_of_finrank_eq_one {n L df dg e : ℕ}
       rw [hlam_gcd, hψ_eq, mul_div_cancel_left₀ _ hlam_ne]
   exact congrArg Option.some hpair
 
-/-- **Probabilistic Reconstruction Guarantee for Algorithm 1**: under the assumptions of Theorem 4,
+/-- **Probabilistic Reconstruction Guarantee for Algorithm 1** (`main.tex:464-480`): under the
+assumptions of Theorem 4 (`main.tex:406-409`),
 `glzAlgorithmRecover df dg e α (glzSpliceY f g α E yE) = some (f, g)` with probability at least
 `1 - (dg + e) / q`. -/
 theorem glzAlgorithmRecover_prob_success {F : Type*} [Field F] [Fintype F] {n L df dg e : ℕ}
@@ -840,6 +846,16 @@ noncomputable def glzRectangularY {m n L : ℕ}
   else
     yFallback l
 
+theorem glzRectangularY_def {m n L : ℕ}
+    (A_eval : Fin L → Matrix (Fin m) (Fin n) K) (b_eval : Fin L → Fin m → K)
+    (yFallback : Fin L → Fin n → K) (l : Fin L) :
+    glzRectangularY A_eval b_eval yFallback l =
+      if (augCoeffMat (A_eval l) (b_eval l)).rank = n then
+        extractedPointwiseSol (A_eval l) (b_eval l)
+      else
+        yFallback l :=
+  (rfl)
+
 /-- In the rectangular regime `m ≥ n` with `(A_eval l).rank = n`, any index `l` where
 `rank [A_l | -b_l] = n + 1` necessarily lies in `errorSet f g α A_eval b_eval`. -/
 theorem mem_errorSet_of_rank_augCoeffMat_eq_succ {m n L : ℕ}
@@ -878,48 +894,271 @@ theorem glzRectangularY_eq_of_not_mem_errorSet {m n L : ℕ}
     exact extractedPointwiseSol_eq_of_not_mem_errorSet hcop hl hrank hrankC
   · exact False.elim (hl (mem_errorSet_of_rank_augCoeffMat_eq_succ hcop hrank hrankC))
 
-/-- **Rectangular Generalization (`m ≥ n`, Section 3)**: for any `m × n` polynomial linear
-system with `(A_eval l).rank = n` for all `l`, once the erroneous evaluations `(y_l)_{l ∈ E}` are
-uniformly distributed over `E → Fin n → F` (combining `extractedPointwiseSol` when `rank C_l = n`
-and uniform random draws when `rank C_l = n + 1`), `glzRectangularY` coincides with `glzSpliceY`
-and satisfies the exact same `(dg + e) / q` failure bound and Algorithm 1 recovery bound. -/
+/-- **Rectangular Generalization (`m ≥ n`, Section 3, `main.tex:482-484`)**: when `A_l` has full
+column rank `n`, any consistent right-hand side `A_l *ᵥ y` yields `rank [A_l | -(A_l *ᵥ y)] = n`
+and `extractedPointwiseSol A_l (A_l *ᵥ y) = y`. -/
+theorem rank_augCoeffMat_mulVec {m n : ℕ} {A_l : Matrix (Fin m) (Fin n) K}
+    (hrank : A_l.rank = n) (y : Fin n → K) :
+    (augCoeffMat A_l (A_l *ᵥ y)).rank = n ∧
+      extractedPointwiseSol A_l (A_l *ᵥ y) = y := by
+  let v : Fin n ⊕ Unit → K := Sum.elim y (fun _ ↦ 1)
+  have hv_ker : v ∈ LinearMap.ker (augCoeffMat A_l (A_l *ᵥ y)).mulVecLin := by
+    rw [mem_ker_augCoeffMat_iff]
+    simp [v]
+  have hv_ne : v ≠ 0 := fun h0 ↦ one_ne_zero (congrFun h0 (Sum.inr ()))
+  rcases rank_augCoeffMat_cases (A_l *ᵥ y) hrank with ⟨hrk, hdim⟩ | ⟨_, hdim0⟩
+  · refine ⟨hrk, ?_⟩
+    rw [extractedPointwiseSol_eq_of_finrank_eq_one hdim hv_ker hv_ne]
+    ext i
+    simp [v]
+  · have hbot : LinearMap.ker (augCoeffMat A_l (A_l *ᵥ y)).mulVecLin = ⊥ :=
+      Submodule.finrank_eq_zero.mp hdim0
+    rw [hbot] at hv_ker
+    exact False.elim (hv_ne ((Submodule.mem_bot K).mp hv_ker))
+
+/-- When `A_l.rank = n` and `(augCoeffMat A_l b_l).rank = n`, `extractedPointwiseSol A_l b_l`
+solves `A_l *ᵥ y = b_l`. -/
+theorem mulVec_extractedPointwiseSol {m n : ℕ} {A_l : Matrix (Fin m) (Fin n) K}
+    {b_l : Fin m → K} (hrank : A_l.rank = n) (hrankC : (augCoeffMat A_l b_l).rank = n) :
+    A_l *ᵥ extractedPointwiseSol A_l b_l = b_l := by
+  rcases rank_augCoeffMat_cases b_l hrank with ⟨_, hdim⟩ | ⟨hrk', _⟩
+  · have hnt : Nontrivial (LinearMap.ker (augCoeffMat A_l b_l).mulVecLin) :=
+      Module.nontrivial_of_finrank_eq_succ hdim
+    obtain ⟨v, hv_ne⟩ := exists_ne (0 : LinearMap.ker (augCoeffMat A_l b_l).mulVecLin)
+    have hmul : A_l *ᵥ (fun i ↦ v.1 (Sum.inl i)) = v.1 (Sum.inr ()) • b_l :=
+      sub_eq_zero.mp ((mem_ker_augCoeffMat_iff A_l b_l v.1).mp v.2)
+    have hσ_ne : v.1 (Sum.inr ()) ≠ 0 := by
+      intro hσ
+      have hmul0 : A_l *ᵥ (fun i ↦ v.1 (Sum.inl i)) = 0 := by
+        simpa [hσ] using hmul
+      have hinj : Function.Injective A_l.mulVec :=
+        (Matrix.rank_eq_card_iff_mulVec_injective A_l).mp (by simpa [Fintype.card_fin] using hrank)
+      have hleft0 : (fun i ↦ v.1 (Sum.inl i)) = 0 := hinj (by simpa using hmul0)
+      apply hv_ne
+      ext x
+      rcases x with i | ⟨⟩
+      · exact congrFun hleft0 i
+      · exact hσ
+    rw [extractedPointwiseSol_eq_of_finrank_eq_one hdim v.2 (Subtype.coe_ne_coe.mpr hv_ne)]
+    have hdiv_smul :
+        (fun i ↦ v.1 (Sum.inl i) / v.1 (Sum.inr ())) =
+          (v.1 (Sum.inr ()))⁻¹ • (fun i ↦ v.1 (Sum.inl i)) := by
+      ext i
+      simp [div_eq_inv_mul]
+    rw [hdiv_smul, Matrix.mulVec_smul, hmul, smul_smul, inv_mul_cancel₀ hσ_ne, one_smul]
+  · omega
+
+/-- **Mixed-Rank Hybrid Splice Identity (`main.tex:482-484`)**: for any rectangular evaluations
+`(A_eval, b_eval)` that are full-column-rank and error-free outside `E`, `glzRectangularY` equals
+`glzSpliceY` on the hybrid error vector `fun l ↦ glzRectangularY A_eval b_eval yFallback l.1`,
+accommodating arbitrary mixed `rank C_l = n` and `rank C_l = n + 1` indices inside `E`. -/
+theorem glzRectangularY_eq_glzSpliceY {m n L : ℕ}
+    {f : Fin n → K[X]} {g : K[X]} {α : Fin L → K}
+    {A_eval : Fin L → Matrix (Fin m) (Fin n) K} {b_eval : Fin L → Fin m → K}
+    (yFallback : Fin L → Fin n → K) (hcop : IsTupleCoprime f g)
+    {E : Finset (Fin L)} (hrank : ∀ l ∉ E, (A_eval l).rank = n)
+    (hclean : ∀ l ∉ E, l ∉ errorSet f g α A_eval b_eval) :
+    glzRectangularY A_eval b_eval yFallback =
+      glzSpliceY f g α E (fun l ↦ glzRectangularY A_eval b_eval yFallback l.1) := by
+  ext l i
+  by_cases hl : l ∈ E
+  · rw [glzSpliceY_apply_mem f g α _ hl]
+  · rw [glzRectangularY_eq_of_not_mem_errorSet _ hcop (hclean l hl) (hrank l hl),
+      glzSpliceY_apply_notMem f g α _ hl i]
+
+/-- **Rectangular Generalization (`m ≥ n`, Section 3, `main.tex:482-484`)**: given error-free
+full-column-rank rectangular evaluations `(A₀, b₀)` outside `E`, drawing random full-column-rank
+matrices, vectors, and fallback values `(A_l, b_l, yFallback_l)_{l ∈ E}` uniformly over
+`E → {A : Matrix (Fin m) (Fin n) F // A.rank = n} × (Fin m → F) × (Fin n → F)` induces the
+uniform distribution on `E → Fin n → F` via the hybrid map `glzRectangularY` (handling mixed
+`rank C_l = n` and `rank C_l = n + 1` error sites), so `dim ker M_{yRect} > 1` with probability
+at most `(dg + e) / q` and Algorithm 1 (`glzAlgorithmRecover`) recovers `(f, g)` with probability
+at least `1 - (dg + e) / q`. -/
 theorem glz_rectangular_unique_kernel_prob_bound {F : Type*} [Field F] [Fintype F]
-    {m n L df dg e : ℕ} (hn : 1 ≤ n) {α : Fin L → F} (hα : Function.Injective α)
-    {f : Fin n → F[X]} {g : F[X]}
+    {m n L df dg e : ℕ} (hn : 1 ≤ n) (hm : n ≤ m) {α : Fin L → F}
+    (hα : Function.Injective α) {f : Fin n → F[X]} {g : F[X]}
     (hcop : IsTupleCoprime f g) (hg_monic : g.Monic) (hdg : g.natDegree = dg)
     (hdf : ∀ i : Fin n, (f i).natDegree ≤ df)
-    {A_eval : Fin L → Matrix (Fin m) (Fin n) F} {b_eval : Fin L → Fin m → F}
-    (hrank : ∀ l : Fin L, (A_eval l).rank = n)
-    (hE : (errorSet f g α A_eval b_eval).card = e) (hL : lGLZ n df dg e ≤ L)
-    (hg_ne : ∀ l : Fin L, g.eval (α l) ≠ 0) :
-    let E := errorSet f g α A_eval b_eval
-    let _mSpace : MeasurableSpace (E → Fin n → F) := ⊤
-    let μ : MeasureTheory.Measure (E → Fin n → F) :=
-      MeasureTheory.Measure.uniformOfFinset (Finset.univ : Finset (E → Fin n → F))
-    let yOfErr : (E → Fin n → F) → Fin L → Fin n → F := fun yE l ↦
-      glzRectangularY A_eval b_eval
-        (fun l' ↦ if hl : l' ∈ E then yE ⟨l', hl⟩ else 0) l
-    (∀ yE : E → Fin n → F,
-      (∀ l : E, (augCoeffMat (A_eval l.1) (b_eval l.1)).rank = n + 1) →
-        yOfErr yE = glzSpliceY f g α E yE) ∧
-      ((μ {yE | 1 < Module.finrank F
-          (LinearMap.ker (glzKeyEqMatrix df dg e α (glzSpliceY f g α E yE)).mulVecLin)}).toReal ≤
-          ((dg + e : ℕ) : ℝ) / (Fintype.card F : ℝ) ∧
-        1 - ((dg + e : ℕ) : ℝ) / (Fintype.card F : ℝ) ≤
-          (μ {yE | glzAlgorithmRecover df dg e α
-            (glzSpliceY f g α E yE) = some (f, g)}).toReal) := by
+    {E : Finset (Fin L)} (hE : E.card = e) (hL : lGLZ n df dg e ≤ L)
+    (hg_ne : ∀ l : Fin L, g.eval (α l) ≠ 0)
+    {A₀ : Fin L → Matrix (Fin m) (Fin n) F} {b₀ : Fin L → Fin m → F}
+    (hrank₀ : ∀ l ∉ E, (A₀ l).rank = n)
+    (hclean₀ : ∀ l ∉ E, l ∉ errorSet f g α A₀ b₀) :
+    let RectMat := {A : Matrix (Fin m) (Fin n) F // A.rank = n}
+    let _decRect : DecidablePred (fun A : Matrix (Fin m) (Fin n) F ↦ A.rank = n) :=
+      Classical.decPred _
+    let _fRect : Fintype RectMat := Subtype.fintype _
+    let _mSpace : MeasurableSpace (E → RectMat × (Fin m → F) × (Fin n → F)) := ⊤
+    let μ : MeasureTheory.Measure (E → RectMat × (Fin m → F) × (Fin n → F)) :=
+      MeasureTheory.Measure.uniformOfFinset Finset.univ
+    let yRect : (E → RectMat × (Fin m → F) × (Fin n → F)) → Fin L → Fin n → F :=
+      fun ω ↦
+        glzRectangularY
+          (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).1.1 else A₀ l)
+          (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).2.1 else b₀ l)
+          (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).2.2 else 0)
+    (μ {ω | 1 < Module.finrank F
+        (LinearMap.ker (glzKeyEqMatrix df dg e α (yRect ω)).mulVecLin)}).toReal ≤
+        ((dg + e : ℕ) : ℝ) / (Fintype.card F : ℝ) ∧
+      1 - ((dg + e : ℕ) : ℝ) / (Fintype.card F : ℝ) ≤
+        (μ {ω | glzAlgorithmRecover df dg e α (yRect ω) = some (f, g)}).toReal := by
   dsimp only
-  refine ⟨fun yE hC_err ↦ ?_, ?_⟩
-  · ext l i
-    by_cases hl : l ∈ errorSet f g α A_eval b_eval
-    · have hC_ne : (augCoeffMat (A_eval l) (b_eval l)).rank ≠ n := by
-        have h1 : (augCoeffMat (A_eval l) (b_eval l)).rank = n + 1 := hC_err ⟨l, hl⟩
-        omega
-      simp [glzRectangularY, hC_ne, hl]
-    · rw [glzRectangularY_eq_of_not_mem_errorSet _ hcop hl (hrank l),
-        glzSpliceY_apply_notMem f g α yE hl i]
-  · exact ⟨(glz_unique_kernel_prob_bound hn hα hcop hg_monic hdg hdf hE hL hg_ne).1,
-      glzAlgorithmRecover_prob_success hn hα hcop hg_monic hdg hdf hE hL hg_ne⟩
+  let RectMat := {A : Matrix (Fin m) (Fin n) F // A.rank = n}
+  let _decRect : DecidablePred (fun A : Matrix (Fin m) (Fin n) F ↦ A.rank = n) :=
+    Classical.decPred _
+  let _fRect : Fintype RectMat := Subtype.fintype _
+  let RectDom := E → RectMat × (Fin m → F) × (Fin n → F)
+  let _mSpace : MeasurableSpace RectDom := ⊤
+  have _ : MeasurableSingletonClass RectDom := ⟨fun _ ↦ trivial⟩
+  let μ : MeasureTheory.Measure RectDom := MeasureTheory.Measure.uniformOfFinset Finset.univ
+  have hrect_ne : Nonempty RectMat := by
+    let I_mn : Matrix (Fin m) (Fin n) F :=
+      Matrix.of fun r c ↦ if r.1 = c.1 then (1 : F) else 0
+    have hinj : Function.Injective I_mn.mulVec := by
+      intro v w hvw
+      ext c
+      have hc := congrFun hvw ⟨c.1, lt_of_lt_of_le c.2 hm⟩
+      have hrow : ∀ x : Fin n → F, (I_mn *ᵥ x) ⟨c.1, lt_of_lt_of_le c.2 hm⟩ = x c := by
+        intro x
+        simp only [Matrix.mulVec, dotProduct, I_mn, Matrix.of_apply]
+        rw [Finset.sum_eq_single c]
+        · simp
+        · intro c' _ hc'
+          have hne : c'.1 ≠ c.1 := fun h ↦ hc' (Fin.ext h)
+          simp [hne.symm]
+        · intro hc_mem
+          exact False.elim (hc_mem (Finset.mem_univ c))
+      simpa [hrow v, hrow w] using hc
+    have hrk : I_mn.rank = n := by
+      have h1 := (Matrix.rank_eq_card_iff_mulVec_injective I_mn).mpr hinj
+      rwa [Fintype.card_fin] at h1
+    exact ⟨⟨I_mn, hrk⟩⟩
+  let _ : Nonempty RectMat := hrect_ne
+  let siteInv : RectMat → ((Fin m → F) × (Fin n → F)) → ((Fin m → F) × (Fin n → F)) :=
+    fun A p ↦
+      if (augCoeffMat A.1 p.1).rank = n then
+        (A.1 *ᵥ p.2, extractedPointwiseSol A.1 p.1)
+      else
+        p
+  have hsiteInv_invol : ∀ A p, siteInv A (siteInv A p) = p := by
+    intro A p
+    dsimp only [siteInv]
+    by_cases hC : (augCoeffMat A.1 p.1).rank = n
+    · simp only [hC, ↓reduceIte]
+      have h1 := rank_augCoeffMat_mulVec A.2 p.2
+      simp only [h1.1, ↓reduceIte, h1.2, mulVec_extractedPointwiseSol A.2 hC]
+    · simp only [hC, ↓reduceIte]
+  let extractE : RectDom → (E → Fin n → F) :=
+    fun ω l ↦ (siteInv (ω l).1 (ω l).2).2
+  have hyRect_eq_splice : ∀ ω : RectDom,
+      glzRectangularY
+        (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).1.1 else A₀ l)
+        (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).2.1 else b₀ l)
+        (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).2.2 else 0) =
+        glzSpliceY f g α E (extractE ω) := by
+    intro ω
+    have hclean_ω :
+        ∀ l ∉ E, l ∉ errorSet f g α
+          (fun l' ↦ if hl : l' ∈ E then (ω ⟨l', hl⟩).1.1 else A₀ l')
+          (fun l' ↦ if hl : l' ∈ E then (ω ⟨l', hl⟩).2.1 else b₀ l') := by
+      intro l hl hmem
+      apply hclean₀ l hl
+      rw [mem_errorSet] at hmem ⊢
+      simpa [hl] using hmem
+    have hrank_ω :
+        ∀ l ∉ E, (if hl : l ∈ E then (ω ⟨l, hl⟩).1.1 else A₀ l).rank = n := by
+      intro l hl
+      simpa [hl] using hrank₀ l hl
+    rw [glzRectangularY_eq_glzSpliceY _ hcop hrank_ω hclean_ω]
+    congr 1
+    ext l i
+    by_cases hC : (augCoeffMat (ω l).1.1 (ω l).2.1).rank = n <;>
+      simp [glzRectangularY, extractE, siteInv, l.2, hC]
+  let eqv : RectDom ≃ ((E → RectMat) × (E → (Fin m → F))) × (E → Fin n → F) :=
+    { toFun := fun ω ↦
+        ((fun l ↦ (ω l).1, fun l ↦ (siteInv (ω l).1 (ω l).2).1), extractE ω)
+      invFun := fun p l ↦
+        (p.1.1 l, siteInv (p.1.1 l) (p.1.2 l, p.2 l))
+      left_inv := fun ω ↦ by
+        funext l
+        exact Prod.ext rfl (hsiteInv_invol (ω l).1 (ω l).2)
+      right_inv := fun p ↦ by
+        refine Prod.ext (Prod.ext rfl (funext fun l ↦ ?_)) (funext fun l ↦ ?_)
+        · exact congrArg Prod.fst (hsiteInv_invol (p.1.1 l) (p.1.2 l, p.2 l))
+        · exact congrArg Prod.snd (hsiteInv_invol (p.1.1 l) (p.1.2 l, p.2 l)) }
+  have hcard_meas : ∀ S : Set (E → Fin n → F),
+      (μ {ω : RectDom | extractE ω ∈ S}).toReal =
+        let _mY : MeasurableSpace (E → Fin n → F) := ⊤
+        (MeasureTheory.Measure.uniformOfFinset
+          (Finset.univ : Finset (E → Fin n → F)) S).toReal := by
+    intro S
+    classical
+    dsimp only
+    let _mY : MeasurableSpace (E → Fin n → F) := ⊤
+    have _ : MeasurableSingletonClass (E → Fin n → F) := ⟨fun _ ↦ trivial⟩
+    rw [MeasureTheory.Measure.uniformOfFinset_apply, MeasureTheory.Measure.uniformOfFinset_apply,
+      ENNReal.toReal_div, ENNReal.toReal_div, ENNReal.toReal_natCast, ENNReal.toReal_natCast,
+      ENNReal.toReal_natCast, ENNReal.toReal_natCast, Finset.card_univ, Finset.card_univ]
+    have hbij :
+        (Finset.univ.filter fun ω : RectDom ↦ extractE ω ∈ S).card =
+          Fintype.card ((E → RectMat) × (E → (Fin m → F))) *
+            (Finset.univ.filter fun yE : E → Fin n → F ↦ yE ∈ S).card := by
+      have h1 :
+          (Finset.univ.filter fun ω : RectDom ↦ extractE ω ∈ S).card =
+            ((Finset.univ : Finset ((E → RectMat) × (E → (Fin m → F)))) ×ˢ
+              (Finset.univ.filter fun yE : E → Fin n → F ↦ yE ∈ S)).card := by
+        refine Finset.card_bij (fun ω _ ↦ eqv ω) ?_ ?_ ?_
+        · intro ω hω
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hω
+          rw [Finset.mem_product, Finset.mem_filter]
+          exact ⟨Finset.mem_univ _, Finset.mem_univ _, hω⟩
+        · intro ω₁ _ ω₂ _ h
+          exact eqv.injective h
+        · intro p hp
+          rw [Finset.mem_product, Finset.mem_filter] at hp
+          refine ⟨eqv.symm p, ?_, eqv.apply_symm_apply p⟩
+          simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+          have hp2 : extractE (eqv.symm p) = p.2 := congrArg Prod.snd (eqv.apply_symm_apply p)
+          rw [hp2]
+          exact hp.2.2
+      rw [h1, Finset.card_product, Finset.card_univ]
+    have hdom_card :
+        Fintype.card RectDom =
+          Fintype.card ((E → RectMat) × (E → (Fin m → F))) * Fintype.card (E → Fin n → F) := by
+      rw [Fintype.card_congr eqv]
+      exact Fintype.card_prod _ _
+    have hfib_pos : (0 : ℝ) < (Fintype.card ((E → RectMat) × (E → (Fin m → F))) : ℝ) := by
+      exact_mod_cast (Fintype.card_pos (α := (E → RectMat) × (E → (Fin m → F))))
+    simp only [Set.mem_ofPred_eq] at hbij ⊢
+    rw [hbij, hdom_card, Nat.cast_mul, Nat.cast_mul, mul_div_mul_left _ _ hfib_pos.ne']
+  have h1 := (glz_unique_kernel_prob_bound hn hα hcop hg_monic hdg hdf hE hL hg_ne).1
+  have h2 := glzAlgorithmRecover_prob_success hn hα hcop hg_monic hdg hdf hE hL hg_ne
+  dsimp only at h1 h2
+  have hev1 :
+      {ω : RectDom | 1 < Module.finrank F
+          (LinearMap.ker (glzKeyEqMatrix df dg e α
+            (glzRectangularY
+              (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).1.1 else A₀ l)
+              (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).2.1 else b₀ l)
+              (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).2.2 else 0))).mulVecLin)} =
+        {ω : RectDom | extractE ω ∈ {yE : E → Fin n → F | 1 < Module.finrank F
+          (LinearMap.ker (glzKeyEqMatrix df dg e α (glzSpliceY f g α E yE)).mulVecLin)}} := by
+    ext ω
+    simp only [Set.mem_ofPred_eq]
+    rw [hyRect_eq_splice ω]
+  have hev2 :
+      {ω : RectDom | glzAlgorithmRecover df dg e α
+          (glzRectangularY
+            (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).1.1 else A₀ l)
+            (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).2.1 else b₀ l)
+            (fun l ↦ if hl : l ∈ E then (ω ⟨l, hl⟩).2.2 else 0)) = some (f, g)} =
+        {ω : RectDom | extractE ω ∈ {yE : E → Fin n → F |
+          glzAlgorithmRecover df dg e α (glzSpliceY f g α E yE) = some (f, g)}} := by
+    ext ω
+    simp only [Set.mem_ofPred_eq]
+    rw [hyRect_eq_splice ω]
+  rw [hev1, hev2, hcard_meas, hcard_meas]
+  exact ⟨h1, h2⟩
 
 end AlgorithmAndRectangular
 

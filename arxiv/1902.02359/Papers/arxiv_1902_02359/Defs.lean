@@ -995,12 +995,11 @@ def CliffordDecomp.l1Norm {n : ℕ} {A : QubitMatrix n} (d : CliffordDecomp n A)
   ∑ j : Fin d.terms, ‖d.coeff j‖
 
 theorem CliffordDecomp.l1Norm_eq {n : ℕ} {A : QubitMatrix n} (d : CliffordDecomp n A) :
-    d.l1Norm = ∑ j : Fin d.terms, ‖d.coeff j‖ := by
-  rfl
+    d.l1Norm = ∑ j : Fin d.terms, ‖d.coeff j‖ := by rfl
 
 theorem CliffordDecomp.l1Norm_nonneg {n : ℕ} {A : QubitMatrix n} (d : CliffordDecomp n A) :
     0 ≤ d.l1Norm :=
-  Finset.sum_nonneg fun _ _ ↦ norm_nonneg _
+  Finset.sum_nonneg fun j _ ↦ norm_nonneg (d.coeff j)
 
 /-- The minimum 1-norm $\Omega(A)$ over all Clifford decompositions of $A$ (`main.tex:425`). -/
 def cliffordExtent (n : ℕ) (A : QubitMatrix n) : ℝ :=
@@ -1016,8 +1015,7 @@ def IsContractiveDecomp {n : ℕ} {A B : QubitMatrix n} (d : CliffordDecomp n (A
   d.l1Norm < cliffordExtent n A * cliffordExtent n B
 
 theorem isContractiveDecomp_iff {n : ℕ} {A B : QubitMatrix n} (d : CliffordDecomp n (A * B)) :
-    IsContractiveDecomp d ↔ d.l1Norm < cliffordExtent n A * cliffordExtent n B := by
-  rfl
+    IsContractiveDecomp d ↔ d.l1Norm < cliffordExtent n A * cliffordExtent n B := by rfl
 
 /-- Canonical bitstring splitting
 $\mathbb{F}_2^{m+k} \simeq \mathbb{F}_2^m \times \mathbb{F}_2^k$. -/

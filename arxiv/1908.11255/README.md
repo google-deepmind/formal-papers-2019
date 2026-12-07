@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1908.11255v3`
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Vishesh Jain, *Quantitative invertibility of random matrices: a
 combinatorial perspective* (`arXiv:1908.11255v3`, 2021-09-03; published in *Discrete Analysis*
 2021:10, `doi:10.19086/da.27994`, published 2021-09-06).

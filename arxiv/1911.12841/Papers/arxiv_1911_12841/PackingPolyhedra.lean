@@ -3,7 +3,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Alberto Del Pia, Dion Gijswijt, Jeff Linderoth,
-and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v2),
+and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v3),
 https://arxiv.org/abs/1911.12841. Original paper copyright (c) 2019 Alberto Del Pia, Dion Gijswijt,
 Jeff Linderoth, and Haoran Zhu, licensed under Creative Commons Attribution 4.0 International
 (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -21,7 +21,7 @@ import PaperLib.Optimization.IntegerProgramming.IntegerHull.Meyer
 
 This module formalizes the polyhedral structure lemmas from Section 4 of Alberto Del Pia, Dion
 Gijswijt, Jeff Linderoth, and Haoran Zhu, *Integer packing sets form a well-quasi-ordering*
-(`arXiv:1911.12841v2`), under standard Lean axioms:
+(`arXiv:1911.12841v3`), under standard Lean axioms:
 
 - Coordinatewise positive-part projection `Papers.arxiv_1911_12841.posPartVec` ($a_+$) on
   $\mathbb{R}^n$ and validity of the positive-part inequality $a_+^\top x \le \beta$ whenever
@@ -69,7 +69,7 @@ All declarations in this module live in `namespace Papers.arxiv_1911_12841`:
 
 ## Source correspondence
 
-`IPS_WQO.tex` (`arXiv:1911.12841v2`), Section 4 (lines 378–418):
+`IPS_WQO.tex` (`arXiv:1911.12841v3`), Section 4 (lines 378–418):
 
 - Positive-part vector $a_+$ and Lemma 6 (lines 381–388): `posPartVec`,
   `posPartVec_def`, `posPartVec_apply`, `posPartVec_nonneg`, `le_posPartVec`,
@@ -86,7 +86,7 @@ All declarations in this module live in `namespace Papers.arxiv_1911_12841`:
 
 ## Formalization notes
 
-In `IPS_WQO.tex` (`arXiv:1911.12841v2`), the forward (`⇒`) implication of Lemma 7 (lines 390–403)
+In `IPS_WQO.tex` (`arXiv:1911.12841v3`), the forward (`⇒`) implication of Lemma 7 (lines 390–403)
 invokes $0 \in P$ on line 402 to deduce $b_i \ge 0$ for every defining inequality
 $(a_+^i)^\top x \le b_i$. This step requires `P.Nonempty`: the empty polyhedron
 $\{x \in \mathbb{R}^n \mid x \ge 0,\; 0^\top x \le -1\} = \emptyset$ is vacuously a downset of

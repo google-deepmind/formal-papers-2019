@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ben Wallis, "Subrearrangement-invariant
-   function spaces", arXiv:1903.04009, https://arxiv.org/abs/1903.04009. Original paper
-   copyright (c) 2019 the author(s), licensed under CC BY 4.0
+   function spaces", arXiv:1903.04009v2, https://arxiv.org/abs/1903.04009v2. Original paper
+   copyright (c) 2019-2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -19,7 +19,7 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 # Non-Equivalence of Rearrangement-Invariant Norms on Garling Spaces
 
 Formalization of `Theorem 3.9` from Section 3 of Ben Wallis, *"Subrearrangement-invariant function
-spaces"* (`arXiv:1903.04009`), proved under standard Lean axioms:
+spaces"* (`arXiv:1903.04009v2`), proved under standard Lean axioms:
 
 - `garlingSepWeight` and `isGarlingWeight_garlingSepWeight`: `W(t) = (t + 1)^{-1/2}` is a valid
   Garling weight (`IsGarlingWeight`).

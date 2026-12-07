@@ -1,5 +1,7 @@
 # Simple Smoothness Indicator WENO-Z Scheme for Hyperbolic Conservation Laws (`arXiv:1909.13023v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record minor formula, coefficient, and hypothesis discrepancies observed in the compiled preprint `Manuscript.tex` (`arXiv:1909.13023v1`, dated 2019-09-28; published in *Applied Numerical Mathematics*, DOI `10.1016/j.apnum.2020.06.006`). Each entry cites the exact compiled source location, states the mathematical discrepancy, points to a compiling Lean counterexample on genuine objects satisfying the standing assumptions of the preprint, and points to the amended Lean theorem.

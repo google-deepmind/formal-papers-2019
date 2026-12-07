@@ -1,5 +1,7 @@
 # A Caching Strategy Towards Maximal D2D Assisted Offloading Gain (`arXiv:1908.00786v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Yijin Pan, Cunhua Pan, Zhaohui Yang, Ming Chen, and Jiangzhou Wang, *A Caching Strategy Towards Maximal D2D Assisted Offloading Gain* (`arXiv:1908.00786v1`, compiled LaTeX source `2018_07_18_TMC_Version.tex`).
 
 ## Scope

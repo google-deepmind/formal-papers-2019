@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/1911.01918"
     source_category: "arxiv"
     arxiv: "1911.01918"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2019-11-05"
     updated_date: "2020-05-16"
     venue: "arXiv eess.SP (2019)"

@@ -1,14 +1,16 @@
-# Inhomogeneous Domain Walls in Spintronic Nanowires (`arXiv:1907.07470v1`)
+# Inhomogeneous Domain Walls in Spintronic Nanowires (`arXiv:1907.07470v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of the analytical results in *Inhomogeneous domain walls in spintronic
-nanowires* (`arXiv:1907.07470v1`).
+nanowires* (`arXiv:1907.07470v2`).
 
 ## Source & Attribution
 
 - **Title**: *Inhomogeneous domain walls in spintronic nanowires*
 - **Author(s)**: Lars Siemer, Ivan Ovsyannikov, Jens D. M. Rademacher
 - **Copyright**: Copyright © 2019 Lars Siemer, Ivan Ovsyannikov, Jens D. M. Rademacher (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1907.07470 (`arXiv:1907.07470v1`); DOI: https://doi.org/10.1088/1361-6544/ab6f4e; arXiv math.AP
+- **Source**: https://arxiv.org/abs/1907.07470 (`arXiv:1907.07470v2`); DOI: https://doi.org/10.1088/1361-6544/ab6f4e; arXiv math.AP
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -17,7 +19,7 @@ nanowires* (`arXiv:1907.07470v1`).
 
 - **Analytical coverage**: All definitions, remarks, lemmas, propositions, theorems, and
   corollaries in Sections 1–3 and Appendices 6.1–6.2 of `main.tex`
-  (`arXiv:1907.07470v1`) are formalized in `namespace Papers.arxiv_1907_07470`, including both
+  (`arXiv:1907.07470v2`) are formalized in `namespace Papers.arxiv_1907_07470`, including both
   right-moving and left-moving domain walls and classical lifts to the LLGS/LLG PDE on
   `Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1`. Section 4 (`Numerical Results`) presents
   AUTO-07P / Mathematica / MATLAB continuation plots and Section 5 (`Discussion and Outlook`)
@@ -30,10 +32,10 @@ nanowires* (`arXiv:1907.07470v1`).
 ## Formalization Notes
 
 Minor mathematical discrepancies identified in `main.tex`
-(`arXiv:1907.07470v1`), each accompanied by machine-checked witnesses/counterexamples under
+(`arXiv:1907.07470v2`), each accompanied by machine-checked witnesses/counterexamples under
 standard Lean axioms and a sharp repaired statement used for all downstream proofs:
 
-1. **Lemma 2 (`lem:chartconnections`, `main.tex:384-386`, `arXiv:1907.07470v1`) — constant period versus diverging amplitude in the center case**:
+1. **Lemma 2 (`lem:chartconnections`, `main.tex:384-386`, `arXiv:1907.07470v2`) — constant period versus diverging amplitude in the center case**:
    - *Source statement*: In the center case $\mathrm{Im}(\gamma^\theta) = 0$ and
      $\mathrm{Re}(\gamma^\theta) \neq 0$ ($0 \le \theta \le \pi$, $\theta \neq \pi/2$), the lemma
      states that the fiber at fixed $\theta$ is filled with periodic orbits away from the invariant
@@ -53,7 +55,7 @@ standard Lean axioms and a sharp repaired statement used for all downstream proo
      (`Papers.arxiv_1907_07470.fiberRiccatiCenterSol_iSup_norm_tendsto_atTop`,
      `BlowUpChart.lean`).
 
-2. **Proposition 1 (`prop:hamilton_general`, `main.tex:452, 463`, `arXiv:1907.07470v1`) — sign of $\alpha^2$ in the $\{\theta = \pi\}$ center inequality**:
+2. **Proposition 1 (`prop:hamilton_general`, `main.tex:452, 463`, `arXiv:1907.07470v2`) — sign of $\alpha^2$ in the $\{\theta = \pi\}$ center inequality**:
    - *Source statement*: On the south-pole blow-up chart $\{\theta = \pi\}$ with
      $\Omega = \beta^-/\alpha + s^2/2$, the periodic-orbit condition is printed as
      $\Omega < h + \mu + \frac{s^2}{4}(1 + \alpha^2)$ (and similarly in Corollary 1,
@@ -70,7 +72,7 @@ standard Lean axioms and a sharp repaired statement used for all downstream proo
      `RightFlowAsymptotics.lean`, `CodimZero.lean`, `CenterVariational.lean`, and
      `CenterCase.lean`.
 
-3. **Proposition 2 (`prop:equilibriumconnection`, `main.tex:484-486`, `arXiv:1907.07470v1`) — swapped bracket branches, non-strict boundary inequality, and transverse-stability sign hypotheses**:
+3. **Proposition 2 (`prop:equilibriumconnection`, `main.tex:484-486`, `arXiv:1907.07470v2`) — swapped bracket branches, non-strict boundary inequality, and transverse-stability sign hypotheses**:
    - *Source statement*: The selection of $z^0_-$ vs. $z^0_+$ on $\{\theta = 0\}$ is stated
      with $\Omega < \beta^+/\alpha - s^2/2$ paired with $z^0_-$ and
      $\Omega > \beta^+/\alpha - s^2/2$ paired with $z^0_+$, together with a weak inequality
@@ -95,7 +97,7 @@ standard Lean axioms and a sharp repaired statement used for all downstream proo
      `prop_equilibrium_selection_atTop_zPiPlus` (`ChartDynamics.lean`), and
      `Papers.arxiv_1907_07470.prop_equilibriumconnection_unique` (`LeftUniqueness.lean`).
 
-4. **Linearization formula (`eq:eig1`, `main.tex:536`, `arXiv:1907.07470v1`) — sign of $\sigma$ in the in-chart eigenvalue**:
+4. **Linearization formula (`eq:eig1`, `main.tex:536`, `arXiv:1907.07470v2`) — sign of $\sigma$ in the in-chart eigenvalue**:
    - *Source statement*: The in-chart eigenvalues at $Z^0_\sigma$ ($\sigma = \pm 1$) are printed
      with $-\sigma\mathrm{i}\gamma^0$ rather than $+\sigma\mathrm{i}\gamma^0$.
    - *Counterexample*: `Papers.arxiv_1907_07470.eq_eig1_paper_sign_counterexample`
@@ -108,7 +110,7 @@ standard Lean axioms and a sharp repaired statement used for all downstream proo
      `hasFDerivAt_coherent2Field_Z0Minus`, `hasFDerivAt_coherent2Field_ZPiPlus`, and
      `hasFDerivAt_coherent2Field_ZPiMinus` (`ChartDynamics.lean`).
 
-5. **Corollary 1 (`cor:transition`, `main.tex:649, 653`, `arXiv:1907.07470v1`) — reversed inequality direction and `+\alpha^2` sign**:
+5. **Corollary 1 (`cor:transition`, `main.tex:649, 653`, `arXiv:1907.07470v2`) — reversed inequality direction and `+\alpha^2` sign**:
    - *Source statement*: The flat codimension-0 perturbation branch at the center threshold is
      printed with $\Omega > s^2/2 + \beta^-/\alpha$, and the center branch repeats the
      $\Omega < h + \mu + \frac{s^2}{4}(1 + \alpha^2)$ sign typo from Proposition 1.
@@ -123,7 +125,7 @@ standard Lean axioms and a sharp repaired statement used for all downstream proo
      $\Omega < h + \mu + \frac{s^2}{4}(1 - \alpha^2)$
      (`Papers.arxiv_1907_07470.cor_transition_center`, `CodimZero.lean`).
 
-6. **Theorem 1 (`theo:codim0`, `main.tex:635, 641`, `arXiv:1907.07470v1`) — omitted $\beta \neq 0$ guard for the $c_{\mathrm{cp}} \neq 0$ inhomogeneity claim**:
+6. **Theorem 1 (`theo:codim0`, `main.tex:635, 641`, `arXiv:1907.07470v2`) — omitted $\beta \neq 0$ guard for the $c_{\mathrm{cp}} \neq 0$ inhomogeneity claim**:
    - *Source statement*: Theorem 1 states that the perturbed domain walls are inhomogeneous
      whenever $c_{\mathrm{cp}} \neq 0$ (without excluding $\beta = 0$).
    - *Counterexample*: `Papers.arxiv_1907_07470.theo_codim0_beta_zero_ccp_counterexample`
@@ -135,7 +137,7 @@ standard Lean axioms and a sharp repaired statement used for all downstream proo
      or $(c_{\mathrm{cp}} = 0 \land (s, \Omega) \neq (s_0, \Omega_0))$, proved in
      `Papers.arxiv_1907_07470.theo_codim0` (`CodimZero.lean`).
 
-7. **Theorem 3 (`theo:codim2`, `main.tex:672`, `arXiv:1907.07470v1`) — omitted $\beta \neq 0$ guard for the $c_{\mathrm{cp}} \neq 0$ inhomogeneity claim**:
+7. **Theorem 3 (`theo:codim2`, `main.tex:672`, `arXiv:1907.07470v2`) — omitted $\beta \neq 0$ guard for the $c_{\mathrm{cp}} \neq 0$ inhomogeneity claim**:
    - *Source statement*: Theorem 3 states that the perturbed codimension-2 family consists of
      inhomogeneous flat domain walls for all $c_{\mathrm{cp}} \neq 0$ (without excluding
      $\beta = 0$).
@@ -147,7 +149,7 @@ standard Lean axioms and a sharp repaired statement used for all downstream proo
    - *Repair*: Inhomogeneity holds for all small $c_{\mathrm{cp}} \neq 0$ whenever $\beta \neq 0$,
      proved in `Papers.arxiv_1907_07470.theo_codim2` and `theo_codim2_left` (`CodimTwo.lean`).
 
-8. **Appendix 6.2 (`main.tex:1135`, `arXiv:1907.07470v1`) — sign of $(1 - \alpha^2)$ in the closed-form Melnikov integral $I_{CS}$**:
+8. **Appendix 6.2 (`main.tex:1135`, `arXiv:1907.07470v2`) — sign of $(1 - \alpha^2)$ in the closed-form Melnikov integral $I_{CS}$**:
    - *Source statement*: The display formula for $I_{CS}$ prints $+(1 - \alpha^2)$ in front of
      $(1 - \mathrm{e}^{\pi s_0 / \sqrt{-\mu}})\cos(\pi \alpha s_0 / (2\sqrt{-\mu}))$.
    - *Counterexample*: `Papers.arxiv_1907_07470.melnikovICS_paper_sign_counterexample`
@@ -157,7 +159,7 @@ standard Lean axioms and a sharp repaired statement used for all downstream proo
      `Papers.arxiv_1907_07470.melnikovICS_eq` (`MelnikovIntegrals.lean`), and the resulting
      Melnikov determinant remains strictly positive (`melnikovCol23Matrix_det_pos`).
 
-9. **Appendix 6.2 (`main.tex:1141`, `arXiv:1907.07470v1`) — omitted denominator in the Melnikov determinant sum of squares**:
+9. **Appendix 6.2 (`main.tex:1141`, `arXiv:1907.07470v2`) — omitted denominator in the Melnikov determinant sum of squares**:
    - *Source statement*: The display formula for $(\alpha I_S - I_C)^2 + (I_S + \alpha I_C)^2$
      omits the strictly positive denominator
      $4\mu^2\big(1 + \mathrm{e}^{2\pi s_0/\sqrt{-\mu}} - 2\mathrm{e}^{\pi s_0/\sqrt{-\mu}}

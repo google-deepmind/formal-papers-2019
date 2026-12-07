@@ -1,5 +1,7 @@
 # Algorithmic Counting of Nonequivalent Compact Huffman Codes (`arXiv:1901.11343v4`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Christian Elsholtz, Clemens Heuberger, and Daniel Krenn,
 *"Algorithmic counting of nonequivalent compact Huffman codes"*, `arXiv:1901.11343v4`
 (*Applicable Algebra in Engineering, Communication and Computing* **35** (2024), 887–903),

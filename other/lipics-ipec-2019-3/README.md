@@ -1,5 +1,7 @@
 # Parameterized Valiant's Classes (`lipics-ipec-2019-3`)
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.IPEC.2019.3`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Parameterized Valiant's Classes* by Markus Bläser and Christian Engels (IPEC 2019), developing parameterized algebraic complexity classes (`VFPT`, `VFPT_deg`, `VW[t]`, `VW_deg[t]`), parameterized reductions (`≤_p^{fpt}`, `≤_s^{fpt}`, `≤_c^{fpt}`), membership results for vertex cover, bounded-genus permanents, and low-rank permanents, hierarchy collapse under `VNP ⊆ VP`, `VW[1]`-completeness of the `k`-clique polynomial family, `VW[1]`-hardness of the `k`-permanent and single-cycle `k`-permanent, and `VW[t]`-hardness of the bounded-cycle `k`-permanent for every `t`.
 
 ## Source & Attribution

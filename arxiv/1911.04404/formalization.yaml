@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv-1911.04404"
-  description: "Lean 4 formalization of \"Learning Weighted Automata over Principal Ideal Domains\" (arXiv:1911.04404v2)."
+  description: "Lean 4 formalization of \"Learning Weighted Automata over Principal Ideal Domains\" (arXiv:1911.04404)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -16,16 +16,17 @@ sources:
       - "Clemens Kupke"
       - "Jurriaan Rot"
       - "Alexandra Silva"
-    id: "arxiv:1911.04404v2"
+    id: "arxiv:1911.04404"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2019
-    url: "https://arxiv.org/abs/1911.04404v2"
+    url: "https://arxiv.org/abs/1911.04404"
     source_category: "arxiv"
-    arxiv: "1911.04404v2"
+    arxiv: "1911.04404"
+    arxiv_version: "v2"
     language: "en"
     note: "arXiv open-access under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)."
 

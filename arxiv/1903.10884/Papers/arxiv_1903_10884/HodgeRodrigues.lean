@@ -78,7 +78,7 @@ Read against `arXiv:1903.10884v2` (`neutronSpin.tex`):
   `hodgeStar3Linear`, `hodgeStar3CLM`, `hasDerivAt_hodgeStar3`,
   `hodgeStar3_injective`, `trace_transpose_hodgeStar3_mul_hodgeStar3`,
   `norm_hodgeStar3`.
-- Eq. (12): `transpose_mul_hodgeStar3_mul_of_mem_specialOrthogonalGroup`,
+- Section 6 (Eq. (13), line 381): `transpose_mul_hodgeStar3_mul_of_mem_specialOrthogonalGroup`,
   `mul_hodgeStar3_mul_transpose_of_mem_specialOrthogonalGroup`.
 - Eq. (15): `charpoly_map_ofReal_div_smul_hodgeStar3`,
   `hasEigenvalue_map_ofReal_div_smul_hodgeStar3_iff`,
@@ -97,7 +97,7 @@ Read against `arXiv:1903.10884v2` (`neutronSpin.tex`):
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -121,7 +121,7 @@ private lemma norm_sq_fin3_eq (u : EuclideanSpace ℝ (Fin 3)) :
 
 /-- The three-dimensional Euclidean cross product on `EuclideanSpace ℝ (Fin 3)`, lifting
 `Matrix.crossProduct` (`⨯₃`) across `WithLp.toLp 2` and `WithLp.ofLp`. -/
-def cross3 (u v : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
+@[expose] def cross3 (u v : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   WithLp.toLp 2 (u.ofLp ⨯₃ v.ofLp)
 
 theorem cross3_def (u v : EuclideanSpace ℝ (Fin 3)) :
@@ -275,7 +275,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 /-- The skew-symmetric `3 × 3` Hodge star matrix `H(B)` associated with a vector
 `B : EuclideanSpace ℝ (Fin 3)`, defined as `-TauCeti.crossProductMatrix ℝ B.ofLp` so that
 `H(B) σ = σ × B`. -/
-def hodgeStar3 (B : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 3) (Fin 3) ℝ :=
+@[expose] def hodgeStar3 (B : EuclideanSpace ℝ (Fin 3)) : Matrix (Fin 3) (Fin 3) ℝ :=
   -TauCeti.crossProductMatrix ℝ B.ofLp
 
 theorem hodgeStar3_def (B : EuclideanSpace ℝ (Fin 3)) :
@@ -321,7 +321,7 @@ theorem hodgeStar3_smul (c : ℝ) (B : EuclideanSpace ℝ (Fin 3)) :
 
 /-- Bundled `ℝ`-linear map `B ↦ H(B)` from `EuclideanSpace ℝ (Fin 3)` to
 `Matrix (Fin 3) (Fin 3) ℝ`. -/
-def hodgeStar3Linear : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] Matrix (Fin 3) (Fin 3) ℝ where
+@[expose] def hodgeStar3Linear : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] Matrix (Fin 3) (Fin 3) ℝ where
   toFun := hodgeStar3
   map_add' := hodgeStar3_add
   map_smul' := hodgeStar3_smul
@@ -335,7 +335,7 @@ theorem hodgeStar3Linear_apply (B : EuclideanSpace ℝ (Fin 3)) :
 
 /-- Bundled continuous `ℝ`-linear map `B ↦ H(B)` from `EuclideanSpace ℝ (Fin 3)` to
 `Matrix (Fin 3) (Fin 3) ℝ` equipped with the `L²` operator norm. -/
-def hodgeStar3CLM : EuclideanSpace ℝ (Fin 3) →L[ℝ] Matrix (Fin 3) (Fin 3) ℝ :=
+@[expose] def hodgeStar3CLM : EuclideanSpace ℝ (Fin 3) →L[ℝ] Matrix (Fin 3) (Fin 3) ℝ :=
   hodgeStar3Linear.toContinuousLinearMap
 
 theorem hodgeStar3CLM_def :
@@ -632,6 +632,7 @@ theorem ker_toEuclideanLin_div_smul_hodgeStar3 {γ_N v : ℝ} (hγ : γ_N ≠ 0)
 
 /-- Rodrigues' rotation matrix `R(k, ϕ) = I + sin ϕ • H(k) + (1 - cos ϕ) • H(k)²` associated with
 axis vector `k : EuclideanSpace ℝ (Fin 3)` and rotation angle `ϕ : ℝ`. -/
+@[expose]
 def rodriguesRotation (k : EuclideanSpace ℝ (Fin 3)) (ϕ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   1 + Real.sin ϕ • hodgeStar3 k + (1 - Real.cos ϕ) • (hodgeStar3 k ^ 2)
 

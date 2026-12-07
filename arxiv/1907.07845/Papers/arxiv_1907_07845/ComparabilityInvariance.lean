@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Asahi Takaoka, "Linear-semiorders and their
-   incomparability graphs", arXiv:1907.07845 (v1), https://arxiv.org/abs/1907.07845v1. Original
+   incomparability graphs", arXiv:1907.07845 (v2), https://arxiv.org/abs/1907.07845v2. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -16,10 +16,10 @@ public import Papers.arxiv_1907_07845.GallaiReversal
 import Mathlib.Tactic.Linarith
 
 /-!
-# Comparability Invariance of Linear-Semiorders (`arXiv:1907.07845v1`, Section 5)
+# Comparability Invariance of Linear-Semiorders (`arXiv:1907.07845v2`, Section 5)
 
 Formalization of Section 5 (`sec:compa`, Part 2) of Asahi Takaoka, *"Linear-semiorders and their
-incomparability graphs"* (`arXiv:1907.07845v1`), under standard Lean axioms (`propext`,
+incomparability graphs"* (`arXiv:1907.07845v2`), under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`):
 - Unit-injective triangle representations: `TriangleRepr.IsUnitInjective`,
   `isLinearSemiorder_of_isUnitInjective`.

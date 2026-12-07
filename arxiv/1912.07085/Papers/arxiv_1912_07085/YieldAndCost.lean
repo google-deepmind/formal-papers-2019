@@ -335,13 +335,13 @@ section RelativeToSet
 
 variable {R : Type*} (RT : UniversallyCombinableResourceTheory R)
 
-/-- The `D`-image map `↓_D(r) = D ⊠ {r}`, consisting of all resources obtainable by combining an
-element of `D` with `r`. -/
+/-- The `D`-image map `↓_D(r) = D ⊠ {r}` (Definition 22), consisting of all resources obtainable by
+combining an element of `D` with `r`. -/
 def relImage (D : Set R) (r : R) : Set R :=
   RT.comb D {r}
 
-/-- The `D`-preimage map `↑_D(r) = {s : R | r ∈ D ⊠ {s}}`, consisting of all resources `s` that can
-be combined with an element of `D` to produce `r`. -/
+/-- The `D`-preimage map `↑_D(r) = {s : R | r ∈ D ⊠ {s}}` (Definition 22), consisting of all
+resources `s` that can be combined with an element of `D` to produce `r`. -/
 def relPreimage (D : Set R) (r : R) : Set R :=
   {s : R | r ∈ RT.comb D {s}}
 
@@ -441,7 +441,7 @@ theorem relImageSet_relImageSet (S T U : Set R) :
     RT.relImageSet S (RT.relImageSet T U) = RT.relImageSet (RT.comb S T) U := by
   rw [RT.relImageSet_eq_comb, RT.relImageSet_eq_comb, RT.relImageSet_eq_comb, RT.comb_assoc]
 
-/-- **Composition of relative image maps**: `↓_S ∘ ↓_T = ↓_{S ⊠ T}`. -/
+/-- **Composition of relative image maps** (Lemma 23): `↓_S ∘ ↓_T = ↓_{S ⊠ T}`. -/
 theorem relImageSet_comp (S T : Set R) :
     RT.relImageSet S ∘ RT.relImageSet T = RT.relImageSet (RT.comb S T) := by
   ext U x; exact Set.ext_iff.mp (RT.relImageSet_relImageSet S T U) x
@@ -460,7 +460,7 @@ theorem relPreimageSet_relPreimageSet (S T U : Set R) :
     rcases huv with ⟨t, ht, w, hw, hutw⟩
     exact ⟨w, ⟨u, hu, RT.mem_comb_iff.mpr ⟨t, ht, w, mem_singleton w, hutw⟩⟩, hw⟩
 
-/-- **Composition of relative preimage maps**: `↑_S ∘ ↑_T = ↑_{T ⊠ S}`. -/
+/-- **Composition of relative preimage maps** (Lemma 23): `↑_S ∘ ↑_T = ↑_{T ⊠ S}`. -/
 theorem relPreimageSet_comp (S T : Set R) :
     RT.relPreimageSet S ∘ RT.relPreimageSet T = RT.relPreimageSet (RT.comb T S) := by
   ext U v; exact Set.ext_iff.mp (RT.relPreimageSet_relPreimageSet S T U) v
@@ -595,13 +595,13 @@ theorem relPreimageUpperSet_convGe {D : Set R} (hD : RT.IsDownwardClosed D) {r s
   image_mono (RT.relPreimage_subset_of_convGe hD hrs)
 
 /-- Bundled `D`-image map `↓_D : RT.Res → LowerSet RT.Res` is `Monotone` when `D` is downward
-closed. -/
+closed (Lemma 24). -/
 theorem relImageLowerSet_monotone {D : Set R} (hD : RT.IsDownwardClosed D) :
     Monotone (fun x : RT.Res ↦ RT.relImageLowerSet hD x.val) :=
   fun _ _ hsr ↦ RT.relImageLowerSet_convGe hD hsr
 
 /-- Bundled `D`-preimage map `↑_D : RT.Res → UpperSet RT.Res` is `Monotone` when `D` is downward
-closed. -/
+closed (Lemma 24). -/
 theorem relPreimageUpperSet_monotone {D : Set R} (hD : RT.IsDownwardClosed D) :
     Monotone (fun x : RT.Res ↦ RT.relPreimageUpperSet hD x.val) :=
   fun _ _ hsr ↦ RT.relPreimageUpperSet_convGe hD hsr
@@ -622,8 +622,9 @@ lemma genYield_def (f : R → EReal) (W D : Set R) (r : R) :
 lemma genCost_def (f : R → EReal) (W D : Set R) (r : R) :
     RT.genCost f W D r = RT.fMinOn f W (RT.relPreimage D r) := by rfl
 
-/-- **Generalized yield monotone**: for any downward closed subset `D ⊆ R`, domain `W ⊆ R`, and
-function `f : R → EReal`, `RT.genYield f W D` is a resource monotone. -/
+/-- **Generalized yield monotone** (Theorem 25):
+for any downward closed subset `D ⊆ R`, domain `W ⊆ R`, and function `f : R → EReal`,
+`RT.genYield f W D` is a resource monotone. -/
 theorem genYield_resourceMonotone (f : R → EReal) (W : Set R) {D : Set R}
     (hD : RT.IsDownwardClosed D) : RT.ResourceMonotone (RT.genYield f W D) := by
   have hEq : RT.genYield f W D =
@@ -634,8 +635,9 @@ theorem genYield_resourceMonotone (f : R → EReal) (W : Set R) {D : Set R}
   exact RT.broadScheme_pullback (fun _ _ hrs ↦ RT.relImageLowerSet_convGe hD hrs)
     (RT.fMaxOn_lowerSet_monotone f W)
 
-/-- **Generalized cost monotone**: for any downward closed subset `D ⊆ R`, domain `W ⊆ R`, and
-function `f : R → EReal`, `RT.genCost f W D` is a resource monotone. -/
+/-- **Generalized cost monotone** (Theorem 25):
+for any downward closed subset `D ⊆ R`, domain `W ⊆ R`, and function `f : R → EReal`,
+`RT.genCost f W D` is a resource monotone. -/
 theorem genCost_resourceMonotone (f : R → EReal) (W : Set R) {D : Set R}
     (hD : RT.IsDownwardClosed D) : RT.ResourceMonotone (RT.genCost f W D) := by
   have hEq : RT.genCost f W D =
@@ -646,13 +648,13 @@ theorem genCost_resourceMonotone (f : R → EReal) (W : Set R) {D : Set R}
   exact RT.broadScheme_pullback (fun _ _ hrs ↦ RT.relPreimageUpperSet_convGe hD hrs)
     (RT.fMinOn_upperSet_monotone f W)
 
-/-- Unpacked supremum formula for generalized yield:
+/-- Unpacked supremum formula for generalized yield (Eq. (49)):
 `f_W-yield_D(r) = sSup {f(w) | w ∈ (D ⊠ {r}) ∩ W}`. -/
 theorem genYield_eq_sSup (f : R → EReal) (W D : Set R) (r : R) :
     RT.genYield f W D r = sSup (f '' (RT.comb D {r} ∩ W)) :=
   RT.fMaxOn_eq_sSup f W (RT.comb D {r})
 
-/-- Unpacked infimum formula for generalized cost:
+/-- Unpacked infimum formula for generalized cost (Eq. (50)):
 `f_W-cost_D(r) = sInf {f(w) | r ∈ D ⊠ {w} ∧ w ∈ W}`. -/
 theorem genCost_eq_sInf (f : R → EReal) (W D : Set R) (r : R) :
     RT.genCost f W D r = sInf (f '' ({w : R | r ∈ RT.comb D {w}} ∩ W)) :=

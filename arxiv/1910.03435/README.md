@@ -1,11 +1,13 @@
-# Lean 4 Formalization of *A Phase Model with Large Time Delayed Coupling* (`arXiv:1910.03435v2`)
+# Lean 4 Formalization of *A Phase Model with Large Time Delayed Coupling* (`arXiv:1910.03435v4`)
+
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Source & Attribution
 
 - **Title**: *A Phase Model with Large Time Delayed Coupling*
 - **Author(s)**: Isam Al-Darabsah, Sue Ann Campbell
 - **Copyright**: Copyright © 2019 Isam Al-Darabsah, Sue Ann Campbell (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1910.03435 (`arXiv:1910.03435v2`); DOI: https://doi.org/10.1016/j.physd.2020.132559
+- **Source**: https://arxiv.org/abs/1910.03435 (`arXiv:1910.03435v4`); DOI: https://doi.org/10.1016/j.physd.2020.132559
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -14,13 +16,13 @@
 
 The notes below record six mathematical discrepancies observed while formalizing Isam
 Al-Darabsah and Sue Ann Campbell, *"A Phase Model with Large Time Delayed Coupling"*
-(`arXiv:1910.03435v2`, compiled source `AC_I_arxiv_Final.tex`),
+(`arXiv:1910.03435v4`, compiled source `AC_I_arxiv_Final.tex`),
 together with the corresponding formal counterexamples and amended statements proved in Lean 4.
 
 ### 1. Adjoint Normalization Factor in the Appendix Phase Reduction (Section 2 & Appendix A)
 
 - **Source location**: Section 2 (line 433) and Appendix A, Eqs. (A.11)--(A.12)
-  (lines 1723--1758) of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`).
+  (lines 1723--1758) of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`).
 - **Note**: After rescaling time by $\rho \mapsto \Omega \rho$, the $2\pi$-periodic orbit
   $\gamma(\rho) = \tilde{\mathbf{X}}(\rho/\Omega)$ solves
   $\gamma'(\rho) = \Omega^{-1} \mathbf{F}(\gamma(\rho))$ (Appendix Eqs. (A.2) and (A.7)), and
@@ -52,7 +54,7 @@ together with the corresponding formal counterexamples and amended statements pr
 ### 2. Zero-Root Multiplicity Condition in Proposition 3.4 (Section 3)
 
 - **Source location**: Section 3, Proposition 3.4 (lines 670--678) of
-  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`).
+  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`).
 - **Note**: For $\eta > 0$, the characteristic quasipolynomial (Eq. (32)) is
   $\Delta(\lambda; \eta) = \lambda^2 + \eta(a + b)\lambda + \eta^2 a b(1 - e^{-2\lambda})$.
   Proposition 3.4 states that $\lambda = 0$ is a root of multiplicity two only when
@@ -78,7 +80,7 @@ together with the corresponding formal counterexamples and amended statements pr
 ### 3. Cubic Taylor Coefficient in the Odd-Difference Expansion (Section 3.1)
 
 - **Source location**: Section 3.1, Eq. (36) (lines 824--828) of
-  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`).
+  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`).
 - **Note**: Expanding $H(\psi - \alpha) - H(-\psi - \alpha)$ around $\psi = 0$ (where
   $\alpha = \omega\eta + \Omega\tau$), Eq. (36) (line 828) prints the two lowest-order terms as
   $2 H'(-\alpha)\psi + \frac{2}{3} H'''(-\alpha)\psi^3$. Because the cubic Taylor term of
@@ -99,7 +101,7 @@ together with the corresponding formal counterexamples and amended statements pr
 ### 4. Pitchfork Nondegeneracy Criterion at Condition (1) (Section 3.1)
 
 - **Source location**: Section 3.1, Eqs. (36)--(37) and surrounding text (lines 828--838) of
-  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`).
+  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`).
 - **Note**: Expanding the coupled locking equations around $\psi = 0$ at a Condition (1)
   point ($H'(-\alpha^*) = 0$), lines 829--834 treat $\omega$ as constant in $\psi$ to order
   $O(\psi)$ and state $H'''(-\alpha^*) \neq 0$ as the triple-root / pitchfork nondegeneracy
@@ -128,7 +130,7 @@ together with the corresponding formal counterexamples and amended statements pr
 ### 5. Prefactor in the Small-Delay Phase-Difference ODE (Section 3.2)
 
 - **Source location**: Section 3.2, Eqs. (43)--(45) (lines 890--906) of
-  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`).
+  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`).
 - **Note**: Subtracting the two small-delay phase-deviation equations in Eq. (43),
   $\dot{\varphi}_1 = \frac{1}{\Omega} H(\varphi_2 - \varphi_1 - \Omega\tau)$ and
   $\dot{\varphi}_2 = \frac{1}{\Omega} H(\varphi_1 - \varphi_2 - \Omega\tau)$, for
@@ -154,7 +156,7 @@ together with the corresponding formal counterexamples and amended statements pr
 ### 6. Printed Second-Branch Frequency Deviation in Section 4.2
 
 - **Source location**: Section 4.2, Eq. (53) and text (lines 1293--1307) of
-  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`).
+  `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`).
 - **Note**: For Morris--Lecar Parameter Set II ($\Omega = 0.455$, $\varepsilon = 0.001$)
   with four-harmonic interaction $H_{II}$ (Eq. (49)) at delay $\tau = 2205$, the text lists four
   out-of-phase phase-locked solutions with $\psi^*_1 = 1.85996$, $\psi^*_2 = 2.13981$,
@@ -185,7 +187,7 @@ form in `Papers.arxiv_1910_03435.iteratedDeriv_two_bifContourF_omega` in
 ## Scope
 
 This development formalizes Sections 1--4 and Appendix A (Eqs. (1)--(53) and Eqs. (A.1)--(A.14))
-of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`) in Lean 4 under standard Lean axioms
+of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`) in Lean 4 under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s.
 
 Specifically, the formalization proves:

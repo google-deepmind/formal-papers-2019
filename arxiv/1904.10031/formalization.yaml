@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1904.10031"
-  description: "Lean 4 formalization of \"A tiling property for actions of amenable groups along Tempelman Følner sequences\" (arXiv:1904.10031v1)."
+  description: "Lean 4 formalization of \"A tiling property for actions of amenable groups along Tempelman Følner sequences\" (arXiv:1904.10031v4)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,9 +24,9 @@ sources:
     url: "https://arxiv.org/abs/1904.10031"
     source_category: "arxiv"
     arxiv: "1904.10031"
-    arxiv_version: "v1"
+    arxiv_version: "v4"
     submitted_date: "2019-04-22"
-    updated_date: "2019-04-22"
+    updated_date: "2020-09-04"
 
 classification:
   arxiv:

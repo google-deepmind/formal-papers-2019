@@ -1,5 +1,7 @@
 # Topological Linear Spaces of Formal Linear Sums and Continuous Linear Operators (`arXiv:1907.00404v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Nikolay I. Dubrovin, *"Topological linear spaces of formal linear sums and continuous linear operators"* (`arXiv:1907.00404v1`).
 
 ## Source & Attribution

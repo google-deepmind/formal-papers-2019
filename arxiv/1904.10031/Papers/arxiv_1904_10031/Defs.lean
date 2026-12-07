@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jonathan Boretsky, Jenna Zomback, "A tiling
    property for actions of amenable groups along Tempelman Følner sequences",
-   arXiv:1904.10031 (v1), https://arxiv.org/abs/1904.10031. Original paper copyright (c) 2019 the
+   arXiv:1904.10031 (v4), https://arxiv.org/abs/1904.10031. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -27,7 +27,7 @@ import TauCeti.GroupTheory.Amenable.Sequence
 
 Foundational definitions, structural properties, and canonical amenability bridges for Boretsky and
 Zomback, *A tiling property for actions of amenable groups along Tempelman Følner sequences*
-(`arXiv:1904.10031v1`), formalized under standard Lean axioms.
+(`arXiv:1904.10031v4`), formalized under standard Lean axioms.
 
 ## Main declarations
 

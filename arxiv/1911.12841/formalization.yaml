@@ -26,7 +26,7 @@ sources:
     url: "https://arxiv.org/abs/1911.12841"
     source_category: "arxiv"
     arxiv: "1911.12841"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     submitted_date: "2019-11-28"
     updated_date: "2020-05-30"
 

@@ -1,5 +1,7 @@
 # Coalgebraic Geometric Logic: Basic Theory (`arXiv:1903.08837v7`)
 
+> This formalization is of v7 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Nick Bezhanishvili, Jim de Groot, and Yde Venema, *"Coalgebraic Geometric Logic: Basic Theory"* (`arXiv:1903.08837v7`).
 
 ## Formalization Notes

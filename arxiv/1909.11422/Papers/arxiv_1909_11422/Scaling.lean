@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Kaushlendra Pandey, Harpreet S. Dhillon,
    Abhishek K. Gupta, "On the Contact and Nearest-Neighbor Distance Distributions for the
-   n-Dimensional Matern Cluster Process", arXiv:1909.11422 (v1),
+   n-Dimensional Matern Cluster Process", arXiv:1909.11422 (v3),
    https://arxiv.org/abs/1909.11422. Public domain dedication under CC0 1.0
    (https://creativecommons.org/publicdomain/zero/1.0/), provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in

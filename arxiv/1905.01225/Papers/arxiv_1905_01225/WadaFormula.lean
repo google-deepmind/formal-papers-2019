@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -22,7 +22,7 @@ import TauCeti.RingTheory.RootsOfUnity.FourthAndSixth
 /-!
 # Wada's Multiquadratic Class Number Formulas (Proposition 5.2)
 
-Formalizes Proposition 5.2 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`), expressing the
+Formalizes Proposition 5.2 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v4`), expressing the
 class number $h(M)$ and its $2$-part $h_2(M)$ for totally real and imaginary multiquadratic number
 fields $M / \mathbb{Q}$ in terms of `TauCeti.Multiquadratic.fullUnitIndex M` and the quadratic
 subfields of $M$, under standard Lean axioms.
@@ -41,7 +41,7 @@ subfields of $M$, under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`, Section 5, Proposition 5.2,
+- `main.tex` (`arXiv:1905.01225v4`, Section 5, Proposition 5.2,
   , lines 557–564).
 -/
 

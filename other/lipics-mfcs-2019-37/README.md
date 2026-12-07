@@ -1,5 +1,7 @@
 # Resolution Lower Bounds for Refutation Statements
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.MFCS.2019.37`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Michal Garlík, *Resolution Lower Bounds for Refutation
 Statements* (LIPIcs MFCS 2019, `doi:10.4230/LIPIcs.MFCS.2019.37`), proved unconditionally under
 standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) on top of `Mathlib` and

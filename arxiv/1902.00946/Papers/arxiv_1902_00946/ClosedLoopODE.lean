@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Giacomo Como, Rosario Maggistro,
-   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v1),
+   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v3),
    https://arxiv.org/abs/1902.00946. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ positivity, and relative-interior domain invariance on `[0, ∞)` for arbitrary 
 multigraph traffic networks, variation of constants for the slow path-preference trajectory, and
 the uniform eventual sub-capacity bound for equilibrium link flows induced by the evolving path
 preferences from Giacomo Como and Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale
-Transportation Networks* (`arXiv:1902.00946v1`), under standard Lean axioms.
+Transportation Networks* (`arXiv:1902.00946v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -62,13 +62,12 @@ Transportation Networks* (`arXiv:1902.00946v1`), under standard Lean axioms.
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 2.3 and Section 3 (`\eqref{sistemaccoppiato}`–`\eqref{w=omega}`, lines 881–943) and
-  Section 4 (initial-value problem well-posedness, lines 1219–1221): `IsLocallyLipschitzLink`,
-  `closedLoopFlowDrift`, `closedLoopPrefDrift`, `IsClosedLoopTraj`, `exists_closedLoopTraj`,
-  `closedLoopTraj_eqOn_Ici`.
-* Section 4, Lemma 4 (`\label{limitatezzafpi}`, `\eqref{minorazionifz}`, lines 1376–1402):
+* Section II.3 and Section III (Eqs. (19)–(22), lines 881–943) and Section IV (initial-value
+  problem well-posedness, lines 1219–1221): `IsLocallyLipschitzLink`, `closedLoopFlowDrift`,
+  `closedLoopPrefDrift`, `IsClosedLoopTraj`, `exists_closedLoopTraj`, `closedLoopTraj_eqOn_Ici`.
+* Section IV, Lemma 4 (Eq. (42), lines 1376–1402):
   `overlineC`, `overlineC_pos`, `overlineC_mem_subCapacity`, `eqFlow_lt_overlineC_of_mem_dom`,
   `lemma_limitatezzafpi`.
 
@@ -706,7 +705,7 @@ private theorem locallyLipschitzOn_clampedClosedLoopField {o d : V} [IsTrafficNe
     exists_lipschitzOnWith_flowDrift_of_isCompact o d lam hK_prod hK_sub
   obtain ⟨K_lat, hK_lat⟩ := exists_lipschitzOnWith_latencyVec φ hc_sub
   obtain ⟨K_ω, hK_ω⟩ := hLip.exists_lipschitzOnWith_decentralizedPolicy hc_sub
-  let C_BR : ℝ := ‖pathCost Q o d‖ / h.strongConvex_modulus
+  let C_BR : ℝ := ‖pathCost Q o d‖ / h.strongConvexModulus
   have hC_BR_nn : 0 ≤ C_BR := div_nonneg (norm_nonneg _) h.strongConvex_pos.le
   let K₁_r : ℝ := (L_drift : ℝ) * ((K_φ : ℝ) + 1)
   let K₂_r : ℝ := |η| * (C_BR * ((K_lat : ℝ) + (K_ω : ℝ)) * (K_φ : ℝ) + 1)
@@ -1255,9 +1254,9 @@ theorem eqFlow_lt_overlineC_of_mem_dom (φ : Link Q → ℝ → ℝ) {o d : V} {
   exact (le_csSup (h.isCompact_dom.image hcont).bddAbove (Set.mem_image_of_mem _ hα)).trans_lt
     (sSup_eqFlow_dom_lt_overlineC φ h e)
 
-/-- **Uniform eventual sub-capacity bound on equilibrium link flows**: for any `0 ≤ lam` and
-`0 < η`, there exists `t₀ ≥ 0` (depending only on `φ`, `lam`, `h`, `η`, and independent of
-`ωLink`, `x₀`, `z₀`) such that along every closed-loop trajectory `(x, z)`,
+/-- **Lemma 4 (label: `limitatezzafpi`, uniform eventual sub-capacity bound on equilibrium link
+flows)**: for any `0 ≤ lam` and `0 < η`, there exists `t₀ ≥ 0` (depending only on `φ`, `lam`, `h`,
+`η`, and independent of `ωLink`, `x₀`, `z₀`) such that along every closed-loop trajectory `(x, z)`,
 `eqFlow Q o d (z t) e ≤ overlineC φ h e` for all `t ≥ t₀` and all links `e`. -/
 theorem lemma_limitatezzafpi [DecidableEq V] {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) {lam η : ℝ}

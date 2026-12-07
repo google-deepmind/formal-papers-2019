@@ -1,5 +1,7 @@
 # Formalization of arXiv:1912.13253v6 — *Proof of Nash-Williams' Intersection Conjecture for countable matroids*
 
+> This formalization is of v6 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Paper**: Attila Joó, *Proof of Nash-Williams' Intersection Conjecture for countable matroids* ([arXiv:1912.13253v6](https://arxiv.org/abs/1912.13253v6); published in *Advances in Mathematics*, 2021, DOI [10.1016/j.aim.2021.107608](https://doi.org/10.1016/j.aim.2021.107608))
 - **Source**: `main.tex` (arXiv:1912.13253v6, submitted 2019-12-31, revised 2021-04-04)
 - **Paper Modules**: `Papers.arxiv_1912_13253.AxiomSystems`, `Papers.arxiv_1912_13253.GraphicSeparation`

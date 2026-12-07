@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lars Siemer, Ivan Ovsyannikov, Jens D. M.
    Rademacher, "Inhomogeneous domain walls in spintronic nanowires", arXiv:1907.07470,
-   https://arxiv.org/abs/1907.07470v1, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
+   https://arxiv.org/abs/1907.07470v2, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 /-!
 # Blow-Up Chart Hamiltonians, Equilibria Linearization, and Global Dichotomy
 
-This module formalizes §§2.1.1(4)–(6) (`main.tex` lines 428–552) of `arXiv:1907.07470v1`,
+This module formalizes §§2.1.1(4)–(6) (`main.tex` lines 428–552) of `arXiv:1907.07470v2`,
 proved under standard Lean axioms:
 1. Rescaled chart Hamiltonians `hamiltonianZero` / `hamiltonianPi` and periodic half-planes
    (Proposition 1).
@@ -64,7 +64,7 @@ proved under standard Lean axioms:
 
 * `main.tex`, Section 2.1.1 (`prop:hamilton_general`,
   `prop:equilibriumconnection`, `eq:eig1`, `eq:eig4`, `rem:cycle-to-cycle`, lines 428–552) of
-  `arXiv:1907.07470v1`.
+  `arXiv:1907.07470v2`.
 
 ## Source notes
 

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell, "A
-   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v2,
+   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v4,
    https://arxiv.org/abs/1910.03435, DOI: https://doi.org/10.1016/j.physd.2020.132559. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -35,7 +35,7 @@ import Mathlib.Analysis.Calculus.ImplicitContDiff
 
 This module formalizes the out-of-phase saddle-node fold curve and stability classification at
 bifurcation condition (3) from Section 3.1 of Isam Al-Darabsah and Sue Ann Campbell, *"A Phase
-Model with Large Time Delayed Coupling"* (`arXiv:1910.03435v2`), in Lean with standard Lean axioms.
+Model with Large Time Delayed Coupling"* (`arXiv:1910.03435v4`), in Lean with standard Lean axioms.
 
 ## Main declarations
 
@@ -48,7 +48,7 @@ Model with Large Time Delayed Coupling"* (`arXiv:1910.03435v2`), in Lean with st
 ## Source correspondence
 
 Corresponds to Section 3.1 (Condition (3) analysis) of `AC_I_arxiv_Final.tex`
-(`arXiv:1910.03435v2`):
+(`arXiv:1910.03435v4`):
 - `bif_condThree_saddleNode_branch`, `bif_condThree_branch_stability`.
 -/
 

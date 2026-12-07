@@ -49,7 +49,7 @@ Compiled `main.tex` (`arXiv:1904.12262v4`): Section 2.1 (lines
 941–954).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -64,7 +64,7 @@ variable {d : ℕ}
 
 /-- The measure-theoretic difference set $\Delta(A) = \{x \in \mathbb{R}^d :
 m(A \cap (A + x)) > 0\}$. -/
-def posDiffSet (A : Set (EuclideanSpace ℝ (Fin d))) : Set (EuclideanSpace ℝ (Fin d)) :=
+@[expose] def posDiffSet (A : Set (EuclideanSpace ℝ (Fin d))) : Set (EuclideanSpace ℝ (Fin d)) :=
   {x | (0 : ℝ≥0∞) < volume (A ∩ (x +ᵥ A))}
 /-- Definitional unfolding of `posDiffSet`. -/
 theorem posDiffSet_def (A : Set (EuclideanSpace ℝ (Fin d))) :
@@ -152,7 +152,7 @@ variable {α : Type*} [MeasurableSpace α]
 
 /-- Counting measure restricted to a subset `Λ : Set α`, representing
 $\sum_{\lambda \in \Lambda} \delta_\lambda$. -/
-def countingOn (Λ : Set α) : Measure α := Measure.count.restrict Λ
+@[expose] def countingOn (Λ : Set α) : Measure α := Measure.count.restrict Λ
 /-- Definitional expansion of `countingOn`. -/
 theorem countingOn_def (Λ : Set α) : countingOn Λ = Measure.count.restrict Λ := rfl
 /-- The counting measure on the empty set is the zero measure. -/
@@ -267,7 +267,7 @@ variable {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E]
 
 /-- A positive Borel measure `μ` on a normed additive group `E` is *translation-bounded* if the
 measures of all translates of the open unit ball are uniformly bounded. -/
-def IsTranslationBounded (μ : Measure E) : Prop :=
+@[expose] def IsTranslationBounded (μ : Measure E) : Prop :=
   ∃ C : ℝ≥0, ∀ x : E, μ (Metric.ball x 1) ≤ C
 /-- Definitional unfolding of `IsTranslationBounded`. -/
 theorem isTranslationBounded_def (μ : Measure E) :
@@ -348,7 +348,7 @@ theorem IsTranslationBounded.conv_finite [OpensMeasurableSpace E] [SecondCountab
   exact hC (x - b)
 /-- A family of Borel measures `μs : ι → Measure E` is *uniformly translation-bounded* if a single
 finite constant bounds `μs i (Metric.ball x 1)` uniformly in `i` and `x`. -/
-def IsUniformlyTranslationBounded {ι : Type*} (μs : ι → Measure E) : Prop :=
+@[expose] def IsUniformlyTranslationBounded {ι : Type*} (μs : ι → Measure E) : Prop :=
   ∃ C : ℝ≥0, ∀ (i : ι) (x : E), μs i (Metric.ball x 1) ≤ C
 /-- Definitional unfolding of `IsUniformlyTranslationBounded`. -/
 theorem isUniformlyTranslationBounded_def {ι : Type*} (μs : ι → Measure E) :
@@ -729,7 +729,7 @@ theorem isTranslationBounded_countingOn_of_isUniformlyDiscrete {Λ : Set E}
   exact_mod_cast hK x
 /-- A subset `Λ` of a pseudometric space is *relatively dense* if some radius `R > 0` has every
 open `R`-ball meeting `Λ`. -/
-def IsBallRelativelyDense {X : Type*} [PseudoMetricSpace X] (Λ : Set X) : Prop :=
+@[expose] def IsBallRelativelyDense {X : Type*} [PseudoMetricSpace X] (Λ : Set X) : Prop :=
   ∃ R : ℝ, 0 < R ∧ ∀ x : X, (Λ ∩ Metric.ball x R).Nonempty
 /-- Definitional unfolding of `IsBallRelativelyDense`. -/
 theorem isBallRelativelyDense_def {X : Type*} [PseudoMetricSpace X] (Λ : Set X) :

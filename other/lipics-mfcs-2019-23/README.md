@@ -1,5 +1,7 @@
 # Recursion Schemes, Discrete Differential Equations and Characterization of Polynomial Time Computations (`lipics-mfcs-2019-23`)
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.MFCS.2019.23`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 of Olivier Bournez and Arnaud Durand, *"Recursion Schemes, Discrete Differential Equations and Characterization of Polynomial Time Computations"* (LIPIcs MFCS 2019, `doi:10.4230/LIPIcs.MFCS.2019.23`).
 
 Every definition and theorem in this formalization is proved unconditionally under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry` and zero megatheorems. Alongside faithful formalizations of all sections (discrete calculus, Kalmár elementary functions, computable functions, `L`-ODEs, the algebra `DL`, polynomial-time characterizations, and nondeterministic parametric length-ODEs), this development records literal wording discrepancies in six source statements (Theorem 19, Lemma 26, Lemma 28, Example 37, Theorem 40, and Theorem 43), proving explicit Lean counterexamples to the literal formulations alongside the corresponding repaired theorems under **Formalization Notes** below.

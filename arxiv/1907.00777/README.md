@@ -1,5 +1,7 @@
 # Statistical convergence of nets through directed sets (`arXiv:1907.00777`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of AR. Murugan, J. Dianavinnarasi, and C. Ganesa Moorthy, *Statistical
 convergence of nets through directed sets* (`arXiv:1907.00777`), verified **under standard Lean
 axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero additional axioms or sorrys.
@@ -113,7 +115,7 @@ space.
 - **Title**: *Statistical convergence of nets through directed sets*
 - **Author(s)**: AR. Murugan, J. Dianavinnarasi, C. Ganesa Moorthy
 - **Copyright**: Copyright © 2019 AR. Murugan, J. Dianavinnarasi, C. Ganesa Moorthy (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1907.00777 (`arXiv:1907.00777`, submitted 2019-06-28); DOI: https://doi.org/10.32323/ujma.539127; Universal Journal of Mathematics and Applications, 2019
+- **Source**: https://arxiv.org/abs/1907.00777 (`arXiv:1907.00777v1`, submitted 2019-06-28); DOI: https://doi.org/10.32323/ujma.539127; Universal Journal of Mathematics and Applications, 2019
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

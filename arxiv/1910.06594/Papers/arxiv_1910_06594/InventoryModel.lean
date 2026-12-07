@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Sunil Tiwari, Masih Fadaki, and Anuj Kumar
 Sharma, "Comments on the 'Optimal strategy of deteriorating items with capacity constraints under
-two-levels of trade credit policy'", arXiv:1910.06594 (v1), https://arxiv.org/abs/1910.06594.
+two-levels of trade credit policy'", arXiv:1910.06594 (v2), https://arxiv.org/abs/1910.06594.
 Original paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see Section 5 of
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -22,7 +22,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module proves the differential-equation characterization and monotonicity properties of the
 deteriorating inventory trajectory $I(t)$, the initial order quantity $Q$, the owned-warehouse
 depletion time $T_a$, and the annual cost and Case 2 ($N < T \le M$) interest-earned identities for
-the two-level trade-credit inventory model in `arXiv:1910.06594v1`.
+the two-level trade-credit inventory model in `arXiv:1910.06594v2`.
 
 ## Main declarations
 
@@ -72,7 +72,7 @@ the two-level trade-credit inventory model in `arXiv:1910.06594v1`.
 
 ## Source correspondence
 
-- Source preprint: `arXiv:1910.06594v1` (`Optimal_Inventory.tex`):
+- Source preprint: `arXiv:1910.06594v2` (`Optimal_Inventory.tex`):
   - Section 2 (Notations):
     `Papers.arxiv_1910_06594.DeterioratingInventory.creditThreshold_eq_mul`,
     `Papers.arxiv_1910_06594.DeterioratingInventory.creditThreshold_pos`,

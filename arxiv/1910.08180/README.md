@@ -1,5 +1,7 @@
 # Quantum Statistical Properties of Multiphoton Hypergeometric Coherent States and the Discrete Circle Representation (`arXiv:1910.08180v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 The notes below record mathematical discrepancies between the compiled LaTeX preprint (`GCS190910.tex`, `arXiv:1910.08180v1`, corresponding to J. Math. Phys. 60, 103506 (2019), DOI `10.1063/1.5099683`) and the exact statements proved in Lean 4 under standard Lean axioms. Every item below includes a compiling Lean 4 counterexample satisfying all standing assumptions of the relevant section alongside the amended theorem.

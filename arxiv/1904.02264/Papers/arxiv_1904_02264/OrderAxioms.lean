@@ -870,9 +870,10 @@ theorem likelihoodRatioOrder_antisymm {μ ν : Measure ℝ}
     (hμν : LikelihoodRatioOrder μ ν) (hνμ : LikelihoodRatioOrder ν μ) : μ = ν :=
   hazardRateOrder_antisymm hμν.hazardRateOrder hνμ.hazardRateOrder
 
-/-- Transitivity of the likelihood ratio order on Borel probability measures. -/
+/-- Transitivity of the likelihood ratio order when the intermediate measure is a Borel
+probability measure. -/
 theorem likelihoodRatioOrder_trans {μ ν ρ : Measure ℝ}
-    [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] [IsProbabilityMeasure ρ]
+    [IsProbabilityMeasure ν]
     (hμν : LikelihoodRatioOrder μ ν) (hνρ : LikelihoodRatioOrder ν ρ) :
     LikelihoodRatioOrder μ ρ := by
   rw [likelihoodRatioOrder_iff]

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Enriched categories and
-   tropical mathematics", arXiv:1909.07620 (v1), https://arxiv.org/abs/1909.07620v1. Original paper
+   tropical mathematics", arXiv:1909.07620 (v2), https://arxiv.org/abs/1909.07620v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -47,7 +47,7 @@ matrix formulation of the Legendre–Fenchel transform, proved under standard Le
 ## Source correspondence
 
 Formalizes Section 3 (`sec:matrices`, lines 495–792 of `0paper.tex`) of Soichiro Fujii,
-*Enriched categories and tropical mathematics*, `arXiv:1909.07620v1`: matrix composition
+*Enriched categories and tropical mathematics*, `arXiv:1909.07620v2`: matrix composition
 (`eqn:comp_matrix`, `eqn:comp_matr_unit_assoc`, `eqn:comp_matr_pres_sup`), residuation
 (`eqn:matr_resid_adjointness`, `eqn:matr_resid_adjoint_diagram`, `eqn:counit_X_Z`,
 `eqn:matr_ext_fml`, `eqn:right_lifting_formula`), binary relation bridge (`ex:quantale_binary_rel`),

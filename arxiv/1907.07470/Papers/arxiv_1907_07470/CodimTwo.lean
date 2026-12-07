@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lars Siemer, Ivan Ovsyannikov, Jens D. M.
    Rademacher, "Inhomogeneous domain walls in spintronic nanowires", arXiv:1907.07470,
-   https://arxiv.org/abs/1907.07470v1, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
+   https://arxiv.org/abs/1907.07470v2, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Theorem 3: Codimension-2 Domain Walls, Symmetries, Zero-Speed Melnikov Splitting, and `β = 0`
 
 This module completes the formalization of Theorem 3 (`theo:codim2`, `main.tex:672-675`) and
-Appendix 6.2 (`main.tex:1092-1152`) of `arXiv:1907.07470v1` (*Inhomogeneous domain walls in
+Appendix 6.2 (`main.tex:1092-1152`) of `arXiv:1907.07470v2` (*Inhomogeneous domain walls in
 spintronic nanowires*, L. Siemer, I. Ovsyannikov, and J. D. M. Rademacher), proved entirely under
 standard Lean axioms.
 
@@ -59,7 +59,7 @@ standard Lean axioms.
 
 ## Source notes
 
-* In `main.tex:672` (`arXiv:1907.07470v1`), Theorem 3 states that
+* In `main.tex:672` (`arXiv:1907.07470v2`), Theorem 3 states that
   the codimension-2 family consists of inhomogeneous flat domain walls for $c_p \neq 0$ without
   excluding $\beta = 0$. When $\beta = 0$, the LLGS blow-up ODE is independent of $c_p$ and the
   selected codimension-2 profile coincides identically with the homogeneous profile

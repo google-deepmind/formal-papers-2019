@@ -1,5 +1,7 @@
 # Characterizing the invariances of learning algorithms using category theory
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Kenneth D. Harris, *"Characterizing the invariances of learning algorithms
 using category theory"* (`arXiv:1905.02072v1`, 2019).
 

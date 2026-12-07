@@ -62,13 +62,15 @@ upstream `Mathlib`, `TauCeti`, and `PaperLib` carriers:
 ## Main declarations
 
 * `Papers.arxiv_1904_02264.HazardRateOrder`,
-  `Papers.arxiv_1904_02264.hazardRateOrder_iff_hazardRate_le`
+  `Papers.arxiv_1904_02264.hazardRateOrder_iff_hazardRate_le`,
+  `Papers.arxiv_1904_02264.hazardRate_eq_deriv_cdf_div`
 * `Papers.arxiv_1904_02264.MomentOrder`,
   `Papers.arxiv_1904_02264.momentOrder_iff_integral_pow_le`
 * `Papers.arxiv_1904_02264.LaplaceOrder`,
   `Papers.arxiv_1904_02264.laplaceOrder_iff_tauCeti_laplaceTransform`
 * `Papers.arxiv_1904_02264.MgfOrder`,
-  `Papers.arxiv_1904_02264.mgfOrder_iff_laplaceOrder_neg`
+  `Papers.arxiv_1904_02264.mgfOrder_iff_laplaceOrder_neg`,
+  `Papers.arxiv_1904_02264.mgfOrder_dirac_iff`
 * `Papers.arxiv_1904_02264.IsStarshapedOnIci`,
   `Papers.arxiv_1904_02264.StarshapedOrder`
 * `Papers.arxiv_1904_02264.LikelihoodRatioOrder`,
@@ -99,8 +101,10 @@ Compiled source: `ManuscriptFile.tex` (`arXiv:1904.02264v5`):
 
 ## Formalization notes
 
-See `Papers/arxiv-1904.02264/README.md` (`## Formalization Notes`) for the support-domain sign
-clarification for `MgfOrder` reconciling Definition 2.4(v) with Lemma 2.6(iv).
+See `README.md` (`## Formalization Notes`) and `Papers/arxiv_1904_02264/NonnegMgfOrder.lean` for the
+support-domain sign clarification between `MgfOrder` (`X, Y ≤ 0`, reconciling Definition 2.4(v)
+with Lemma 2.6(iv)) and `NonnegMgfOrder` (the literal `0 ≤ X, Y` side condition in Definition
+2.4(v)).
 -/
 
 public section
@@ -527,6 +531,18 @@ theorem mgfOrder_iff {μ ν : Measure ℝ} :
       μ (Ioi 0) = 0 ∧ ν (Ioi 0) = 0 ∧ ∀ s : ℝ, 0 < s → mgf id μ s ≤ mgf id ν s := by
   rfl
 
+/-- Left support projection of `MgfOrder`. -/
+theorem MgfOrder.measure_Ioi_zero_left {μ ν : Measure ℝ} (h : MgfOrder μ ν) :
+    μ (Ioi 0) = 0 := (mgfOrder_iff.mp h).1
+
+/-- Right support projection of `MgfOrder`. -/
+theorem MgfOrder.measure_Ioi_zero_right {μ ν : Measure ℝ} (h : MgfOrder μ ν) :
+    ν (Ioi 0) = 0 := (mgfOrder_iff.mp h).2.1
+
+/-- Pointwise MGF inequality projection of `MgfOrder`. -/
+theorem MgfOrder.mgf_le {μ ν : Measure ℝ} (h : MgfOrder μ ν) {s : ℝ} (hs : 0 < s) :
+    mgf id μ s ≤ mgf id ν s := (mgfOrder_iff.mp h).2.2 s hs
+
 private lemma map_neg_Iio_zero (μ : Measure ℝ) : (μ.map Neg.neg) (Iio 0) = μ (Ioi 0) := by
   rw [Measure.map_apply measurable_neg measurableSet_Iio]
   congr 1
@@ -632,6 +648,28 @@ theorem laplaceOrder_dirac_iff {a b : ℝ} :
   · rintro ⟨ha, hab⟩
     refine ⟨ha, ha.trans hab, fun s hs ↦ ?_⟩
     simp only [mgf, integral_dirac, id_eq, neg_mul, Real.exp_le_exp, neg_le_neg_iff]
+    exact mul_le_mul_of_nonneg_left hab hs.le
+
+private lemma dirac_Ioi_zero_eq_zero_iff (c : ℝ) :
+    Measure.dirac c (Ioi 0) = 0 ↔ c ≤ 0 := by
+  rw [Measure.dirac_apply' c measurableSet_Ioi]
+  by_cases hc : 0 < c
+  · simp [hc, not_le.mpr hc]
+  · simp [hc, le_of_not_gt hc]
+
+/-- Moment generating function order on nonpositive constant random variables coincides with `≤`
+on `(-∞, 0]`. -/
+theorem mgfOrder_dirac_iff {a b : ℝ} :
+    MgfOrder (Measure.dirac a) (Measure.dirac b) ↔ a ≤ b ∧ b ≤ 0 := by
+  rw [mgfOrder_iff, dirac_Ioi_zero_eq_zero_iff a, dirac_Ioi_zero_eq_zero_iff b]
+  constructor
+  · rintro ⟨_, hb, hM⟩
+    have h1 := hM 1 one_pos
+    simp only [mgf, integral_dirac, id_eq, one_mul, Real.exp_le_exp] at h1
+    exact ⟨h1, hb⟩
+  · rintro ⟨hab, hb⟩
+    refine ⟨hab.trans hb, hb, fun s hs ↦ ?_⟩
+    simp only [mgf, integral_dirac, id_eq, Real.exp_le_exp]
     exact mul_le_mul_of_nonneg_left hab hs.le
 
 /-- Convolution order on constant random variables coincides with `≤` on `ℝ`. -/

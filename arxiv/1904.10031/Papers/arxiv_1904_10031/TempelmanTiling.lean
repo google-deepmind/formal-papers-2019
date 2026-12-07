@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jonathan Boretsky, Jenna Zomback, "A tiling
    property for actions of amenable groups along Tempelman Følner sequences",
-   arXiv:1904.10031 (v1), https://arxiv.org/abs/1904.10031. Original paper copyright (c) 2019 the
+   arXiv:1904.10031 (v4), https://arxiv.org/abs/1904.10031. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -29,7 +29,7 @@ import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 Formalization of the Vitali covering lemma and the multi-scale tiling property for
 probability-measure-preserving actions of amenable groups along increasing Tempelman Følner
 sequences from Boretsky and Zomback, *A tiling property for actions of amenable groups along
-Tempelman Følner sequences* (`arXiv:1904.10031v1`), formalized under standard Lean axioms.
+Tempelman Følner sequences* (`arXiv:1904.10031v4`), formalized under standard Lean axioms.
 
 ## Main declarations
 
@@ -65,7 +65,7 @@ Tempelman Følner sequences* (`arXiv:1904.10031v1`), formalized under standard L
 
 ## Formalization notes
 
-1. **Implicit hypotheses in the set-level Vitali covering lemma (Lemma 6, `arXiv:1904.10031v1`,
+1. **Implicit hypotheses in the set-level Vitali covering lemma (Lemma 6, `arXiv:1904.10031v4`,
    lines 329–338)**: The proof of Lemma 6 uses two tacit properties at each greedy step
    $t = l(x_j)$: first, that $x_j \in F_t^{-1} F_t \cdot x_j$ and
    $F_t \cdot x_j \subseteq F_t^{-1} F_t \cdot x_j$ (guaranteed when $1 \in F_{l(x)}$ for
@@ -79,7 +79,7 @@ Tempelman Følner sequences* (`arXiv:1904.10031v1`), formalized under standard L
    translates in $\Gamma$ via `vitali_covering_group` and `isTiledUpTo_of_group_tiles` establishes
    Lemma 5 unconditionally for all (free or non-free) probability-measure-preserving actions once
    $L_0$ is chosen large enough that $1 \in F_n$ for all $n \ge L_0$.
-2. **Boundary index shift in step (3) of the proof of Lemma 5 (`arXiv:1904.10031v1`,
+2. **Boundary index shift in step (3) of the proof of Lemma 5 (`arXiv:1904.10031v4`,
    lines 409–415)**: In bounding $|\partial_{F_{R_{r-k}}} K_j|$ for $j < k$, the tiles forming
    $K_j$ have scales at least $L_{r-j} = L_{(r-j-1)+1}$, where $L_{(r-j-1)+1}$ controls
    $F_{R_{r-j-1}}$-boundaries rather than $F_{R_{r-j}}$-boundaries. Since $r - k \le r - j - 1$ for

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -37,7 +37,7 @@ import TauCeti.NumberTheory.NumberField.Quadratic.RingOfIntegers
 
 Formalizes reusable `NarrowClassGroup` / `PrincipalGenus` $2$-part helpers and all
 Conner–Hurrelbrink (1988) and Kaplan (1976) quadratic $2$-class number formulas cited in
-Sections 5.3–5.4 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`):
+Sections 5.3–5.4 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v4`):
 
 1. Narrow-to-wide $2$-part relations, Helper A (exact $2$-part from independent $2$-torsion genus
    vectors), and Helper B ($2^{r+1}$ divisibility from a nontrivial square $2$-torsion class).
@@ -78,7 +78,7 @@ Sections 5.3–5.4 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`):
 
 ## Source correspondence
 
-- `main.tex` (Sections 5.3–5.4, `arXiv:1905.01225v1`):
+- `main.tex` (Sections 5.3–5.4, `arXiv:1905.01225v4`):
   Proposition 5.10 (, lines 771–784), Proposition 5.13 (,
   lines 834–877), Proposition 5.14 (, lines 888–895), Theorem 5.16
   (, lines 958–977), Theorem 5.17 (lines 989–997), citing

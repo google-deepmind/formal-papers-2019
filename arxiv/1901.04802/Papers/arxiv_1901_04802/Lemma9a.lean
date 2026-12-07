@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chula J. Jayawardene, "Star-critical Ramsey
    numbers for cycles versus the complete graph on 5 vertices", arXiv:1901.04802,
-   https://arxiv.org/abs/1901.04802v1. Original paper copyright (c) 2019 the author(s), licensed
+   https://arxiv.org/abs/1901.04802v2. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -20,7 +20,7 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 /-!
 # Lemma 9(a): Uniqueness of the $(C_4, K_5)$-Critical Graph $R_{13}$
 
-Proves Lemma 9(a) of Jayawardene (`arXiv:1901.04802v1`), establishing that a graph
+Proves Lemma 9(a) of Jayawardene (`arXiv:1901.04802v2`), establishing that a graph
 `G` is $r(C_4, K_5)$-critical (`IsCycleK5Critical G 4`) if and only if `G` is isomorphic to `R13`.
 -/
 

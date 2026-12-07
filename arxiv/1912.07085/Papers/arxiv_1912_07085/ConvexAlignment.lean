@@ -114,10 +114,9 @@ theorem IsConvexLinearComb.right {hR : Convex ℝ R} {RT : UniversallyCombinable
   rw [RT.detMul_comm hDet u, RT.detMul_comm hDet u s, RT.detMul_comm hDet u t]
   exact hLin s t u lam h0 h1
 
-/-- **Convex alignment (Definition 54, Eq. (95))**: `cva r s t` is the minimal `λ ∈ [0, 1]` such
-that
-`r = λ • s + (1 - λ) • t`, and `1` if no such `λ ∈ [0, 1]` exists. When `s ≠ t`, `λ` is unique;
-when `r = t = s`, taking `λ = 0` yields `0`. -/
+/-- **Convex alignment** (Definition 54, Eq. (95)): `cva r s t` is the minimal `λ ∈ [0, 1]` such
+that `r = λ • s + (1 - λ) • t`, and `1` if no such `λ ∈ [0, 1]` exists. When `s ≠ t`, `λ` is
+unique; when `r = t = s`, taking `λ = 0` yields `0`. -/
 noncomputable def cva (r s t : R) : EReal :=
   sInf (insert (1 : EReal)
     ({x : EReal | ∃ lam : ℝ, 0 ≤ lam ∧ lam ≤ 1 ∧
@@ -184,8 +183,8 @@ noncomputable def cvaTuple (x : Fin 3 → R) : EReal :=
 @[simp]
 theorem cvaTuple_apply (x : Fin 3 → R) : cvaTuple x = cva (x 0) (x 1) (x 2) := by rfl
 
-/-- **Lemma 55 (Eq. (96))**: in a convex-linear resource theory, convex alignment
-`cva` is a `3`-contraction. -/
+/-- **Lemma 55** (Eq. (96)): in a convex-linear resource theory, convex alignment `cva` is a
+`3`-contraction. -/
 theorem cva_isThreeContraction {hR : Convex ℝ R} {RT : UniversallyCombinableResourceTheory R}
     {hDet : RT.IsDeterministicComb} (hLin : IsConvexLinearComb hR RT hDet) :
     RT.IsKContraction hDet 3 (by decide) cvaTuple := by
@@ -249,7 +248,7 @@ section WeightAndRobustness
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {R : Set V}
   (RT : UniversallyCombinableResourceTheory R)
 
-/-- **Resource weight (Section 4.2.5, Eq. (98))**:
+/-- **Resource weight** (Section 4.2.5, Eq. (98)):
 `M_w(r) = inf { cva(r, s, t) | s ∈ R, t ∈ R_free }`, obtained from `cva` via `Π_1⁻¹` and
 `W_dc = R × R × R_free`. -/
 noncomputable def resourceWeight (r : R) : EReal :=
@@ -305,7 +304,7 @@ theorem resourceWeight_resourceMonotone {hR : Convex ℝ R} {hDet : RT.IsDetermi
     (RT.tupleBox_isDownwardClosed hDet RT.isDownwardClosed_univ RT.isDownwardClosed_univ
       RT.isDownwardClosed_free)
 
-/-- **Resource robustness (Section 4.2.5, Eq. (99))**:
+/-- **Resource robustness** (Section 4.2.5, Eq. (99)):
 `M_rob(t) = inf { cva(r, s, t) | r ∈ R_free, s ∈ R }`, obtained from `cva` via `Π_3⁻¹` and
 `W_dc = R_free × R × R`. -/
 noncomputable def resourceRobustness (t : R) : EReal :=
@@ -547,7 +546,7 @@ section GeneralTranslating
 variable {R Q : Type*} (RT : UniversallyCombinableResourceTheory R)
   (QT : UniversallyCombinableResourceTheory Q)
 
-/-- **Lemma 56 (Eq. (102))**:
+/-- **Lemma 56** (Eq. (102)):
 if `F : R → Set Q` satisfies `⋃ x ∈ R_free ⊠ {r}, F x ⊆ Q_free ⊠_Q F r` for all `r : R`, then
 `r ↦ F r` is order-preserving `(R, ⪰) → EnhSet QT.Res`. -/
 theorem mediatingEnh_of_down_commute (F : R → Set Q)
@@ -584,7 +583,7 @@ private lemma iUnion_comb_singleton_right_eq (F : R → Set Q)
   rw [h1, ← h2]
   exact iUnion_congr fun a ↦ iUnion_congr fun _ ↦ hMul a r
 
-/-- **Lemma 56' (first part, Eqs. (104a)–(104b))**: if `F` commutes with binary combinations
+/-- **Lemma 56' (first part)** (Eqs. (104a)–(104b)): if `F` commutes with binary combinations
 (`⋃ x ∈ {r} ⊠ {s}, F x = F r ⊠_Q F s`) and
 `⋃ x ∈ R_free, F x ⊆ Q_free ⊠_Q (⋃ e ∈ R_neutral, F e)`, then `F` satisfies Eq. (102) and is
 order-preserving `(R, ⪰) → EnhSet QT.Res`. -/
@@ -606,7 +605,7 @@ theorem mediatingEnh_of_comb_eq (F : R → Set Q)
           rw [RT.neutral_comb]
           congr 1; ext q; simp
 
-/-- **Lemma 56' (second part, Eqs. (105a)–(105b))**: if `⋃ x ∈ {r} ⊠ {s}, F x ⊆ F r ⊠_Q F s` and
+/-- **Lemma 56' (second part)** (Eqs. (105a)–(105b)): if `⋃ x ∈ {r} ⊠ {s}, F x ⊆ F r ⊠_Q F s` and
 `⋃ x ∈ R_free, F x ⊆ Q_free`, then `F` satisfies Eq. (102) and is order-preserving
 `(R, ⪰) → EnhSet QT.Res`. -/
 theorem mediatingEnh_of_comb_subset (F : R → Set Q)
@@ -695,7 +694,7 @@ theorem copyPow_comb_subset (n : ℕ) :
         (RT.comb_mono (fun z hz ↦ ih z hz) (singleton_subset_iff.mpr hx)
           (RT.comb_mono (singleton_subset_iff.mpr hy) Subset.rfl hqyx))
 
-/-- **Lemma 57 (Eqs. (111a)–(111c))**:
+/-- **Lemma 57** (Eqs. (111a)–(111c)):
 if `F r = G ⁻¹' {r}` for a map `G : Q → R` satisfying `RT.comb {G p} {G q} ⊆ G '' QT.comb {p} {q}`
 and `RT.free ⊆ G '' QT.free`, then `r ↦ F r` is order-preserving `(R, ⪰) → DegSet QT.Res`. -/
 theorem mediatingDeg_of_fiber (F : R → Set Q) (G : Q → R)
@@ -749,7 +748,7 @@ theorem coordProj_satisfies_mediatingDeg (hDet : RT.IsDeterministicComb) (k : �
       exact ⟨r, hr, fun _ ↦ rfl⟩
     · simp [coordProj_apply]
 
-/-- **Lemma 58 (part 1, Eq. (115))**:
+/-- **Lemma 58 (part 1)** (Eq. (115)):
 intersecting an `EnhSet`-monotone map `F : (R, ⪰) → EnhSet QT.Res` with an upward closed set
 `W_uc ⊆ Q` preserves monotonicity. -/
 theorem mediatingEnh_inter_upwardClosed (F : R → Set Q)
@@ -767,7 +766,7 @@ theorem mediatingEnh_inter_upwardClosed (F : R → Set Q)
   rw [himg, himg]
   exact EnhSet.inter_upperSet_monotone hU h1
 
-/-- **Lemma 58 (part 2, Eq. (116))**:
+/-- **Lemma 58 (part 2)** (Eq. (116)):
 intersecting a `DegSet`-monotone map `F : (R, ⪰) → DegSet QT.Res` with a downward closed set
 `W_dc ⊆ Q` preserves monotonicity. -/
 theorem mediatingDeg_inter_downwardClosed (F : R → Set Q)
@@ -785,21 +784,21 @@ theorem mediatingDeg_inter_downwardClosed (F : R → Set Q)
   rw [himg, himg]
   exact DegSet.inter_lowerSet_monotone hL h1
 
-/-- **Lemma 59 (Eq. (119a))**:
+/-- **Lemma 59** (Eq. (119a)):
 `↓(↑(S) ∩ ↓(T)) = ↓(↑(S) ∩ T)` in any preordered set. -/
 theorem removingArrows_down_up_down {α : Type*} [Preorder α] (S T : Set α) :
     (lowerClosure ((upperClosure S : Set α) ∩ (lowerClosure T : Set α)) : Set α) =
       (lowerClosure ((upperClosure S : Set α) ∩ T) : Set α) :=
   congrArg SetLike.coe (lowerClosure_upperClosure_inter_lowerClosure S T)
 
-/-- **Lemma 59 (Eq. (119b))**:
+/-- **Lemma 59** (Eq. (119b)):
 `↑(↓(S) ∩ ↑(T)) = ↑(↓(S) ∩ T)` in any preordered set. -/
 theorem removingArrows_up_down_up {α : Type*} [Preorder α] (S T : Set α) :
     (upperClosure ((lowerClosure S : Set α) ∩ (upperClosure T : Set α)) : Set α) =
       (upperClosure ((lowerClosure S : Set α) ∩ T) : Set α) :=
   congrArg SetLike.coe (upperClosure_lowerClosure_inter_upperClosure S T)
 
-/-- **Corollary 60 (enhancement case, Eq. (120))**:
+/-- **Corollary 60 (enhancement case)** (Eq. (120)):
 given a monotone `f` on `QT`, an upward closed set `W_uc ⊆ Q`, and `F : R → Set Q` satisfying
 `⋃ x ∈ R_free ⊠ {r}, F x ⊆ Q_free ⊠_Q F r`, `r ↦ sSup (f '' (F r ∩ W_uc))` is a resource
 monotone on `RT`. -/
@@ -818,7 +817,7 @@ theorem translateMonotone_enh {f : Q → EReal} (hf : QT.ResourceMonotone f)
   have hVal := sSup_le_sSup_of_enhGe hS
   simpa [image_image] using hVal
 
-/-- **Corollary 60 (degradation case, Eq. (121))**:
+/-- **Corollary 60 (degradation case)** (Eq. (121)):
 given a monotone `f` on `QT`, a downward closed set `W_dc ⊆ Q`, and `F : R → Set Q`, `G : Q → R`
 satisfying `F r = G ⁻¹' {r}`, `RT.comb {G p} {G q} ⊆ G '' QT.comb {p} {q}`, and
 `RT.free ⊆ G '' QT.free`, `r ↦ sInf (f '' (F r ∩ W_dc))` is a resource monotone on `RT`. -/
@@ -869,17 +868,20 @@ private def natMulAllFreeRT : UniversallyCombinableResourceTheory ℕ where
     ext k; simp [eq_comm]
 
 /-- Counterexample for Remark 61 (Eq. (122)):
-applying `cost` before vs. after `f_min ∘ F_{W_uc}` does not commute in general. Using
+applying `cost` before vs. after `f_min ∘ F_{W_uc}` does not commute in general, even when `f` is
+a resource monotone, `F r = id ⁻¹' {r}`, and `W_uc` is upward closed. Using
 `RT = natMulAllFreeRT` on `(ℕ, *)`, `W_uc = {n : ℕ | 1 ≤ n}` is upward closed (`¬(0 ⪰ n)` for
-`1 ≤ n`), `F = singleton`, and `f n = n`; at `q = 0`,
-`sInf (f '' (W_uc ∩ ⋃ x ∈ ↑{0}, F x)) = 1` whereas `sInf (f '' ↑(W_uc ∩ F 0)) = ⊤`. -/
+`1 ≤ n`), `F = singleton`, and `f n = if n = 0 then 0 else 1` (`RT.ResourceMonotone f`); at
+`q = 0`, `sInf (f '' (W_uc ∩ ⋃ x ∈ ↑{0}, F x)) = 1` whereas `sInf (f '' ↑(W_uc ∩ F 0)) = ⊤`. -/
 theorem noncommuting_cost_translate_counterexample :
     ∃ (RT : UniversallyCombinableResourceTheory ℕ) (f : ℕ → EReal)
       (F : ℕ → Set ℕ) (W_uc : Set ℕ),
+      RT.ResourceMonotone f ∧
+      (∀ r : ℕ, F r = id ⁻¹' {r}) ∧
       RT.IsUpwardClosed W_uc ∧
       sInf (f '' (W_uc ∩ (⋃ x ∈ RT.freePreimageSet {0}, F x))) ≠
         sInf (f '' RT.freePreimageSet (W_uc ∩ F 0)) := by
-  let f : ℕ → EReal := fun n ↦ (n : EReal)
+  let f : ℕ → EReal := fun n ↦ if n = 0 then 0 else 1
   let F : ℕ → Set ℕ := fun n ↦ {n}
   let W_uc : Set ℕ := {n : ℕ | 1 ≤ n}
   have hConv : ∀ n : ℕ, natMulAllFreeRT.convGe n 0 := fun n ↦ by
@@ -890,7 +892,17 @@ theorem noncommuting_cost_translate_counterexample :
     rw [natMulAllFreeRT.convGe_def] at hc
     rcases hc with ⟨a, _, _, rfl, han⟩
     omega
-  refine ⟨natMulAllFreeRT, f, F, W_uc, ?_, ?_⟩
+  refine ⟨natMulAllFreeRT, f, F, W_uc, ?_, fun _ ↦ rfl, ?_, ?_⟩
+  · rw [natMulAllFreeRT.resourceMonotone_iff_monotone]
+    rintro ⟨r⟩ ⟨s⟩ hrs
+    rw [UniversallyCombinableResourceTheory.res_le_iff, natMulAllFreeRT.convGe_def] at hrs
+    rcases hrs with ⟨a, _, s', hs', hmul⟩
+    cases hs'
+    dsimp only [f]
+    by_cases hs0 : s = 0
+    · have hr0 : r = 0 := by simpa [hs0] using hmul.symm
+      simp [hs0, hr0]
+    · by_cases hr0 : r = 0 <;> simp [hs0, hr0]
   · rw [natMulAllFreeRT.isUpwardClosed_iff_isUpperSet]
     rintro ⟨x⟩ ⟨y⟩ hxy ⟨z, hz, hzx⟩
     cases hzx
@@ -928,8 +940,8 @@ theorem noncommuting_cost_translate_counterexample :
       · exact False.elim
     rw [hL, hR, hPreEmpty, image_empty, sInf_empty]
     intro htop
-    have hle1 : sInf (f '' W_uc) ≤ ((1 : ℕ) : EReal) :=
-      sInf_le ⟨1, (le_rfl : 1 ≤ 1), rfl⟩
+    have hle1 : sInf (f '' W_uc) ≤ (1 : EReal) :=
+      sInf_le ⟨1, (le_rfl : 1 ≤ 1), by simp [f]⟩
     rw [htop, top_le_iff] at hle1
     exact EReal.coe_ne_top 1 (by simpa using hle1)
 

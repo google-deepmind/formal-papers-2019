@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Chandan Kumar Mondal,
    "Extension property of continuous functions in a Riemannain manifold with a pole",
-   arXiv:1907.02682, https://arxiv.org/abs/1907.02682v1. Original paper copyright (c) 2019 the
+   arXiv:1907.02682, https://arxiv.org/abs/1907.02682v3. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -90,7 +90,7 @@ Euclidean convex/star-shaped sets and on Riemannian manifolds with a pole (`arXi
 
 ## Source correspondence
 
-- `fixedpoint.tex` (`arXiv:1907.02682v1`):
+- `fixedpoint.tex` (`arXiv:1907.02682v3`):
   - Section 1, lines 49–50: preliminary definitions and properties of Euclidean convex sets,
     geodesic convex subsets of Riemannian manifolds (`IsGeodesicallyConvex`,
     `IsWeaklyGeodesicallyConvex`, `isGeodesicallyConvex_iff_convex`), poles (`IsPole`,

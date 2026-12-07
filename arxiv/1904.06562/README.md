@@ -1,22 +1,24 @@
-# Tensorization of the Strong Data Processing Inequality for Quantum Chi-Square Divergences (`arXiv:1904.06562v1`)
+# Tensorization of the Strong Data Processing Inequality for Quantum Chi-Square Divergences (`arXiv:1904.06562v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Formalization in Lean 4 (`v4.36.0`, module system) of Yu Cao and Jianfeng Lu,
 *Tensorization of the strong data processing inequality for quantum chi-square divergences*,
-`arXiv:1904.06562v1` (*Quantum* 3, 199 (2019), DOI: `10.22331/q-2019-10-28-199`).
+`arXiv:1904.06562v2` (*Quantum* 3, 199 (2019), DOI: `10.22331/q-2019-10-28-199`).
 
 ## Source & Attribution
 
 - **Title**: *Tensorization of the strong data processing inequality for quantum chi-square divergences*
 - **Author(s)**: Yu Cao, Jianfeng Lu
 - **Copyright**: Copyright © 2019 Yu Cao, Jianfeng Lu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1904.06562 (`arXiv:1904.06562v1`); DOI: https://doi.org/10.22331/q-2019-10-28-199; Quantum 3, 199 (2019)
+- **Source**: https://arxiv.org/abs/1904.06562 (`arXiv:1904.06562v2`); DOI: https://doi.org/10.22331/q-2019-10-28-199; Quantum 3, 199 (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-- **Completeness**: Formalizes every mathematical definition, lemma, proposition, theorem, corollary, and analytical example in `main.tex` (`arXiv:1904.06562v1`), with no formalization notes (`## Formalization Notes`).
+- **Completeness**: Formalizes every mathematical definition, lemma, proposition, theorem, corollary, and analytical example in `main.tex` (`arXiv:1904.06562v2`), with no formalization notes (`## Formalization Notes`).
 - **Figures & Concluding Remarks**: Figures 1 and 2 (`BSC-0-05.pdf`, `QC-Chi-Alpha.pdf`, `QC-WYD.pdf`) are Mathematica plots visualizing the exact Section 5 formulas formalized in `QubitExamples.lean`; the unproved numerical experiments and open questions discussed in Section 6 (lines 1413–1439) are commentary only.
 
 ## Module Structure

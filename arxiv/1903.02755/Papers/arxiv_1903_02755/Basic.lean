@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bishal Deb, Ankita Sarkar, Nupur Kumari,
    Akash Rupela, Piyush Gupta, Balaji Krishnamurthy, "Multimapper: Data Density Sensitive
-   Topological Visualization", arXiv:1903.02755 (v1), https://arxiv.org/abs/1903.02755v1, DOI:
+   Topological Visualization", arXiv:1903.02755 (v2), https://arxiv.org/abs/1903.02755v2, DOI:
    https://doi.org/10.1109/ICDMW.2018.00153. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -29,7 +29,7 @@ import Mathlib.Topology.EMetricSpace.Paracompact
 /-!
 # Theoretical Background: Covers, Simplicial Complexes, Mapper, and Multiscale Mapper
 
-This module formalizes Section 2 (`arXiv:1903.02755v1`, `main.tex` lines 160–273) on canonical
+This module formalizes Section 2 (`arXiv:1903.02755v2`, `main.tex` lines 160–273) on canonical
 `Mathlib`, `TauCeti`, and `PaperLib` carriers, under standard Lean axioms.
 
 ## Main declarations
@@ -53,7 +53,7 @@ This module formalizes Section 2 (`arXiv:1903.02755v1`, `main.tex` lines 160–2
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1903.02755v1`), Section 2:
+- `main.tex` (`arXiv:1903.02755v2`), Section 2:
   - : `IsCoverOf`, `IsOpenCover`, `metric_space_paracompact`.
   - : `affineIndependent_iff_linearIndependent_sub`, `geomSimplex`.
   - : `IsProperFace`, `isProperFace_face_of_lt`.

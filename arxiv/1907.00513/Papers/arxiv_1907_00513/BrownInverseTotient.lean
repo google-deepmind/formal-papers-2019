@@ -23,7 +23,7 @@ isomorphism and subgroup-restriction invariance, Brown's class function
 $\varphi_{-1}(g) = \varphi^{-1}(\langle g \rangle, G)$ with $\sum_{g \in G} \varphi_{-1}(g) = 0$
 for $|G| > 1$, the join-complement decomposition of $\varphi^{-1}(K, G)$, and the $F = 1$ liaison
 formula from Matthé van der Lee, *Elementary Proof of a Theorem of Hawkes, Isaacs and Özaydın*
-(`arXiv:1907.00513v3`, `main.tex`, Section 6 lines 479–500 and
+(`arXiv:1907.00513v10`, `main.tex`, Section 6 lines 479–500 and
 518–553).
 
 ## Main declarations

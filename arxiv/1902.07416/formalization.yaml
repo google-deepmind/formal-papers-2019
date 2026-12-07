@@ -24,7 +24,8 @@ sources:
     year: 2019
     url: "https://arxiv.org/abs/1902.07416v1"
     source_category: "arxiv"
-    arxiv: "1902.07416v1"
+    arxiv: "1902.07416"
+    arxiv_version: "v1"
     submitted_date: "2019-02-20"
 
 classification:

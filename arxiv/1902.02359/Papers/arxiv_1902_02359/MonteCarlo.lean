@@ -26,11 +26,11 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 # Monte Carlo Sparsification, Adaptive Sampling, and Amplitude Estimation (`arXiv:1902.02359`)
 
 This module formalizes:
-* **Algorithm 1** (`\label{alg: improved randomized sparsification}`, `main.tex:317-366`):
-  unbiasedness `\label{eq: avg of alg 1}`, $L^2$ error variance, Markov concentration bound, and
+* **Algorithm 1** (Section 2, `main.tex:317-366`):
+  unbiasedness (Eq. (13)), $L^2$ error variance, Markov concentration bound, and
   sample-size guarantee $k \ge (2\|a\|_1/\epsilon)^2 \implies \Pr[\cdots] \le 1/4$.
-* **Algorithm 2** (`\label{alg: adaptive Monte Carlo}`, `main.tex:367-421`):
-  collinear state merging `\label{eq: adaptive}`, a public Case-1 disproof of the literal
+* **Algorithm 2** (Section 2, `main.tex:367-421`):
+  collinear state merging (Eq. (15)), a formal counterexample to the literal
   $\|b\|_1$-scaled output formula at `main.tex:389`, and the sharp repaired Algorithm 2 with
   trajectory-dependent scaling $\|a'\|_1 = \prod_i \|a'_i\|_1$ (`main.tex:409-413`).
 * **Section 4 Amplitude and Probability Estimation** (`main.tex:553-574`):
@@ -44,15 +44,15 @@ This module formalizes:
 * `DecomposedCircuit`, `DecomposedCircuit.trajPMF`, `DecomposedCircuit.alg1Sample` — probabilistic
   semantics of Algorithm 1 on `Cslib.Probability.PMF.pi`.
 * `iidPMF`, `sampleAvg` — $k$-sample i.i.d. product distribution and empirical state average.
-* `AdaptiveStep`, `AdaptiveCircuit`, `AdaptiveCircuit.trajPMF`, `AdaptiveCircuit.repairedSample`,
-  `AdaptiveCircuit.literalSample` — adaptive trajectory sampling for Algorithm 2.
+* `AdaptiveStep`, `AdaptiveProtocol`, `AdaptiveProtocol.trajPMF`,
+  `AdaptiveProtocol.repairedSample` — adaptive trajectory sampling for Algorithm 2.
 
 ## Main results
 
-* `alg1_expectation_eq_target` — eq. `\label{eq: avg of alg 1}` (`main.tex:359-361`).
+* `alg1_expectation_eq_target` — Eq. (13) (`main.tex:359-361`).
 * `alg1_markov_bound` & `alg1_quarter_prob` — Markov concentration (`main.tex:363-366`).
-* `collinearMerge_eq_and_l1_le` — collinear merging `\label{eq: adaptive}` (`main.tex:398-406`).
-* `alg2_literal_scaling_biased_counterexample` — Case-1 disproof of literal `main.tex:389`.
+* `collinearMerge_eq_and_l1_le` — collinear merging Eq. (15) (`main.tex:398-406`).
+* `alg2_literal_scaling_biased_counterexample` — counterexample to literal `main.tex:389`.
 * `alg2_repaired_expectation_eq_target`, `alg2_repaired_delta_le`, `alg2_repaired_markov_bound` —
   repaired Algorithm 2 unbiasedness and concentration (`main.tex:409-413`).
 * `alg1_amplitude_expectation_eq`, `alg1_amplitude_hoeffding`, `alg1_amplitude_sample_complexity`,
@@ -359,7 +359,7 @@ theorem iid_sampleAvg_markov {n k : ℕ} {α : Type*} [Fintype α] (p : PMF α)
   rw [le_div_iff₀ (sq_pos_of_pos hε), mul_comm]
   exact hle
 
-/-! ### 2. Algorithm 1 (`\label{alg: improved randomized sparsification}`, `main.tex:317-366`) -/
+/-! ### 2. Algorithm 1 (Section 2, `main.tex:317-366`) -/
 
 /-- Apply a sequence of matrices $U_{m-1} \cdots U_0$ to a state vector $\ket{\phi}$. -/
 def applyMatrixSeq {n : ℕ} : ∀ {m : ℕ}, (Fin m → QubitMatrix n) → QubitState n → QubitState n
@@ -387,8 +387,7 @@ def DecomposedCircuit.totalL1Norm {n m : ℕ} (dc : DecomposedCircuit n m) : ℝ
   ∏ i : Fin m, (dc.decomp i).l1Norm
 
 theorem DecomposedCircuit.totalL1Norm_eq {n m : ℕ} (dc : DecomposedCircuit n m) :
-    dc.totalL1Norm = ∏ i : Fin m, (dc.decomp i).l1Norm := by
-  rfl
+    dc.totalL1Norm = ∏ i : Fin m, (dc.decomp i).l1Norm := by rfl
 
 theorem DecomposedCircuit.totalL1Norm_pos {n m : ℕ} (dc : DecomposedCircuit n m) :
     0 < dc.totalL1Norm :=
@@ -421,7 +420,7 @@ def DecomposedCircuit.trajPMF {n m : ℕ} (dc : DecomposedCircuit n m) : PMF dc.
   Cslib.Probability.PMF.pi dc.stepPMF
 
 /-- Random output state $\ket{z} = \|b\|_1 \omega V'_{m,\tau_m} \cdots V'_{1,\tau_1} \ket{\phi}$
-of **Algorithm 1** (`\label{alg: improved randomized sparsification}`, `main.tex:337`). -/
+of **Algorithm 1** (Section 2, `main.tex:337`). -/
 def DecomposedCircuit.alg1Sample {n m : ℕ} (dc : DecomposedCircuit n m) (τ : dc.Traj) :
     QubitState n :=
   ((dc.totalL1Norm : ℂ) * ∏ i : Fin m, unitPhase ((dc.decomp i).coeff (τ i))) •
@@ -443,7 +442,7 @@ theorem DecomposedCircuit.norm_alg1Sample {n m : ℕ} (dc : DecomposedCircuit n 
   simp only [norm_unitPhase, Finset.prod_const_one, mul_one,
     hseq (fun i ↦ (dc.decomp i).gate (τ i)) dc.init, dc.norm_init, mul_one]
 
-/-- Eq. `\label{eq: avg of alg 1}` (`main.tex:359-361`): the output $\ket{z}$ of **Algorithm 1**
+/-- Eq. (13) (`main.tex:359-361`): the output $\ket{z}$ of **Algorithm 1**
 is an exact unbiased estimator of the circuit output state $\ket{\psi}$. -/
 theorem alg1_expectation_eq_target {n m : ℕ} (dc : DecomposedCircuit n m) :
     stateExpect dc.trajPMF dc.alg1Sample = dc.targetState := by
@@ -551,10 +550,10 @@ theorem alg1_quarter_prob {n m k : ℕ} (dc : DecomposedCircuit n m) (hk : 0 < k
   have h2 := (div_le_iff₀ hε2).mp h1
   linarith
 
-/-! ### 3. Algorithm 2: Collinear Merging, Case-1 Disproof,
+/-! ### 3. Algorithm 2: Collinear Merging, Counterexample,
   and Repaired Bound (`main.tex:367-421`) -/
 
-/-- Collinear merging lemma (`\label{eq: adaptive}`, `main.tex:398-406`): collecting collinear
+/-- Collinear merging lemma (Eq. (15), `main.tex:398-406`): collecting collinear
 terms $V'_{ij}\ket{u} = \omega_j \ket{w_{g(j)}}$ ($|\omega_j| = 1$) into bins $l$ produces
 collected coefficients $a'_l = \sum_{g(j)=l} b_j \omega_j$ with $\|a'\|_1 \le \|b\|_1$. -/
 theorem collinearMerge_eq_and_l1_le {n l : ℕ} (U : QubitMatrix n) (d : CliffordDecomp n U)
@@ -593,7 +592,7 @@ theorem collinearMerge_eq_and_l1_le {n l : ℕ} (U : QubitMatrix n) (d : Cliffor
             refine Finset.sum_congr rfl fun j _ ↦ ?_
             rw [norm_mul, hphase j, mul_one]
 
-/-- **Case-1 Disproof of literal Algorithm 2 output scaling (`main.tex:389`)**:
+/-- **Counterexample to literal Algorithm 2 output scaling (`main.tex:389`)**:
 On $n = 1, m = 1$ with $U'_1 = e^{i\frac{\pi}{8} Z_0}$ expanded via the optimal 2-term Clifford
 decomposition (`main.tex:487`) and initial state $\ket{\phi} = \ket{0}$, collinear merging
 collapses both terms onto $\ket{0}$ with $\|a'_1\|_1 = 1 < \|b_1\|_1 = \cos(\pi/8) +
@@ -715,8 +714,7 @@ def AdaptiveStep.l1Norm {n r : ℕ} {U : QubitMatrix n} {B : ℝ} {u : QubitStat
   ∑ l : Fin r, ‖st.coeff l‖
 
 theorem AdaptiveStep.l1Norm_eq {n r : ℕ} {U : QubitMatrix n} {B : ℝ} {u : QubitState n}
-    (st : AdaptiveStep n U B r u) : st.l1Norm = ∑ l : Fin r, ‖st.coeff l‖ := by
-  rfl
+    (st : AdaptiveStep n U B r u) : st.l1Norm = ∑ l : Fin r, ‖st.coeff l‖ := by rfl
 
 /-- Single-step adaptive sampling distribution
 $p'_i(l) = |a'_{il}| / \|a'_i\|_1$ (`main.tex:381`). -/
@@ -760,6 +758,21 @@ instance AdaptiveProtocol.fintypeTraj {n : ℕ} :
 def AdaptiveProtocol.targetState {n : ℕ} : ∀ {m : ℕ}, AdaptiveProtocol n m → QubitState n
   | 0, .nil init _ => init
   | _ + 1, .snoc prev U _ _ _ _ => applyMatrix U prev.targetState
+
+/-- Initial state $\ket{\phi}$ of an `AdaptiveProtocol`. -/
+def AdaptiveProtocol.initState {n : ℕ} : ∀ {m : ℕ}, AdaptiveProtocol n m → QubitState n
+  | 0, .nil init _ => init
+  | _ + 1, .snoc prev _ _ _ _ _ => prev.initState
+
+theorem AdaptiveProtocol.initState_nil {n : ℕ} (init : QubitState n) (hinit : ‖init‖ = 1) :
+    (AdaptiveProtocol.nil init hinit).initState = init := by
+  rfl
+
+theorem AdaptiveProtocol.initState_snoc {n m : ℕ} (prev : AdaptiveProtocol n m) (U : QubitMatrix n)
+    (l1Bound : ℝ) (hl1Pos : 0 < l1Bound) (r : ℕ)
+    (step : ∀ (u : QubitState n), ‖u‖ = 1 → AdaptiveStep n U l1Bound r u) :
+    (AdaptiveProtocol.snoc prev U l1Bound hl1Pos r step).initState = prev.initState := by
+  rfl
 
 /-- Nominal (non-adaptive) product $\ell^1$-norm $\|a\|_1 = \prod_i \|a_i\|_1$. -/
 def AdaptiveProtocol.nominalL1Norm {n : ℕ} : ∀ {m : ℕ}, AdaptiveProtocol n m → ℝ
@@ -855,8 +868,7 @@ theorem AdaptiveProtocol.norm_repairedSample {n m : ℕ} (ap : AdaptiveProtocol 
     Real.norm_of_nonneg (ap.trajL1Norm_pos τ).le, ap.norm_trajPhase τ, (ap.trajUnitState τ).2,
     mul_one, mul_one]
 
-/-- Worst-case trajectory norm $\Delta = \max_{\tau} \|a'(\tau)\|_1$ (`main.tex:412`),
-taking `0` if the trajectory type is empty (impossible when all `l1Pos` hold). -/
+/-- Worst-case trajectory norm $\Delta = \max_{\tau} \|a'(\tau)\|_1$ (`main.tex:412`). -/
 def AdaptiveProtocol.delta {n m : ℕ} (ap : AdaptiveProtocol n m) : ℝ :=
   Finset.univ.sup'
     (by

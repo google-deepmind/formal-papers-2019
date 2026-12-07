@@ -1,5 +1,7 @@
 # Formalization of arXiv:1910.06297 — *Non trivial idempotents of the matrix rings over polynomial ring $Z_{pqr}[x]$*
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete, `sorry`-free Lean 4 formalization of Gaurav Mittal's paper classifying all nontrivial
 idempotents of the $2 \times 2$ matrix ring $M_2(\mathbb{Z}_{pqr}[x])$ for distinct primes
 $p, q, r > 3$, proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`)
@@ -110,7 +112,7 @@ or `Matrix (Fin 2) (Fin 2) (ZMod (p * q * r))[X]` satisfying the paper's standin
 - **Title**: *Non trivial idempotents of the matrix rings over polynomial ring $Z_{pqr}[x]$*
 - **Author**: Gaurav Mittal
 - **Copyright**: Copyright © 2019 Gaurav Mittal (retained under CC BY 4.0)
-- **Source**: [arXiv:1910.06297](https://arxiv.org/abs/1910.06297) (submitted `2019-10-14`,
+- **Source**: [arXiv:1910.06297v2](https://arxiv.org/abs/1910.06297) (submitted `2019-10-14`,
   updated `2020-11-15`; published in *Serdica Mathematical Journal*, Vol. 46, No. 1, 2020); LaTeX
   source at `main.tex`
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0),

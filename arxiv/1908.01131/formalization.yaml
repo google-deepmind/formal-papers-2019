@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1908.01131"
     source_category: "arxiv"
     arxiv: "1908.01131"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2019-08-03"
     note: "source_tarball_sha256=16b20cf7607a994097edfee7d6b2741b6bc513713ce7074d141f3fa043ae8133"
 

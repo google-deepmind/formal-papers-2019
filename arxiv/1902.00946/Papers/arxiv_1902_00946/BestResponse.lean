@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Giacomo Como, Rosario Maggistro,
-   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v1),
+   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v3),
    https://arxiv.org/abs/1902.00946. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -40,7 +40,7 @@ import TauCeti.Analysis.Convex.Caratheodory
 This module formalizes the general admissible perturbation framework, perturbed best-response
 mappings, and explicit negative-entropy / logit best responses for Giacomo Como and Rosario
 Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation Networks*
-(`arXiv:1902.00946v1`), under standard Lean axioms. Capacity-respecting slack-entropy barrier
+(`arXiv:1902.00946v3`), under standard Lean axioms. Capacity-respecting slack-entropy barrier
 perturbations for arbitrary sub-min-cut throughput are constructed in
 `Papers.arxiv_1902_00946.BarrierPerturbation`.
 
@@ -66,16 +66,15 @@ perturbations for arbitrary sub-min-cut throughput are constructed in
 ## Source correspondence
 
 Formalized from `tolls_TAC_rev_2_submitted_Arxiv.tex`
-(`arXiv:1902.00946v1`): projected gradient (`\tilde{\nabla} f = \Phi \nabla f`, lines 626–628);
-logit best response (`\eqref{evolpi}`, `\eqref{bestresponse}`, lines 885–898); negative entropy
-and admissible perturbations (`\eqref{gen-bestresponse}`, `\eqref{negativentropy}`,
-`\eqref{generalbestresponse}`, lines 1235–1255); compact sublevels, interior minimizers, and
-Bregman dissipation (lines 1461–1472, 1568–1580, 1626–1645).
+(`arXiv:1902.00946v3`): projected gradient (`\tilde{\nabla} f = \Phi \nabla f`, lines 626–628);
+logit best response (Section II.3, Eqs. (17)–(18), lines 885–898); negative entropy
+and admissible perturbations (Section IV, Eqs. (31)–(33), lines 1235–1255); compact sublevels,
+interior minimizers, and Bregman dissipation (lines 1461–1472, 1568–1580, 1626–1645).
 
 ## Formalization notes
 
-In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`, Section 2 `\eqref{bestresponse}`
-line 889 and Section 4 `\eqref{negativentropy}` lines 1240–1248): for `lam ≥ 0` and `β > 0`,
+In `tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`, Section II.3, Eq. (18),
+line 889 and Section IV, Eq. (32), lines 1240–1248): for `lam ≥ 0` and `β > 0`,
 `⨆_{l ≥ 0} eqFlow (logitBR Q o d lam β l 0) e = lam` on every link `e`
 (`iSup_eqFlow_logitBR_eq_lam`), so `feasiblePathPrefs Q C o d lam = pathSimplex Q o d lam` if
 and only if `∀ e, ENNReal.ofReal lam < C e` (`feasiblePathPrefs_eq_pathSimplex_iff`). When
@@ -158,7 +157,7 @@ structure AdmissiblePerturbation (Q : V → V → Type*) [Fintype V]
   projGrad :
     EuclideanSpace ℝ (TauCeti.SimplePath Q o d) → EuclideanSpace ℝ (TauCeti.SimplePath Q o d)
   /-- Strong monotonicity modulus `\mu > 0` of `projGrad` on `intDom`. -/
-  strongConvex_modulus : ℝ
+  strongConvexModulus : ℝ
   /-- `\mathcal{Z}_h` is contained in `feasiblePathPrefs Q C o d lam`. -/
   dom_subset : dom ⊆ feasiblePathPrefs Q C o d lam
   /-- `\mathcal{Z}_h` is closed. -/
@@ -187,14 +186,14 @@ structure AdmissiblePerturbation (Q : V → V → Type*) [Fintype V]
   continuousOn_projGrad : ContinuousOn projGrad intDom
   /-- Within-`dom` Fréchet differentiability of `toFun` with gradient `projGrad z` on `intDom`. -/
   hasFDerivWithinAt_intDom : ∀ z ∈ intDom, HasFDerivWithinAt toFun (innerSL ℝ (projGrad z)) dom z
-  /-- Strict positivity of `strongConvex_modulus`. -/
-  strongConvex_pos : 0 < strongConvex_modulus
+  /-- Strict positivity of `strongConvexModulus`. -/
+  strongConvex_pos : 0 < strongConvexModulus
   /-- Strict convexity of `toFun` on `dom`. -/
   strictConvexOn_toFun : StrictConvexOn ℝ dom toFun
   /-- Strong monotonicity of `projGrad` on `intDom`. -/
   strongMono_projGrad :
     ∀ z₁ ∈ intDom, ∀ z₂ ∈ intDom,
-      strongConvex_modulus * ‖z₁ - z₂‖ ^ 2 ≤ ⟪projGrad z₁ - projGrad z₂, z₁ - z₂⟫
+      strongConvexModulus * ‖z₁ - z₂‖ ^ 2 ≤ ⟪projGrad z₁ - projGrad z₂, z₁ - z₂⟫
   /-- Inward boundary steepness of `projGrad` at every boundary point `z ∈ dom \ intDom`. -/
   tendsto_inner_projGrad_atTop :
     ∀ z ∈ dom \ intDom, ∀ z₀ ∈ intDom,
@@ -604,7 +603,7 @@ theorem inner_add_projGrad_perturbedBR_sub_le (h : AdmissiblePerturbation Q C o 
     (hz : z ∈ h.intDom) :
     ⟪simplexProj (TauCeti.SimplePath Q o d) (pathCost Q o d (l + w)) + h.projGrad z,
         perturbedBR h l w - z⟫ ≤
-      -h.strongConvex_modulus * ‖perturbedBR h l w - z‖ ^ 2 := by
+      -h.strongConvexModulus * ‖perturbedBR h l w - z‖ ^ 2 := by
   rw [inner_add_projGrad_perturbedBR_sub, neg_mul]
   exact neg_le_neg (h.strongMono_projGrad (perturbedBR h l w) (perturbedBR_mem_intDom h l w) z hz)
 
@@ -612,7 +611,7 @@ theorem inner_add_projGrad_perturbedBR_sub_le (h : AdmissiblePerturbation Q C o 
 theorem norm_perturbedBR_sub_le (h : AdmissiblePerturbation Q C o d lam)
     (l₁ w₁ l₂ w₂ : EuclideanSpace ℝ (Link Q)) :
     ‖perturbedBR h l₁ w₁ - perturbedBR h l₂ w₂‖ ≤
-      (‖pathCost Q o d‖ / h.strongConvex_modulus) * (‖l₁ - l₂‖ + ‖w₁ - w₂‖) := by
+      (‖pathCost Q o d‖ / h.strongConvexModulus) * (‖l₁ - l₂‖ + ‖w₁ - w₂‖) := by
   set z₁ := perturbedBR h l₁ w₁
   set z₂ := perturbedBR h l₂ w₂
   by_cases hzero : ‖z₁ - z₂‖ = 0
@@ -633,31 +632,31 @@ theorem norm_perturbedBR_sub_le (h : AdmissiblePerturbation Q C o d lam)
       refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
       calc ‖(l₂ - l₁) + (w₂ - w₁)‖ ≤ ‖l₂ - l₁‖ + ‖w₂ - w₁‖ := norm_add_le _ _
         _ = ‖l₁ - l₂‖ + ‖w₁ - w₂‖ := by rw [norm_sub_rev l₂ l₁, norm_sub_rev w₂ w₁]
-    have hmul : h.strongConvex_modulus * ‖z₁ - z₂‖ ≤
+    have hmul : h.strongConvexModulus * ‖z₁ - z₂‖ ≤
         ‖pathCost Q o d‖ * (‖l₁ - l₂‖ + ‖w₁ - w₂‖) := by
       refine le_of_mul_le_mul_right ?_ hpos
-      calc (h.strongConvex_modulus * ‖z₁ - z₂‖) * ‖z₁ - z₂‖
-          = h.strongConvex_modulus * ‖z₁ - z₂‖ ^ 2 := by ring
+      calc (h.strongConvexModulus * ‖z₁ - z₂‖) * ‖z₁ - z₂‖
+          = h.strongConvexModulus * ‖z₁ - z₂‖ ^ 2 := by ring
         _ ≤ (‖pathCost Q o d‖ * (‖l₁ - l₂‖ + ‖w₁ - w₂‖)) * ‖z₁ - z₂‖ := hmono.trans hupper
     rwa [div_mul_eq_mul_div, le_div_iff₀ h.strongConvex_pos, mul_comm]
 
 /-- Uncurried `perturbedBR h` is globally Lipschitz on product link-cost space. -/
 theorem lipschitzWith_perturbedBR (h : AdmissiblePerturbation Q C o d lam) :
-    LipschitzWith (Real.toNNReal (2 * (‖pathCost Q o d‖ / h.strongConvex_modulus)))
+    LipschitzWith (Real.toNNReal (2 * (‖pathCost Q o d‖ / h.strongConvexModulus)))
       (fun p : EuclideanSpace ℝ (Link Q) × EuclideanSpace ℝ (Link Q) ↦
         perturbedBR h p.1 p.2) := by
-  have hK_nn : 0 ≤ 2 * (‖pathCost Q o d‖ / h.strongConvex_modulus) := by
+  have hK_nn : 0 ≤ 2 * (‖pathCost Q o d‖ / h.strongConvexModulus) := by
     positivity [h.strongConvex_pos.le]
   refine LipschitzWith.of_dist_le_mul fun p q ↦ ?_
   rw [dist_eq_norm, Real.coe_toNNReal _ hK_nn]
   have h1 : ‖p.1 - q.1‖ ≤ dist p q := le_max_left (dist p.1 q.1) (dist p.2 q.2)
   have h2 : ‖p.2 - q.2‖ ≤ dist p q := le_max_right (dist p.1 q.1) (dist p.2 q.2)
   calc ‖perturbedBR h p.1 p.2 - perturbedBR h q.1 q.2‖
-      ≤ (‖pathCost Q o d‖ / h.strongConvex_modulus) * (‖p.1 - q.1‖ + ‖p.2 - q.2‖) :=
+      ≤ (‖pathCost Q o d‖ / h.strongConvexModulus) * (‖p.1 - q.1‖ + ‖p.2 - q.2‖) :=
         norm_perturbedBR_sub_le h p.1 p.2 q.1 q.2
-    _ ≤ (‖pathCost Q o d‖ / h.strongConvex_modulus) * (2 * dist p q) :=
+    _ ≤ (‖pathCost Q o d‖ / h.strongConvexModulus) * (2 * dist p q) :=
         mul_le_mul_of_nonneg_left (by linarith) (by positivity [h.strongConvex_pos.le])
-    _ = 2 * (‖pathCost Q o d‖ / h.strongConvex_modulus) * dist p q := by ring
+    _ = 2 * (‖pathCost Q o d‖ / h.strongConvexModulus) * dist p q := by ring
 
 /-- Uncurried `perturbedBR h` is continuous on product link-cost space. -/
 theorem continuous_perturbedBR (h : AdmissiblePerturbation Q C o d lam) :
@@ -1088,7 +1087,7 @@ noncomputable def negEntropyPerturbation {C : Link Q → ℝ≥0∞} (o d : V)
   intDom := openPathPrefs Q C o d lam
   toFun := negEntropy β
   projGrad z := simplexProj (TauCeti.SimplePath Q o d) (negEntropyRawGrad β z)
-  strongConvex_modulus := (β * lam)⁻¹
+  strongConvexModulus := (β * lam)⁻¹
   dom_subset := ((feasiblePathPrefs_eq_pathSimplex_iff C o d hlam.le).2 hC).symm.subset
   isClosed_dom := isClosed_pathSimplex Q o d lam
   convex_dom := convex_pathSimplex Q o d lam
@@ -1237,7 +1236,7 @@ theorem negEntropyPerturbation_toFun {C : Link Q → ℝ≥0∞} (o d : V) [IsTr
 theorem negEntropyPerturbation_strongConvex_modulus {C : Link Q → ℝ≥0∞} (o d : V)
     [IsTrafficNetwork Q o d] {lam β : ℝ}
     (hlam : 0 < lam) (hβ : 0 < β) (hC : ∀ e, ENNReal.ofReal lam < C e) :
-    (negEntropyPerturbation o d hlam hβ hC).strongConvex_modulus = (β * lam)⁻¹ := by rfl
+    (negEntropyPerturbation o d hlam hβ hC).strongConvexModulus = (β * lam)⁻¹ := by rfl
 
 /-- The perturbed best response associated with `negEntropyPerturbation` coincides with the
 explicit closed-form `logitBR`. -/

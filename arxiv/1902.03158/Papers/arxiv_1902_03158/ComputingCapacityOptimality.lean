@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhaohui Yang, Cunhua Pan, Kezhi Wang,
    Mohammad Shikh-Bahaei, "Energy Efficient Resource Allocation in UAV-Enabled Mobile Edge
-   Computing Networks", arXiv:1902.03158 (v1), https://arxiv.org/abs/1902.03158. Original paper
+   Computing Networks", arXiv:1902.03158 (v2), https://arxiv.org/abs/1902.03158. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ water-filling solutions, multiplier root existence and uniqueness, boundary case
 and boundary/threshold counterexamples for the per-UAV computing capacity allocation subproblem
 (Problem (42), Section III-C, Theorem 2, Eqs. (43)–(47), and Appendix C, Eqs. (C.1)–(C.7)) from
 Zhaohui Yang, Cunhua Pan, Kezhi Wang, and Mohammad Shikh-Bahaei, *"Energy Efficient Resource
-Allocation in UAV-Enabled Mobile Edge Computing Networks"* (`arXiv:1902.03158v1`), under standard
+Allocation in UAV-Enabled Mobile Edge Computing Networks"* (`arXiv:1902.03158v2`), under standard
 Lean axioms.
 
 ## Main declarations
@@ -72,11 +72,11 @@ Lean axioms.
 
 ## Formalization notes
 
-- In Theorem 2 (`arXiv:1902.03158v1`, Section III-C, `uav_association_computing_location0213-v3.tex`
+- In Theorem 2 (`arXiv:1902.03158v2`, Section III-C, `uav_association_computing_location0213-v3.tex`
   line 738), Eq. (43) is printed without the lower-bound projection `|_{f_{ij,\min}}`, whereas
   Eq. (45) (line 747) and Appendix C (line 1405, invoking Eq. (C.2d)) require clamping at
   $f_{ij,\min}$; see `theorem2_unclamped_eq38_infeasible_counterexample`.
-- In Theorem 2 (`arXiv:1902.03158v1`, Section III-C, `uav_association_computing_location0213-v3.tex`
+- In Theorem 2 (`arXiv:1902.03158v2`, Section III-C, `uav_association_computing_location0213-v3.tex`
   lines 735 and 750), the case-split threshold is printed with the unbarred CPU limit
   $(f_{j,\max}^{\mathrm{uav}})^{w_j - 1}$ instead of the effective limit
   $(\bar{f}_{j,\max}^{\mathrm{uav}})^{w_j - 1}$ established in Appendix C (Eq. (C.5), line 1418,

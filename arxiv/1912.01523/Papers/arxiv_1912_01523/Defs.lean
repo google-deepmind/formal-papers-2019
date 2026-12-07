@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pablo Shmerkin, Han Yu, "On sets containing
-   a unit distance in every direction", arXiv:1912.01523, https://arxiv.org/abs/1912.01523v2.
+   a unit distance in every direction", arXiv:1912.01523, https://arxiv.org/abs/1912.01523v3.
    Original paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical

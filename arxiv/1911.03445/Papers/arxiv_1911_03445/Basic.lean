@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Justin Eilertsen, Santiago Schnell, "The
    Quasi-Steady-State Approximations revisited: Timescales, small parameters, singularities, and
-   normal forms in enzyme kinetic", arXiv:1911.03445 (v1), https://arxiv.org/abs/1911.03445, DOI:
+   normal forms in enzyme kinetic", arXiv:1911.03445 (v3), https://arxiv.org/abs/1911.03445, DOI:
    https://doi.org/10.1016/j.mbs.2020.108339. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -75,29 +75,29 @@ reaction mechanism $S + E \xrightleftharpoons[k_{-1}]{k_1} C \xrightarrow{k_2} E
 
 ## Source correspondence
 
-* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v1`).
-* Section 2.1 (`\label{eq:segel-cond}`, `\label{eq:1red}`, `\label{eq:scales}`, `\label{eq:TD}`,
+* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v3`).
+* Section 2.1 (Eq. (6), Eq. (7), Eq. (8), Eq. (14),
   line 373): `epsSS`, `michaelisMentenRate`, `tC`, `tD`, `epsTimescale`,
   `epsTimescale_eq_and_le_epsSS`.
-* Section 2.2–2.5 (`\label{eq:SSeps}`, `\label{eq:SM}`, `\label{eq:roots}`, `\label{eq:mroot}`,
-  `\label{eq:TCfast}`, `\label{eq:TZA}`): `sigma`, `beta`, `mu`, `kappa`, `alpha`, `nu`, `eta`,
+* Section 2.2–2.5 (Eq. (25), Eq. (26), Eq. (28), Eq. (29),
+  Eq. (33), Eq. (35)): `sigma`, `beta`, `mu`, `kappa`, `alpha`, `nu`, `eta`,
   `epsStar`, `epsSM`, `hMinus`, `hPlus`, `lam`, `tCStar`, `tP`, `epsT`.
-* Section 5.2–5.3 (`\label{eq:frac}`, line 1537, line 1545): `tEll`, `tSlow`, `epsBar`,
+* Section 5.2–5.3 (Eq. (100), line 1537, line 1545): `tEll`, `tSlow`, `epsBar`,
   `epsTilde`, `tendsto_epsBar_nhdsGT_zero_of_lt`, `tendsto_epsBar_nhdsGT_zero_of_gt`.
-* Section 6.1–6.2 (`\label{eq:hbound}`, `\label{eq:tCiden}`, line 1648, lines 1672–1692) &
+* Section 6.1–6.2 (Eq. (123), Eq. (124), line 1648, lines 1672–1692) &
   Appendix A.4–A.5 (lines 1929–1984, 2022): `epsD`, `epsL`, `thetaAux`, `epsLT`, `epsPrac`,
   `tCStar_eq_sum_sub_lam`, `epsT_le_epsD`, `epsD_le_epsL`, `thetaAux_le_thetaAux_e0`,
   `overlap_identity_of_e0_eq_s0`.
 
 ## Formalization notes
 
-* In lines 692 and 697 (`\label{eq:TZA}`), the printed formulas for $t_P$ and $\varepsilon_T$
+* In lines 692 and 697 (Eq. (35)), the printed formulas for $t_P$ and $\varepsilon_T$
   omit the catalytic rate factor $k_2$; here `tP` and `epsT` carry the dimensionally consistent
   factor $k_2$, under which `epsT_le_epsD` holds unconditionally (the unscaled variant and its
   counterexample are formalized in `Papers/arxiv_1911_03445/Errata.lean`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1911_03445
 
@@ -136,137 +136,177 @@ namespace MMParams
 variable (P : MMParams)
 
 /-- Michaelis constant $K_M = (k_{-1} + k_2) / k_1$. -/
+@[expose]
 noncomputable def KM : ℝ := (P.km₁ + P.k₂) / P.k₁
 
 /-- Enzyme--substrate dissociation constant $K_S = k_{-1} / k_1$. -/
+@[expose]
 noncomputable def KS : ℝ := P.km₁ / P.k₁
 
 /-- Limiting catalytic rate $V = k_2 e_0$. -/
+@[expose]
 noncomputable def Vmax : ℝ := P.k₂ * P.e₀
 
 /-- Segel--Slemrod reactant-stationary parameter $\varepsilon_{SS} = e_0 / (K_M + s_0)$. -/
+@[expose]
 noncomputable def epsSS : ℝ := P.e₀ / (P.KM + P.s₀)
 
 /-- Segel fast transient timescale $t_C = 1 / (k_1 (s_0 + K_M))$. -/
+@[expose]
 noncomputable def tC : ℝ := 1 / (P.k₁ * (P.s₀ + P.KM))
 
 /-- Segel substrate-depletion slow timescale $t_{\mathcal{D}} = (K_M + s_0) / V$. -/
+@[expose]
 noncomputable def tD : ℝ := (P.KM + P.s₀) / P.Vmax
 
 /-- Segel timescale-separation ratio $\epsilon = t_C / t_{\mathcal{D}}$. -/
+@[expose]
 noncomputable def epsTimescale : ℝ := P.tC / P.tD
 
 /-- Dimensionless initial substrate saturation $\sigma = s_0 / K_M$. -/
+@[expose]
 noncomputable def sigma : ℝ := P.s₀ / P.KM
 
 /-- Dimensionless parameter $\beta = 1 / (1 + \sigma) = K_M / (K_M + s_0)$. -/
+@[expose]
 noncomputable def beta : ℝ := 1 / (1 + P.sigma)
 
 /-- Dimensionless parameter $\mu = 1 - \beta = s_0 / (K_M + s_0)$. -/
+@[expose]
 noncomputable def mu : ℝ := 1 - P.beta
 
 /-- Unbinding-to-catalysis ratio $\kappa = k_{-1} / k_2$. -/
+@[expose]
 noncomputable def kappa : ℝ := P.km₁ / P.k₂
 
 /-- Dimensionless parameter $\alpha = \kappa / (1 + \kappa) = k_{-1} / (k_{-1} + k_2)$. -/
+@[expose]
 noncomputable def alpha : ℝ := P.kappa / (1 + P.kappa)
 
 /-- Catalytic branching ratio $\nu = k_2 / (k_{-1} + k_2) = 1 / (1 + \kappa)$. -/
+@[expose]
 noncomputable def nu : ℝ := P.k₂ / (P.km₁ + P.k₂)
 
 /-- Extended-QSSA small parameter $\tilde{\nu} = k_2 / k_{-1}$. -/
+@[expose]
 noncomputable def nuTilde : ℝ := P.k₂ / P.km₁
 
 /-- Extended-QSSA parameter $\theta = \sigma / (\alpha + \sigma)$. -/
+@[expose]
 noncomputable def thetaExt : ℝ := P.sigma / (P.alpha + P.sigma)
 
 /-- Global sQSSA enzyme-to-Michaelis ratio $\eta = e_0 / K_M$. -/
+@[expose]
 noncomputable def eta : ℝ := P.e₀ / P.KM
 
 /-- Reciprocal enzyme-to-Michaelis parameter $\varepsilon^* = K_M / e_0 = \eta^{-1}$. -/
+@[expose]
 noncomputable def epsStar : ℝ := P.KM / P.e₀
 
 /-- Schnell--Maini parameter $\varepsilon_{SM} = \eta^{-1} + s_0 / e_0 = (K_M + s_0) / e_0$. -/
+@[expose]
 noncomputable def epsSM : ℝ := P.epsStar + P.s₀ / P.e₀
 
 /-- Substrate-to-enzyme ratio $\ell = s_0 / e_0$. -/
+@[expose]
 noncomputable def ell : ℝ := P.s₀ / P.e₀
 
 /-- Michaelis--Menten reaction velocity $v(s) = V s / (K_M + s)$. -/
+@[expose]
 noncomputable def michaelisMentenRate (s : ℝ) : ℝ := P.Vmax * s / (P.KM + s)
 
 /-- Standard QSSA $c$-nullcline $c = e_0 s / (K_M + s)$ in $(s, c)$ coordinates. -/
+@[expose]
 noncomputable def sQSSANullcline (s : ℝ) : ℝ := P.e₀ * s / (P.KM + s)
 
 /-- Quadratic discriminant $\Delta(p) = (e_0 + K_M + s_0 - p)^2 - 4 e_0 (s_0 - p)$ of the
 $(p, c)$ $c$-nullcline equation. -/
+@[expose]
 noncomputable def nullclineDisc (p : ℝ) : ℝ :=
   (P.e₀ + P.KM + P.s₀ - p) ^ 2 - 4 * P.e₀ * (P.s₀ - p)
 
 /-- Physical lower root $h^-(p) \equiv c_0(p)$ of the $(p, c)$ $c$-nullcline quadratic. -/
+@[expose]
 noncomputable def hMinus (p : ℝ) : ℝ :=
   ((P.e₀ + P.KM + P.s₀ - p) - Real.sqrt (P.nullclineDisc p)) / 2
 
 /-- Non-physical upper root $h^+(p)$ of the $(p, c)$ $c$-nullcline quadratic. -/
+@[expose]
 noncomputable def hPlus (p : ℝ) : ℝ :=
   ((P.e₀ + P.KM + P.s₀ - p) + Real.sqrt (P.nullclineDisc p)) / 2
 
 /-- Maximum complex bound $\lambda = h^-(0) = c_0(0)$. -/
+@[expose]
 noncomputable def lam : ℝ := P.hMinus 0
 
 /-- Dimensionless $(p, c)$ $c$-nullcline $\bar{c}_0(\bar{p}) = h^-(s_0 \bar{p}) / \lambda$. -/
+@[expose]
 noncomputable def c0Bar (pBar : ℝ) : ℝ := P.hMinus (P.s₀ * pBar) / P.lam
 
 /-- Tzafriri fast timescale $t_C^* = 1 / (k_1 \sqrt{\Delta(0)})$. -/
+@[expose]
 noncomputable def tCStar : ℝ := 1 / (P.k₁ * Real.sqrt (P.nullclineDisc 0))
 
 /-- Dimensionally consistent Tzafriri slow timescale $t_P = s_0 / (k_2 \lambda)$. -/
+@[expose]
 noncomputable def tP : ℝ := P.s₀ / (P.k₂ * P.lam)
 
 /-- Dimensionally consistent Tzafriri timescale-separation ratio $\varepsilon_T = t_C^* / t_P$. -/
+@[expose]
 noncomputable def epsT : ℝ := P.tCStar / P.tP
 
 /-- Contraction rate $\zeta_T = k_1 (e_0 - \lambda + K_M)$ on $[0, s_0] \times [0, \lambda]$. -/
+@[expose]
 noncomputable def zetaT : ℝ := P.k₁ * (P.e₀ - P.lam + P.KM)
 
 /-- Eilertsen--Schnell reverse-QSSA small parameter
 $\underline{\varepsilon} = K_M / (e_0 - \lambda)$. -/
+@[expose]
 noncomputable def epsBar : ℝ := P.KM / (P.e₀ - P.lam)
 
 /-- Dissociation small parameter $\tilde{\varepsilon} = K_S / (e_0 - \lambda)$. -/
+@[expose]
 noncomputable def epsTilde : ℝ := P.KS / (P.e₀ - P.lam)
 
 /-- Heuristic intermediate-stage rQSSA duration $t_\ell = (s_0 - e_0) / (k_2 e_0)$. -/
+@[expose]
 noncomputable def tEll : ℝ := (P.s₀ - P.e₀) / (P.k₂ * P.e₀)
 
 /-- Heuristic slow rQSSA completion timescale $t_{\mathrm{slow}} = 1 / k_2$. -/
+@[expose]
 noncomputable def tSlow : ℝ := 1 / P.k₂
 
 /-- Exponential decay parameter $\varepsilon_D = (\lambda / s_0) \nu \underline{\varepsilon} /
 (1 + \underline{\varepsilon})$ in Tzafriri time $T_z = t / t_P$. -/
+@[expose]
 noncomputable def epsD : ℝ :=
   (P.lam / P.s₀) * (1 / (1 + P.kappa)) * (P.epsBar / (1 + P.epsBar))
 
 /-- Global long-time tQSSA error parameter $\varepsilon_L = (\eta / (1 + \eta)) (1 / (1 + \kappa))
 (\underline{\varepsilon} / (1 + \underline{\varepsilon}))$. -/
+@[expose]
 noncomputable def epsL : ℝ :=
   (P.eta / (1 + P.eta)) * (1 / (1 + P.kappa)) * (P.epsBar / (1 + P.epsBar))
 
 /-- Auxiliary tightening function $\theta(c) = c - h^+(s_0 - c)$ from Section 6.2. -/
+@[expose]
 noncomputable def thetaAux (c : ℝ) : ℝ := c - P.hPlus (P.s₀ - c)
 
 /-- Tightened long-time tQSSA error parameter
 $\varepsilon_{LT} = \frac{\eta}{1+\eta}\frac{1}{1+\kappa}
 \frac{2 K_M}{K_M + \sqrt{K_M^2 + 4 e_0 K_M}}$ from Section 6.2. -/
+@[expose]
 noncomputable def epsLT : ℝ :=
   (P.eta / (1 + P.eta)) * (1 / (1 + P.kappa)) *
     (2 * P.KM / (P.KM + Real.sqrt (P.KM ^ 2 + 4 * P.e₀ * P.KM)))
 
 /-- Practical tQSSA parameter $\tilde{\epsilon} = K_M / (e_0 + K_M)$ from Appendix A.5. -/
+@[expose]
 noncomputable def epsPrac : ℝ := P.KM / (P.e₀ + P.KM)
 
 /-- Practical tQSSA leading-order complex approximation
 $c_{\mathrm{prac}}(p) = e_0 (s_0 - p) / (e_0 + K_M + s_0 - p)$ from Appendix A.5. -/
+@[expose]
 noncomputable def practicalC0 (p : ℝ) : ℝ :=
   P.e₀ * (P.s₀ - p) / (P.e₀ + P.KM + P.s₀ - p)
 
@@ -407,7 +447,7 @@ theorem epsSS_le_eta : P.epsSS ≤ P.eta := by
   exact div_le_div_of_nonneg_left P.e₀_pos.le P.KM_pos (by linarith [P.s₀_pos])
 
 /-- Heuristic rQSSA timescale ratio $t_\ell / t_{\mathrm{slow}} = (s_0 - e_0) / e_0$
-(`\label{eq:frac}`, line 1491). -/
+(Eq. (100), line 1491). -/
 theorem tEll_div_tSlow : P.tEll / P.tSlow = (P.s₀ - P.e₀) / P.e₀ := by
   have hk2 := P.k₂_pos.ne'
   have he0 := P.e₀_pos.ne'
@@ -439,7 +479,7 @@ theorem epsTimescale_eq_and_le_epsSS :
   exact ⟨heq, heq ▸ div_le_self P.epsSS_pos.le (one_le_mul_of_one_le_of_one_le h1 h2)⟩
 
 /-- Maximum initial substrate depletion rate $\max |\dot{s}| \cdot t_C = k_1 e_0 s_0 t_C =
-\varepsilon_{SS} s_0$ (`\label{eq:dRSA}`, line 341). -/
+\varepsilon_{SS} s_0$ (Eq. (11), line 341). -/
 theorem max_s_depletion_mul_tC : P.k₁ * P.e₀ * P.s₀ * P.tC = P.epsSS * P.s₀ := by
   have hk1 := P.k₁_pos.ne'
   have hsum := P.KM_add_s₀_pos.ne'
@@ -448,7 +488,7 @@ theorem max_s_depletion_mul_tC : P.k₁ * P.e₀ * P.s₀ * P.tC = P.epsSS * P.s
   field_simp [hk1, hsum, hsum']
   ring
 
-/-- Segel slow-timescale derivation $s_0 / v(s_0) = t_{\mathcal{D}}$ (`\label{eq:TD}`, line 365). -/
+/-- Segel slow-timescale derivation $s_0 / v(s_0) = t_{\mathcal{D}}$ (Eq. (14), line 365). -/
 theorem s₀_div_michaelisMentenRate_s₀ : P.s₀ / P.michaelisMentenRate P.s₀ = P.tD := by
   have hs0 := P.s₀_pos.ne'
   have hV := P.Vmax_pos.ne'
@@ -717,7 +757,7 @@ theorem hMinus_le_lam_of_nonneg {p : ℝ} (hp : 0 ≤ p) : P.hMinus p ≤ P.lam 
 /-! ### 4. Small-Parameter Hierarchy and Section 6.2 Tightening Identities -/
 
 /-- Tzafriri fast-timescale identity $t_C^* = \frac{1}{k_1(K_M + e_0 - \lambda + s_0 - \lambda)}$
-(`\label{eq:tCiden}`, line 1646). -/
+(Eq. (124), line 1646). -/
 theorem sqrt_nullclineDisc_zero :
     Real.sqrt (P.nullclineDisc 0) = P.KM + P.e₀ - P.lam + P.s₀ - P.lam := by
   have hlam : P.lam = ((P.e₀ + P.KM + P.s₀) - Real.sqrt (P.nullclineDisc 0)) / 2 := by
@@ -1037,11 +1077,13 @@ end MMParams
 /-! ### 5. Singular Limit $K_M \to 0^+$ of $\underline{\varepsilon}$ (Section 5.3, Line 1545) -/
 
 /-- Parametric complex upper bound $\lambda(e_0, s_0, K_M)$ as a function of $K_M$. -/
+@[expose]
 noncomputable def lamOfKM (e₀ s₀ KM : ℝ) : ℝ :=
   ((e₀ + KM + s₀) - Real.sqrt ((e₀ + KM + s₀) ^ 2 - 4 * e₀ * s₀)) / 2
 
 /-- Parametric reverse-QSSA small parameter $\underline{\varepsilon}(e_0, s_0, K_M) =
 K_M / (e_0 - \lambda(e_0, s_0, K_M))$. -/
+@[expose]
 noncomputable def epsBarOfKM (e₀ s₀ KM : ℝ) : ℝ :=
   KM / (e₀ - lamOfKM e₀ s₀ KM)
 

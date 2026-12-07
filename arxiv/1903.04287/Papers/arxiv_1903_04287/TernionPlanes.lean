@@ -9,7 +9,7 @@ import Mathlib.Tactic.LinearCombination
 
 This module formalizes Section 3 (Theorem 3, Corollary 2 with errata, Theorem 4, Figure 1 `ZMod 2`
 and `ZMod 3` witnesses) of Bartnicka–Saniga, *Affine and Projective Planes Linked with Projective
-Lines over Certain Rings of Lower Triangular Matrices* (`arXiv:1903.04287v1`), under standard Lean
+Lines over Certain Rings of Lower Triangular Matrices* (`arXiv:1903.04287v2`), under standard Lean
 axioms.
 
 ## Main declarations

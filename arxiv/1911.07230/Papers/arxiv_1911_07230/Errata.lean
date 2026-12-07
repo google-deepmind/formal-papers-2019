@@ -87,7 +87,7 @@ All five items above are statement discrepancies or branch-cut singularities in 
 manuscript and are documented in `README.md` (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -114,7 +114,7 @@ holds (`2 ≠ 0`), yet the denominator of `a(t)` vanishes and, for `b(t) = 1` an
 constants `η₅, η₆`, no coefficient function `a : ℝ → ℝ` makes the quadratic ansatz solve the
 expanded bilinear BKP equation at `(0, 0, 0, 1)`. -/
 theorem caseIII_stated_side_condition_insufficient (η₅ η₆ : ℝ) :
-    let ϑ₁ : ℝ := 1
+    (let ϑ₁ : ℝ := 1
     let ϑ₂ : ℝ := 0
     let ϑ₃ : ℝ := 1
     let ϑ₅ : ℝ := 1
@@ -133,7 +133,7 @@ theorem caseIII_stated_side_condition_insufficient (η₅ η₆ : ℝ) :
     let ξ := quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₄ (fun _ ↦ ϑ₅) ϑ₉
     ϑ₁ * ((ϑ₁ + ϑ₂) ^ 2 * ϑ₆ ^ 3 + ϑ₁ ^ 2 * ϑ₃ ^ 2 * ϑ₆) ≠ 0 ∧
       3 * ϑ₂ * (ϑ₁ ^ 2 + ϑ₆ ^ 2) * (ϑ₁ ^ 2 * ϑ₃ ^ 2 + (ϑ₁ + ϑ₂) ^ 2 * ϑ₆ ^ 2) = 0 ∧
-      ∀ a : ℝ → ℝ, expandedBilinearBkpResidual a b ξ (mkSpacetime 0 0 0 1) ≠ 0 := by
+      ∀ a : ℝ → ℝ, expandedBilinearBkpResidual a b ξ (mkSpacetime 0 0 0 1) ≠ 0) := by
   intro ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₇ ϑ₈ b ϑ₄ ϑ₉ ξ
   refine ⟨by norm_num [ϑ₁, ϑ₂, ϑ₃, ϑ₆], by norm_num [ϑ₁, ϑ₂, ϑ₃, ϑ₆], fun a ↦ ?_⟩
   have h4 := hasDerivAt_const_add_const_integral η₅
@@ -159,7 +159,7 @@ division by zero in `ϑ₇ = -ϑ₁ * ϑ₂ / ϑ₆` and, for every real choice 
 coefficient function `a : ℝ → ℝ` with `a 1 ≠ 0`, the quadratic ansatz with `η₉ = η₁₀ = 0` and
 `b = 1` has nonzero residual `12 * a 1 ≠ 0` in Eq. (3) at `(0, 0, 0, 1)`. -/
 theorem caseV_stated_side_condition_insufficient :
-    let ϑ₁ : ℝ := 1
+    (let ϑ₁ : ℝ := 1
     let ϑ₂ : ℝ := 1
     let ϑ₃ : ℝ := 0
     let ϑ₆ : ℝ := 0
@@ -177,7 +177,7 @@ theorem caseV_stated_side_condition_insufficient :
       ∀ (ϑ₇ ϑ₈ : ℝ) (a : ℝ → ℝ), a 1 ≠ 0 →
         expandedBilinearBkpResidual a b
           (quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₄ (fun _ ↦ 0) ϑ₉)
-          (mkSpacetime 0 0 0 1) ≠ 0 := by
+          (mkSpacetime 0 0 0 1) ≠ 0) := by
   intro ϑ₁ ϑ₂ ϑ₃ ϑ₆ b ϑ₄ ϑ₉
   refine ⟨by norm_num [ϑ₁, ϑ₂, ϑ₃, ϑ₆], rfl, fun ϑ₇ ϑ₈ a ha ↦ ?_⟩
   have h4 := hasDerivAt_const_sub_const_integral 0
@@ -204,7 +204,7 @@ theorem caseV_stated_side_condition_insufficient :
 divides by zero and, for `ϑ₅ = 1`, `b(t) = 1`, and any integration constants `η₁₁, η₁₂`, no
 coefficient function `a : ℝ → ℝ` solves the expanded bilinear BKP equation at `(0, 0, 0, 1)`. -/
 theorem caseVI_stated_side_condition_insufficient (η₁₁ η₁₂ : ℝ) :
-    let ϑ₁ : ℝ := 1
+    (let ϑ₁ : ℝ := 1
     let ϑ₂ : ℝ := -1
     let ϑ₃₀ : ℝ := 0
     let ϑ₃₁ : ℝ := 1
@@ -233,7 +233,7 @@ theorem caseVI_stated_side_condition_insufficient (η₁₁ η₁₂ : ℝ) :
       (ϑ₁ + ϑ₂ + ϑ₃₀) * (ϑ₂ ^ 2 + ϑ₇ ^ 2) = 0 ∧
       3 * (ϑ₁ ^ 2 + ϑ₆ ^ 2) * (ϑ₁ * ϑ₂ + ϑ₆ * ϑ₇) * (ϑ₂ ^ 2 + ϑ₇ ^ 2) = 0 ∧
       (ϑ₁ + ϑ₂ + ϑ₃₁) * ϑ₇ * (ϑ₂ ^ 2 + ϑ₇ ^ 2) ≠ 0 ∧
-      ∀ a : ℝ → ℝ, expandedBilinearBkpResidual a b ξ₁ (mkSpacetime 0 0 0 1) ≠ 0 := by
+      ∀ a : ℝ → ℝ, expandedBilinearBkpResidual a b ξ₁ (mkSpacetime 0 0 0 1) ≠ 0) := by
   intro ϑ₁ ϑ₂ ϑ₃₀ ϑ₃₁ ϑ₅ ϑ₆ ϑ₇ ϑ₈₁ b ϑ₄₁ ϑ₉₁ ξ₁
   refine ⟨by norm_num [ϑ₇], by norm_num [ϑ₁, ϑ₂, ϑ₃₀, ϑ₇],
     by norm_num [ϑ₁, ϑ₂, ϑ₆, ϑ₇], by norm_num [ϑ₁, ϑ₂, ϑ₃₁, ϑ₇], fun a ↦ ?_⟩
@@ -269,7 +269,7 @@ denominator of `a(t)` vanishes and, for `ϑ₅ = 1`, `b(t) = 1`, and any integra
 `η₁₃, η₁₄`, no coefficient function `a : ℝ → ℝ` solves the expanded bilinear BKP equation at
 `(0, 0, 0, 1)`. -/
 theorem caseVII_stated_side_condition_insufficient (η₁₃ η₁₄ : ℝ) :
-    let ϑ₁ : ℝ := 1
+    (let ϑ₁ : ℝ := 1
     let ϑ₂₀ : ℝ := -1
     let ϑ₃₀ : ℝ := 0
     let ϑ₂₁ : ℝ := 1
@@ -294,7 +294,7 @@ theorem caseVII_stated_side_condition_insufficient (η₁₃ η₁₄ : ℝ) :
       ϑ₆ * ϑ₈ ^ 2 + (ϑ₆ ^ 2 - ϑ₁ * ϑ₂₁) * ϑ₈ + ϑ₃₁ * (ϑ₁ + ϑ₂₁ + ϑ₃₁) * ϑ₆ = 0 ∧
       3 * (ϑ₁ ^ 2 + ϑ₆ ^ 2) * (ϑ₃₁ ^ 2 + ϑ₈ ^ 2) *
         (ϑ₆ * ϑ₈ ^ 2 + (ϑ₆ ^ 2 - ϑ₁ * ϑ₂₁) * ϑ₈ + ϑ₃₁ * (ϑ₁ + ϑ₂₁ + ϑ₃₁) * ϑ₆) = 0 ∧
-      ∀ a : ℝ → ℝ, expandedBilinearBkpResidual a b ξ₁ (mkSpacetime 0 0 0 1) ≠ 0 := by
+      ∀ a : ℝ → ℝ, expandedBilinearBkpResidual a b ξ₁ (mkSpacetime 0 0 0 1) ≠ 0) := by
   intro ϑ₁ ϑ₂₀ ϑ₃₀ ϑ₂₁ ϑ₃₁ ϑ₅ ϑ₆ ϑ₈ ϑ₇₁ b ϑ₄₁ ϑ₉₁ ξ₁
   refine ⟨by norm_num [ϑ₈], by norm_num [ϑ₁, ϑ₂₀, ϑ₃₀, ϑ₈],
     by norm_num [ϑ₁, ϑ₂₁, ϑ₃₁, ϑ₈], by norm_num [ϑ₁, ϑ₂₁, ϑ₃₁, ϑ₆, ϑ₈],
@@ -322,7 +322,7 @@ fails under literal real square-root evaluation at the paper's benchmark paramet
 of the true cancelled real value `Real.sqrt (88 / 27)` (and subsequently causes division by zero in
 `ϑ₇ = -ϑ₁ * ϑ₂ / ϑ₆` and `ϑ₈ = -ϑ₁ * ϑ₃ / ϑ₆`). -/
 theorem eq15_real_sqrt_fails_at_eq17 :
-    let ϑ₁ : ℝ := 3
+    (let ϑ₁ : ℝ := 3
     let ϑ₂ : ℝ := -1
     let ϑ₁₀ : ℝ := 2
     let ϑ₁₁ : ℝ := -3
@@ -352,7 +352,7 @@ theorem eq15_real_sqrt_fails_at_eq17 :
       ϑ₆Literal = 0 ∧
       ϑ₆Literal ≠ Real.sqrt (88 / 27) ∧
       -ϑ₁ * ϑ₂ / ϑ₆Literal = 0 ∧
-      -ϑ₁ * ϑ₃ / ϑ₆Literal = 0 := by
+      -ϑ₁ * ϑ₃ / ϑ₆Literal = 0) := by
   intro ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ ε₁ denom innerFactor quartic radicandNum radicandDen ϑ₆Literal ϑ₃
   have hnum : radicandNum = -88 := by
     norm_num [radicandNum, quartic, innerFactor, denom, ϑ₂, ϑ₁₀, ϑ₁₁, ϑ₁₂]

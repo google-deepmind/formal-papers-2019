@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhaohui Yang, Cunhua Pan, Kezhi Wang,
    Mohammad Shikh-Bahaei, "Energy Efficient Resource Allocation in UAV-Enabled Mobile Edge
-   Computing Networks", arXiv:1902.03158 (v1), https://arxiv.org/abs/1902.03158. Original paper
+   Computing Networks", arXiv:1902.03158 (v2), https://arxiv.org/abs/1902.03158. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ power control, convexity analysis, global per-UAV decoupling (Problem (42)), and
 power function $h_{ij}$ (Eq. (44)) together with its inverse $h_{ij}^{-1}$ (Section III-C and
 Appendix C) from Zhaohui Yang, Cunhua Pan, Kezhi Wang, and Mohammad Shikh-Bahaei, *"Energy
 Efficient Resource Allocation in UAV-Enabled Mobile Edge Computing Networks"*
-(`arXiv:1902.03158v1`), under standard Lean axioms.
+(`arXiv:1902.03158v2`), under standard Lean axioms.
 
 ## Main declarations
 

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Absos Ali Shaikh, Chandan Kumar Mondal,
    "Extension property of continuous functions in a Riemannain manifold with a pole",
-   arXiv:1907.02682, https://arxiv.org/abs/1907.02682v1. Original paper copyright (c) 2019 the
+   arXiv:1907.02682, https://arxiv.org/abs/1907.02682v3. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -20,7 +20,7 @@ import TauCeti.Geometry.Manifold.Riemannian.Isometry.Exponential
 
 This module establishes the main manifold extension theorem and concrete intended-domain witnesses
 for Absos Ali Shaikh and Chandan Kumar Mondal, *"Extension property of continuous functions in a
-Riemannain manifold with a pole"* (`arXiv:1907.02682v1`), under standard Lean axioms:
+Riemannain manifold with a pole"* (`arXiv:1907.02682v3`), under standard Lean axioms:
 
 1. **Pole-Centered Weak-Convexity Extension (`thm1_3_of_pole_mem_interior`)**:
    On a boundaryless smooth Riemannian manifold $(M, o)$ with a pole $o$, if $V \subseteq M$ is
@@ -79,7 +79,7 @@ Riemannain manifold with a pole"* (`arXiv:1907.02682v1`), under standard Lean ax
 
 ## Source correspondence
 
-- `fixedpoint.tex` (`arXiv:1907.02682v1`):
+- `fixedpoint.tex` (`arXiv:1907.02682v3`):
   - Section 1, Theorem 1.3 (, lines 62–64): `thm1_3` (exact $2$-dimensional statement)
     and `thm1_3_general_dim` (arbitrary finite dimension).
   - Section 2, Proof of Theorem 1.3 (lines 102–113): `thm1_3_of_pole_mem_interior` (formalizing the
@@ -89,7 +89,7 @@ Riemannain manifold with a pole"* (`arXiv:1907.02682v1`), under standard Lean ax
 
 ## Formalization Notes
 
-- In `arXiv:1907.02682v1` (`fixedpoint.tex`, line 103), the proof of Theorem 1.3 invokes Corollary
+- In `arXiv:1907.02682v3` (`fixedpoint.tex`, line 103), the proof of Theorem 1.3 invokes Corollary
   1.2.1 to obtain $g' : V_0 \to \partial V_0$ with $g'|_{\partial V_0} = g$ before setting
   $H = \exp_o \circ g' \circ \exp_o^{-1} : V \to V$ in lines 112–113. For
   $f = \mathrm{id}_{\partial V}$ on $V = \overline{B}(0, 1) \subseteq \mathbb{R}^2$, no continuous
@@ -98,7 +98,7 @@ Riemannain manifold with a pole"* (`arXiv:1907.02682v1`), under standard Lean ax
   by $V_0$ (with no fixed points in $\mathrm{int}(V_0)$) via the Brown–Greene chordal extension
   yields the stated conclusion $H : V \to V$ without interior fixed points (`thm1_3`,
   `thm1_3_of_pole_mem_interior`).
-- In `arXiv:1907.02682v1` (`fixedpoint.tex`, lines 62–64 and 102), Theorem 1.3 assumes $o \in V$
+- In `arXiv:1907.02682v3` (`fixedpoint.tex`, lines 62–64 and 102), Theorem 1.3 assumes $o \in V$
   while the proof treats $\partial V_0$ via radial projection from the focus $0 \in T_o M$, which
   requires $0 \in \mathrm{int}(V_0)$ (i.e. $o \in \mathrm{int}(V)$) when $\mathrm{int}(V) \neq
   \emptyset$. Theorem 1.3 itself remains valid for all $o \in V$, including $o \in \partial V$

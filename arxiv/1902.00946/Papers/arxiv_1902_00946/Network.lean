@@ -47,14 +47,14 @@ for multiscale dynamical transportation networks under standard Lean axioms.
 ## Source correspondence
 
 Formalized from `tolls_TAC_rev_2_submitted_Arxiv.tex`
-(`arXiv:1902.00946`), Section `\label{section2}`:
+(`arXiv:1902.00946v3`), Section II.1–II.2:
 * Notation (`\Phi = I - |\mathcal{A}|^{-1}\mathbf{1}\mathbf{1}'`):
   `Papers.arxiv_1902_00946.simplexProj`.
 * Transportation network topology: `Papers.arxiv_1902_00946.Link`,
   `Papers.arxiv_1902_00946.IsTrafficNetwork`,
   `Papers.arxiv_1902_00946.nodeLinkMatrix`, `Papers.arxiv_1902_00946.linkPathMatrix`.
-* `\eqref{equilibrium-flow}`: `Papers.arxiv_1902_00946.IsEqFlow`.
-* `\eqref{def:Slambda}` and `\eqref{yz}`: `Papers.arxiv_1902_00946.pathSimplex`,
+* Eq. (1): `Papers.arxiv_1902_00946.IsEqFlow`.
+* Eqs. (2)–(3): `Papers.arxiv_1902_00946.pathSimplex`,
   `Papers.arxiv_1902_00946.eqFlow`, `Papers.arxiv_1902_00946.isEqFlow_eqFlow`.
 * Feasible flows, path preferences, and min-cut characterization:
   `Papers.arxiv_1902_00946.feasibleFlows`, `Papers.arxiv_1902_00946.feasiblePathPrefs`,

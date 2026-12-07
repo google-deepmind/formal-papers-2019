@@ -28,6 +28,7 @@ sources:
     url: "https://arxiv.org/abs/1910.13272"
     source_category: "arxiv"
     arxiv: "1910.13272"
+    arxiv_version: "v2"
     venue: "arXiv math.OC (2019)"
 
 related_formalizations:

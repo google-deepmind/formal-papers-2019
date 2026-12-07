@@ -64,19 +64,21 @@ Anderson's HIV/AIDS transmission model from Sinkala and Otieno (`arXiv:1904.0292
 * See `README.md` (`## Formalization Notes`) for counterexamples and details.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1904_02925
 
 section LieSymmetryAlgebra
 
 /-- Time-translation symmetry generator $X_1 = \partial_t$ (Equation (4.9), line 325). -/
+@[expose]
 def genX1 : PointGenerator (Fin 3) where
   xi _ _ := 1
   eta _ _ _ := 0
 
 /-- Scaling symmetry generator $X_2 = u^1\partial_{u^1} + u^2\partial_{u^2} + u^3\partial_{u^3}$
 (Equation (4.9), line 326). -/
+@[expose]
 def genX2 : PointGenerator (Fin 3) where
   xi _ _ := 0
   eta α _ u := u α
@@ -84,6 +86,7 @@ def genX2 : PointGenerator (Fin 3) where
 /-- Nonlinear exponential symmetry generator
 $X_3 = e^{-(\mu+\nu)t}\partial_{u^2} + \frac{u^1 + u^3}{u^2} e^{-(\mu+\nu)t}\partial_{u^3}$
 (Equation (4.9), lines 327–329). -/
+@[expose]
 noncomputable def genX3 (p : HIVParameters) : PointGenerator (Fin 3) where
   xi _ _ := 0
   eta
@@ -275,14 +278,17 @@ private lemma prolong1_genX3_two (p : HIVParameters) (t : ℝ) (u du : Fin 3 →
   ring
 
 /-- Off-shell multiplier matrix $\lambda_\alpha^\beta = 0$ for $X_1$. -/
+@[expose]
 def lamX1 : Fin 3 → Fin 3 → ℝ → (Fin 3 → ℝ) → (Fin 3 → ℝ) → ℝ :=
   fun _ _ _ _ _ ↦ 0
 
 /-- Off-shell multiplier matrix $\lambda_\alpha^\beta = \delta_\alpha^\beta$ for $X_2$. -/
+@[expose]
 def lamX2 : Fin 3 → Fin 3 → ℝ → (Fin 3 → ℝ) → (Fin 3 → ℝ) → ℝ :=
   fun α β _ _ _ ↦ if α = β then 1 else 0
 
 /-- Off-shell multiplier matrix $\lambda_\alpha^\beta$ for $X_3$. -/
+@[expose]
 noncomputable def lamX3 (p : HIVParameters) :
     Fin 3 → Fin 3 → ℝ → (Fin 3 → ℝ) → (Fin 3 → ℝ) → ℝ
   | 2, 0, t, u, _ => Real.exp (-(p.mu + p.nu) * t) / u 1
@@ -491,18 +497,21 @@ end LieSymmetryAlgebra
 section ExtendedGeneratorsAndConservationLaws
 
 /-- Extended symmetry generator $Y_1 = X_1 = \partial_t$ (Equation (4.17), line 359). -/
+@[expose]
 def extGenY1 : AdjointGenerator (Fin 3) where
   toPointGenerator := genX1
   etaStar _ _ _ _ := 0
 
 /-- Extended symmetry generator $Y_2 = X_2 - v^1\partial_{v^1} - v^2\partial_{v^2} -
 v^3\partial_{v^3}$ (Equation (4.18), line 363). -/
+@[expose]
 def extGenY2 : AdjointGenerator (Fin 3) where
   toPointGenerator := genX2
   etaStar α _ _ v := -v α
 
 /-- Extended symmetry generator $Y_3$ (Equation (4.19), line 364, with corrected factor $v^3$ in
 place of $c$). -/
+@[expose]
 noncomputable def extGenY3 (p : HIVParameters) : AdjointGenerator (Fin 3) where
   toPointGenerator := genX3 p
   etaStar
@@ -572,17 +581,20 @@ theorem extGenY3_variational_invariance (p : HIVParameters) (t : ℝ) (u v du : 
     (fun α ↦ hivODE_hasMultiplierMatrix_genX3 p (t, u, du) ⟨hS, hu1⟩ α)
 
 /-- First conserved quantity $C_1$ corresponding to $Y_1$ (Equation (4.22), line 381). -/
+@[expose]
 noncomputable def conservedC1 (p : HIVParameters) (u v : Fin 3 → ℝ) : ℝ :=
   u 0 * u 1 * p.beta * p.delta * (v 0 - v 1) / totalPop u +
     v 0 * u 0 * p.mu + v 1 * u 1 * (p.mu + p.nu) + v 2 * (u 2 * p.alpha - u 1 * p.nu)
 
 /-- Second conserved quantity $C_2 = v^1 u^1 + v^2 u^2 + v^3 u^3$ corresponding to $Y_2$
 (Equation (4.22), line 382). -/
+@[expose]
 def conservedC2 (u v : Fin 3 → ℝ) : ℝ :=
   v 0 * u 0 + v 1 * u 1 + v 2 * u 2
 
 /-- Third conserved quantity $C_3 = e^{-(\mu+\nu)t}\left(v^2 + \frac{v^3(u^1 + u^3)}{u^2}\right)$
 corresponding to $Y_3$ (Equation (4.22), line 383, with corrected denominator $u^2$). -/
+@[expose]
 noncomputable def conservedC3 (p : HIVParameters) (t : ℝ) (u v : Fin 3 → ℝ) : ℝ :=
   Real.exp (-(p.mu + p.nu) * t) * (v 1 + v 2 * (u 0 + u 2) / u 1)
 
@@ -617,7 +629,7 @@ theorem conservedC3_eq_ibragimovConserved (p : HIVParameters) (t : ℝ) (u v du 
 /-- Vanishing time derivative $\frac{d}{dt} C_1(u(t), v(t)) = 0$ along any joint primal-adjoint
 solution with nonvanishing total population (Equation (4.22), line 381). -/
 theorem hasDerivAt_conservedC1_zero (p : HIVParameters) {u du v dv : ℝ → Fin 3 → ℝ} {S : Set ℝ}
-    (hsol : IsJointSolutionOn (hivODE p) u du v dv S)
+    (hsol : IsFirstOrderJointSolutionOn (hivODE p) u du v dv S)
     (hS : ∀ t ∈ S, totalPop (u t) ≠ 0) {t : ℝ} (ht : t ∈ S) :
     HasDerivAt (fun s ↦ conservedC1 p (u s) (v s)) 0 t := by
   have hfun : (fun s ↦ conservedC1 p (u s) (v s)) =
@@ -635,7 +647,7 @@ theorem hasDerivAt_conservedC1_zero (p : HIVParameters) {u du v dv : ℝ → Fin
 
 /-- Constancy of $C_1(u(t), v(t))$ along any convex time interval (Equation (4.22), line 381). -/
 theorem conservedC1_const (p : HIVParameters) {u du v dv : ℝ → Fin 3 → ℝ} {S : Set ℝ}
-    (hconv : Convex ℝ S) (hsol : IsJointSolutionOn (hivODE p) u du v dv S)
+    (hconv : Convex ℝ S) (hsol : IsFirstOrderJointSolutionOn (hivODE p) u du v dv S)
     (hS : ∀ t ∈ S, totalPop (u t) ≠ 0) {t₁ t₂ : ℝ} (ht₁ : t₁ ∈ S) (ht₂ : t₂ ∈ S) :
     conservedC1 p (u t₁) (v t₁) = conservedC1 p (u t₂) (v t₂) := by
   rw [conservedC1_eq_ibragimovConserved p t₁ _ _ (du t₁),
@@ -652,7 +664,7 @@ theorem conservedC1_const (p : HIVParameters) {u du v dv : ℝ → Fin 3 → ℝ
 /-- Vanishing time derivative $\frac{d}{dt} C_2(u(t), v(t)) = 0$ along any joint primal-adjoint
 solution with nonvanishing total population (Equation (4.22), line 382). -/
 theorem hasDerivAt_conservedC2_zero (p : HIVParameters) {u du v dv : ℝ → Fin 3 → ℝ} {S : Set ℝ}
-    (hsol : IsJointSolutionOn (hivODE p) u du v dv S)
+    (hsol : IsFirstOrderJointSolutionOn (hivODE p) u du v dv S)
     (hS : ∀ t ∈ S, totalPop (u t) ≠ 0) {t : ℝ} (ht : t ∈ S) :
     HasDerivAt (fun s ↦ conservedC2 (u s) (v s)) 0 t := by
   have hfun : (fun s ↦ conservedC2 (u s) (v s)) =
@@ -670,7 +682,7 @@ theorem hasDerivAt_conservedC2_zero (p : HIVParameters) {u du v dv : ℝ → Fin
 
 /-- Constancy of $C_2(u(t), v(t))$ along any convex time interval (Equation (4.22), line 382). -/
 theorem conservedC2_const (p : HIVParameters) {u du v dv : ℝ → Fin 3 → ℝ} {S : Set ℝ}
-    (hconv : Convex ℝ S) (hsol : IsJointSolutionOn (hivODE p) u du v dv S)
+    (hconv : Convex ℝ S) (hsol : IsFirstOrderJointSolutionOn (hivODE p) u du v dv S)
     (hS : ∀ t ∈ S, totalPop (u t) ≠ 0) {t₁ t₂ : ℝ} (ht₁ : t₁ ∈ S) (ht₂ : t₂ ∈ S) :
     conservedC2 (u t₁) (v t₁) = conservedC2 (u t₂) (v t₂) := by
   rw [conservedC2_eq_ibragimovConserved p t₁ _ _ (du t₁),
@@ -687,7 +699,7 @@ theorem conservedC2_const (p : HIVParameters) {u du v dv : ℝ → Fin 3 → ℝ
 /-- Vanishing time derivative $\frac{d}{dt} C_3(t, u(t), v(t)) = 0$ along any joint primal-adjoint
 solution with $u^1 + u^2 + u^3 \ne 0$ and $u^2 \ne 0$ (Equation (4.22), line 383). -/
 theorem hasDerivAt_conservedC3_zero (p : HIVParameters) {u du v dv : ℝ → Fin 3 → ℝ} {S : Set ℝ}
-    (hsol : IsJointSolutionOn (hivODE p) u du v dv S)
+    (hsol : IsFirstOrderJointSolutionOn (hivODE p) u du v dv S)
     (hS : ∀ t ∈ S, totalPop (u t) ≠ 0) (hu1 : ∀ t ∈ S, u t 1 ≠ 0) {t : ℝ} (ht : t ∈ S) :
     HasDerivAt (fun s ↦ conservedC3 p s (u s) (v s)) 0 t := by
   have hfun : (fun s ↦ conservedC3 p s (u s) (v s)) =
@@ -705,7 +717,7 @@ theorem hasDerivAt_conservedC3_zero (p : HIVParameters) {u du v dv : ℝ → Fin
 
 /-- Constancy of $C_3(t, u(t), v(t))$ along any convex time interval (Equation (4.22), line 383). -/
 theorem conservedC3_const (p : HIVParameters) {u du v dv : ℝ → Fin 3 → ℝ} {S : Set ℝ}
-    (hconv : Convex ℝ S) (hsol : IsJointSolutionOn (hivODE p) u du v dv S)
+    (hconv : Convex ℝ S) (hsol : IsFirstOrderJointSolutionOn (hivODE p) u du v dv S)
     (hS : ∀ t ∈ S, totalPop (u t) ≠ 0) (hu1 : ∀ t ∈ S, u t 1 ≠ 0)
     {t₁ t₂ : ℝ} (ht₁ : t₁ ∈ S) (ht₂ : t₂ ∈ S) :
     conservedC3 p t₁ (u t₁) (v t₁) = conservedC3 p t₂ (u t₂) (v t₂) := by

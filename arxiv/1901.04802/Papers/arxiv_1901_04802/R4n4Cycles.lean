@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chula J. Jayawardene, "Star-critical Ramsey
    numbers for cycles versus the complete graph on 5 vertices", arXiv:1901.04802,
-   https://arxiv.org/abs/1901.04802v1. Original paper copyright (c) 2019 the author(s), licensed
+   https://arxiv.org/abs/1901.04802v2. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -20,7 +20,7 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 
 Analyzes the 30 parametric $(C_n, K_5)$-critical families `R4n4 n k` (`k : Fin 30`) on
 $4K_{n-1}$, proving exact cycle-avoidance thresholds, pairwise non-isomorphism (`n ≥ 5`), and
-the TikZ errata isomorphisms of Figure 16 (`graph88.tex`, `graph89.tex`) from `arXiv:1901.04802v1`.
+the TikZ errata isomorphisms of Figure 16 (`graph88.tex`, `graph89.tex`) from `arXiv:1901.04802v2`.
 -/
 
 namespace Papers.arxiv_1901_04802

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lars Siemer, Ivan Ovsyannikov, Jens D. M.
    Rademacher, "Inhomogeneous domain walls in spintronic nanowires", arXiv:1907.07470,
-   https://arxiv.org/abs/1907.07470v1, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
+   https://arxiv.org/abs/1907.07470v2, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This module completes the formalization of Theorem 1 (`theo:codim0`, `main.tex:634-644`), Corollary
 1 (`cor:transition`, `main.tex:648-654`, with both amended conditions), the left-moving and
 spatial-reflection codimension-0 symmetries, the LLG ($\beta = 0$) flat inhomogeneous domain wall
-corollary, and the $\beta = 0, c_p \neq 0$ counterexample witness for `arXiv:1907.07470v1`, proved
+corollary, and the $\beta = 0, c_p \neq 0$ counterexample witness for `arXiv:1907.07470v2`, proved
 entirely under standard Lean axioms.
 
 ## Main declarations
@@ -60,7 +60,7 @@ entirely under standard Lean axioms.
 
 ## Source notes
 
-* In `main.tex:635, 641` (`arXiv:1907.07470v1`), Theorem 1 asserts
+* In `main.tex:635, 641` (`arXiv:1907.07470v2`), Theorem 1 asserts
   that $c_p \neq 0$ yields inhomogeneous domain walls and a nonzero $c_p$-derivative of the
   $q$-equation without excluding $\beta = 0$; see `theo_codim0_beta_zero_ccp_counterexample`.
 * In `main.tex:649, 653`, Corollary 1 prints the reversed inequality

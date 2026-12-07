@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Enriched categories and
-   tropical mathematics", arXiv:1909.07620 (v1), https://arxiv.org/abs/1909.07620v1. Original paper
+   tropical mathematics", arXiv:1909.07620 (v2), https://arxiv.org/abs/1909.07620v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -34,7 +34,7 @@ subsemimodules of `DualSemimodule M`, proved under standard Lean axioms.
 ## Source correspondence
 
 Formalizes Section 5 (`sec:semimodule`, lines 1101–1112 of `0paper.tex`) of Soichiro Fujii,
-*Enriched categories and tropical mathematics*, `arXiv:1909.07620v1`.
+*Enriched categories and tropical mathematics*, `arXiv:1909.07620v2`.
 
 ## Formalization Notes
 

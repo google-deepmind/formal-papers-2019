@@ -1,5 +1,7 @@
 # Normal Approximation for the Squared-Length of Total Spin (`arXiv:1903.02216`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Complete Lean 4 formalization of Lê Văn Thành and Nguyen Ngoc Tu, *"Error bounds in normal
 approximation for the squared-length of total spin in the mean field classical $N$-vector
 models"*, *Electronic Communications in Probability* **24** (2019), no. 16, 1–12
@@ -10,7 +12,7 @@ models"*, *Electronic Communications in Probability* **24** (2019), no. 16, 1–
 - **Title**: *Error bounds in normal approximation for the squared-length of total spin in the mean field classical $N$-vector models*
 - **Author(s)**: Lê Vǎn Thành, Nguyen Ngoc Tu
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1903.02216 (`arXiv:1903.02216`); DOI: https://doi.org/10.1214/19-ECP218; Electronic Communications in Probability, 24 (2019), no. 16, 1–12
+- **Source**: https://arxiv.org/abs/1903.02216 (`arXiv:1903.02216v2`); DOI: https://doi.org/10.1214/19-ECP218; Electronic Communications in Probability, 24 (2019), no. 16, 1–12
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

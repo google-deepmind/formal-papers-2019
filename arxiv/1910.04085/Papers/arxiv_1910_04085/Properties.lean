@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillaume Staerman, Pavlo Mozharovskyi, and Stephan Clémençon, "The Area of the Convex Hull of
 Sampled Curves: a Robust Functional Statistical Depth Measure", arXiv:1910.04085 (v1, 2019),
-https://arxiv.org/abs/1910.04085v1. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
+https://arxiv.org/abs/1910.04085v2. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
 Mozharovskyi, and Stephan Clémençon, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -26,34 +26,34 @@ import Mathlib.Topology.ContinuousMap.Compact
 
 This module establishes the analytical and topological properties of the degree-`J` population ACH
 depth `achDepth` (`D_J`) and average ACH depth `avgAchDepth`
-(`\bar{D}_J`) from Staerman, Mozharovskyi, and Clémençon (`arXiv:1910.04085v1`):
+(`\bar{D}_J`) from Staerman, Mozharovskyi, and Clémençon (`arXiv:1910.04085v2`):
 
 - **Vanishing at infinity** (`tendsto_achDepth_atTop_norm`,
   `tendsto_avgAchDepth_atTop_norm`,
   `vanishesAtInfinityDepth_achDepth`,
   `vanishesAtInfinityDepth_avgAchDepth`): convergence to `0 = \inf_x D(x, P)` as
-  `‖z‖_∞ → ∞` (Proposition 3.1, ).
+  `‖z‖_∞ → ∞` (Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`).
 - **Continuity in the query curve `x`** (`continuous_achDepth_curve`,
   `continuous_avgAchDepth_curve`, `isContinuousInCurveDepth_achDepth`,
   `isContinuousInCurveDepth_avgAchDepth`): uniform-norm continuity of `x ↦ D(x, P)`
-  for all `J ≥ 1` (Proposition 3.1, ).
+  for all `J ≥ 1` (Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`).
 - **Pointwise continuity in `P` at non-atomic measures**
   (`isContinuousAtMeasureDepth_achDepth`,
   `isContinuousAtMeasureDepth_avgAchDepth`): weak/Lévy-Prokhorov continuity at
-  every non-atomic probability measure `P₀` for all `J ≥ 1` (Proposition 3.1 repaired,
-  , ).
+  every non-atomic probability measure `P₀` for all `J ≥ 1`
+  (Proposition 3.1 repaired, `Robust_FSD_arxiv.tex:227-228`).
 - **Non-degeneracy for `J ≥ 2`** (`achDepth_pos_of_two_le`,
   `avgAchDepth_pos_of_two_le`, `isNonDegenerateDepth_achDepth`,
   `isNonDegenerateDepth_avgAchDepth`): strict inequality
   `\inf_x D(x, P) < \sup_x D(x, P)` for every non-atomic `P` when `2 ≤ J` (Proposition 3.1
-  repaired, ).
+  repaired, `Robust_FSD_arxiv.tex:227-228`).
 
 ## Source correspondence
 
-Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
+Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v2`).
 
-- Proposition 3.1, Appendix A.1.2 (`Vanishing at infinity`), Appendix A.2: all positive depth
-  properties proved in this module.
+- Proposition 3.1, Appendix A.1.2 (`Vanishing at infinity`), Appendix A.2: all
+  positive depth properties proved in this module.
 
 ## Formalization Notes
 
@@ -61,7 +61,7 @@ See `README.md#formalization-notes` for why non-degeneracy requires `2 ≤ J` an
 Lévy-Prokhorov continuity in `P` requires non-atomicity `NullSingletonClass (P₀ : Measure Curve)`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal Pointwise Topology
@@ -202,7 +202,8 @@ private lemma tendsto_achKernel_atTop_norm {j : ℕ} (hj : 1 ≤ j) (xs : Fin j 
     _ = ε := by
         field_simp [hM_pos.ne', hε.ne']
 
-/-- For `1 ≤ J`, `achDepth J z P → 0` as `‖z‖ → ∞` (Proposition 3.1, ). -/
+/-- For `1 ≤ J`, `achDepth J z P → 0` as `‖z‖ → ∞`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem tendsto_achDepth_atTop_norm {J : ℕ} (hJ : 1 ≤ J) (P : ProbabilityMeasure Curve) :
     Tendsto (fun z : Curve ↦ achDepth J z P) (Filter.comap norm atTop) (𝓝 0) := by
   have hzero : (𝓝 (0 : ℝ)) = 𝓝 (∫ _xs : Fin J → Curve, (0 : ℝ) ∂piProb P) := by simp
@@ -227,7 +228,8 @@ private lemma sum_Icc_top_eq {J : ℕ} (hJ : 1 ≤ J) (f : ℕ → ℝ) :
     omega
   rw [← hins, Finset.sum_insert hnmem]
 
-/-- For `1 ≤ J`, `avgAchDepth J z P → 0` as `‖z‖ → ∞` (Proposition 3.1, ). -/
+/-- For `1 ≤ J`, `avgAchDepth J z P → 0` as `‖z‖ → ∞`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem tendsto_avgAchDepth_atTop_norm {J : ℕ} (hJ : 1 ≤ J) (P : ProbabilityMeasure Curve) :
     Tendsto (fun z : Curve ↦ avgAchDepth J z P) (Filter.comap norm atTop) (𝓝 0) := by
   have hfun : (fun z : Curve ↦ avgAchDepth J z P) =
@@ -294,8 +296,8 @@ theorem sInf_range_avgAchDepth {J : ℕ} (hJ : 1 ≤ J) (P : ProbabilityMeasure 
   · rcases hy with ⟨x, rfl⟩
     exact avgAchDepth_nonneg J x P
 
-/-- `achDepth J` satisfies `VanishesAtInfinityDepth` for all `1 ≤ J` (Proposition 3.1,
-). -/
+/-- `achDepth J` satisfies `VanishesAtInfinityDepth` for all `1 ≤ J`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem vanishesAtInfinityDepth_achDepth {J : ℕ} (hJ : 1 ≤ J) :
     VanishesAtInfinityDepth (achDepth J) := by
   rw [vanishesAtInfinityDepth_def]
@@ -303,8 +305,8 @@ theorem vanishesAtInfinityDepth_achDepth {J : ℕ} (hJ : 1 ≤ J) :
   rw [sInf_range_achDepth hJ P]
   exact tendsto_achDepth_atTop_norm hJ P
 
-/-- `avgAchDepth J` satisfies `VanishesAtInfinityDepth` for all `1 ≤ J` (Proposition 3.1,
-). -/
+/-- `avgAchDepth J` satisfies `VanishesAtInfinityDepth` for all `1 ≤ J`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem vanishesAtInfinityDepth_avgAchDepth {J : ℕ} (hJ : 1 ≤ J) :
     VanishesAtInfinityDepth (avgAchDepth J) := by
   rw [vanishesAtInfinityDepth_def]
@@ -314,8 +316,8 @@ theorem vanishesAtInfinityDepth_avgAchDepth {J : ℕ} (hJ : 1 ≤ J) :
 
 /-! ### Continuity in the Query Curve `x` (Proposition 3.1) -/
 
-/-- Continuity of `x ↦ achDepth J x P` with respect to `‖·‖_∞` (Proposition 3.1, ).
--/
+/-- Continuity of `x ↦ achDepth J x P` with respect to `‖·‖_∞`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem continuous_achDepth_curve (J : ℕ) (P : ProbabilityMeasure Curve) :
     Continuous (fun x : Curve ↦ achDepth J x P) := by
   simp_rw [achDepth_def]
@@ -327,8 +329,8 @@ theorem continuous_achDepth_curve (J : ℕ) (P : ProbabilityMeasure Curve) :
     (integrable_const 1)
     (ae_of_all _ fun xs ↦ continuous_achKernel_curve J xs)
 
-/-- Continuity of `x ↦ avgAchDepth J x P` with respect to `‖·‖_∞` (Proposition 3.1,
-). -/
+/-- Continuity of `x ↦ avgAchDepth J x P` with respect to `‖·‖_∞`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem continuous_avgAchDepth_curve (J : ℕ) (P : ProbabilityMeasure Curve) :
     Continuous (fun x : Curve ↦ avgAchDepth J x P) := by
   have hfun : (fun x : Curve ↦ avgAchDepth J x P) =
@@ -345,14 +347,16 @@ theorem continuous_avgAchDepth_curve (J : ℕ) (P : ProbabilityMeasure Curve) :
   exact Finset.sum_induction _ (fun f : Curve → ℝ ↦ Continuous f)
     (fun _ _ ha hb ↦ ha.add hb) continuous_const fun j _ ↦ continuous_achDepth_curve j P
 
-/-- `achDepth J` satisfies `IsContinuousInCurveDepth` for every `J : ℕ`. -/
+/-- `achDepth J` satisfies `IsContinuousInCurveDepth` for every `J : ℕ`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem isContinuousInCurveDepth_achDepth (J : ℕ) :
     IsContinuousInCurveDepth (achDepth J) := by
   rw [isContinuousInCurveDepth_def]
   intro P _
   exact continuous_achDepth_curve J P
 
-/-- `avgAchDepth J` satisfies `IsContinuousInCurveDepth` for every `J : ℕ`. -/
+/-- `avgAchDepth J` satisfies `IsContinuousInCurveDepth` for every `J : ℕ`
+(Proposition 3.1, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem isContinuousInCurveDepth_avgAchDepth (J : ℕ) :
     IsContinuousInCurveDepth (avgAchDepth J) := by
   rw [isContinuousInCurveDepth_def]
@@ -851,8 +855,8 @@ private lemma tendsto_achDepth_of_tendsto_measure {j : ℕ} (hj : 1 ≤ j) (x : 
     abs_sub_lt_iff.mp hh_n]
 
 /-- Pointwise continuity of `P ↦ achDepth J x P` with respect to the Lévy-Prokhorov distance at
-every non-atomic probability measure `P₀` (Proposition 3.1 repaired, , ).
--/
+every non-atomic probability measure `P₀`
+(Proposition 3.1 repaired, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem isContinuousAtMeasureDepth_achDepth (J : ℕ) (P₀ : ProbabilityMeasure Curve)
     (hP₀ : NullSingletonClass (P₀ : Measure Curve)) :
     IsContinuousAtMeasureDepth (achDepth J) P₀ := by
@@ -873,8 +877,8 @@ theorem isContinuousAtMeasureDepth_achDepth (J : ℕ) (P₀ : ProbabilityMeasure
     exact continuousAt_const
 
 /-- Pointwise continuity of `P ↦ avgAchDepth J x P` with respect to the Lévy-Prokhorov distance at
-every non-atomic probability measure `P₀` (Proposition 3.1 repaired, , ).
--/
+every non-atomic probability measure `P₀`
+(Proposition 3.1 repaired, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem isContinuousAtMeasureDepth_avgAchDepth (J : ℕ) (P₀ : ProbabilityMeasure Curve)
     (hP₀ : NullSingletonClass (P₀ : Measure Curve)) :
     IsContinuousAtMeasureDepth (avgAchDepth J) P₀ := by
@@ -1023,8 +1027,8 @@ theorem avgAchDepth_pos_of_two_le {J : ℕ} (hJ : 2 ≤ J) (P : ProbabilityMeasu
     Finset.single_le_sum (fun j _ ↦ achDepth_nonneg j x P) hJ_mem
   exact mul_pos (inv_pos.mpr hJ_pos) ((achDepth_pos_of_two_le hJ P hP x).trans_le hsum)
 
-/-- For every `2 ≤ J`, `achDepth J` satisfies `IsNonDegenerateDepth` (Proposition 3.1 repaired,
-). -/
+/-- For every `2 ≤ J`, `achDepth J` satisfies `IsNonDegenerateDepth`
+(Proposition 3.1 repaired, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem isNonDegenerateDepth_achDepth {J : ℕ} (hJ : 2 ≤ J) :
     IsNonDegenerateDepth (achDepth J) := by
   rw [isNonDegenerateDepth_def]
@@ -1036,8 +1040,8 @@ theorem isNonDegenerateDepth_achDepth {J : ℕ} (hJ : 2 ≤ J) :
     exact achDepth_le_one J x P
   exact (achDepth_pos_of_two_le hJ P hP 0).trans_le (le_csSup hbdd (Set.mem_range_self 0))
 
-/-- For every `2 ≤ J`, `avgAchDepth J` satisfies `IsNonDegenerateDepth` (Proposition 3.1 repaired,
-). -/
+/-- For every `2 ≤ J`, `avgAchDepth J` satisfies `IsNonDegenerateDepth`
+(Proposition 3.1 repaired, `Robust_FSD_arxiv.tex:227-228`). -/
 theorem isNonDegenerateDepth_avgAchDepth {J : ℕ} (hJ : 2 ≤ J) :
     IsNonDegenerateDepth (avgAchDepth J) := by
   rw [isNonDegenerateDepth_def]

@@ -20,7 +20,7 @@ public import Papers.arxiv_1902_02359.Recompilation
 This module develops the foundational properties of the Clifford extent $\Omega(A)$
 (`main.tex:425-445`): existence of Clifford decompositions via the Pauli basis, dual lower-bound
 certificates, exact Clifford invariance, scalar homogeneity, subadditivity, product
-submultiplicativity (`\label{eq: product submultiplicativity}`, `main.tex:428`), tensor
+submultiplicativity (Eq. (17), `main.tex:428`), tensor
 submultiplicativity (`main.tex:441`), and the open `TensorMultiplicativityConjecture`
 (`main.tex:444`).
 -/
@@ -433,7 +433,7 @@ theorem cliffordExtent_add_le {n : ℕ} (A B : QubitMatrix n) :
     linarith [h1 dA]
   linarith
 
-/-- Eq. `\label{eq: product submultiplicativity}` (`main.tex:428`):
+/-- Eq. (17) (`main.tex:428`):
 $\Omega(AB) \le \Omega(A) \Omega(B)$. -/
 theorem cliffordExtent_mul_le {n : ℕ} (A B : QubitMatrix n) :
     cliffordExtent n (A * B) ≤ cliffordExtent n A * cliffordExtent n B := by

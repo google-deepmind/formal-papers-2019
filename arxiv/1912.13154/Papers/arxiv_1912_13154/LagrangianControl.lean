@@ -11,7 +11,8 @@ M. Boffi and Jean-Jacques E. Slotine, licensed under CC BY 4.0
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
 is implied. See README.md. -/
 
-public import Papers.arxiv_1912_13154.SlidingBootstrap
+public import Papers.arxiv_1912_13154.BregmanAdaptation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -20,6 +21,8 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Papers.arxiv_1912_13154.SlidingBootstrap
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Regularized Adaptive Control for Lagrangian Systems
@@ -82,7 +85,7 @@ $\dot{q}_r = \dot{q}_d - \Lambda(q - q_d)$ and $\ddot{q}_r = \ddot{q}_d - \Lambd
 and assumes uniform positive-definiteness (coercivity) of the inertia matrix $\mathbf{H}(q)$.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -217,6 +220,7 @@ variable {n p_K : ℕ}
 
 /-- Linearly parameterized inertia matrix $\mathbf{H}(q) = \sum_l a_l^{(K)} \mathbf{M}^l(q)$
 for a mechanical system with basis inertia matrices `M`. -/
+@[expose]
 def lagrangianInertia
     (M : Fin p_K → EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ)
     (a_K : EuclideanSpace ℝ (Fin p_K)) (q : EuclideanSpace ℝ (Fin n)) :
@@ -240,6 +244,7 @@ theorem lagrangianInertia_apply
 `dM l q k i j = ∂_{q_k} M^l_{ij}(q)`:
 `C_{ij}(q, q_dot) = (1/2) ∑_{l, k} a_l^{(K)} (dM l q k i j - dM l q i k j + dM l q j k i) q_dot_k`.
 -/
+@[expose]
 noncomputable def coriolisMatrix
     (dM : Fin p_K → EuclideanSpace ℝ (Fin n) → Fin n → Matrix (Fin n) (Fin n) ℝ)
     (a_K : EuclideanSpace ℝ (Fin p_K)) (q q_dot : EuclideanSpace ℝ (Fin n)) :
@@ -266,6 +271,7 @@ theorem coriolisMatrix_apply
 
 /-- Kinetic regressor matrix $\mathbf{Y}^{(K)}(q, \dot{q}, \dot{q}_r, \ddot{q}_r)$ such that
 `Y_K a_K = H(q) q_r_ddot + C(q, q_dot) q_r_dot`. -/
+@[expose]
 noncomputable def lagrangianKineticRegressor
     (M : Fin p_K → EuclideanSpace ℝ (Fin n) → Matrix (Fin n) (Fin n) ℝ)
     (dM : Fin p_K → EuclideanSpace ℝ (Fin n) → Fin n → Matrix (Fin n) (Fin n) ℝ)
@@ -464,8 +470,8 @@ private lemma continuous_coriolisMatrix_prod
         (((continuous_apply i).comp ((continuous_apply k).comp (hdM_cont l j))).comp
         continuous_fst))).mul ((EuclideanSpace.proj (𝕜 := ℝ) k).continuous.comp continuous_snd))
 
-/-- **Lyapunov derivative for regularized adaptive control of Lagrangian systems**:
-for `H(q) = lagrangianInertia M a_K q`, Christoffel Coriolis matrix
+/-- **Lyapunov derivative for regularized adaptive control of Lagrangian systems** (Proposition 4.3,
+label: `prop:lagr_est`): for `H(q) = lagrangianInertia M a_K q`, Christoffel Coriolis matrix
 `C(q, q_dot) = coriolisMatrix dM a_K q q_dot`, closed-loop sliding dynamics
 `H(q) s' + C(q, q_dot) s = -K s + Y_P(q) (a_hat_P - a_P) + Y_K (a_hat_K - a_K)`, and decoupled
 mirror-descent laws `d/dt ∇ψ_K(a_hat_K) = -γ_K Y_Kᵀ s` and `d/dt ∇ψ_P(a_hat_P) = -γ_P Y_Pᵀ s`,
@@ -634,10 +640,10 @@ private lemma lagrangian_s'_norm_bound
   · have : 0 < ‖s' t‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm h0)
     exact (le_div_iff₀' hcH).mpr (by nlinarith)
 
-/-- **Convergence of regularized adaptive control for Lagrangian systems**:
-couples `s(t) = (q_dot(t) - q_d_dot(t)) + lam • (q(t) - q_d(t))` (`lam > 0`), reference velocity
-and acceleration `q_r_dot(t) = q_d_dot(t) - lam • (q(t) - q_d(t))` and
-`q_r_ddot(t) = q_d_ddot(t) - lam • (q_dot(t) - q_d_dot(t))`, uniformly positive-definite inertia
+/-- **Convergence of regularized adaptive control for Lagrangian systems** (Proposition 4.3,
+label: `prop:lagr_est`): couples `s(t) = (q_dot(t) - q_d_dot(t)) + lam • (q(t) - q_d(t))`
+(`lam > 0`), reference velocity and acceleration `q_r_dot(t) = q_d_dot(t) - lam • (q(t) - q_d(t))`
+and `q_r_ddot(t) = q_d_ddot(t) - lam • (q_dot(t) - q_d_dot(t))`, uniformly positive-definite inertia
 `c_H ‖w‖^2 ≤ quadForm (lagrangianInertia M a_K q) w`, positive-definite gain `K`, continuous
 `(M, dM, Y_P)`, bounded desired trajectory `(q_d, q_d_dot, q_d_ddot)`, and radially coercive convex
 potentials `(ψ_K, ψ_P)`. Proves internally (without assuming `hskew` or `hs'_bd`):

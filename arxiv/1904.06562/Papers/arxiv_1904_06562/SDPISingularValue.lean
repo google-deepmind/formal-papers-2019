@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Cao, Jianfeng Lu, "Tensorization of the
-   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v1),
-   https://arxiv.org/abs/1904.06562v1, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
+   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v2),
+   https://arxiv.org/abs/1904.06562v2, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -24,7 +24,7 @@ Relative-density operator $\mathscr{K} = \Gamma_{\mathcal{E}(\sigma)}^{-1} \circ
 \circ \Gamma_{\sigma}$ and the singular-value / maximal-correlation variational formula for the
 quantum $\chi^2_{\kappa}$ SDPI constant $\eta_{\chi^2_{\kappa}}(\mathcal{E}, \sigma)$ from Yu
 Cao and Jianfeng Lu, *Tensorization of the strong data processing inequality for quantum chi-square
-divergences* (`arXiv:1904.06562v1`, §2.3 lines 776–843):
+divergences* (`arXiv:1904.06562v2`, §2.3 lines 776–843):
 
 ## Main declarations
 
@@ -52,7 +52,7 @@ divergences* (`arXiv:1904.06562v1`, §2.3 lines 776–843):
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1904.06562v1`, lines 791–843):
+Cites `main.tex` (`arXiv:1904.06562v2`, lines 791–843):
 - : `kopOp`, `kopOp_one`, `kopOp_isCompletelyPositiveMap`,
   `kopOp_isStarPreservingMap`, `kopOp_adjoint_eq_petzRecovery`, `petzRecovery_isQuantumChannel`,
   `petzRecovery_self`, `opInner_mhoOp_kopOp_one`, `opInner_mhoOp_kopOp_norm_sq`.

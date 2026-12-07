@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pamela Fleischmann, Mitja Kulczynski, Dirk
-   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v1),
+   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v2),
    https://arxiv.org/abs/1905.11847. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -15,10 +15,10 @@ public import Papers.arxiv_1905_11847.LeastRep
 import Mathlib.Data.List.Lex
 
 /-!
-# Recursive Extensions and Collapsing Characterization (`arXiv:1905.11847v1`, Sec. 4.1)
+# Recursive Extensions and Collapsing Characterization (`arXiv:1905.11847v2`, Sec. 4.1)
 
 This module formalizes the first part of Section 4 (`recursiveconstr.tex`) of Fleischmann,
-Kulczynski, Nowotka, and Poulsen (`arXiv:1905.11847v1`):
+Kulczynski, Nowotka, and Poulsen (`arXiv:1905.11847v2`):
 - prefix/suffix-normal extension under prepending or appending `0` and quotient bounds,
 - non-extendability of non-least representatives and the `2 * pnQuotientCard n` upper bound,
 - cross-branch equivalence `0w ≡ 1v` only for `v = 0^n`, `w = 0^{n-1}1`,

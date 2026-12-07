@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Soichiro Fujii, "Enriched categories and
-   tropical mathematics", arXiv:1909.07620 (v1), https://arxiv.org/abs/1909.07620v1. Original paper
+   tropical mathematics", arXiv:1909.07620 (v2), https://arxiv.org/abs/1909.07620v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import Mathlib.Order.GaloisConnection.Basic
 
 This module develops the core quantale theory and the extended-real max-plus and min-plus
 quantales from Section 2 of Soichiro Fujii, *Enriched categories and tropical mathematics*,
-`arXiv:1909.07620v1`, proved under standard Lean axioms.
+`arXiv:1909.07620v2`, proved under standard Lean axioms.
 
 ## Main declarations
 
@@ -45,7 +45,7 @@ quantales from Section 2 of Soichiro Fujii, *Enriched categories and tropical ma
 
 ## Source correspondence
 
-Formalizes Section 2 (`sec:quantale`, lines 230–427 of `0paper.tex`) of `arXiv:1909.07620v1`:
+Formalizes Section 2 (`sec:quantale`, lines 230–427 of `0paper.tex`) of `arXiv:1909.07620v2`:
 `def:quantale`, the idempotent-semiring order remark, `prop:adj_funct_thm`,
 `eqn:residual_adjointness`, the three residuation adjunction diagrams, the max-plus quantale
 (`table:max_plus`) and idempotent semifield remark, and the min-plus quantale.

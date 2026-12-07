@@ -48,9 +48,9 @@ for convex domains is true in all dimensions* (`arXiv:1904.12262v4`), under stan
 
 ## Source correspondence
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 1.3 (lines
-409–416, `\label{thmA11}`), Section 3.1 (lines 829–991, `\label{thmA8}`), Section 3.2 (lines
-997–1030, proof of `\label{thmA11}`), and Section 3.4 (lines 1135–1272, `\label{thmA2}`,
-`\label{fig:img0942}`, `\label{thmB1}`).
+409–416, Theorem 1.5), Section 3.1 (lines 829–991, Theorem 3.1), Section 3.2 (lines
+997–1030, proof of Theorem 1.5), and Section 3.4 (lines 1135–1272, Theorem 3.5,
+Figure 3.1, Theorem 3.6).
 -/
 
 public section

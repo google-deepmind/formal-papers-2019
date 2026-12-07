@@ -1,13 +1,15 @@
 # Star-Critical Ramsey Numbers for Cycles Versus the Complete Graph on 5 Vertices
 
-This directory contains a Lean 4 formalization of Chula J. Jayawardene's paper *"Star-critical Ramsey numbers for cycles versus the complete graph on 5 vertices"* (`arXiv:1901.04802v1`). Every declaration in `Papers.arxiv_1901_04802` is verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+This directory contains a Lean 4 formalization of Chula J. Jayawardene's paper *"Star-critical Ramsey numbers for cycles versus the complete graph on 5 vertices"* (`arXiv:1901.04802v2`). Every declaration in `Papers.arxiv_1901_04802` is verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
 
 - **Title**: *Star-critical Ramsey numbers for cycles versus the complete graph on 5 vertices*
 - **Author(s)**: Chula J. Jayawardene
 - **Copyright**: Copyright © 2019 Chula J. Jayawardene (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1901.04802 (`arXiv:1901.04802v1`, version `arXiv:1901.04802v1`); arXiv math.CO (2019)
+- **Source**: https://arxiv.org/abs/1901.04802 (`arXiv:1901.04802v2`, version `arXiv:1901.04802v2`); arXiv math.CO (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -16,7 +18,7 @@ This directory contains a Lean 4 formalization of Chula J. Jayawardene's paper *
 
 For simple graphs $G$ and $H$, the two-color Ramsey number $r(G, H)$ (`SimpleGraph.edgeRamseyNumber₂`) is the least $N$ such that every 2-edge-coloring of $K_N$ contains a red copy of $G$ or a blue copy of $H$, and the Hook–Isaak star-critical Ramsey number $r_*(G, H)$ (`SimpleGraph.starCriticalRamseyNumber₂`) is the least $k$ such that $K_{r(G, H) - 1} \sqcup K_{1, k} \to (G, H)$.
 
-The formalization establishes all results of `arXiv:1901.04802v1` under standard Lean axioms, including the cited cycle-complete Ramsey prerequisites ($r(C_4, K_3) = 7$, $r(C_4, K_4) = 10$, $r(C_4, K_5) = 14$, $r(C_n, K_3) = 2n - 1$ for $n \ge 5$, $r(C_n, K_4) = 3n - 2$ for $n \ge 4$, and $r(C_n, K_5) = 4n - 3$ for $n \ge 5$):
+The formalization establishes all results of `arXiv:1901.04802v2` under standard Lean axioms, including the cited cycle-complete Ramsey prerequisites ($r(C_4, K_3) = 7$, $r(C_4, K_4) = 10$, $r(C_4, K_5) = 14$, $r(C_n, K_3) = 2n - 1$ for $n \ge 5$, $r(C_n, K_4) = 3n - 2$ for $n \ge 4$, and $r(C_n, K_5) = 4n - 3$ for $n \ge 5$):
 
 - **Theorem 1** (`Papers.arxiv_1901_04802.theorem1`): For every $n \ge 4$,
   $$r_*(C_n, K_5) = \begin{cases} 13 & \text{if } n = 4, \\ 3n - 1 & \text{if } n \ge 5. \end{cases}$$
@@ -29,7 +31,7 @@ The formalization establishes all results of `arXiv:1901.04802v1` under standard
 
 ## Correspondence Between Source Claims and Lean Declarations
 
-| Source Item (`arXiv:1901.04802v1`) | Lean Declaration(s) in `Papers.arxiv_1901_04802` | Module |
+| Source Item (`arXiv:1901.04802v2`) | Lean Declaration(s) in `Papers.arxiv_1901_04802` | Module |
 | :--- | :--- | :--- |
 | Lemma 1 | `lemma1`, `minDegree_ge_sub_edgeRamseyNumber₂` | `Lemma5.lean` |
 | Lemma 2 | `lemma2`, `R11_cycleGraph_five_free`, `R11_indepSetFree_four` | `C5Classification.lean`, `C5Ramsey.lean` |
@@ -68,13 +70,13 @@ The formalization establishes all results of `arXiv:1901.04802v1` under standard
 
 Local discrepancies in Lemma 5(d) (`New_Star_critical_Ramsey_numbers_cycles_vs_K5_new.tex:151`, where $m \le \frac{n + 3}{2}$ admits a 10-vertex counterexample at $(n, m) = (7, 5)$) and in the TikZ drawings of Figures 1 and 16 are documented with counterexamples, non-vacuity witnesses, and repairs in [Formalization Notes](#formalization-notes). None of these affect the validity of Lemma 8, Theorem 1, or Lemma 9.
 
-**Paper**: Chula J. Jayawardene, *"Star-critical Ramsey numbers for cycles versus the complete graph on 5 vertices"*, `arXiv:1901.04802v1` (`math.CO`, 2019).
+**Paper**: Chula J. Jayawardene, *"Star-critical Ramsey numbers for cycles versus the complete graph on 5 vertices"*, `arXiv:1901.04802v2` (`math.CO`, 2019).
 
 All counterexamples, non-vacuity witnesses, repairs, and downstream theorems cited below are proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ---
 
-### 1. Lemma 5(d) Boundary Condition (`New_Star_critical_Ramsey_numbers_cycles_vs_K5_new.tex:151`, `arXiv:1901.04802v1`)
+### 1. Lemma 5(d) Boundary Condition (`New_Star_critical_Ramsey_numbers_cycles_vs_K5_new.tex:151`, `arXiv:1901.04802v2`)
 
 ### Statement in Source
 
@@ -102,7 +104,7 @@ No cycle can pass through the degree-1 pendant vertices $\{7, 8, 9\}$, and on th
 
 ---
 
-### 2. TikZ Diagram Discrepancies in Figures 1 and 16 (`arXiv:1901.04802v1`)
+### 2. TikZ Diagram Discrepancies in Figures 1 and 16 (`arXiv:1901.04802v2`)
 
 - **Figure 1, panels $P_{11,15}$ and $P_{11,16}$** (`graphl23.tex:22–167`, with $P_{11,15}$ at lines `22–28, 31–33, 62–67, 82, 90–91, 131–138, 159–160, 167` and $P_{11,16}$ at lines `34–39, 48, 52, 68–70, 83–84, 92–95, 139–145, 155, 161, 165`; included at `New_Star_critical_Ramsey_numbers_cycles_vs_K5_new.tex:98`): In the TikZ illustration accompanying Lemma 2, panel $P_{11,15}$ (`Papers.arxiv_1901_04802.R11Fig15`) omits one edge of a $K_4$ block and consequently contains the 4-element independent set $\{0, 5, 7, 10\}$ (`Papers.arxiv_1901_04802.R11Fig15_not_indepSetFree_four`), while panel $P_{11,16}$ (`Papers.arxiv_1901_04802.R11Fig16`) draws only 10 vertices rather than 11 (`Papers.arxiv_1901_04802.R11Fig16_order_ne_eleven`, `Papers.arxiv_1901_04802.R11Fig16_not_iso_fin_eleven`). All 19 isomorphism classes of 11-vertex $(C_5, I_4)$-free graphs from Jayawardene and Rousseau (2000) are formalized in `Papers.arxiv_1901_04802.R11` and verified in `Papers.arxiv_1901_04802.lemma2`.
 - **Figure 16, panels $R_{4n-4,25}$ and $R_{4n-4,29}$** (`graph88.tex:11–81`, specifically lines `11, 16–23, 58–81`, and `graph89.tex:11–102`, specifically lines `11, 19–25, 29, 79–102`; included at `New_Star_critical_Ramsey_numbers_cycles_vs_K5_new.tex:561–562`): The two TikZ panels labeled $R_{4n-4,25}$ (`Papers.arxiv_1901_04802.R4n4Fig16_25`) and $R_{4n-4,29}$ (`Papers.arxiv_1901_04802.R4n4Fig16_29`) are isomorphic for all $n \ge 4$ (`Papers.arxiv_1901_04802.R4n4Fig16_25_iso_R4n4_24`, `Papers.arxiv_1901_04802.R4n4Fig16_29_iso_R4n4_24`, `Papers.arxiv_1901_04802.R4n4Fig16_25_iso_R4n4Fig16_29`), leaving the 30th isomorphism class for $n = 5$ undrawn in Figure 16. The missing 30th class is supplied at `Papers.arxiv_1901_04802.R4n4 n 28`, and all 30 pairwise non-isomorphic critical graphs for $n = 5$ are proved to exhaust the $r(C_5, K_5)$-critical graphs in `Papers.arxiv_1901_04802.lemma9b` and `Papers.arxiv_1901_04802.R4n4_not_iso_of_ne`.

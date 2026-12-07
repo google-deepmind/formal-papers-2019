@@ -11,11 +11,14 @@ Nicholas M. Boffi and Jean-Jacques E. Slotine, licensed under CC BY 4.0
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
 is implied. See README.md. -/
 
-public import Papers.arxiv_1912_13154.VelocityGradient
+public import Papers.arxiv_1912_13154.BregmanAdaptation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import Papers.arxiv_1912_13154.SlidingFilter
+import Papers.arxiv_1912_13154.VelocityGradient
 
 /-!
 # Elastic Velocity Gradient Algorithms (First-Order and Momentum)
@@ -84,7 +87,7 @@ All references are to `arXiv:1912.13154v7`:
   for arbitrary `k_a > 0`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -358,7 +361,8 @@ section LocalElastic
 
 variable {n p : ℕ}
 
-/-- **Local velocity gradient elastic algorithm (Proposition 7.1)**:
+/-- **Local velocity gradient elastic algorithm** (Proposition 7.1,
+label: `prop:sg_local_elastic`):
 for a plant trajectory `x` with locally bounded `x'`, nonnegative radially unbounded ball-uniformly
 continuous goal `Q(x, t)` with convex time derivative `Qdot(x, ·, t)`, ideal dissipation
 `Qdot(x, a, t) ≤ -ρ(Q(x, t))`, SPD gain `P` (with inverse `Pinv`), elastic coupling `k > 0`, and
@@ -539,7 +543,7 @@ theorem local_velocityGradient_elastic_convergence
     hdiff_L2, hρQ_int, local_Q_tendsto_zero_evg hB_x_nn hM_x_nn hQ_nn hQ_uc hQ_le hx_bd hx_deriv
       hx'_bd hρ_cont hρ_pos hρQ_int⟩
 
-/-- **Boundary counterexample for Proposition 7.1 at `k = 0`**:
+/-- **Boundary counterexample for Proposition 7.1 (label: `prop:sg_local_elastic`) at `k = 0`**:
 when `k = 0`, the elastic center `a_bar(t)` satisfies `a_bar' = 0` and stays at
 `a_bar(0) ≠ a_hat(0)` even for the trivial equilibrium system `x ≡ 0`, `Q(x, t) = ‖x‖²`,
 `Qdot ≡ 0`, `a_hat ≡ 0`, `a_bar ≡ e₀`. All hypotheses of Proposition 7.1 hold with `k = 0`, yet
@@ -573,7 +577,8 @@ section LocalMomentumElastic
 
 variable {n p : ℕ}
 
-/-- **Local velocity gradient momentum elastic algorithm (Proposition 7.2, repaired)**:
+/-- **Local velocity gradient momentum elastic algorithm (Proposition 7.2,
+label: `prop:sg_local_mom_elastic`, repaired)**:
 for the coupled momentum-elastic dynamics
 `v_hat' = -γ ∇_{a_hat} Qdot(x, a_hat, t) + k_v (v_bar - v_hat)`,
 `v_bar' = k_v (v_hat - v_bar)`,
@@ -834,7 +839,8 @@ theorem local_velocityGradient_momentum_elastic_convergence
     (hv_bd t ht).trans (by linarith),
     (hvbar_bd t ht).trans (by linarith)⟩
 
-/-- **Infeasibility of the Appendix F.14 Young-inequality bounds for Proposition 7.2**:
+/-- **Infeasibility of the Appendix F.14 Young-inequality bounds for Proposition 7.2
+(label: `prop:sg_local_mom_elastic`)**:
 Appendix F.14 claims that the pair `1 - ε (k_a + 1) / 2 ≥ 0` and
 `2 k_a - (k_a + 1) / (2 ε) ≥ 0` admits a solution `ε > 0` for arbitrary `k_a > 0`. In fact,
 eliminating `ε > 0` yields `(k_a + 1)² ≤ 8 k_a`, i.e., `k_a² - 6 k_a + 1 ≤ 0`, which is

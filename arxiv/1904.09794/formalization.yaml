@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1904.09794"
     source_category: "arxiv"
     arxiv: "1904.09794"
+    arxiv_version: "v4"
     submitted_date: "2019-04-22"
     updated_date: "2020-02-19"
     doi: "10.23638/LMCS-16(1:22)2020"

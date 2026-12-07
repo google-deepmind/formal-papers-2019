@@ -11,11 +11,13 @@ M. Boffi and Jean-Jacques E. Slotine, licensed under CC BY 4.0
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
 is implied. See README.md. -/
 
+public import Papers.arxiv_1912_13154.BregmanAdaptation
 public import Papers.arxiv_1912_13154.SlidingBootstrap
 
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Elastic-Averaging Adaptation Laws (Slotine–Li and Tyukin Specializations)
@@ -72,7 +74,7 @@ These theorems formalize Slotine–Li and nonlinearly parameterized Tyukin compa
 of `arXiv:1912.13154v7` (see `ElasticVelocityGradient.lean` for Section 7 Propositions 7.1–7.2).
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix

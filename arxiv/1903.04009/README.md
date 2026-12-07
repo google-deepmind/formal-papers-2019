@@ -1,10 +1,12 @@
-# Subrearrangement-Invariant Function Spaces (`arXiv:1903.04009`)
+# Subrearrangement-Invariant Function Spaces (`arXiv:1903.04009v2`)
 
-Lean 4 formalization of Ben Wallis, *"Subrearrangement-invariant function spaces"*, `arXiv:1903.04009` (`math.FA`, 2019), placed entirely inside `namespace Papers.arxiv_1903_04009` under `Papers/arxiv_1903_04009/`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Ben Wallis, *"Subrearrangement-invariant function spaces"*, `arXiv:1903.04009v2` (`math.FA`, submitted 2019, revised 2021), placed entirely inside `namespace Papers.arxiv_1903_04009` under `Papers/arxiv_1903_04009/`.
 
 ## Formalization Notes
 
-The notes below record four minor statement discrepancies identified while formalizing Ben Wallis, *"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009`, `main.tex`), together with compiling counterexamples on genuine carriers and the repairs used in `Papers/arxiv_1903_04009/`.
+The notes below record four minor statement discrepancies identified while formalizing Ben Wallis, *"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009v2`, `main.tex`), together with compiling counterexamples on genuine carriers and the repairs used in `Papers/arxiv_1903_04009/`.
 
 ### 1. Omitted Monotonicity Axiom in Definition 2.1 (`main.tex:91–98`)
 
@@ -38,8 +40,8 @@ The notes below record four minor statement discrepancies identified while forma
 
 - **Title**: *Subrearrangement-invariant function spaces*
 - **Author(s)**: Ben Wallis
-- **Copyright**: Copyright © 2019 Ben Wallis (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1903.04009 (`arXiv:1903.04009`); arXiv math.FA (2019)
+- **Copyright**: Copyright © 2019–2021 Ben Wallis (retained under CC BY 4.0).
+- **Source**: https://arxiv.org/abs/1903.04009v2 (`arXiv:1903.04009v2`); arXiv math.FA (submitted 2019-03-10, revised 2021-01-05)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

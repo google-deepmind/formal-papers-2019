@@ -47,14 +47,14 @@ algebraic-differential relations.
   Section 4, Eq. (19).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
 namespace Papers.arxiv_1911_07230
 
 /-- Radicand of `ϑ₆` in Eq. (19). -/
-def lumpHypRad6 (ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] def lumpHypRad6 (ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   ((ϑ₃ * ϑ₁₁ - ϑ₂ * ϑ₁₂) * (ϑ₃ * (2 * ϑ₂ + ϑ₃) * ϑ₁₁ + ϑ₂ * (ϑ₂ + 2 * ϑ₃) * ϑ₁₂)) /
     ((2 * ϑ₂ + ϑ₃) * ϑ₁₁ ^ 2 + (3 * ϑ₂ + 2 * ϑ₃) * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₂ * ϑ₁₂ ^ 2)
 
@@ -65,14 +65,14 @@ theorem lumpHypRad6_def (ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂ : ℝ) :
         ((2 * ϑ₂ + ϑ₃) * ϑ₁₁ ^ 2 + (3 * ϑ₂ + 2 * ϑ₃) * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₂ * ϑ₁₂ ^ 2) := rfl
 
 /-- Wave-number parameter `ϑ₆` from Eq. (19). -/
-def lumpHypTheta6 (ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ := Real.sqrt (lumpHypRad6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂)
+@[expose] def lumpHypTheta6 (ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ := Real.sqrt (lumpHypRad6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂)
 
 /-- Definitional unfolding of `lumpHypTheta6`. -/
 theorem lumpHypTheta6_def (ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂ : ℝ) :
     lumpHypTheta6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂ = Real.sqrt (lumpHypRad6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂) := rfl
 
 /-- Radicand of `ϑ₁₀` in Eq. (19). -/
-def lumpHypRad10 (ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] def lumpHypRad10 (ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   (3 * (ϑ₃ ^ 2 - ϑ₆ ^ 2) * ϑ₁₁ ^ 2 + 6 * (ϑ₃ ^ 2 - ϑ₆ ^ 2) * ϑ₁₂ * ϑ₁₁ -
       3 * (ϑ₂ ^ 2 + 2 * ϑ₃ * ϑ₂ + 2 * ϑ₆ ^ 2) * ϑ₁₂ ^ 2) /
     (ϑ₂ ^ 2 + 2 * ϑ₃ * ϑ₂ + 2 * ϑ₃ ^ 2)
@@ -85,14 +85,14 @@ theorem lumpHypRad10_def (ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂ : ℝ) :
         (ϑ₂ ^ 2 + 2 * ϑ₃ * ϑ₂ + 2 * ϑ₃ ^ 2) := rfl
 
 /-- Hyperbolic `x`-wave-number parameter `ϑ₁₀` from Eq. (19). -/
-def lumpHypTheta10 (ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ := Real.sqrt (lumpHypRad10 ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂)
+@[expose] def lumpHypTheta10 (ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ := Real.sqrt (lumpHypRad10 ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂)
 
 /-- Definitional unfolding of `lumpHypTheta10`. -/
 theorem lumpHypTheta10_def (ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂ : ℝ) :
     lumpHypTheta10 ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂ = Real.sqrt (lumpHypRad10 ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂) := rfl
 
 /-- Hyperbolic amplitude parameter `α₁₄` from Eq. (19). -/
-def lumpHypAlpha14 (ϑ₁ ϑ₅ ϑ₆ ϑ₁₀ : ℝ) : ℝ :=
+@[expose] def lumpHypAlpha14 (ϑ₁ ϑ₅ ϑ₆ ϑ₁₀ : ℝ) : ℝ :=
   (Real.sqrt 2 * Real.sqrt ϑ₅ * Real.sqrt (ϑ₁ ^ 2 + ϑ₆ ^ 2)) / ϑ₁₀
 
 /-- Definitional unfolding of `lumpHypAlpha14`. -/

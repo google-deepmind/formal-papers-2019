@@ -1,5 +1,7 @@
 # Formalization of *Cycles of many lengths in digraphs with Meyniel-like condition* (`arXiv:1911.05998`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a complete Lean 4 formalization of Samvel Kh. Darbinyan's paper *Cycles of many lengths in digraphs with Meyniel-like condition* (`arXiv:1911.05998`, `main.tex`), proved entirely under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`.
 
 All compiled theorems, propositions, lemmas, claims, and corollaries in the paper are formalized on canonical shared digraph, cycle/path, strong-component, and Meyniel-condition carriers. One minor statement discrepancy in Claim 6(ii) (`main.tex`, line 700) is formally disproved literally, witnessed to be non-vacuous modulo `¬ ∃ C_3` on a `5`-vertex digraph, and repaired with its intended non-wraparound bound so that all downstream results (`tournament_N_contradiction`, Theorem D Statements I–IV, Thomassen's Theorem C, and the minimum-degree Corollary) go through in full (see [Formalization Notes](#formalization-notes)).
@@ -9,7 +11,7 @@ All compiled theorems, propositions, lemmas, claims, and corollaries in the pape
 - **Title**: *Cycles of many lengths in digraphs with Meyniel-like condition*
 - **Author(s)**: Samvel Kh. Darbinyan
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1911.05998 (`arXiv:1911.05998`); "Cycles of any length in digraphs with large semi-degrees", Academy Nauk Armyan SSR, Doklady 75(4) (1982) 147-152
+- **Source**: https://arxiv.org/abs/1911.05998 (`arXiv:1911.05998v1`); "Cycles of any length in digraphs with large semi-degrees", Academy Nauk Armyan SSR, Doklady 75(4) (1982) 147-152
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and the [Formalization Notes](#formalization-notes) below are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

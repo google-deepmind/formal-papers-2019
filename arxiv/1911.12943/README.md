@@ -1,5 +1,7 @@
 # The k-aggregation Closure for Covering Sets (`arXiv:1911.12943`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Haoran Zhu, *The $k$-aggregation Closure for Covering Sets* (`arXiv:1911.12943v4`, `elsarticle_closure.tex`, updated 2022-08-28), built under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and zero custom axioms.
 
 ## Formalization Notes

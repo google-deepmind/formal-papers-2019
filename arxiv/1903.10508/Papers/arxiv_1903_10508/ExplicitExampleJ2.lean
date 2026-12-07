@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nikolay Gromov, Amit Sever, "The
-   Holographic Fishchain", arXiv:1903.10508 (v1), https://arxiv.org/abs/1903.10508, DOI:
+   Holographic Fishchain", arXiv:1903.10508 (v3), https://arxiv.org/abs/1903.10508, DOI:
    https://doi.org/10.1103/PhysRevLett.123.081602. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -28,7 +28,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # Explicit `J = 2` Example: Quantum Limit, Classical Solution, Action, and 4-Point Saddle
 
 Formalization of Section 3 (`\label{test}`, `\label{examp}`, `main.tex:302-327`) of Gromov and
-Sever's *The Holographic Fishchain* (`arXiv:1903.10508v1`), under standard Lean axioms:
+Sever's *The Holographic Fishchain* (`arXiv:1903.10508v3`), under standard Lean axioms:
 
 * Exact `J = 2` quantum dispersion relation (`\label{disp}`, `main.tex:305-306`) and its genuine
   large-`ξ` classical limit (`Filter.Tendsto` along `Filter.atTop`) reproducing `\label{data}`.

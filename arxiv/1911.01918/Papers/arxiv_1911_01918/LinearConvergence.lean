@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hu Qiang, Gao Feifei, Zhang Hao, Jin Shi,
    Li Geoffrey Ye, "Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and
-   Comparison", arXiv:1911.01918 (v1), https://arxiv.org/abs/1911.01918. Original paper
+   Comparison", arXiv:1911.01918 (v3), https://arxiv.org/abs/1911.01918. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -32,7 +32,7 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 
 Formalizes the sound convergence conclusions of Theorem 1 (`\label{theorem1-1}`,
 `\eqref{theo1-1}`, `\eqref{comparison}`) and Remark `\ref{remark2}` of
-`inference.tex` (`arXiv:1911.01918v1`) on compact parameter balls
+`inference.tex` (`arXiv:1911.01918v3`) on compact parameter balls
 `paramBall Φ₀ B`, under standard Lean axioms:
 
 - `theorem1_1_repaired_convergence_of_rep`: convergence of expected MSE to `J_{\mathrm{LMMSE}}`,

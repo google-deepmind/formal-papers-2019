@@ -29,7 +29,7 @@ witnesses for the core formalization structures:
   $\theta_1, \theta_2, \theta_3 \in (0, \pi/4)$.
 - `cliffordExtent_three_pauliExp_clifford_transfer` (`main.tex:541-546`): transferring any
   1-qubit Clifford decomposition (and its optimality) to any Clifford-equivalent $n$-qubit triple.
-- `footnote_three_gate_xyz_counterexample` (Case-1 disproof of literal `main.tex:534-536`).
+- `footnote_three_gate_xyz_counterexample` (counterexample to literal `main.tex:534-536`).
 - `footnote_three_gate_xzy_optimal` (exact 4-term identity & extent optimality for
   $e^{i\theta X} e^{i\theta Z} e^{i\theta Y}$ on $[0, \pi/8]$).
 - `footnote_three_gate_xyz_optimal` (exact 3-term identity & extent optimality for
@@ -543,7 +543,7 @@ theorem footnote_three_gate_xzy_eq (θ : ℝ) :
       (2 * (1 : QubitMatrix 1) u v + Complex.I * (pauliXAt 0).toMatrix u v +
         Complex.I * (pauliYAt 0).toMatrix u v) * hsq
 
-/-- **Case-1 Disproof of the literal footnote identity (`main.tex:534-536`)**:
+/-- **Counterexample to the literal footnote identity (`main.tex:534-536`)**:
 At $\theta = \pi/8 \in [0, \pi/8]$, the literal LHS $e^{i\theta X} e^{i\theta Y} e^{i\theta Z}$
 differs from the footnote's 4-term RHS (which equals $e^{i\theta X} e^{i\theta Z} e^{i\theta Y}$,
 differing by $2 \sin^3(\pi/8) \neq 0$ in the $(0, 0)$ entry). -/
@@ -881,6 +881,7 @@ state with strictly super-unit $\Delta$, satisfying $\Delta \le \|a\|_1$ and exa
 $\mathbb{E}[\ket{z}] = \ket{\psi}$. -/
 theorem nondegenerate_adaptiveProtocol_joint_witness :
     ∃ (ap : AdaptiveProtocol 2 2) (ch : CHForm 2),
+      ap.initState = ch.toState ∧
       IsStabilizerState ch.toState ∧
       1 < ap.delta ∧
       ap.delta ≤ ap.nominalL1Norm ∧
@@ -945,7 +946,8 @@ theorem nondegenerate_adaptiveProtocol_joint_witness :
     .snoc ap0 (pauliExp θ P0) (c0 + c1) (by linarith) 2 (mkStep P0 hZ0)
   let ap2 : AdaptiveProtocol 2 2 :=
     .snoc ap1 (pauliExp θ P1) (c0 + c1) (by linarith) 2 (mkStep P1 hX0Z1)
-  refine ⟨ap2, ch, hch_stab, ?_, (alg2_repaired_delta_le ap2).2.2,
+  refine ⟨ap2, ch, by dsimp only [ap2, ap1, ap0]; simp only [AdaptiveProtocol.initState_snoc,
+      AdaptiveProtocol.initState_nil], hch_stab, ?_, (alg2_repaired_delta_le ap2).2.2,
     alg2_repaired_expectation_eq_target ap2⟩
   let τ0 : ap0.Traj := ()
   let τ1 : ap1.Traj := (τ0, (0 : Fin 2))

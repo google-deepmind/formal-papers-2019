@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1901.02408"
-  description: "Lean 4 formalization of \"Further results for a subclass of univalent functions related with differential equation\" (arXiv:1901.02408v1)."
+  description: "Lean 4 formalization of \"Further results for a subclass of univalent functions related with differential equation\" (arXiv:1901.02408v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -24,7 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1901.02408"
     source_category: "arxiv"
     arxiv: "1901.02408"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2019-01-08"
 
 classification:

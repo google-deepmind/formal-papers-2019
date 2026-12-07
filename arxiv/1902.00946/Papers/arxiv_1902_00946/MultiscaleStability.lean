@@ -22,7 +22,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 # Multiscale Closed-Loop Stability, Theorem 1, Corollary 1, and Zero-Throughput Decay
 
 This module packages the main global stabilization theorems of Giacomo Como and Rosario Maggistro,
-*Distributed Dynamic Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v1`), under
+*Distributed Dynamic Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v3`), under
 standard Lean axioms:
 
 1. **Zero-throughput (`lam = 0`) well-posedness and global exponential decay**: `IsZeroFlowTraj`,
@@ -62,15 +62,14 @@ standard Lean axioms:
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 3, Theorem 1 (`\label{theorem:main}`, `\eqref{limiteperturbazioni}`, lines 1123–1137)
-  and Section 4–4.1: `theorem_main_zero_lam`, `theorem_main_admissible`,
-  `theorem_main_barrier_of_pos`, `theorem_main_barrier`, `theorem_main_logit_of_pos`,
-  `theorem_main_logit`, `theorem_main_lipschitz`.
-* Section 3, Corollary 1 (`\label{Corollary}`, `\eqref{marginalcost}`, `\eqref{limitealsocial}`,
-  lines 1153–1193) and Remark 4 (`\label{rem}`, `\eqref{constolls}`, lines 1194–1204):
-  `corollary_marginalCost_barrier`, `corollary_marginalCost_logit`,
+* Section III, Theorem 1 (Eq. (27), lines 1123–1137) and Section IV–IV.1:
+  `theorem_main_zero_lam`, `theorem_main_admissible`, `theorem_main_barrier_of_pos`,
+  `theorem_main_barrier`, `theorem_main_logit_of_pos`, `theorem_main_logit`,
+  `theorem_main_lipschitz`.
+* Section III, Corollary 1 (Eqs. (28)–(29), lines 1153–1193) and Remark 4 (Eq. (30),
+  lines 1194–1204): `corollary_marginalCost_barrier`, `corollary_marginalCost_logit`,
   `corollary_constMarginalCost_barrier`, `corollary_constMarginalCost_logit`.
 
 ## Formalization Notes
@@ -602,7 +601,7 @@ section TheoremMain
 
 variable {V : Type*}
 
-/-- **Theorem 1 (`\label{theorem:main}`, general admissible perturbation form)**: for `0 < lam`
+/-- **Theorem 1 (label: `theorem:main`, general admissible perturbation form)**: for `0 < lam`
 strictly below `minCutCapacity`, locally Lipschitz `ωLink` with nonnegative tolls and strictly
 increasing perceived link cost, and any vanishing admissible perturbation family `hFam` exhausting
 `feasiblePathPrefs`, every `(β, η, x₀, z₀)` admits a `[0, ∞)`-unique closed-loop trajectory `(x, z)`
@@ -650,7 +649,7 @@ theorem theorem_main_admissible {Q : V → V → Type*} [Fintype V] [DecidableEq
   exact ⟨x, z, htraj, fun x' z' h' ↦ closedLoopTraj_eqOn_Ici hLip h' htraj,
     hlimsup hη x₀ z₀ x z htraj⟩
 
-/-- **Theorem 1 (`\label{theorem:main}`, slack-entropy barrier form for
+/-- **Theorem 1 (label: `theorem:main`, slack-entropy barrier form for
 `0 < lam < minCutCapacity`)**: across the entire positive sub-min-cut throughput regime (including
 when `min_e C_e ≤ lam`), `barrierEntropyPerturbation` furnishes globally well-posed closed-loop
 trajectories converging within `δbar η → 0` of `perturbedEqFlowBarrier φ ωLink o d lam β`, and
@@ -691,10 +690,11 @@ theorem theorem_main_barrier_of_pos {Q : V → V → Type*} [Fintype V] [Decidab
   refine ⟨x, z, htraj, fun x' z' h' ↦ closedLoopTraj_eqOn_Ici hLip h' htraj, ?_⟩
   simpa [h, perturbedEqFlowBarrier_of_pos hlam hlt hβ] using hlimsup hη x₀ z₀ x z htraj
 
-/-- **Theorem 1 (`\label{theorem:main}`, complete `0 ≤ lam < minCutCapacity` slack-entropy barrier
-form)**: combines zero-throughput exponential stabilization (`lam = 0`) and positive-throughput
-singular-perturbation stabilization (`0 < lam < minCutCapacity`) with uniform zero-noise
-convergence `perturbedEqFlowBarrier → wardropEq` as `β → ∞`. -/
+/-- **Theorem 1 (label: `theorem:main`, label: `limiteperturbazioni`, complete
+`0 ≤ lam < minCutCapacity` slack-entropy barrier form)**: combines zero-throughput exponential
+stabilization (`lam = 0`) and positive-throughput singular-perturbation stabilization
+(`0 < lam < minCutCapacity`) with uniform zero-noise convergence
+`perturbedEqFlowBarrier → wardropEq` as `β → ∞`. -/
 theorem theorem_main_barrier {Q : V → V → Type*} [Fintype V] [DecidableEq V]
     [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] {o d : V} [IsTrafficNetwork Q o d]
     (φ ωLink : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)
@@ -732,7 +732,7 @@ theorem theorem_main_barrier {Q : V → V → Type*} [Fintype V] [DecidableEq V]
   obtain ⟨hW0, _, hrest⟩ := theorem_main_zero_lam φ ωLink (o := o) (d := d) x₀ hx₀
   exact ⟨hW0, hrest⟩
 
-/-- **Theorem 1 (`\label{theorem:main}`, explicit logit best-response form for `0 < lam`,
+/-- **Theorem 1 (label: `theorem:main`, explicit logit best-response form for `0 < lam`,
 `∀ e, ENNReal.ofReal lam < netCap φ e`)**: when throughput lies strictly below every link's
 capacity, the closed-loop `z`-dynamics uses the explicit softmax `logitBR Q o d lam β` on
 `openPathPrefs` and globally stabilizes around `perturbedEqFlowNegEntropy φ ωLink o d lam β →
@@ -775,7 +775,7 @@ theorem theorem_main_logit_of_pos {Q : V → V → Type*} [Fintype V] [Decidable
   · simpa [h, perturbedBR_negEntropyPerturbation o d hlam hβ hC] using htraj.hasDerivWithinAt_z ht
   · simpa [h, perturbedEqFlowNegEntropy_of_pos hlam hβ hC] using hlimsup hη x₀ z₀ x z htraj
 
-/-- **Theorem 1 (`\label{theorem:main}`, complete `0 ≤ lam`, `∀ e, ENNReal.ofReal lam < netCap φ e`
+/-- **Theorem 1 (label: `theorem:main`, complete `0 ≤ lam`, `∀ e, ENNReal.ofReal lam < netCap φ e`
 explicit logit best-response form)**. -/
 theorem theorem_main_logit {Q : V → V → Type*} [Fintype V] [DecidableEq V]
     [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] {o d : V} [IsTrafficNetwork Q o d]
@@ -870,7 +870,7 @@ theorem exists_decentralizedLink_of_lipschitzOnWith {Q : V → V → Type*} [Fin
       (hsingle_mem e s hs) e,
     hmono_link, fun e ↦ strictMonoOn_latencyReal_add (hmono_link e)⟩
 
-/-- **Theorem 1 (`\label{theorem:main}`, direct policy-operator form)**: stated directly on a
+/-- **Theorem 1 (label: `theorem:main`, direct policy-operator form)**: stated directly on a
 Lipschitz-continuous monotone decentralized feedback pricing policy
 `ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q)` for `0 ≤ lam < minCutCapacity`,
 delivering the unique generalized Wardrop equilibrium `yW` (`IsGenWardropEq φ ω o d lam yW`),
@@ -942,7 +942,7 @@ section CorollaryAndRemark4
 variable {V : Type*} [Fintype V] [DecidableEq V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
   [∀ u v, DecidableEq (Q u v)]
 
-/-- **Corollary 1 (`\label{Corollary}`, barrier form for `0 < lam < minCutCapacity`)**: dynamic
+/-- **Corollary 1 (label: `Corollary`, barrier form for `0 < lam < minCutCapacity`)**: dynamic
 feedback marginal cost tolls `fun e ↦ marginalCostTollLink (φ e)` globally stabilize the closed-loop
 network dynamics around `socialOptimum Q φ o d lam`. -/
 theorem corollary_marginalCost_barrier_of_pos {o d : V} [IsTrafficNetwork Q o d]
@@ -972,9 +972,9 @@ theorem corollary_marginalCost_barrier_of_pos {o d : V} [IsTrafficNetwork Q o d]
     (isLocallyLipschitzLink_marginalCostTollLink φ) (fun _ _ hs ↦ marginalCostTollLink_nonneg hs)
     (fun _ ↦ strictMonoOn_latencyReal_add_marginalCostTollLink)
 
-/-- **Corollary 1 (`\label{Corollary}`, full `0 ≤ lam < minCutCapacity` barrier form)**: dynamic
-feedback marginal cost tolls globally stabilize the closed-loop network dynamics around
-`socialOptimum Q φ o d lam` across `[0, minCutCapacity)`. -/
+/-- **Corollary 1 (label: `Corollary`, label: `limitealsocial`, full `0 ≤ lam < minCutCapacity`
+barrier form)**: dynamic feedback marginal cost tolls globally stabilize the closed-loop network
+dynamics around `socialOptimum Q φ o d lam` across `[0, minCutCapacity)`. -/
 theorem corollary_marginalCost_barrier {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)
     (hlt : ENNReal.ofReal lam < minCutCapacity Q (netCap φ) o d) :
@@ -1009,7 +1009,7 @@ theorem corollary_marginalCost_barrier {o d : V} [IsTrafficNetwork Q o d]
   rw [wardropEq_marginalCostTollLink_eq_socialOptimum φ hlam hlt] at hm
   refine ⟨hm.1, hm.2.1, fun h0 ↦ ⟨socialOptimum_zero_lam φ o d, fun x₀ hx₀ ↦ (hm.2.2 h0 x₀ hx₀).2⟩⟩
 
-/-- **Corollary 1 (`\label{Corollary}`, explicit logit form for `0 < lam`,
+/-- **Corollary 1 (label: `Corollary`, explicit logit form for `0 < lam`,
 `∀ e, ENNReal.ofReal lam < netCap φ e`)**. -/
 theorem corollary_marginalCost_logit_of_pos {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 < lam)
@@ -1047,7 +1047,7 @@ theorem corollary_marginalCost_logit_of_pos {o d : V} [IsTrafficNetwork Q o d]
     exact nonempty_pathSimplex o d hlam.le
   rwa [wardropEq_marginalCostTollLink_eq_socialOptimum φ hlam.le hlt] at hm
 
-/-- **Corollary 1 (`\label{Corollary}`, full `0 ≤ lam` explicit logit form)**. -/
+/-- **Corollary 1 (label: `Corollary`, full `0 ≤ lam` explicit logit form)**. -/
 theorem corollary_marginalCost_logit {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)
     (hC : ∀ e, ENNReal.ofReal lam < netCap φ e) :
@@ -1108,7 +1108,7 @@ private lemma constMarginalTollLink_hyps {o d : V} [IsTrafficNetwork Q o d]
         funext (constMarginalTollLink_apply Q φ o d lam e)]
       exact strictMonoOn_latencyReal_add monotoneOn_const⟩
 
-/-- **Remark 4 (`\label{rem}`, barrier form for `0 < lam < minCutCapacity`)**: precomputed constant
+/-- **Remark 4 (label: `rem`, barrier form for `0 < lam < minCutCapacity`)**: precomputed constant
 marginal cost tolls `constMarginalTollLink Q φ o d lam` (fixed to the nominal `lam`) also achieve
 global closed-loop stabilization around `socialOptimum Q φ o d lam`. -/
 theorem corollary_constMarginalCost_barrier_of_pos {o d : V} [IsTrafficNetwork Q o d]
@@ -1137,7 +1137,7 @@ theorem corollary_constMarginalCost_barrier_of_pos {o d : V} [IsTrafficNetwork Q
   rw [← wardropEq_constMarginalTollLink_eq_socialOptimum φ hlam.le hlt]
   exact theorem_main_barrier_of_pos φ (constMarginalTollLink Q φ o d lam) hlam hlt hLip hnn hstrict
 
-/-- **Remark 4 (`\label{rem}`, full `0 ≤ lam < minCutCapacity` barrier form)** for precomputed
+/-- **Remark 4 (label: `rem`, full `0 ≤ lam < minCutCapacity` barrier form)** for precomputed
 constant marginal cost tolls `constMarginalTollLink Q φ o d lam`. -/
 theorem corollary_constMarginalCost_barrier {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)
@@ -1172,7 +1172,7 @@ theorem corollary_constMarginalCost_barrier {o d : V} [IsTrafficNetwork Q o d]
   rw [wardropEq_constMarginalTollLink_eq_socialOptimum φ hlam hlt] at hm
   refine ⟨hm.1, hm.2.1, fun h0 ↦ ⟨socialOptimum_zero_lam φ o d, fun x₀ hx₀ ↦ (hm.2.2 h0 x₀ hx₀).2⟩⟩
 
-/-- **Remark 4 (`\label{rem}`, explicit logit form for `0 < lam`,
+/-- **Remark 4 (label: `rem`, explicit logit form for `0 < lam`,
 `∀ e, ENNReal.ofReal lam < netCap φ e`)** for precomputed constant marginal cost tolls. -/
 theorem corollary_constMarginalCost_logit_of_pos {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 < lam)
@@ -1209,7 +1209,7 @@ theorem corollary_constMarginalCost_logit_of_pos {o d : V} [IsTrafficNetwork Q o
     (constMarginalTollLink Q φ o d lam) hlam hC hLip hnn hstrict
   rwa [wardropEq_constMarginalTollLink_eq_socialOptimum φ hlam.le hlt] at hm
 
-/-- **Remark 4 (`\label{rem}`, full `0 ≤ lam` explicit logit form)** for precomputed constant
+/-- **Remark 4 (label: `rem`, full `0 ≤ lam` explicit logit form)** for precomputed constant
 marginal cost tolls. -/
 theorem corollary_constMarginalCost_logit {o d : V} [IsTrafficNetwork Q o d]
     (φ : Link Q → ℝ → ℝ) [∀ e, IsFlowDensity (φ e)] {lam : ℝ} (hlam : 0 ≤ lam)

@@ -1,5 +1,7 @@
 # Lean 4 Formalization of `arXiv:1908.09666v4`
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization of Zhou Mai, *From Kontsevich Graphs to Feynman graphs, a Viewpoint from the Star Products of Scalar Fields* (`arXiv:1908.09666v4`, submitted 2019-08-26, updated 2023-09-04).
 
 ## Source & Attribution

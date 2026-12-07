@@ -1,5 +1,7 @@
 # Majorization Results for Cosine-Starlike Functions (`arXiv:1908.01306`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 All references below are to the compiled preprint `Tang-MMM-RK.tex`
@@ -70,7 +72,7 @@ All references below are to the compiled preprint `Tang-MMM-RK.tex`
 - **Title**: *A note on the paper "Tang et al. [Bull Iran Math Soc (2019) doi:10.1007/s41980-019-00262-y]"*
 - **Author(s)**: M. M. Motamedinezhad, Rahim Kargar
 - **Copyright**: Copyright © 2019 M. M. Motamedinezhad, Rahim Kargar (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1908.01306 (`arXiv:1908.01306`); arXiv math.CV (2019)
+- **Source**: https://arxiv.org/abs/1908.01306 (`arXiv:1908.01306v1`); arXiv math.CV (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

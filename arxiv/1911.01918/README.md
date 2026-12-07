@@ -1,7 +1,9 @@
-# Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and Comparison (`arXiv:1911.01918v1`)
+# Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and Comparison (`arXiv:1911.01918v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 (`v4.36.0`) formalization of the mathematical theory in
-`inference.tex` (`arXiv:1911.01918v1`). All declarations reside in
+`inference.tex` (`arXiv:1911.01918v3`). All declarations reside in
 `namespace Papers.arxiv_1911_01918` and are verified under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) with zero `sorry`s.
 
@@ -10,7 +12,7 @@ Lean 4 (`v4.36.0`) formalization of the mathematical theory in
 - **Title**: *Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and Comparison*
 - **Author(s)**: Hu Qiang, Gao Feifei, Zhang Hao, Jin Shi, Li Geoffrey Ye
 - **Copyright**: Copyright © 2019 Hu Qiang, Gao Feifei, Zhang Hao, Jin Shi, Li Geoffrey Ye (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1911.01918 (`arXiv:1911.01918v1`); arXiv eess.SP (2019)
+- **Source**: https://arxiv.org/abs/1911.01918 (`arXiv:1911.01918v3`); arXiv eess.SP (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -19,15 +21,15 @@ Lean 4 (`v4.36.0`) formalization of the mathematical theory in
 
 This formalization covers all sound definitions, estimators, activation-region decompositions,
 bounded-depth universal approximation theorems, parameter-ball uniform generalization bounds, and
-mismatched-statistics / mismatched-training analyses of `arXiv:1911.01918v1` under standard Lean
+mismatched-statistics / mismatched-training analyses of `arXiv:1911.01918v3` under standard Lean
 axioms.
 
-- **Refuted closed-form claim in Theorem 1**: The explicit ordinary-least-squares closed form
+- **Closed-form claim in Theorem 1**: The explicit ordinary-least-squares closed form
   Eq. (26) asserted in Theorem 1 (`inference.tex:287-291`) is
   formally disproved both deterministically (`d = 1, N = 3`) and almost surely for all `d ≥ 1` and
   `N ≥ d + 2`, because a depth-2 width-`2d` ReLU network can lower empirical MSE strictly below
-  any affine map by adding a kink at an extreme sample point. See `## Refuted Key Results` below
-  and [Formalization Notes](#formalization-notes).
+  any affine map by adding a kink at an extreme sample point. See
+  [Formalization Notes](#formalization-notes).
 - **Repaired convergence results**: The convergence claims Eq. (24) and
   Eq. (36) of Theorem 1, Remark 2, Theorem 2, Theorem 3, Corollary 1, and
   Section 4 (Case I and Case II) do not rely on Eq. (26) and are proved on compact
@@ -41,10 +43,6 @@ axioms.
 - **Non-theorem sections**: Section 5 (numerical evaluations and the empirical Rapp power-amplifier
   model Eq. (69)) and Section 6 (narrative conclusions) contain simulation results and
   discussion without further mathematical claims.
-
-## Refuted Key Results
-
-- **Theorem 1 explicit closed form Eq. (26) (`inference.tex:276-292`, `arXiv:1911.01918v1`)**: formally disproved under all standing hypotheses using standard Lean axioms by `Papers.arxiv_1911_01918.theorem1_1_explicit_form_disproof` (almost surely for all `d ≥ 1`, `N ≥ d + 2`, both unconstrained and on large `paramBall (twoLayerTemplate d) B`) and `Papers.arxiv_1911_01918.theorem1_1_explicit_form_disproof_deterministic` (`d = 1, N = 3` witness with empirical MSE `5/108 < 1/18`), with standing-hypothesis joint satisfiability proved in `Papers.arxiv_1911_01918.linearDisproof_hypotheses_nonvacuity`; see [Formalization Notes](#formalization-notes). Downstream results not formalized (depend on refuted Eq. (26)): none beyond the explicit OLS closed form Eq. (26) (`inference.tex:287-291`) and its single-region reduction step `K = 1` (`inference.tex:320-324`) inside the proof of Theorem 1; the convergence claims Eq. (24) and Eq. (36) of Theorem 1, Remark 2, Theorem 2, Theorem 3, Corollary 1, and Section 4 do not rely on Eq. (26) and are formalized on compact parameter balls.
 
 ## Module Structure
 
@@ -87,7 +85,7 @@ axioms.
 ## Formalization Notes
 
 All notes below pertain to the compiled source `inference.tex`
-(`arXiv:1911.01918v1`) and are backed by Lean 4 counterexamples or disproofs verified strictly
+(`arXiv:1911.01918v3`) and are backed by Lean 4 counterexamples or disproofs verified strictly
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### 1. Missing pilot factor `\tau` in Eq. (4) (`inference.tex:134`)
@@ -139,7 +137,7 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
   parameter balls (`theorem2_paramBall_approx_error`), Theorem 3 (`theorem3_generalization_error`),
   and Corollary 1 (`corollary1_nonlinear_convergence`).
 
-### 4. Refuted explicit OLS closed form Eq. (26) in Theorem 1 (`inference.tex:276-292`)
+### 4. Explicit OLS closed form Eq. (26) in Theorem 1 (`inference.tex:276-292`)
 
 - **Source statement**: Theorem 1 (Eq. (26), `inference.tex:287-291`)
   asserts that an empirical-loss minimizer of a `2`-layer ReLU DNN of hidden size `2d` has the
@@ -159,9 +157,13 @@ under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
     agrees with any affine map or `olsEstimator`.
   - Joint hypothesis satisfiability witness:
     `Papers.arxiv_1911_01918.linearDisproof_hypotheses_nonvacuity`.
+- **Downstream results not formalized**: None beyond the explicit OLS closed form Eq. (26)
+  (`inference.tex:287-291`) and its single-region reduction step `K = 1` (`inference.tex:320-324`)
+  inside the proof of Theorem 1.
 - **Repaired convergence results**: The convergence conclusions Eq. (24) and
-  Eq. (36) of Theorem 1 do not depend on Eq. (26) and are proved on
-  `paramBall Φ₀ B` in `Papers.arxiv_1911_01918.theorem1_1_repaired_convergence_of_rep`,
+  Eq. (36) of Theorem 1, Remark 2, Theorem 2, Theorem 3, Corollary 1, and Section 4 do not depend
+  on Eq. (26) and are proved on `paramBall Φ₀ B` in
+  `Papers.arxiv_1911_01918.theorem1_1_repaired_convergence_of_rep`,
   `Papers.arxiv_1911_01918.theorem1_1_repaired_convergence_deep`, and
   `Papers.arxiv_1911_01918.theorem1_1_repaired_convergence`.
 

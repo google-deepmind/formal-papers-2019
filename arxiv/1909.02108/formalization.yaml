@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "Papers.arxiv_1909_02108"
-  description: "Lean 4 formalization of \"Quantum Natural Gradient\" (arXiv:1909.02108v2)."
+  description: "Lean 4 formalization of \"Quantum Natural Gradient\" (arXiv:1909.02108v3)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -23,10 +23,10 @@ sources:
     license_url: "https://creativecommons.org/publicdomain/zero/1.0/"
     author_endorsement: "not-contacted"
     year: 2020
-    url: "https://arxiv.org/abs/1909.02108v2"
+    url: "https://arxiv.org/abs/1909.02108v3"
     source_category: "arxiv"
     arxiv: "1909.02108"
-    arxiv_version: "v2"
+    arxiv_version: "v3"
     doi: "10.22331/q-2020-05-25-269"
     language: "en"
     note: "arXiv:1909.02108v2 (accepted 2020-05-08, Quantum 4, 269 (2020)), dedicated to the public domain under CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/)."

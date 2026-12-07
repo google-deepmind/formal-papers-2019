@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillaume Staerman, Pavlo Mozharovskyi, and Stephan Clémençon, "The Area of the Convex Hull of
 Sampled Curves: a Robust Functional Statistical Depth Measure", arXiv:1910.04085 (v1, 2019),
-https://arxiv.org/abs/1910.04085v1. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
+https://arxiv.org/abs/1910.04085v2. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
 Mozharovskyi, and Stephan Clémençon, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -20,7 +20,7 @@ import Mathlib.Topology.ContinuousMap.Compact
 
 This module develops the piecewise-linear hat-basis reconstruction operator
 `piecewiseLinearInterp` on `Curve = C([0, 1], ℝ)` from Staerman, Mozharovskyi, and Clémençon
-(`arXiv:1910.04085v1`, Section 3.2):
+(`arXiv:1910.04085v2`, Section 3.2):
 
 - `dist_piecewiseLinearInterp_le`: `1`-Lipschitz stability of `piecewiseLinearInterp g` in the
   supremum norm on `Curve`.
@@ -35,7 +35,7 @@ This module develops the piecewise-linear hat-basis reconstruction operator
 
 ## Source correspondence
 
-Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
+Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v2`).
 
 - Section 3.2, Appendix A.4: piecewise-linear
   reconstruction stability, compact uniform approximation, and exact affine reproduction.
@@ -45,7 +45,7 @@ Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
 See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal Topology
@@ -556,6 +556,50 @@ theorem piecewiseLinearInterp_eq_self_of_volumeReal_hull_eq_zero (x : Curve)
   rw [h1, h2, ht]
   field_simp [hden]
   ring
+
+/-- Uniform sampling grid on `[0, 1]` with `m + 1` equal subintervals (`1 ≤ m`), witnessing
+non-vacuity of `TimeGrid` with `2 ≤ steps`. -/
+noncomputable def uniformTimeGrid (m : ℕ) (hm : 1 ≤ m) : TimeGrid where
+  steps := m + 1
+  hsteps := Nat.le_add_left 1 m
+  pts k := (k : ℝ) / ((m + 1 : ℕ) : ℝ)
+  strictMono := fun _ _ hab ↦
+    div_lt_div_of_pos_right (Nat.cast_lt.mpr hab) (by positivity)
+  left_eq := by simp
+  right_eq := div_self (by positivity)
+
+/-- Mesh size of `uniformTimeGrid m hm` equals `(m + 1)⁻¹`. -/
+theorem uniformTimeGrid_mesh (m : ℕ) (hm : 1 ≤ m) :
+    (uniformTimeGrid m hm).mesh = ((m + 1 : ℕ) : ℝ)⁻¹ := by
+  have hsub : ∀ k : Fin (uniformTimeGrid m hm).steps,
+      (uniformTimeGrid m hm).pts k.succ - (uniformTimeGrid m hm).pts k.castSucc =
+        ((m + 1 : ℕ) : ℝ)⁻¹ := by
+    intro k
+    have hne : ((m + 1 : ℕ) : ℝ) ≠ 0 := by positivity
+    change ((k.succ : ℕ) : ℝ) / ((m + 1 : ℕ) : ℝ) -
+        ((k.castSucc : ℕ) : ℝ) / ((m + 1 : ℕ) : ℝ) = ((m + 1 : ℕ) : ℝ)⁻¹
+    rw [Fin.val_succ, Fin.val_castSucc, Nat.cast_add, Nat.cast_one]
+    field_simp [hne]
+    ring
+  rw [TimeGrid.mesh_def]
+  let k₀ : Fin (uniformTimeGrid m hm).steps := ⟨0, (uniformTimeGrid m hm).hsteps⟩
+  exact le_antisymm
+    (Finset.sup'_le _ _ fun k _ ↦ (hsub k).le)
+    ((hsub k₀).symm.le.trans (Finset.le_sup'
+      (fun k : Fin (uniformTimeGrid m hm).steps ↦
+        (uniformTimeGrid m hm).pts k.succ - (uniformTimeGrid m hm).pts k.castSucc)
+      (Finset.mem_univ k₀)))
+
+/-- The uniform sampling grid sequence `m ↦ uniformTimeGrid (m + 1) (Nat.succ_pos m)` has mesh
+converging to `0`. -/
+theorem tendsto_uniformTimeGrid_mesh :
+    Tendsto (fun m : ℕ ↦ (uniformTimeGrid (m + 1) (Nat.succ_pos m)).mesh) atTop (𝓝 0) := by
+  have hfun : (fun m : ℕ ↦ (uniformTimeGrid (m + 1) (Nat.succ_pos m)).mesh) =
+      fun m : ℕ ↦ ((m + 2 : ℕ) : ℝ)⁻¹ := by
+    ext m
+    rw [uniformTimeGrid_mesh]
+  rw [hfun]
+  exact tendsto_inv_atTop_zero.comp (tendsto_natCast_atTop_atTop.comp (tendsto_add_atTop_nat 2))
 
 end Papers.arxiv_1910_04085
 

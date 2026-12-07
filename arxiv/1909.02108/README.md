@@ -1,7 +1,9 @@
-# Quantum Natural Gradient (`arXiv:1909.02108v2`)
+# Quantum Natural Gradient (`arXiv:1909.02108v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 (`v4.36.0`) formalization of the mathematical theory of James Stokes, Josh Izaac,
-Nathan Killoran, and Giuseppe Carleo, *Quantum Natural Gradient* (`arXiv:1909.02108v2`,
+Nathan Killoran, and Giuseppe Carleo, *Quantum Natural Gradient* (`arXiv:1909.02108v3`,
 accepted 2020-05-08, *Quantum* **4**, 269 (2020)). Every mathematical definition, identity,
 optimization theorem, imaginary-time limit, curvature bound, and quantum-circuit observable
 result from Sections 1, 2.1–2.6, 3 (analytical claims), and Appendices A.1–A.4 of the paper
@@ -13,7 +15,7 @@ is proved under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound
 - **Title**: *Quantum Natural Gradient*
 - **Author(s)**: James Stokes, Josh Izaac, Nathan Killoran, Giuseppe Carleo
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1909.02108v2 (`arXiv:1909.02108v2`, accepted 2020-05-08); DOI: https://doi.org/10.22331/q-2020-05-25-269
+- **Source**: https://arxiv.org/abs/1909.02108v3 (`arXiv:1909.02108v3`, accepted 2020-05-08); DOI: https://doi.org/10.22331/q-2020-05-25-269
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -68,7 +70,7 @@ All declarations live inside `namespace Papers.arxiv_1909_02108` and are exporte
 
 ## Paper-to-Lean Correspondence
 
-| Paper Reference (`arXiv:1909.02108v2`) | Mathematical Statement | Lean Declaration(s) |
+| Paper Reference (`arXiv:1909.02108v3`) | Mathematical Statement | Lean Declaration(s) |
 | :--- | :--- | :--- |
 | §1, Eq. (1) | Vanilla GD as unique minimizer of `ℓ₂`-proximal objective | `vanilla_gd_argmin_iff` |
 | §1, bullet 1 | Reparametrization invariance of QNG direction and step | `qgt_comp`, `fubiniStudyMetric_comp`, `gradient_comp`, `qng_reparametrization_invariance`, `qngStep_reparametrization_covariant` |

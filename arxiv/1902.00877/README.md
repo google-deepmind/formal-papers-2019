@@ -1,5 +1,7 @@
 # Topology Optimization with Bilevel Knapsack: An Efficient 51 Lines MATLAB Code (`arXiv:1902.00877v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Standalone Lean 4 formalization of Vittorio Latorre's paper on discrete `0-1` structural topology
 optimization via bilevel unit-weight knapsack programming and finite-element sensitivity analysis.
 

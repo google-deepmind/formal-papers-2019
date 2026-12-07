@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nikolay Gromov, Amit Sever, "The
-   Holographic Fishchain", arXiv:1903.10508 (v1), https://arxiv.org/abs/1903.10508, DOI:
+   Holographic Fishchain", arXiv:1903.10508 (v3), https://arxiv.org/abs/1903.10508, DOI:
    https://doi.org/10.1103/PhysRevLett.123.081602. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -34,7 +34,7 @@ Quasi-momenta `p_a(u)` defined by `\det(\Omega^{\bf 4}(u) - u^J e^{i p_a(u)} I�
 asymptotics `p_a(u) ≃ (± Δ ± S₁ ± S₂) / (2 ξ u)`, exact `4 × 4` characteristic equation of
 `\Omega^{\bf 4}(u)` linking `𝕋^4(u)`, `𝕋^6(u)`, and the complementary monodromy, and origin
 `± i J log u` logarithmic singularities derived directly from `quasiMomentumEq`
-(`main.tex:282, 297-298`) for Gromov and Sever's holographic fishchain (`arXiv:1903.10508v1`).
+(`main.tex:282, 297-298`) for Gromov and Sever's holographic fishchain (`arXiv:1903.10508v3`).
 The `SO(1,5)` conformal cross-ratio count is proved in
 `Papers.arxiv_1903_10508.ConformalCrossRatios`. All results use standard Lean axioms only.
 

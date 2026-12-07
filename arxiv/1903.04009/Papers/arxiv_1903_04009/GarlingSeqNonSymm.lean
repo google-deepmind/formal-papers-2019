@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ben Wallis, "Subrearrangement-invariant
-   function spaces", arXiv:1903.04009, https://arxiv.org/abs/1903.04009. Original paper
-   copyright (c) 2019 the author(s), licensed under CC BY 4.0
+   function spaces", arXiv:1903.04009v2, https://arxiv.org/abs/1903.04009v2. Original paper
+   copyright (c) 2019-2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -21,7 +21,7 @@ import Mathlib.Data.Finset.Sort
 Self-contained formalization of the non-symmetry of the canonical unit-vector basis of `g(w, p)`
 and the failure of essential rearrangement-invariance of `garlingSeqFunctionNorm` (`[AAW18]`
 Proposition 2.4 and `[AALW18]` Lemma 3.1) supporting Section 3 of Ben Wallis,
-*"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009`), proved under standard Lean
+*"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009v2`), proved under standard Lean
 axioms:
 
 - **Failure of essential rearrangement-invariance**:

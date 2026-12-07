@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Asahi Takaoka, "Linear-semiorders and their
-   incomparability graphs", arXiv:1907.07845 (v1), https://arxiv.org/abs/1907.07845v1. Original
+   incomparability graphs", arXiv:1907.07845 (v2), https://arxiv.org/abs/1907.07845v2. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -18,7 +18,7 @@ public import Papers.arxiv_1907_07845.RegularRemoval
 
 Formalization of the skewed-obstruction removal step and full Lemma 17 (`lemma:recognition:4`) via
 Algorithm 3 (`algo:lemma4`) in Section 4 of Asahi Takaoka, *"Linear-semiorders and their
-incomparability graphs"* (`arXiv:1907.07845v1`), under standard Lean axioms (`propext`,
+incomparability graphs"* (`arXiv:1907.07845v2`), under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`):
 
 1. **Skewed fronts and arc reversal**: `skewFrontDigraph`, `skewStep`, and
@@ -38,7 +38,7 @@ incomparability graphs"* (`arXiv:1907.07845v1`), under standard Lean axioms (`pr
      `algo3LiteralSkewFinset_eq_empty` whenever `P + F` avoids forbidden configurations.
 
 ## Formalization Notes
-- Algorithm 3 (, `figs/algo3.tex:21`) in `arXiv:1907.07845v1`: Phase 2 loops
+- Algorithm 3 (, `figs/algo3.tex:21`) in `arXiv:1907.07845v2`: Phase 2 loops
   over pairs `(v₄, v₃), (v₅, v₂) ∈ F`, whereas Proposition 15 (`prop:for skewed obstruction`)
   requires `(v₂, v₅) ∈ F`; we verify the repaired algorithm and show the literal Phase 2 loop is a
   no-op on any orientation avoiding forbidden $\mathbf{2+2}$, $\mathbf{3+1}$, and $\mathbf{2+1}$.

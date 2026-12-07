@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillaume Staerman, Pavlo Mozharovskyi, and Stephan Clémençon, "The Area of the Convex Hull of
 Sampled Curves: a Robust Functional Statistical Depth Measure", arXiv:1910.04085 (v1, 2019),
-https://arxiv.org/abs/1910.04085v1. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
+https://arxiv.org/abs/1910.04085v2. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
 Mozharovskyi, and Stephan Clémençon, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -21,31 +21,32 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 /-!
 # Non-Maximality at the Center Counterexamples for ACH Functional Depth
 
-This module proves that neither the degree-`2` population ACH depth `achDepth 2`
-nor the average population ACH depth `avgAchDepth 2` satisfies maximality at the
+This module proves that for every `1 ≤ J`, neither the degree-`J` population ACH depth
+`achDepth J` nor the average population ACH depth `avgAchDepth J` satisfies maximality at the
 center of symmetry `IsMaximalAtCenterDepth` (Proposition 3.1, Appendix A.5.1,
- of Staerman, Mozharovskyi, and Clémençon, `arXiv:1910.04085v1`):
+`Robust_FSD_arxiv.tex:227,537-554` of Staerman, Mozharovskyi, and Clémençon, `arXiv:1910.04085v2`):
 
-- `not_isMaximalAtCenterDepth_achDepth_two`
-- `not_isMaximalAtCenterDepth_avgAchDepth_two`
+- `not_isMaximalAtCenterDepth_achDepth` and `not_isMaximalAtCenterDepth_achDepth_two`
+- `not_isMaximalAtCenterDepth_avgAchDepth` and `not_isMaximalAtCenterDepth_avgAchDepth_two`
 
-Both results are witnessed by a non-atomic (`NullSingletonClass`) probability distribution
-`symmWProb` on `Curve` that is centrally symmetric around `0`
-(`IsPointSymmetricAround symmWProb 0`) yet achieves strictly greater depth at the W-shaped curve
-`wCurve` than at `0`.
+Both results are witnessed by non-atomic (`NullSingletonClass`) probability distributions
+(`symmWProb` at `J = 2`, and `symmWProbWith ε` for general `1 ≤ J`) on `Curve` that are centrally
+symmetric around `0` (`IsPointSymmetricAround · 0`) yet achieve strictly greater depth at the
+W-shaped curve `wCurve` than at `0`.
 
 ## Source correspondence
 
-Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
+Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v2`).
 
-- Proposition 3.1, Appendix A.5.1 (`Maximality at the center`).
+- Proposition 3.1, Appendix A.5.1 (`Maximality at the center`,
+  `Robust_FSD_arxiv.tex:227,537-554`).
 
 ## Formalization Notes
 
 See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal Pointwise Topology
@@ -734,41 +735,43 @@ private lemma le_integral_uniformIcc01_pi2_of_split {F : (Fin 2 → ℝ) → ℝ
   have hmono := integral_mono (integrable_split2DStep c₀₀ c₀₁ c₁₀ c₁₁) hint_F hgF
   rwa [integral_split2DStep] at hmono
 
-/-! ### Non-Atomic Point-Symmetric Distribution Witnessing Non-Maximality at `0` -/
+/-! ### Non-Atomic Point-Symmetric Distributions Witnessing Non-Maximality at `0` -/
 
-private noncomputable def symmDelta (u : ℝ) : ℝ := (1 / 200 : ℝ) * (2 * u - 1 / 2)
+private noncomputable def symmDeltaWith (ε u : ℝ) : ℝ := 2 * ε * (2 * u - 1 / 2)
 
-private lemma symmDelta_mem_Icc (u : ℝ) (hu0 : 0 ≤ u) (hu1 : u ≤ 1 / 2) :
-    -1 / 400 ≤ symmDelta u ∧ symmDelta u ≤ 1 / 400 := by
-  dsimp [symmDelta]
-  constructor <;> linarith
+private lemma symmDeltaWith_mem_Icc {ε : ℝ} (hε : 0 ≤ ε) (u : ℝ) (hu0 : 0 ≤ u)
+    (hu1 : u ≤ 1 / 2) :
+    -ε ≤ symmDeltaWith ε u ∧ symmDeltaWith ε u ≤ ε := by
+  dsimp [symmDeltaWith]
+  constructor <;> nlinarith
 
-private noncomputable def symmWMap (u : ℝ) : Curve :=
-  if u ≤ 1 / 2 then wCurve + ContinuousMap.const (Set.Icc (0 : ℝ) 1) (symmDelta u)
-  else -(wCurve + ContinuousMap.const (Set.Icc (0 : ℝ) 1) (symmDelta (1 - u)))
+private noncomputable def symmWMapWith (ε u : ℝ) : Curve :=
+  if u ≤ 1 / 2 then wCurve + ContinuousMap.const (Set.Icc (0 : ℝ) 1) (symmDeltaWith ε u)
+  else -(wCurve + ContinuousMap.const (Set.Icc (0 : ℝ) 1) (symmDeltaWith ε (1 - u)))
 
-private lemma symmWMap_apply_le {u : ℝ} (hu : u ≤ 1 / 2) (t : Set.Icc (0 : ℝ) 1) :
-    symmWMap u t = wCurve t + symmDelta u := by
-  simp only [symmWMap, ite_eq_left_iff.mpr fun hn ↦ False.elim (hn hu),
+private lemma symmWMapWith_apply_le {ε u : ℝ} (hu : u ≤ 1 / 2) (t : Set.Icc (0 : ℝ) 1) :
+    symmWMapWith ε u t = wCurve t + symmDeltaWith ε u := by
+  simp only [symmWMapWith, ite_eq_left_iff.mpr fun hn ↦ False.elim (hn hu),
     ContinuousMap.add_apply, ContinuousMap.const_apply]
 
-private lemma symmWMap_apply_gt {u : ℝ} (hu : 1 / 2 < u) (t : Set.Icc (0 : ℝ) 1) :
-    symmWMap u t = -(wCurve t + symmDelta (1 - u)) := by
-  simp only [symmWMap, ite_eq_right_iff.mpr fun hp ↦ False.elim ((not_le.mpr hu) hp),
+private lemma symmWMapWith_apply_gt {ε u : ℝ} (hu : 1 / 2 < u) (t : Set.Icc (0 : ℝ) 1) :
+    symmWMapWith ε u t = -(wCurve t + symmDeltaWith ε (1 - u)) := by
+  simp only [symmWMapWith, ite_eq_right_iff.mpr fun hp ↦ False.elim ((not_le.mpr hu) hp),
     ContinuousMap.neg_apply, ContinuousMap.add_apply, ContinuousMap.const_apply]
 
-private lemma symmWMap_bounds {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) (t : Set.Icc (0 : ℝ) 1) :
-    -1 - 1 / 400 ≤ symmWMap u t ∧ symmWMap u t ≤ 1 + 1 / 400 := by
+private lemma symmWMapWith_bounds {ε : ℝ} (hε : 0 ≤ ε) {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1)
+    (t : Set.Icc (0 : ℝ) 1) :
+    -1 - ε ≤ symmWMapWith ε u t ∧ symmWMapWith ε u t ≤ 1 + ε := by
   have hlo : (1 / 2 : ℝ) ≤ wCurve t := by
     simp only [wCurve_apply]
     linarith [abs_nonneg (1 - 4 * |(t : ℝ) - 1 / 2|)]
   have hhi : wCurve t ≤ 1 := wCurve_le_one t
   rcases lt_or_ge (1 / 2) u with hu | hu
-  · obtain ⟨hd1, hd2⟩ := symmDelta_mem_Icc (1 - u) (by linarith) (by linarith)
-    rw [symmWMap_apply_gt hu]
+  · obtain ⟨hd1, hd2⟩ := symmDeltaWith_mem_Icc hε (1 - u) (by linarith) (by linarith)
+    rw [symmWMapWith_apply_gt hu]
     exact ⟨by linarith, by linarith⟩
-  · obtain ⟨hd1, hd2⟩ := symmDelta_mem_Icc u hu0 hu
-    rw [symmWMap_apply_le hu]
+  · obtain ⟨hd1, hd2⟩ := symmDeltaWith_mem_Icc hε u hu0 hu
+    rw [symmWMapWith_apply_le hu]
     exact ⟨by linarith, by linarith⟩
 
 private lemma continuous_constCurve {g : ℝ → ℝ} (hg : Continuous g) :
@@ -781,43 +784,57 @@ private lemma continuous_constCurve {g : ℝ → ℝ} (hg : Continuous g) :
   intro _
   simpa only [ContinuousMap.const_apply] using hu u hdu
 
-private lemma measurable_symmWMap : Measurable symmWMap := by
-  have hd1 : Continuous symmDelta :=
+private lemma measurable_symmWMapWith (ε : ℝ) : Measurable (symmWMapWith ε) := by
+  have hd1 : Continuous (symmDeltaWith ε) :=
     continuous_const.mul ((continuous_const.mul continuous_id).sub continuous_const)
-  have hd2 : Continuous (fun u : ℝ ↦ symmDelta (1 - u)) :=
+  have hd2 : Continuous (fun u : ℝ ↦ symmDeltaWith ε (1 - u)) :=
     hd1.comp (continuous_const.sub continuous_id)
   have hc1 : Continuous (fun u : ℝ ↦
-      wCurve + ContinuousMap.const (Set.Icc (0 : ℝ) 1) (symmDelta u)) :=
+      wCurve + ContinuousMap.const (Set.Icc (0 : ℝ) 1) (symmDeltaWith ε u)) :=
     continuous_const.add (continuous_constCurve hd1)
   have hc2 : Continuous (fun u : ℝ ↦
-      -(wCurve + ContinuousMap.const (Set.Icc (0 : ℝ) 1) (symmDelta (1 - u)))) :=
+      -(wCurve + ContinuousMap.const (Set.Icc (0 : ℝ) 1) (symmDeltaWith ε (1 - u)))) :=
     (continuous_const.add (continuous_constCurve hd2)).neg
   exact Measurable.piecewise measurableSet_Iic hc1.measurable hc2.measurable
 
-private lemma injOn_symmWMap : Set.InjOn symmWMap (Set.Icc (0 : ℝ) 1) := by
+private lemma injOn_symmWMapWith {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1 / 400) :
+    Set.InjOn (symmWMapWith ε) (Set.Icc (0 : ℝ) 1) := by
   intro u₁ hu₁ u₂ hu₂ heq
   let t₀ : Set.Icc (0 : ℝ) 1 := ⟨0, left_mem_Icc.mpr zero_le_one⟩
   have hw0 : wCurve t₀ = 1 := by simp [t₀]; norm_num
-  have hval : symmWMap u₁ t₀ = symmWMap u₂ t₀ := DFunLike.congr_fun heq t₀
+  have hval : symmWMapWith ε u₁ t₀ = symmWMapWith ε u₂ t₀ := DFunLike.congr_fun heq t₀
   rcases lt_or_ge (1 / 2) u₁ with h1 | h1 <;> rcases lt_or_ge (1 / 2) u₂ with h2 | h2
-  · rw [symmWMap_apply_gt h1, symmWMap_apply_gt h2, hw0] at hval
-    dsimp [symmDelta] at hval; linarith
-  · rw [symmWMap_apply_gt h1, symmWMap_apply_le h2, hw0] at hval
-    obtain ⟨hd1, _⟩ := symmDelta_mem_Icc (1 - u₁) (by linarith [hu₁.2]) (by linarith [hu₁.1])
-    obtain ⟨hd2, _⟩ := symmDelta_mem_Icc u₂ hu₂.1 h2
+  · rw [symmWMapWith_apply_gt h1, symmWMapWith_apply_gt h2, hw0] at hval
+    have hdelta : symmDeltaWith ε (1 - u₁) = symmDeltaWith ε (1 - u₂) := by linarith
+    dsimp [symmDeltaWith] at hdelta
+    have h12 : 2 * (1 - u₁) - 1 / 2 = 2 * (1 - u₂) - 1 / 2 :=
+      mul_left_cancel₀ (by positivity) hdelta
     linarith
-  · rw [symmWMap_apply_le h1, symmWMap_apply_gt h2, hw0] at hval
-    obtain ⟨hd1, _⟩ := symmDelta_mem_Icc u₁ hu₁.1 h1
-    obtain ⟨hd2, _⟩ := symmDelta_mem_Icc (1 - u₂) (by linarith [hu₂.2]) (by linarith [hu₂.1])
+  · rw [symmWMapWith_apply_gt h1, symmWMapWith_apply_le h2, hw0] at hval
+    obtain ⟨hd1, _⟩ := symmDeltaWith_mem_Icc hε0.le (1 - u₁) (by linarith [hu₁.2])
+      (by linarith [hu₁.1])
+    obtain ⟨hd2, _⟩ := symmDeltaWith_mem_Icc hε0.le u₂ hu₂.1 h2
     linarith
-  · rw [symmWMap_apply_le h1, symmWMap_apply_le h2, hw0] at hval
-    dsimp [symmDelta] at hval; linarith
+  · rw [symmWMapWith_apply_le h1, symmWMapWith_apply_gt h2, hw0] at hval
+    obtain ⟨hd1, _⟩ := symmDeltaWith_mem_Icc hε0.le u₁ hu₁.1 h1
+    obtain ⟨hd2, _⟩ := symmDeltaWith_mem_Icc hε0.le (1 - u₂) (by linarith [hu₂.2])
+      (by linarith [hu₂.1])
+    linarith
+  · rw [symmWMapWith_apply_le h1, symmWMapWith_apply_le h2, hw0] at hval
+    have hdelta : symmDeltaWith ε u₁ = symmDeltaWith ε u₂ := by linarith
+    dsimp [symmDeltaWith] at hdelta
+    have h12 : 2 * u₁ - 1 / 2 = 2 * u₂ - 1 / 2 := mul_left_cancel₀ (by positivity) hdelta
+    linarith
 
-private noncomputable def symmWProb : ProbabilityMeasure Curve :=
-  mapProb (uniformIccProb 0 1 zero_lt_one) symmWMap measurable_symmWMap
+private noncomputable def symmWProbWith (ε : ℝ) : ProbabilityMeasure Curve :=
+  mapProb (uniformIccProb 0 1 zero_lt_one) (symmWMapWith ε) (measurable_symmWMapWith ε)
 
-private lemma nullSingletonClass_symmWProb : NullSingletonClass (symmWProb : Measure Curve) :=
-  nullSingletonClass_mapProb_Icc zero_lt_one symmWMap measurable_symmWMap injOn_symmWMap
+private noncomputable def symmWProb : ProbabilityMeasure Curve := symmWProbWith (1 / 400)
+
+private lemma nullSingletonClass_symmWProbWith {ε : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 1 / 400) :
+    NullSingletonClass (symmWProbWith ε : Measure Curve) :=
+  nullSingletonClass_mapProb_Icc zero_lt_one (symmWMapWith ε) (measurable_symmWMapWith ε)
+    (injOn_symmWMapWith hε0 hε1)
 
 private lemma uniformIccProb_map_one_sub :
     (uniformIccProb 0 1 zero_lt_one : Measure ℝ).map (fun u : ℝ ↦ 1 - u) =
@@ -853,18 +870,20 @@ private lemma uniformIccProb_map_one_sub :
   rw [himg, measure_vadd, hdet, ENNReal.ofReal_one, one_mul] at hvol
   exact hvol.symm
 
-private lemma isPointSymmetricAround_symmWProb : IsPointSymmetricAround symmWProb 0 := by
+private lemma isPointSymmetricAround_symmWProbWith (ε : ℝ) :
+    IsPointSymmetricAround (symmWProbWith ε) 0 := by
   rw [isPointSymmetricAround_def]
   apply Subtype.ext
-  change (pushforwardProb (centralReflect 0) (continuous_centralReflect 0) symmWProb :
-      Measure Curve) = (symmWProb : Measure Curve)
-  rw [coe_pushforwardProb, symmWProb, coe_mapProb,
-    Measure.map_map (continuous_centralReflect 0).measurable measurable_symmWMap]
-  have hae : (fun u : ℝ ↦ centralReflect 0 (symmWMap u)) =ᵐ[(uniformIccProb 0 1 zero_lt_one :
-      Measure ℝ)] (fun u : ℝ ↦ symmWMap (1 - u)) := by
+  change (pushforwardProb (centralReflect 0) (continuous_centralReflect 0) (symmWProbWith ε) :
+      Measure Curve) = (symmWProbWith ε : Measure Curve)
+  rw [coe_pushforwardProb, symmWProbWith, coe_mapProb,
+    Measure.map_map (continuous_centralReflect 0).measurable (measurable_symmWMapWith ε)]
+  have hae : (fun u : ℝ ↦ centralReflect 0 (symmWMapWith ε u)) =ᵐ[(uniformIccProb 0 1 zero_lt_one :
+      Measure ℝ)] (fun u : ℝ ↦ symmWMapWith ε (1 - u)) := by
     dsimp only [Filter.EventuallyEq]
     rw [ae_iff]
-    have hsub : {u : ℝ | ¬ centralReflect 0 (symmWMap u) = symmWMap (1 - u)} ⊆ {(1 / 2 : ℝ)} := by
+    have hsub : {u : ℝ | ¬ centralReflect 0 (symmWMapWith ε u) = symmWMapWith ε (1 - u)} ⊆
+        {(1 / 2 : ℝ)} := by
       intro u hu
       rw [Set.mem_singleton_iff]
       by_contra hne
@@ -872,26 +891,24 @@ private lemma isPointSymmetricAround_symmWProb : IsPointSymmetricAround symmWPro
       ext t
       rw [centralReflect_apply, ContinuousMap.zero_apply, mul_zero, zero_sub]
       rcases lt_or_gt_of_ne hne with hlt | hgt
-      · rw [symmWMap_apply_le hlt.le, symmWMap_apply_gt (by linarith : 1 / 2 < 1 - u)]
-        dsimp [symmDelta]
-        ring
-      · rw [symmWMap_apply_gt hgt, symmWMap_apply_le (by linarith : 1 - u ≤ 1 / 2)]
-        dsimp [symmDelta]
-        ring
+      · rw [symmWMapWith_apply_le hlt.le, symmWMapWith_apply_gt (by linarith : 1 / 2 < 1 - u)]
+        dsimp [symmDeltaWith]; ring
+      · rw [symmWMapWith_apply_gt hgt, symmWMapWith_apply_le (by linarith : 1 - u ≤ 1 / 2)]
+        dsimp [symmDeltaWith]; ring
     refine measure_mono_null hsub ?_
     rw [uniformIccProb_apply zero_lt_one, measure_mono_null Set.inter_subset_left
       (measure_singleton _), mul_zero]
   let φ : ℝ → ℝ := fun u ↦ 1 - u
   have hφ_meas : Measurable φ := measurable_const.sub measurable_id
-  change Measure.map (fun u : ℝ ↦ centralReflect 0 (symmWMap u))
+  change Measure.map (fun u : ℝ ↦ centralReflect 0 (symmWMapWith ε u))
       (uniformIccProb 0 1 zero_lt_one : Measure ℝ) = _
   rw [Measure.map_congr hae]
-  change Measure.map (symmWMap ∘ φ) (uniformIccProb 0 1 zero_lt_one : Measure ℝ) = _
-  rw [← Measure.map_map measurable_symmWMap hφ_meas, uniformIccProb_map_one_sub]
+  change Measure.map (symmWMapWith ε ∘ φ) (uniformIccProb 0 1 zero_lt_one : Measure ℝ) = _
+  rw [← Measure.map_map (measurable_symmWMapWith ε) hφ_meas, uniformIccProb_map_one_sub]
 
-private lemma le_volumeReal_symmW_zero {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve)
-    (k m : Fin j) {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1)
-    (hk : xs k = symmWMap u) (hm : xs m = 0) :
+private lemma le_volumeReal_symmWWith_zero {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve)
+    (k m : Fin j) {ε u : ℝ} (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1 / 400) (hu0 : 0 ≤ u) (hu1 : u ≤ 1)
+    (hk : xs k = symmWMapWith ε u) (hm : xs m = 0) :
     399 / 400 ≤ volume.real (hullGraphBody hj xs : Set (EuclideanSpace ℝ (Fin 2))) := by
   let tZero : Set.Icc (0 : ℝ) 1 := ⟨0, left_mem_Icc.mpr zero_le_one⟩
   let tOne : Set.Icc (0 : ℝ) 1 := ⟨1, right_mem_Icc.mpr zero_le_one⟩
@@ -900,132 +917,47 @@ private lemma le_volumeReal_symmW_zero {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → 
   have hm1 : planePt 1 0 ∈ convexHull ℝ (hullGraphSet xs) :=
     planePt_mem_convexHull_hullGraphSet xs m tOne rfl (by simp [hm])
   rcases lt_or_ge (1 / 2) u with hu | hu
-  · obtain ⟨hd1, hd2⟩ := symmDelta_mem_Icc (1 - u) (by linarith) (by linarith)
-    have hk0 : planePt 0 (-(1 + symmDelta (1 - u))) ∈ convexHull ℝ (hullGraphSet xs) :=
+  · obtain ⟨hd1, _⟩ := symmDeltaWith_mem_Icc hε0 (1 - u) (by linarith) (by linarith)
+    have hk0 : planePt 0 (-(1 + symmDeltaWith ε (1 - u))) ∈ convexHull ℝ (hullGraphSet xs) :=
       planePt_mem_convexHull_hullGraphSet xs k tZero rfl
-        (by rw [hk, symmWMap_apply_gt hu]; simp [tZero]; norm_num)
-    have hk1 : planePt 1 (-(1 + symmDelta (1 - u))) ∈ convexHull ℝ (hullGraphSet xs) :=
+        (by rw [hk, symmWMapWith_apply_gt hu]; simp [tZero]; norm_num)
+    have hk1 : planePt 1 (-(1 + symmDeltaWith ε (1 - u))) ∈ convexHull ℝ (hullGraphSet xs) :=
       planePt_mem_convexHull_hullGraphSet xs k tOne rfl
-        (by rw [hk, symmWMap_apply_gt hu]; simp [tOne]; norm_num)
+        (by rw [hk, symmWMapWith_apply_gt hu]; simp [tOne]; norm_num)
     have h := volumeReal_subrect_le_hullGraphBody hj xs hk0 hk1 hm0 hm1
-      (by linarith) (by norm_num : (-399 / 400 : ℝ) ≤ 0) le_rfl
+      (a' := -(399 / 400 : ℝ)) (b' := 0) (by linarith) (by norm_num) le_rfl
     linarith
-  · obtain ⟨hd1, hd2⟩ := symmDelta_mem_Icc u hu0 hu
-    have hk0 : planePt 0 (1 + symmDelta u) ∈ convexHull ℝ (hullGraphSet xs) :=
+  · obtain ⟨hd1, _⟩ := symmDeltaWith_mem_Icc hε0 u hu0 hu
+    have hk0 : planePt 0 (1 + symmDeltaWith ε u) ∈ convexHull ℝ (hullGraphSet xs) :=
       planePt_mem_convexHull_hullGraphSet xs k tZero rfl
-        (by rw [hk, symmWMap_apply_le hu]; simp [tZero]; norm_num)
-    have hk1 : planePt 1 (1 + symmDelta u) ∈ convexHull ℝ (hullGraphSet xs) :=
+        (by rw [hk, symmWMapWith_apply_le hu]; simp [tZero]; norm_num)
+    have hk1 : planePt 1 (1 + symmDeltaWith ε u) ∈ convexHull ℝ (hullGraphSet xs) :=
       planePt_mem_convexHull_hullGraphSet xs k tOne rfl
-        (by rw [hk, symmWMap_apply_le hu]; simp [tOne]; norm_num)
+        (by rw [hk, symmWMapWith_apply_le hu]; simp [tOne]; norm_num)
     have h := volumeReal_subrect_le_hullGraphBody hj xs hm0 hm1 hk0 hk1
-      le_rfl (by norm_num : (0 : ℝ) ≤ 399 / 400) (by linarith)
+      (a' := 0) (b' := (399 / 400 : ℝ)) le_rfl (by norm_num) (by linarith)
     linarith
 
-private lemma volumeReal_symmW_le_box {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve)
-    (hxs : ∀ k : Fin j, xs k = wCurve ∨ ∃ u ∈ Set.Icc (0 : ℝ) 1, xs k = symmWMap u) :
-    volume.real (hullGraphBody hj xs : Set (EuclideanSpace ℝ (Fin 2))) ≤ 401 / 200 := by
+private lemma volumeReal_symmWWith_le_box {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve)
+    {ε : ℝ} (hε : 0 ≤ ε)
+    (hxs : ∀ k : Fin j, xs k = wCurve ∨ ∃ u ∈ Set.Icc (0 : ℝ) 1, xs k = symmWMapWith ε u) :
+    volume.real (hullGraphBody hj xs : Set (EuclideanSpace ℝ (Fin 2))) ≤ 2 + 2 * ε := by
   have hle := volumeReal_hullGraphBody_le_integral hj xs measurable_const measurable_const
-    (convexOn_const (-1 - 1 / 400) (convex_Icc 0 1))
-    (concaveOn_const (1 + 1 / 400) (convex_Icc 0 1))
+    (convexOn_const (-1 - ε) (convex_Icc 0 1))
+    (concaveOn_const (1 + ε) (convex_Icc 0 1))
     (fun k t ↦ by
       rcases hxs k with hk | ⟨u, hu, hk⟩
       · rw [hk]; simp only [wCurve_apply]; linarith [abs_nonneg (1 - 4 * |(t : ℝ) - 1 / 2|)]
-      · rw [hk]; exact (symmWMap_bounds hu.1 hu.2 t).1)
+      · rw [hk]; exact (symmWMapWith_bounds hε hu.1 hu.2 t).1)
     (fun k t ↦ by
       rcases hxs k with hk | ⟨u, hu, hk⟩
       · rw [hk]; linarith [wCurve_le_one t]
-      · rw [hk]; exact (symmWMap_bounds hu.1 hu.2 t).2)
+      · rw [hk]; exact (symmWMapWith_bounds hε hu.1 hu.2 t).2)
     (integrableOn_const (hs := measure_Icc_lt_top.ne))
     (integrableOn_const (hs := measure_Icc_lt_top.ne))
-  have hint : ∫ _t in Set.Icc (0 : ℝ) 1, ((1 + 1 / 400 : ℝ) - (-1 - 1 / 400)) = 401 / 200 := by
-    simp; norm_num
+  have hint : ∫ _t in Set.Icc (0 : ℝ) 1, ((1 + ε : ℝ) - (-1 - ε)) = 2 + 2 * ε := by
+    simp; ring
   exact hle.trans_eq hint
-
-private lemma achKernel_symmW_zero_single_le {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
-    achKernel 1 0 (fun _ : Fin 1 ↦ symmWMap u) ≤ 50 / 133 := by
-  rw [achKernel_def, dite_eq_left (le_refl 1)]
-  have hnum : volume.real (hullGraphBody (le_refl 1) (fun _ : Fin 1 ↦ symmWMap u) :
-      Set (EuclideanSpace ℝ (Fin 2))) ≤ 3 / 8 := by
-    rcases lt_or_ge (1 / 2) u with hu | hu
-    · obtain ⟨hd1, hd2⟩ := symmDelta_mem_Icc (1 - u) (by linarith) (by linarith)
-      have h := volumeReal_wLower_le (le_refl 1) (fun _ : Fin 1 ↦ symmWMap u)
-        (δ₁ := symmDelta (1 - u)) (δ₂ := symmDelta (1 - u))
-        fun _ ↦ ⟨symmDelta (1 - u), le_rfl, le_rfl, fun t ↦ symmWMap_apply_gt hu t⟩
-      linarith
-    · obtain ⟨hd1, hd2⟩ := symmDelta_mem_Icc u hu0 hu
-      have h := volumeReal_wUpper_le (le_refl 1) (fun _ : Fin 1 ↦ symmWMap u)
-        (δ₁ := symmDelta u) (δ₂ := symmDelta u)
-        fun _ ↦ ⟨symmDelta u, le_rfl, le_rfl, fun t ↦ symmWMap_apply_le hu t⟩
-      linarith
-  have hden : 399 / 400 ≤ volume.real (hullGraphBody (by decide : 1 ≤ 2)
-      (appendCurve (fun _ : Fin 1 ↦ symmWMap u) 0) : Set (EuclideanSpace ℝ (Fin 2))) :=
-    le_volumeReal_symmW_zero (by decide) _ 0 1 hu0 hu1 rfl rfl
-  calc volume.real (hullGraphBody (le_refl 1) (fun _ : Fin 1 ↦ symmWMap u) :
-        Set (EuclideanSpace ℝ (Fin 2))) /
-        volume.real (hullGraphBody (by decide : 1 ≤ 2)
-          (appendCurve (fun _ : Fin 1 ↦ symmWMap u) 0) : Set (EuclideanSpace ℝ (Fin 2)))
-      ≤ (3 / 8) / (399 / 400) := div_le_div₀ (by norm_num) hnum (by norm_num) hden
-    _ = 50 / 133 := by norm_num
-
-private lemma achDepth_symmWProb_zero_one : achDepth 1 0 symmWProb ≤ 50 / 133 := by
-  rw [symmWProb, achDepth_mapProb_one]
-  refine integral_uniformIcc01_le_of_split
-    ((measurable_achKernel 1 0).comp (measurable_pi_iff.mpr fun _ ↦ measurable_symmWMap))
-    (fun u ↦ achKernel_nonneg 1 0 _) (fun u ↦ achKernel_le_one 1 0 _)
-    (fun u hu ↦ achKernel_symmW_zero_single_le hu.1 (by linarith [hu.2]))
-    (fun u hu ↦ achKernel_symmW_zero_single_le (by linarith [hu.1]) hu.2) |>.trans_eq
-      (by norm_num)
-
-private lemma achDepth_symmWProb_zero_two : achDepth 2 0 symmWProb ≤ 29 / 42 := by
-  rw [symmWProb, achDepth_mapProb_two]
-  let F : (Fin 2 → ℝ) → ℝ := fun u ↦ achKernel 2 0 ![symmWMap (u 0), symmWMap (u 1)]
-  have hF_meas : Measurable F := (measurable_achKernel 2 0).comp
-    (measurable_pi_iff.mpr fun k ↦ by
-      fin_cases k <;> exact measurable_symmWMap.comp (measurable_pi_apply _))
-  have hdiag : ∀ (u₀ u₁ : ℝ), (u₀ ≤ 1 / 2 ∧ u₁ ≤ 1 / 2) ∨ (1 / 2 < u₀ ∧ 1 / 2 < u₁) →
-      0 ≤ u₀ → u₀ ≤ 1 → 0 ≤ u₁ → u₁ ≤ 1 →
-      achKernel 2 0 ![symmWMap u₀, symmWMap u₁] ≤ 8 / 21 := by
-    intro u₀ u₁ hsame hu00 hu01 hu10 hu11
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2)]
-    have hnum : volume.real (hullGraphBody (by decide : 1 ≤ 2) ![symmWMap u₀, symmWMap u₁] :
-        Set (EuclideanSpace ℝ (Fin 2))) ≤ 19 / 50 := by
-      rcases hsame with ⟨h0, h1⟩ | ⟨h0, h1⟩
-      · have h := volumeReal_wUpper_le (by decide : 1 ≤ 2) ![symmWMap u₀, symmWMap u₁]
-          (δ₁ := -1 / 400) (δ₂ := 1 / 400) fun k ↦ by
-            fin_cases k
-            · exact ⟨symmDelta u₀, (symmDelta_mem_Icc u₀ hu00 h0).1,
-                (symmDelta_mem_Icc u₀ hu00 h0).2, symmWMap_apply_le h0⟩
-            · exact ⟨symmDelta u₁, (symmDelta_mem_Icc u₁ hu10 h1).1,
-                (symmDelta_mem_Icc u₁ hu10 h1).2, symmWMap_apply_le h1⟩
-        linarith
-      · have h := volumeReal_wLower_le (by decide : 1 ≤ 2) ![symmWMap u₀, symmWMap u₁]
-          (δ₁ := -1 / 400) (δ₂ := 1 / 400) fun k ↦ by
-            fin_cases k
-            · exact ⟨symmDelta (1 - u₀), (symmDelta_mem_Icc (1 - u₀) (by linarith) (by linarith)).1,
-                (symmDelta_mem_Icc (1 - u₀) (by linarith) (by linarith)).2,
-                symmWMap_apply_gt h0⟩
-            · exact ⟨symmDelta (1 - u₁), (symmDelta_mem_Icc (1 - u₁) (by linarith) (by linarith)).1,
-                (symmDelta_mem_Icc (1 - u₁) (by linarith) (by linarith)).2,
-                symmWMap_apply_gt h1⟩
-        linarith
-    have hden : 399 / 400 ≤ volume.real (hullGraphBody (by decide : 1 ≤ 3)
-        (appendCurve ![symmWMap u₀, symmWMap u₁] 0) : Set (EuclideanSpace ℝ (Fin 2))) :=
-      le_volumeReal_symmW_zero (by decide) _ 0 2 hu00 hu01 rfl rfl
-    calc volume.real (hullGraphBody (by decide : 1 ≤ 2) ![symmWMap u₀, symmWMap u₁] :
-          Set (EuclideanSpace ℝ (Fin 2))) /
-          volume.real (hullGraphBody (by decide : 1 ≤ 3)
-            (appendCurve ![symmWMap u₀, symmWMap u₁] 0) : Set (EuclideanSpace ℝ (Fin 2)))
-        ≤ (19 / 50) / (399 / 400) := div_le_div₀ (by norm_num) hnum (by norm_num) hden
-      _ = 8 / 21 := by norm_num
-  have hint := integral_uniformIcc01_pi2_le_of_split hF_meas
-    (fun u ↦ achKernel_nonneg 2 0 _) (fun u ↦ achKernel_le_one 2 0 _)
-    (fun u h0 h1 ↦ hdiag (u 0) (u 1) (Or.inl ⟨h0.2.le, h1.2.le⟩) h0.1 (by linarith [h0.2])
-      h1.1 (by linarith [h1.2]))
-    (fun u _ _ ↦ achKernel_le_one 2 0 _)
-    (fun u _ _ ↦ achKernel_le_one 2 0 _)
-    (fun u h0 h1 ↦ hdiag (u 0) (u 1) (Or.inr ⟨h0.1, h1.1⟩) (by linarith [h0.1]) h0.2
-      (by linarith [h1.1]) h1.2)
-  exact hint.trans_eq (by norm_num)
 
 private lemma symmW_kernel_wCurve_ge {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Curve)
     {a b : ℝ} (ha_pos : 0 < a)
@@ -1039,180 +971,452 @@ private lemma symmW_kernel_wCurve_ge {j : ℕ} (hj : 1 ≤ j) (xs : Fin j → Cu
     ha_pos.trans_le (hnum.trans (ConvexBody.volumeReal_mono (hullGraphBody_le_appendCurve hj _ _)))
   exact div_le_div₀ (ha_pos.le.trans hnum) hnum hden_pos hden
 
-private lemma achKernel_symmW_wCurve_single_ge {u : ℝ} (hu0 : 0 ≤ u) (hu1 : u ≤ 1) :
-    (if u ≤ 1 / 2 then (75 / 76 : ℝ) else 75 / 401) ≤
-      achKernel 1 wCurve (fun _ : Fin 1 ↦ symmWMap u) := by
-  split_ifs with hu
-  · refine (by norm_num : (75 / 76 : ℝ) = (3 / 8) / (19 / 50)).trans_le
-      (symmW_kernel_wCurve_ge (le_refl 1) _ (by norm_num)
-        (le_volumeReal_wUpper (le_refl 1) _ 0 (symmDelta u) (symmWMap_apply_le hu)) ?_)
-    have h := volumeReal_wUpper_le (by decide : 1 ≤ 2)
-      (appendCurve (fun _ : Fin 1 ↦ symmWMap u) wCurve) (δ₁ := -1 / 400) (δ₂ := 1 / 400)
-      fun k ↦ by
-        fin_cases k
-        · exact ⟨symmDelta u, (symmDelta_mem_Icc u hu0 hu).1, (symmDelta_mem_Icc u hu0 hu).2,
-            symmWMap_apply_le hu⟩
-        · exact ⟨0, by norm_num, by norm_num, fun t ↦ by simp [appendCurve_def, Fin.snoc]⟩
-    linarith
-  · have hgt : 1 / 2 < u := lt_of_not_ge hu
-    refine (by norm_num : (75 / 401 : ℝ) = (3 / 8) / (401 / 200)).trans_le
-      (symmW_kernel_wCurve_ge (le_refl 1) _ (by norm_num)
-        (le_volumeReal_wLower (le_refl 1) _ 0 (symmDelta (1 - u))
-          (symmWMap_apply_gt hgt)) ?_)
-    refine volumeReal_symmW_le_box (by decide) _ fun k ↦ ?_
-    fin_cases k
-    · exact Or.inr ⟨u, ⟨hu0, hu1⟩, rfl⟩
-    · exact Or.inl rfl
+private lemma pi_uniformIcc01_branch_real (j : ℕ) (S : Set ℝ)
+    (hS : (uniformIccProb 0 1 zero_lt_one : Measure ℝ) S = ENNReal.ofReal (1 / 2)) :
+    (Measure.pi (fun _ : Fin j ↦ (uniformIccProb 0 1 zero_lt_one : Measure ℝ))).real
+      (Set.univ.pi (fun _ : Fin j ↦ S)) = (1 / 2 : ℝ) ^ j := by
+  rw [Measure.real, Measure.pi_pi]
+  simp [hS]
 
-private lemma achDepth_symmWProb_wCurve_one :
-    (75 / 76 + 75 / 401 : ℝ) / 2 ≤ achDepth 1 wCurve symmWProb := by
-  rw [symmWProb, achDepth_mapProb_one]
-  refine le_integral_uniformIcc01_of_split
-    ((measurable_achKernel 1 wCurve).comp (measurable_pi_iff.mpr fun _ ↦ measurable_symmWMap))
-    (fun u ↦ achKernel_nonneg 1 wCurve _) (fun u ↦ achKernel_le_one 1 wCurve _)
-    (fun u hu ↦ by
-      have h := achKernel_symmW_wCurve_single_ge hu.1 (by linarith [hu.2])
-      split_ifs at h with hle
-      · exact h
-      · exact absurd hu.2.le hle)
-    (fun u hu ↦ by
-      have h := achKernel_symmW_wCurve_single_ge (by linarith [hu.1]) hu.2
-      split_ifs at h with hle
-      · exact absurd hle (not_le.mpr hu.1)
-      · exact h)
+private lemma achDepth_symmWProbWith_zero_le {j : ℕ} (hj : 1 ≤ j) {ε : ℝ}
+    (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1 / 400) :
+    achDepth j 0 (symmWProbWith ε) ≤ 1 - (26 / 21 : ℝ) * (1 / 2 : ℝ) ^ j := by
+  let μ : Measure ℝ := (uniformIccProb 0 1 zero_lt_one : Measure ℝ)
+  let ν : Measure (Fin j → ℝ) := Measure.pi (fun _ : Fin j ↦ μ)
+  let F : (Fin j → ℝ) → ℝ := fun u ↦ achKernel j 0 (fun k ↦ symmWMapWith ε (u k))
+  have hF_meas : Measurable F := (measurable_achKernel j 0).comp
+    (measurable_pi_iff.mpr fun k ↦ (measurable_symmWMapWith ε).comp (measurable_pi_apply k))
+  rw [symmWProbWith, achDepth_def, integral_piProb_mapProb _ _ _ j (measurable_achKernel j 0)]
+  change ∫ u : Fin j → ℝ, F u ∂ν ≤ 1 - (26 / 21 : ℝ) * (1 / 2 : ℝ) ^ j
+  let A₀ : Set ℝ := Set.Ico 0 (1 / 2)
+  let A₁ : Set ℝ := Set.Ioc (1 / 2) 1
+  let S₀ : Set (Fin j → ℝ) := Set.univ.pi (fun _ ↦ A₀)
+  let S₁ : Set (Fin j → ℝ) := Set.univ.pi (fun _ ↦ A₁)
+  have hS₀ : MeasurableSet S₀ := MeasurableSet.univ_pi fun _ ↦ measurableSet_Ico
+  have hS₁ : MeasurableSet S₁ := MeasurableSet.univ_pi fun _ ↦ measurableSet_Ioc
+  have hdisj : Disjoint S₀ S₁ := Set.disjoint_left.mpr fun u h0 h1 ↦ by
+    let k₀ : Fin j := ⟨0, hj⟩
+    linarith [(h0 k₀ (Set.mem_univ _)).2, (h1 k₀ (Set.mem_univ _)).1]
+  have hbound : ∀ (u : Fin j → ℝ),
+      (∀ k, u k ∈ A₀) ∨ (∀ k, u k ∈ A₁) → F u ≤ 8 / 21 := by
+    intro u hu
+    rw [show F u = achKernel j 0 (fun k ↦ symmWMapWith ε (u k)) from rfl,
+      achKernel_def, dite_eq_left hj]
+    have hnum : volume.real (hullGraphBody hj (fun k ↦ symmWMapWith ε (u k)) :
+        Set (EuclideanSpace ℝ (Fin 2))) ≤ 19 / 50 := by
+      rcases hu with h0 | h1
+      · have h := volumeReal_wUpper_le hj (fun k ↦ symmWMapWith ε (u k)) (δ₁ := -ε) (δ₂ := ε)
+          fun k ↦ ⟨symmDeltaWith ε (u k),
+            (symmDeltaWith_mem_Icc hε0 (u k) (h0 k).1 (h0 k).2.le).1,
+            (symmDeltaWith_mem_Icc hε0 (u k) (h0 k).1 (h0 k).2.le).2,
+            symmWMapWith_apply_le (h0 k).2.le⟩
+        linarith
+      · have h := volumeReal_wLower_le hj (fun k ↦ symmWMapWith ε (u k)) (δ₁ := -ε) (δ₂ := ε)
+          fun k ↦ ⟨symmDeltaWith ε (1 - u k),
+            (symmDeltaWith_mem_Icc hε0 (1 - u k) (by linarith [(h1 k).2])
+              (by linarith [(h1 k).1])).1,
+            (symmDeltaWith_mem_Icc hε0 (1 - u k) (by linarith [(h1 k).2])
+              (by linarith [(h1 k).1])).2,
+            symmWMapWith_apply_gt (h1 k).1⟩
+        linarith
+    let k₀ : Fin j := ⟨0, hj⟩
+    have hu_k₀ : 0 ≤ u k₀ ∧ u k₀ ≤ 1 := by
+      rcases hu with h0 | h1
+      · exact ⟨(h0 k₀).1, by linarith [(h0 k₀).2]⟩
+      · exact ⟨by linarith [(h1 k₀).1], (h1 k₀).2⟩
+    have hden : 399 / 400 ≤ volume.real (hullGraphBody (Nat.succ_pos j)
+        (appendCurve (fun k ↦ symmWMapWith ε (u k)) 0) :
+        Set (EuclideanSpace ℝ (Fin 2))) :=
+      le_volumeReal_symmWWith_zero (Nat.succ_pos j) _ k₀.castSucc (Fin.last j) hε0 hε1
+        hu_k₀.1 hu_k₀.2 (by simp [appendCurve_def]) (by simp [appendCurve_def])
+    calc volume.real (hullGraphBody hj (fun k ↦ symmWMapWith ε (u k)) :
+          Set (EuclideanSpace ℝ (Fin 2))) /
+          volume.real (hullGraphBody (Nat.succ_pos j)
+            (appendCurve (fun k ↦ symmWMapWith ε (u k)) 0) :
+            Set (EuclideanSpace ℝ (Fin 2)))
+        ≤ (19 / 50) / (399 / 400) := div_le_div₀ (by norm_num) hnum (by norm_num) hden
+      _ = 8 / 21 := by norm_num
+  let g0 : (Fin j → ℝ) → ℝ := S₀.indicator (fun _ ↦ (8 / 21 : ℝ))
+  let g1 : (Fin j → ℝ) → ℝ := S₁.indicator (fun _ ↦ (8 / 21 : ℝ))
+  let gc : (Fin j → ℝ) → ℝ := (S₀ ∪ S₁)ᶜ.indicator (fun _ ↦ (1 : ℝ))
+  let g : (Fin j → ℝ) → ℝ := fun u ↦ g0 u + g1 u + gc u
+  have hfg : ∀ u, F u ≤ g u := fun u ↦ by
+    by_cases h0 : u ∈ S₀
+    · have h1 : u ∉ S₁ := Set.disjoint_left.mp hdisj h0
+      have hc : u ∉ (S₀ ∪ S₁)ᶜ := fun hc ↦ hc (Or.inl h0)
+      simp only [g, g0, g1, gc, Set.indicator_of_mem h0, Set.indicator_of_notMem h1,
+        Set.indicator_of_notMem hc, add_zero]
+      exact hbound u (Or.inl fun k ↦ h0 k (Set.mem_univ k))
+    · by_cases h1 : u ∈ S₁
+      · have hc : u ∉ (S₀ ∪ S₁)ᶜ := fun hc ↦ hc (Or.inr h1)
+        simp only [g, g0, g1, gc, Set.indicator_of_notMem h0, Set.indicator_of_mem h1,
+          Set.indicator_of_notMem hc, zero_add, add_zero]
+        exact hbound u (Or.inr fun k ↦ h1 k (Set.mem_univ k))
+      · have hc : u ∈ (S₀ ∪ S₁)ᶜ := by simp [h0, h1]
+        simp only [g, g0, g1, gc, Set.indicator_of_notMem h0, Set.indicator_of_notMem h1,
+          Set.indicator_of_mem hc, zero_add]
+        exact achKernel_le_one j 0 _
+  have hint_F : Integrable F ν :=
+    Integrable.of_bound hF_meas.aestronglyMeasurable 1
+      (ae_of_all _ fun u ↦ by
+        rw [Real.norm_eq_abs]; exact abs_achKernel_le_one j 0 _)
+  have hi0 : Integrable g0 ν := (integrable_indicator_iff hS₀).mpr (integrable_const _).integrableOn
+  have hi1 : Integrable g1 ν := (integrable_indicator_iff hS₁).mpr (integrable_const _).integrableOn
+  have hic : Integrable gc ν :=
+    (integrable_indicator_iff (hS₀.union hS₁).compl).mpr (integrable_const _).integrableOn
+  have hmono : ∫ u, F u ∂ν ≤ ∫ u, g u ∂ν :=
+    integral_mono hint_F ((hi0.add hi1).add hic) hfg
+  have hreal0 : ν.real S₀ = (1 / 2 : ℝ) ^ j :=
+    pi_uniformIcc01_branch_real j A₀ uniformIcc01_half_left
+  have hreal1 : ν.real S₁ = (1 / 2 : ℝ) ^ j :=
+    pi_uniformIcc01_branch_real j A₁ uniformIcc01_half_right
+  have hrealc : ν.real (S₀ ∪ S₁)ᶜ = 1 - 2 * (1 / 2 : ℝ) ^ j := by
+    rw [measureReal_compl (hS₀.union hS₁), measureReal_union hdisj hS₁, hreal0, hreal1,
+      Measure.real, measure_univ, ENNReal.toReal_one]
+    ring
+  have hint_g : ∫ u, g u ∂ν = 1 - (26 / 21 : ℝ) * (1 / 2 : ℝ) ^ j := by
+    rw [integral_add (f := fun u ↦ g0 u + g1 u) (g := gc) (hi0.add hi1) hic,
+      integral_add (f := g0) (g := g1) hi0 hi1]
+    simp only [g0, g1, gc, integral_indicator hS₀, integral_indicator hS₁,
+      integral_indicator (hS₀.union hS₁).compl, setIntegral_const, smul_eq_mul,
+      hreal0, hreal1, hrealc]
+    ring
+  exact hmono.trans_eq hint_g
 
-private lemma le_volumeReal_symmW_mixed {u₀ u₁ : ℝ}
-    (hu00 : 0 ≤ u₀) (hu01 : u₀ ≤ 1 / 2) (hu10 : 1 / 2 < u₁) (hu11 : u₁ ≤ 1) :
-    399 / 200 ≤ volume.real (hullGraphBody (by decide : 1 ≤ 2) ![symmWMap u₀, symmWMap u₁] :
-      Set (EuclideanSpace ℝ (Fin 2))) := by
-  let tZero : Set.Icc (0 : ℝ) 1 := ⟨0, left_mem_Icc.mpr zero_le_one⟩
-  let tOne : Set.Icc (0 : ℝ) 1 := ⟨1, right_mem_Icc.mpr zero_le_one⟩
-  obtain ⟨hd01, _⟩ := symmDelta_mem_Icc u₀ hu00 hu01
-  obtain ⟨hd11, _⟩ := symmDelta_mem_Icc (1 - u₁) (by linarith) (by linarith)
-  have h0_top : planePt 0 (1 + symmDelta u₀) ∈
-      convexHull ℝ (hullGraphSet ![symmWMap u₀, symmWMap u₁]) :=
-    planePt_mem_convexHull_hullGraphSet _ 0 tZero rfl
-      (by simp [symmWMap_apply_le hu01]; norm_num)
-  have h1_top : planePt 1 (1 + symmDelta u₀) ∈
-      convexHull ℝ (hullGraphSet ![symmWMap u₀, symmWMap u₁]) :=
-    planePt_mem_convexHull_hullGraphSet _ 0 tOne rfl
-      (by simp [symmWMap_apply_le hu01]; norm_num)
-  have h0_bot : planePt 0 (-(1 + symmDelta (1 - u₁))) ∈
-      convexHull ℝ (hullGraphSet ![symmWMap u₀, symmWMap u₁]) :=
-    planePt_mem_convexHull_hullGraphSet _ 1 tZero rfl
-      (by simp [symmWMap_apply_gt hu10]; norm_num)
-  have h1_bot : planePt 1 (-(1 + symmDelta (1 - u₁))) ∈
-      convexHull ℝ (hullGraphSet ![symmWMap u₀, symmWMap u₁]) :=
-    planePt_mem_convexHull_hullGraphSet _ 1 tOne rfl
-      (by simp [symmWMap_apply_gt hu10]; norm_num)
-  have h := volumeReal_subrect_le_hullGraphBody (by decide : 1 ≤ 2) ![symmWMap u₀, symmWMap u₁]
-    h0_bot h1_bot h0_top h1_top
-    (by linarith) (by norm_num : (-399 / 400 : ℝ) ≤ 399 / 400) (by linarith)
+private lemma achDepth_symmWProbWith_wCurve_ge {j : ℕ} (hj : 1 ≤ j) {ε : ℝ}
+    (hε0 : 0 < ε) (hε1 : ε ≤ 1 / 400) :
+    1 - (326 / 401 : ℝ) * (1 / 2 : ℝ) ^ j - 8 * ε ≤
+      achDepth j wCurve (symmWProbWith ε) := by
+  let μ : Measure ℝ := (uniformIccProb 0 1 zero_lt_one : Measure ℝ)
+  let ν : Measure (Fin j → ℝ) := Measure.pi (fun _ : Fin j ↦ μ)
+  let F : (Fin j → ℝ) → ℝ := fun u ↦ achKernel j wCurve (fun k ↦ symmWMapWith ε (u k))
+  have hF_meas : Measurable F := (measurable_achKernel j wCurve).comp
+    (measurable_pi_iff.mpr fun k ↦ (measurable_symmWMapWith ε).comp (measurable_pi_apply k))
+  rw [symmWProbWith, achDepth_def, integral_piProb_mapProb _ _ _ j (measurable_achKernel j wCurve)]
+  change 1 - (326 / 401 : ℝ) * (1 / 2 : ℝ) ^ j - 8 * ε ≤ ∫ u : Fin j → ℝ, F u ∂ν
+  let A₀ : Set ℝ := Set.Ico 0 (1 / 2)
+  let A₁ : Set ℝ := Set.Ioc (1 / 2) 1
+  let S₀ : Set (Fin j → ℝ) := Set.univ.pi (fun _ ↦ A₀)
+  let S₁ : Set (Fin j → ℝ) := Set.univ.pi (fun _ ↦ A₁)
+  let Sg : Set (Fin j → ℝ) := Set.univ.pi (fun _ ↦ A₀ ∪ A₁)
+  let Sm : Set (Fin j → ℝ) := Sg \ (S₀ ∪ S₁)
+  have hS₀ : MeasurableSet S₀ := MeasurableSet.univ_pi fun _ ↦ measurableSet_Ico
+  have hS₁ : MeasurableSet S₁ := MeasurableSet.univ_pi fun _ ↦ measurableSet_Ioc
+  have hSg : MeasurableSet Sg :=
+    MeasurableSet.univ_pi fun _ ↦ measurableSet_Ico.union measurableSet_Ioc
+  have hSm : MeasurableSet Sm := hSg.diff (hS₀.union hS₁)
+  have hdisj01 : Disjoint S₀ S₁ := Set.disjoint_left.mpr fun u h0 h1 ↦ by
+    let k₀ : Fin j := ⟨0, hj⟩
+    linarith [(h0 k₀ (Set.mem_univ _)).2, (h1 k₀ (Set.mem_univ _)).1]
+  have hS₀_sub : S₀ ⊆ Sg := fun u hu k hk ↦ Or.inl (hu k hk)
+  have hS₁_sub : S₁ ⊆ Sg := fun u hu k hk ↦ Or.inr (hu k hk)
+  have hden_box : ∀ u ∈ Sg,
+      volume.real (hullGraphBody (Nat.succ_pos j)
+        (appendCurve (fun k ↦ symmWMapWith ε (u k)) wCurve) :
+        Set (EuclideanSpace ℝ (Fin 2))) ≤ 2 + 2 * ε := by
+    intro u hu
+    refine volumeReal_symmWWith_le_box (Nat.succ_pos j) _ hε0.le fun k ↦ ?_
+    rcases eq_or_ne k (Fin.last j) with rfl | hne
+    · exact Or.inl (by simp [appendCurve_def])
+    · let i : Fin j := ⟨k.1, Fin.val_lt_last hne⟩
+      have hk_eq : k = i.castSucc := Fin.ext rfl
+      refine Or.inr ⟨u i, ?_, by simp [appendCurve_def, hk_eq]⟩
+      rcases hu i (Set.mem_univ i) with h0 | h1
+      · exact ⟨h0.1, by linarith [h0.2]⟩
+      · exact ⟨by linarith [h1.1], h1.2⟩
+  have hbound0 : ∀ u ∈ S₀, 1 - 6 * ε ≤ F u := by
+    intro u hu
+    let k₀ : Fin j := ⟨0, hj⟩
+    have hk₀ := hu k₀ (Set.mem_univ k₀)
+    have hnum : 3 / 8 ≤ volume.real (hullGraphBody hj (fun k ↦ symmWMapWith ε (u k)) :
+        Set (EuclideanSpace ℝ (Fin 2))) :=
+      le_volumeReal_wUpper hj _ k₀ (symmDeltaWith ε (u k₀))
+        (symmWMapWith_apply_le hk₀.2.le)
+    have hden : volume.real (hullGraphBody (Nat.succ_pos j)
+        (appendCurve (fun k ↦ symmWMapWith ε (u k)) wCurve) :
+        Set (EuclideanSpace ℝ (Fin 2))) ≤ 3 / 8 + 2 * ε := by
+      have h := volumeReal_wUpper_le (Nat.succ_pos j)
+        (appendCurve (fun k ↦ symmWMapWith ε (u k)) wCurve) (δ₁ := -ε) (δ₂ := ε)
+        fun k ↦ by
+          rcases eq_or_ne k (Fin.last j) with rfl | hne
+          · exact ⟨0, by linarith, hε0.le, fun t ↦ by simp [appendCurve_def]⟩
+          · let i : Fin j := ⟨k.1, Fin.val_lt_last hne⟩
+            have hk_eq : k = i.castSucc := Fin.ext rfl
+            have hi := hu i (Set.mem_univ i)
+            exact ⟨symmDeltaWith ε (u i),
+              (symmDeltaWith_mem_Icc hε0.le (u i) hi.1 hi.2.le).1,
+              (symmDeltaWith_mem_Icc hε0.le (u i) hi.1 hi.2.le).2,
+              fun t ↦ by simp [appendCurve_def, hk_eq, symmWMapWith_apply_le hi.2.le]⟩
+      linarith
+    have hdiv : 1 - 6 * ε ≤ (3 / 8 : ℝ) / (3 / 8 + 2 * ε) := by
+      rw [le_div_iff₀ (by positivity)]
+      nlinarith
+    exact hdiv.trans (symmW_kernel_wCurve_ge hj _ (by norm_num) hnum hden)
+  have hbound1 : ∀ u ∈ S₁, (75 / 401 : ℝ) ≤ F u := by
+    intro u hu
+    let k₀ : Fin j := ⟨0, hj⟩
+    have hk₀ := hu k₀ (Set.mem_univ k₀)
+    have hnum : 3 / 8 ≤ volume.real (hullGraphBody hj (fun k ↦ symmWMapWith ε (u k)) :
+        Set (EuclideanSpace ℝ (Fin 2))) :=
+      le_volumeReal_wLower hj _ k₀ (symmDeltaWith ε (1 - u k₀))
+        (symmWMapWith_apply_gt hk₀.1)
+    have hden : volume.real (hullGraphBody (Nat.succ_pos j)
+        (appendCurve (fun k ↦ symmWMapWith ε (u k)) wCurve) :
+        Set (EuclideanSpace ℝ (Fin 2))) ≤ 401 / 200 := by
+      have h := hden_box u (hS₁_sub hu)
+      linarith
+    exact (by norm_num : (75 / 401 : ℝ) = (3 / 8) / (401 / 200)).trans_le
+      (symmW_kernel_wCurve_ge hj _ (by norm_num) hnum hden)
+  have hboundm : ∀ u ∈ Sm, 1 - 2 * ε ≤ F u := by
+    intro u hu
+    have hu_g : u ∈ Sg := hu.1
+    have hn0 : u ∉ S₀ := fun h ↦ hu.2 (Or.inl h)
+    have hn1 : u ∉ S₁ := fun h ↦ hu.2 (Or.inr h)
+    have hex0 : ∃ k₀ : Fin j, u k₀ ∈ A₀ := by
+      by_contra hnone
+      push Not at hnone
+      apply hn1
+      intro k _
+      exact (hu_g k (Set.mem_univ k)).resolve_left (hnone k)
+    have hex1 : ∃ k₁ : Fin j, u k₁ ∈ A₁ := by
+      by_contra hnone
+      push Not at hnone
+      apply hn0
+      intro k _
+      exact (hu_g k (Set.mem_univ k)).resolve_right (hnone k)
+    obtain ⟨k₀, hk₀⟩ := hex0
+    obtain ⟨k₁, hk₁⟩ := hex1
+    let tZero : Set.Icc (0 : ℝ) 1 := ⟨0, left_mem_Icc.mpr zero_le_one⟩
+    let tOne : Set.Icc (0 : ℝ) 1 := ⟨1, right_mem_Icc.mpr zero_le_one⟩
+    obtain ⟨hd01, _⟩ := symmDeltaWith_mem_Icc hε0.le (u k₀) hk₀.1 hk₀.2.le
+    obtain ⟨_, hd12⟩ :=
+      symmDeltaWith_mem_Icc hε0.le (1 - u k₁) (by linarith [hk₁.2]) (by linarith [hk₁.1])
+    have h0_top : planePt 0 (1 + symmDeltaWith ε (u k₀)) ∈
+        convexHull ℝ (hullGraphSet (fun k ↦ symmWMapWith ε (u k))) :=
+      planePt_mem_convexHull_hullGraphSet _ k₀ tZero rfl
+        (by simp [symmWMapWith_apply_le hk₀.2.le]; norm_num)
+    have h1_top : planePt 1 (1 + symmDeltaWith ε (u k₀)) ∈
+        convexHull ℝ (hullGraphSet (fun k ↦ symmWMapWith ε (u k))) :=
+      planePt_mem_convexHull_hullGraphSet _ k₀ tOne rfl
+        (by simp [symmWMapWith_apply_le hk₀.2.le]; norm_num)
+    have h0_bot : planePt 0 (-(1 + symmDeltaWith ε (1 - u k₁))) ∈
+        convexHull ℝ (hullGraphSet (fun k ↦ symmWMapWith ε (u k))) :=
+      planePt_mem_convexHull_hullGraphSet _ k₁ tZero rfl
+        (by simp [symmWMapWith_apply_gt hk₁.1]; norm_num)
+    have h1_bot : planePt 1 (-(1 + symmDeltaWith ε (1 - u k₁))) ∈
+        convexHull ℝ (hullGraphSet (fun k ↦ symmWMapWith ε (u k))) :=
+      planePt_mem_convexHull_hullGraphSet _ k₁ tOne rfl
+        (by simp [symmWMapWith_apply_gt hk₁.1]; norm_num)
+    have hnum : 2 - 2 * ε ≤ volume.real (hullGraphBody hj (fun k ↦ symmWMapWith ε (u k)) :
+        Set (EuclideanSpace ℝ (Fin 2))) := by
+      have h := volumeReal_subrect_le_hullGraphBody hj (fun k ↦ symmWMapWith ε (u k))
+        h0_bot h1_bot h0_top h1_top (a' := -1 + ε) (b' := 1 - ε)
+        (by linarith) (by linarith) (by linarith)
+      linarith
+    have hdiv : 1 - 2 * ε ≤ (2 - 2 * ε) / (2 + 2 * ε) := by
+      rw [le_div_iff₀ (by positivity)]
+      nlinarith
+    exact hdiv.trans (symmW_kernel_wCurve_ge hj _ (by linarith) hnum (hden_box u hu_g))
+  let g0 : (Fin j → ℝ) → ℝ := S₀.indicator (fun _ ↦ (1 - 6 * ε : ℝ))
+  let g1 : (Fin j → ℝ) → ℝ := S₁.indicator (fun _ ↦ (75 / 401 : ℝ))
+  let gm : (Fin j → ℝ) → ℝ := Sm.indicator (fun _ ↦ (1 - 2 * ε : ℝ))
+  let g : (Fin j → ℝ) → ℝ := fun u ↦ g0 u + g1 u + gm u
+  have hgf : ∀ u, g u ≤ F u := fun u ↦ by
+    by_cases h0 : u ∈ S₀
+    · have h1 : u ∉ S₁ := Set.disjoint_left.mp hdisj01 h0
+      have hm : u ∉ Sm := fun hm ↦ hm.2 (Or.inl h0)
+      simp only [g, g0, g1, gm, Set.indicator_of_mem h0, Set.indicator_of_notMem h1,
+        Set.indicator_of_notMem hm, add_zero]
+      exact hbound0 u h0
+    · by_cases h1 : u ∈ S₁
+      · have hm : u ∉ Sm := fun hm ↦ hm.2 (Or.inr h1)
+        simp only [g, g0, g1, gm, Set.indicator_of_notMem h0, Set.indicator_of_mem h1,
+          Set.indicator_of_notMem hm, zero_add, add_zero]
+        exact hbound1 u h1
+      · by_cases hm : u ∈ Sm
+        · simp only [g, g0, g1, gm, Set.indicator_of_notMem h0, Set.indicator_of_notMem h1,
+            Set.indicator_of_mem hm, zero_add]
+          exact hboundm u hm
+        · simp only [g, g0, g1, gm, Set.indicator_of_notMem h0, Set.indicator_of_notMem h1,
+            Set.indicator_of_notMem hm, add_zero]
+          exact achKernel_nonneg j wCurve _
+  have hint_F : Integrable F ν :=
+    Integrable.of_bound hF_meas.aestronglyMeasurable 1
+      (ae_of_all _ fun u ↦ by
+        rw [Real.norm_eq_abs]; exact abs_achKernel_le_one j wCurve _)
+  have hi0 : Integrable g0 ν := (integrable_indicator_iff hS₀).mpr (integrable_const _).integrableOn
+  have hi1 : Integrable g1 ν := (integrable_indicator_iff hS₁).mpr (integrable_const _).integrableOn
+  have him : Integrable gm ν := (integrable_indicator_iff hSm).mpr (integrable_const _).integrableOn
+  have hmono : ∫ u, g u ∂ν ≤ ∫ u, F u ∂ν :=
+    integral_mono ((hi0.add hi1).add him) hint_F hgf
+  have hreal0 : ν.real S₀ = (1 / 2 : ℝ) ^ j :=
+    pi_uniformIcc01_branch_real j A₀ uniformIcc01_half_left
+  have hreal1 : ν.real S₁ = (1 / 2 : ℝ) ^ j :=
+    pi_uniformIcc01_branch_real j A₁ uniformIcc01_half_right
+  have hμg : μ (A₀ ∪ A₁) = 1 := by
+    have hdisjA : Disjoint A₀ A₁ := Set.disjoint_left.mpr fun u h0 h1 ↦ by linarith [h0.2, h1.1]
+    rw [measure_union hdisjA measurableSet_Ioc]
+    change (uniformIccProb 0 1 zero_lt_one : Measure ℝ) A₀ +
+      (uniformIccProb 0 1 zero_lt_one : Measure ℝ) A₁ = 1
+    rw [uniformIcc01_half_left, uniformIcc01_half_right, ← ENNReal.ofReal_add (by norm_num)
+      (by norm_num)]
+    norm_num
+  have hrealg : ν.real Sg = 1 := by
+    rw [Measure.real, show ν Sg = ∏ _ : Fin j, μ (A₀ ∪ A₁) from Measure.pi_pi _ _, hμg,
+      Finset.prod_const_one, ENNReal.toReal_one]
+  have hrealm : ν.real Sm = 1 - 2 * (1 / 2 : ℝ) ^ j := by
+    rw [Measure.real, show Sm = Sg \ (S₀ ∪ S₁) from rfl,
+      measure_sdiff (Set.union_subset hS₀_sub hS₁_sub) (hS₀.union hS₁).nullMeasurableSet
+        (measure_ne_top ν _),
+      ENNReal.toReal_sub_of_le (measure_mono (Set.union_subset hS₀_sub hS₁_sub))
+        (measure_ne_top ν Sg)]
+    change ν.real Sg - ν.real (S₀ ∪ S₁) = 1 - 2 * (1 / 2 : ℝ) ^ j
+    rw [hrealg, measureReal_union hdisj01 hS₁, hreal0, hreal1]
+    ring
+  have hint_g : ∫ u, g u ∂ν = (1 - 6 * ε) * (1 / 2 : ℝ) ^ j +
+      (75 / 401 : ℝ) * (1 / 2 : ℝ) ^ j + (1 - 2 * ε) * (1 - 2 * (1 / 2 : ℝ) ^ j) := by
+    rw [integral_add (f := fun u ↦ g0 u + g1 u) (g := gm) (hi0.add hi1) him,
+      integral_add (f := g0) (g := g1) hi0 hi1]
+    simp only [g0, g1, gm, integral_indicator hS₀, integral_indicator hS₁,
+      integral_indicator hSm, setIntegral_const, smul_eq_mul, hreal0, hreal1, hrealm]
+    ring
+  have hp1 : (1 / 2 : ℝ) ^ j ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+  have hp0 : (0 : ℝ) ≤ (1 / 2 : ℝ) ^ j := by positivity
+  have halg : 1 - (326 / 401 : ℝ) * (1 / 2 : ℝ) ^ j - 8 * ε ≤ ∫ u, g u ∂ν := by
+    rw [hint_g]
+    nlinarith
+  exact halg.trans hmono
+
+private lemma achDepth_symmWProbWith_zero_lt_wCurve {j J : ℕ} (hj : 1 ≤ j) (hjJ : j ≤ J) :
+    let ε : ℝ := (1 / 400 : ℝ) * (1 / 2 : ℝ) ^ J
+    achDepth j 0 (symmWProbWith ε) < achDepth j wCurve (symmWProbWith ε) := by
+  intro ε
+  have hε0 : 0 < ε := by positivity
+  have hε1 : ε ≤ 1 / 400 := by
+    have hp : (1 / 2 : ℝ) ^ J ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+    dsimp [ε]
+    nlinarith
+  have h0 := achDepth_symmWProbWith_zero_le hj hε0.le hε1
+  have hw := achDepth_symmWProbWith_wCurve_ge hj hε0 hε1
+  have hp_le : (1 / 2 : ℝ) ^ J ≤ (1 / 2 : ℝ) ^ j :=
+    pow_le_pow_of_le_one (by norm_num) (by norm_num) hjJ
+  have hp_pos : (0 : ℝ) < (1 / 2 : ℝ) ^ j := by positivity
+  have hdiff : 8 * ε < (26 / 21 - 326 / 401 : ℝ) * (1 / 2 : ℝ) ^ j := by
+    dsimp [ε]
+    nlinarith
   linarith
 
-private lemma achDepth_symmWProb_wCurve_two :
-    (75 / 76 + 399 / 401 + 399 / 401 + 75 / 401 : ℝ) / 4 ≤ achDepth 2 wCurve symmWProb := by
-  rw [symmWProb, achDepth_mapProb_two]
-  let F : (Fin 2 → ℝ) → ℝ := fun u ↦ achKernel 2 wCurve ![symmWMap (u 0), symmWMap (u 1)]
-  have hF_meas : Measurable F := (measurable_achKernel 2 wCurve).comp
-    (measurable_pi_iff.mpr fun k ↦ by
-      fin_cases k <;> exact measurable_symmWMap.comp (measurable_pi_apply _))
-  have hden_box : ∀ u₀ u₁ : ℝ, 0 ≤ u₀ → u₀ ≤ 1 → 0 ≤ u₁ → u₁ ≤ 1 →
-      volume.real (hullGraphBody (by decide : 1 ≤ 3)
-        (appendCurve ![symmWMap u₀, symmWMap u₁] wCurve) :
-        Set (EuclideanSpace ℝ (Fin 2))) ≤ 401 / 200 := by
-    intro u₀ u₁ hu00 hu01 hu10 hu11
-    refine volumeReal_symmW_le_box (by decide) _ fun k ↦ ?_
-    fin_cases k
-    · exact Or.inr ⟨u₀, ⟨hu00, hu01⟩, rfl⟩
-    · exact Or.inr ⟨u₁, ⟨hu10, hu11⟩, rfl⟩
-    · exact Or.inl rfl
-  have h00 : ∀ u, u 0 ∈ Set.Ico (0 : ℝ) (1 / 2) → u 1 ∈ Set.Ico (0 : ℝ) (1 / 2) →
-      (75 / 76 : ℝ) ≤ F u := by
-    intro u h0 h1
-    refine (by norm_num : (75 / 76 : ℝ) = (3 / 8) / (19 / 50)).trans_le
-      (symmW_kernel_wCurve_ge (by decide : 1 ≤ 2) _ (by norm_num)
-        (le_volumeReal_wUpper (by decide : 1 ≤ 2) _ 0 (symmDelta (u 0))
-          (symmWMap_apply_le h0.2.le)) ?_)
-    have h := volumeReal_wUpper_le (by decide : 1 ≤ 3)
-      (appendCurve ![symmWMap (u 0), symmWMap (u 1)] wCurve) (δ₁ := -1 / 400) (δ₂ := 1 / 400)
-      fun k ↦ by
-        fin_cases k
-        · exact ⟨symmDelta (u 0), (symmDelta_mem_Icc (u 0) h0.1 h0.2.le).1,
-            (symmDelta_mem_Icc (u 0) h0.1 h0.2.le).2, symmWMap_apply_le h0.2.le⟩
-        · exact ⟨symmDelta (u 1), (symmDelta_mem_Icc (u 1) h1.1 h1.2.le).1,
-            (symmDelta_mem_Icc (u 1) h1.1 h1.2.le).2, symmWMap_apply_le h1.2.le⟩
-        · exact ⟨0, by norm_num, by norm_num, fun t ↦ by simp [appendCurve_def, Fin.snoc]⟩
-    linarith
-  have h01 : ∀ u, u 0 ∈ Set.Ico (0 : ℝ) (1 / 2) → u 1 ∈ Set.Ioc (1 / 2 : ℝ) 1 →
-      (399 / 401 : ℝ) ≤ F u := by
-    intro u h0 h1
-    exact (by norm_num : (399 / 401 : ℝ) = (399 / 200) / (401 / 200)).trans_le
-      (symmW_kernel_wCurve_ge (by decide : 1 ≤ 2) _ (by norm_num)
-        (le_volumeReal_symmW_mixed h0.1 h0.2.le h1.1 h1.2)
-        (hden_box (u 0) (u 1) h0.1 (by linarith [h0.2]) (by linarith [h1.1]) h1.2))
-  have h10 : ∀ u, u 0 ∈ Set.Ioc (1 / 2 : ℝ) 1 → u 1 ∈ Set.Ico (0 : ℝ) (1 / 2) →
-      (399 / 401 : ℝ) ≤ F u := by
-    intro u h0 h1
-    dsimp [F]
-    rw [achKernel_two_swap]
-    exact (by norm_num : (399 / 401 : ℝ) = (399 / 200) / (401 / 200)).trans_le
-      (symmW_kernel_wCurve_ge (by decide : 1 ≤ 2) _ (by norm_num)
-        (le_volumeReal_symmW_mixed h1.1 h1.2.le h0.1 h0.2)
-        (hden_box (u 1) (u 0) h1.1 (by linarith [h1.2]) (by linarith [h0.1]) h0.2))
-  have h11 : ∀ u, u 0 ∈ Set.Ioc (1 / 2 : ℝ) 1 → u 1 ∈ Set.Ioc (1 / 2 : ℝ) 1 →
-      (75 / 401 : ℝ) ≤ F u := by
-    intro u h0 h1
-    exact (by norm_num : (75 / 401 : ℝ) = (3 / 8) / (401 / 200)).trans_le
-      (symmW_kernel_wCurve_ge (by decide : 1 ≤ 2) _ (by norm_num)
-        (le_volumeReal_wLower (by decide : 1 ≤ 2) _ 0 (symmDelta (1 - u 0))
-          (symmWMap_apply_gt h0.1))
-        (hden_box (u 0) (u 1) (by linarith [h0.1]) h0.2 (by linarith [h1.1]) h1.2))
-  exact le_integral_uniformIcc01_pi2_of_split hF_meas
-    (fun u ↦ achKernel_nonneg 2 wCurve _) (fun u ↦ achKernel_le_one 2 wCurve _) h00 h01 h10 h11
-
 /-- Degree-`2` population ACH depth `achDepth 2` does not satisfy `IsMaximalAtCenterDepth`
-(Proposition 3.1, Appendix A.5.1, ): the non-atomic distribution `symmWProb` is
-point-symmetric around `0`, yet `achDepth 2 0 symmWProb < achDepth 2 wCurve symmWProb`. -/
+(Proposition 3.1, Appendix A.5.1, `Robust_FSD_arxiv.tex:227,537-554`): the
+non-atomic distribution `symmWProb` is point-symmetric around `0`, yet
+`achDepth 2 0 symmWProb < achDepth 2 wCurve symmWProb`. -/
 theorem not_isMaximalAtCenterDepth_achDepth_two : ¬ IsMaximalAtCenterDepth (achDepth 2) := by
   intro hmax
   rw [isMaximalAtCenterDepth_def] at hmax
-  have hsup := hmax symmWProb 0 nullSingletonClass_symmWProb isPointSymmetricAround_symmWProb
+  have hsup := hmax symmWProb 0
+    (nullSingletonClass_symmWProbWith (by norm_num) le_rfl)
+    (isPointSymmetricAround_symmWProbWith (1 / 400))
   have hbdd : BddAbove (Set.range fun x : Curve ↦ achDepth 2 x symmWProb) := by
     refine ⟨1, ?_⟩
     rintro _ ⟨x, rfl⟩
     exact achDepth_le_one 2 x symmWProb
   have hle : achDepth 2 wCurve symmWProb ≤ achDepth 2 0 symmWProb :=
     hsup ▸ le_csSup hbdd (Set.mem_range_self wCurve)
-  have h0 := achDepth_symmWProb_zero_two
-  have hw := achDepth_symmWProb_wCurve_two
+  have h0 := achDepth_symmWProbWith_zero_le (by decide : 1 ≤ 2) (by norm_num) le_rfl
+  have hw := achDepth_symmWProbWith_wCurve_ge (by decide : 1 ≤ 2) (by norm_num) le_rfl
+  change achDepth 2 0 symmWProb ≤ _ at h0
+  change _ ≤ achDepth 2 wCurve symmWProb at hw
+  norm_num at h0 hw
   linarith
 
 /-- Average population ACH depth `avgAchDepth 2` does not satisfy `IsMaximalAtCenterDepth`
-(Proposition 3.1, Appendix A.5.1, ): for the non-atomic point-symmetric
-distribution `symmWProb` around `0`,
+(Proposition 3.1, Appendix A.5.1, `Robust_FSD_arxiv.tex:227,537-554`): for the
+non-atomic point-symmetric distribution `symmWProb` around `0`,
 `avgAchDepth 2 0 symmWProb < avgAchDepth 2 wCurve symmWProb`. -/
 theorem not_isMaximalAtCenterDepth_avgAchDepth_two : ¬ IsMaximalAtCenterDepth (avgAchDepth 2) := by
   intro hmax
   rw [isMaximalAtCenterDepth_def] at hmax
-  have hsup := hmax symmWProb 0 nullSingletonClass_symmWProb isPointSymmetricAround_symmWProb
+  have hsup := hmax symmWProb 0
+    (nullSingletonClass_symmWProbWith (by norm_num) le_rfl)
+    (isPointSymmetricAround_symmWProbWith (1 / 400))
   have hbdd : BddAbove (Set.range fun x : Curve ↦ avgAchDepth 2 x symmWProb) := by
     refine ⟨1, ?_⟩
     rintro _ ⟨x, rfl⟩
     exact avgAchDepth_le_one 2 x symmWProb
   have hle : avgAchDepth 2 wCurve symmWProb ≤ avgAchDepth 2 0 symmWProb :=
     hsup ▸ le_csSup hbdd (Set.mem_range_self wCurve)
-  have havg0 : avgAchDepth 2 0 symmWProb ≤ (50 / 133 + 29 / 42) / 2 := by
-    rw [avgAchDepth_def, show Finset.Icc 1 2 = insert 1 {2} from rfl]
-    simp only [Finset.sum_insert (by decide : (1 : ℕ) ∉ ({2} : Finset ℕ)), Finset.sum_singleton]
-    linarith [achDepth_symmWProb_zero_one, achDepth_symmWProb_zero_two]
-  have havgw : ((75 / 76 + 75 / 401 : ℝ) / 2 +
-      (75 / 76 + 399 / 401 + 399 / 401 + 75 / 401) / 4) / 2 ≤
-      avgAchDepth 2 wCurve symmWProb := by
-    rw [avgAchDepth_def, show Finset.Icc 1 2 = insert 1 {2} from rfl]
-    simp only [Finset.sum_insert (by decide : (1 : ℕ) ∉ ({2} : Finset ℕ)), Finset.sum_singleton]
-    linarith [achDepth_symmWProb_wCurve_one, achDepth_symmWProb_wCurve_two]
+  have h01 := achDepth_symmWProbWith_zero_le (le_refl 1) (by norm_num) le_rfl
+  have h02 := achDepth_symmWProbWith_zero_le (by decide : 1 ≤ 2) (by norm_num) le_rfl
+  have hw1 := achDepth_symmWProbWith_wCurve_ge (le_refl 1) (by norm_num) le_rfl
+  have hw2 := achDepth_symmWProbWith_wCurve_ge (by decide : 1 ≤ 2) (by norm_num) le_rfl
+  change achDepth 1 0 symmWProb ≤ _ at h01
+  change achDepth 2 0 symmWProb ≤ _ at h02
+  change _ ≤ achDepth 1 wCurve symmWProb at hw1
+  change _ ≤ achDepth 2 wCurve symmWProb at hw2
+  rw [avgAchDepth_def, avgAchDepth_def, show Finset.Icc 1 2 = insert 1 {2} from rfl] at hle
+  simp only [Finset.sum_insert (by decide : (1 : ℕ) ∉ ({2} : Finset ℕ)),
+    Finset.sum_singleton] at hle
+  norm_num at h01 h02 hw1 hw2
   linarith
+
+/-- For every `1 ≤ J`, degree-`J` population ACH depth `achDepth J` does not satisfy
+`IsMaximalAtCenterDepth` (Proposition 3.1, Appendix A.5.1,
+`Robust_FSD_arxiv.tex:227,537-554`): the non-atomic distribution `symmWProbWith ε` (with
+`ε = 1 / (400 * 2 ^ J)`) is point-symmetric around `0`, yet achieves strictly greater depth at
+`wCurve` than at `0`. -/
+theorem not_isMaximalAtCenterDepth_achDepth {J : ℕ} (hJ : 1 ≤ J) :
+    ¬ IsMaximalAtCenterDepth (achDepth J) := by
+  intro hmax
+  rw [isMaximalAtCenterDepth_def] at hmax
+  let ε : ℝ := (1 / 400 : ℝ) * (1 / 2 : ℝ) ^ J
+  have hε0 : 0 < ε := by positivity
+  have hε1 : ε ≤ 1 / 400 := by
+    have hp : (1 / 2 : ℝ) ^ J ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+    dsimp [ε]
+    nlinarith
+  have hsup := hmax (symmWProbWith ε) 0 (nullSingletonClass_symmWProbWith hε0 hε1)
+    (isPointSymmetricAround_symmWProbWith ε)
+  have hbdd : BddAbove (Set.range fun x : Curve ↦ achDepth J x (symmWProbWith ε)) := by
+    refine ⟨1, ?_⟩
+    rintro _ ⟨x, rfl⟩
+    exact achDepth_le_one J x (symmWProbWith ε)
+  have hle : achDepth J wCurve (symmWProbWith ε) ≤ achDepth J 0 (symmWProbWith ε) :=
+    hsup ▸ le_csSup hbdd (Set.mem_range_self wCurve)
+  have hlt := achDepth_symmWProbWith_zero_lt_wCurve hJ le_rfl
+  linarith
+
+/-- For every `1 ≤ J`, average population ACH depth `avgAchDepth J` does not satisfy
+`IsMaximalAtCenterDepth` (Proposition 3.1, Appendix A.5.1,
+`Robust_FSD_arxiv.tex:227,537-554`): the non-atomic distribution `symmWProbWith ε` (with
+`ε = 1 / (400 * 2 ^ J)`) is point-symmetric around `0`, yet achieves strictly greater depth at
+`wCurve` than at `0`. -/
+theorem not_isMaximalAtCenterDepth_avgAchDepth {J : ℕ} (hJ : 1 ≤ J) :
+    ¬ IsMaximalAtCenterDepth (avgAchDepth J) := by
+  intro hmax
+  rw [isMaximalAtCenterDepth_def] at hmax
+  let ε : ℝ := (1 / 400 : ℝ) * (1 / 2 : ℝ) ^ J
+  have hε0 : 0 < ε := by positivity
+  have hε1 : ε ≤ 1 / 400 := by
+    have hp : (1 / 2 : ℝ) ^ J ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
+    dsimp [ε]
+    nlinarith
+  have hsup := hmax (symmWProbWith ε) 0 (nullSingletonClass_symmWProbWith hε0 hε1)
+    (isPointSymmetricAround_symmWProbWith ε)
+  have hbdd : BddAbove (Set.range fun x : Curve ↦ avgAchDepth J x (symmWProbWith ε)) := by
+    refine ⟨1, ?_⟩
+    rintro _ ⟨x, rfl⟩
+    exact avgAchDepth_le_one J x (symmWProbWith ε)
+  have hle : avgAchDepth J wCurve (symmWProbWith ε) ≤ avgAchDepth J 0 (symmWProbWith ε) :=
+    hsup ▸ le_csSup hbdd (Set.mem_range_self wCurve)
+  have hsum : ∑ j ∈ Finset.Icc 1 J, achDepth j 0 (symmWProbWith ε) <
+      ∑ j ∈ Finset.Icc 1 J, achDepth j wCurve (symmWProbWith ε) :=
+    Finset.sum_lt_sum
+      (fun j hj ↦ (achDepth_symmWProbWith_zero_lt_wCurve
+        (Finset.mem_Icc.mp hj).1 (Finset.mem_Icc.mp hj).2).le)
+      ⟨1, Finset.mem_Icc.mpr ⟨le_rfl, hJ⟩, achDepth_symmWProbWith_zero_lt_wCurve le_rfl hJ⟩
+  have hJpos : (0 : ℝ) < (J : ℝ)⁻¹ := inv_pos.mpr (Nat.cast_pos.mpr hJ)
+  rw [avgAchDepth_def, avgAchDepth_def] at hle
+  linarith [mul_lt_mul_of_pos_left hsum hJpos]
 
 end Papers.arxiv_1910_04085
 

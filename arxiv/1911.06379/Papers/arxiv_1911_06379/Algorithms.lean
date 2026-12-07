@@ -54,42 +54,45 @@ of Mario González, Andrés Almansa, Mauricio Delbracio, Pablo Musé, and Paulin
   `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapExactSeqInit`,
   `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapApproxSeq_of_descent`,
   `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapApproxSeq`,
+  `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapFastSeq_of_descent`,
   `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapFastSeq`: Lemma 4.
 
 ## Source correspondence
 
-* Assumption 1 (, `body.tex:143–147`) ↔
+* Assumption 1 (`exact-approximation`, `body.tex:143-147`) ↔
   `Papers.arxiv_1911_06379.ExactApproximation`,
   `Papers.arxiv_1911_06379.ExactApproximation.jpmapEnergy1Prod_eq`,
   `Papers.arxiv_1911_06379.ExactApproximation.isBiconvexOn_univ`,
   `Papers.arxiv_1911_06379.ExactApproximation.hasUniqueZMinOn_univ_jpmapEnergy1Prod`.
-* Algorithm 1 (, `body.tex:151–165`) ↔
+* Algorithm 1 (`alg:JPMAPexact`, `body.tex:151-165`) ↔
   `Papers.arxiv_1911_06379.jpmapExactStep`, `Papers.arxiv_1911_06379.jpmapExactSeq`,
   `Papers.arxiv_1911_06379.jpmapExactSeqInit`,
   `Papers.arxiv_1911_06379.ExactApproximation.isACSSeqOn_jpmapExactSeq`.
-* Algorithm 2 (, `body.tex:189–206`) ↔
+* Algorithm 2 (`alg:JPMAP2`, `body.tex:189-206`) ↔
   `Papers.arxiv_1911_06379.argminThree`, `Papers.arxiv_1911_06379.jpmapApproxZUpdate`,
   `Papers.arxiv_1911_06379.jpmapApproxStep`, `Papers.arxiv_1911_06379.jpmapApproxSeq`,
   `Papers.arxiv_1911_06379.Assumption2A.isACSSeqOn_jpmapApproxSeq`.
-* Algorithm 3 (, `body.tex:219–241`) ↔
+* Algorithm 3 (`alg:JPMAP3`, `body.tex:219-241`) ↔
   `Papers.arxiv_1911_06379.argminTwo`, `Papers.arxiv_1911_06379.jpmapFastZUpdate`,
   `Papers.arxiv_1911_06379.jpmapFastStep`, `Papers.arxiv_1911_06379.jpmapFastSeq`,
   `Papers.arxiv_1911_06379.Assumption2A.isEventuallyACSSeqOn_jpmapFastSeq`.
-* Assumption 2 (, `body.tex:247–251`) ↔
+* Assumption 2 (`z-convexity1`, `body.tex:247-251`) ↔
   `Papers.arxiv_1911_06379.Assumption2A`, `Papers.arxiv_1911_06379.Assumption2B`.
-* Appendix A, Lemma 4 (, `newdemo.tex:105–117`) ↔
+* Appendix A, Lemma 4 (`monotonicity`, `newdemo.tex:105-117`) ↔
   `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapExactSeq`,
   `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapExactSeqInit`,
   `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapApproxSeq_of_descent`,
   `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapApproxSeq`,
+  `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapFastSeq_of_descent`,
   `Papers.arxiv_1911_06379.antitone_jpmapEnergy1_jpmapFastSeq`.
 
 ## Formalization Notes
 
-* Algorithm 1 (`body.tex:155, 159–160`) swaps the equation references `\eqref{eq:xmin}` and
-  `\eqref{eq:zmin}` in the inline comments on lines 159–160, and requires only the initial vector
-  `x₀` (captured directly by `Papers.arxiv_1911_06379.jpmapExactSeqInit` and proved equivalent
-  after step 0 to arbitrary `z₀` in `Papers.arxiv_1911_06379.jpmapExactSeq_succ_eq_init`).
+* Algorithm 1 (`alg:JPMAPexact`, `body.tex:155, 159-160`) swaps the equation references (8)
+  (`eq:xmin`) and (14) (`eq:zmin`) in the inline comments on lines 159–160, and requires only
+  the initial vector `x₀` (captured directly by `Papers.arxiv_1911_06379.jpmapExactSeqInit` and
+  proved equivalent after step 0 to arbitrary `z₀` in
+  `Papers.arxiv_1911_06379.jpmapExactSeq_succ_eq_init`).
   See `README.md#formalization-notes`.
 -/
 
@@ -107,7 +110,7 @@ section ProductObjectives
 variable {n m k : ℕ}
 
 /-- The exact joint posterior objective $J_1$ on
-`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)` (Equations (5)–(6), ). -/
+`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)` (Equations (5)–(6), `eq:JPMAP`). -/
 @[expose] noncomputable def jpmapEnergy1Prod (M : LinearDegradationModel n m)
     (dec : GaussianDecoder n k)
     (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) : ℝ :=
@@ -123,7 +126,7 @@ theorem jpmapEnergy1Prod_apply (M : LinearDegradationModel n m) (dec : GaussianD
     jpmapEnergy1Prod M dec (x, z) = jpmapEnergy1 M dec x z := rfl
 
 /-- The approximate joint posterior objective $J_2$ on
-`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)` (Equation (13), ). -/
+`EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)` (Equation (13), `eq:JPMAPapprox`). -/
 @[expose] noncomputable def jpmapEnergy2Prod (M : LinearDegradationModel n m)
     (enc : GaussianEncoder n k)
     (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) : ℝ :=
@@ -148,15 +151,19 @@ theorem continuous_jpmapEnergy2Prod (M : LinearDegradationModel n m) (enc : Gaus
     Continuous (jpmapEnergy2Prod M enc) :=
   continuous_jpmapEnergy2 M enc
 
-/-- Compactness of every sublevel set $\{p \mid J_1(p) \le C\}$ of `jpmapEnergy1Prod M dec`. -/
+/-- Compactness of every sublevel set $\{p \mid J_1(p) \le C\}$ of `jpmapEnergy1Prod M dec` under
+the sharp latent growth condition $\log \det \Sigma_\theta(z) + \|z\|^2 \to +\infty$
+(`coercivity`, `newdemo.tex:86-100`). -/
 theorem isCompact_sublevel_jpmapEnergy1Prod (M : LinearDegradationModel n m)
-    (dec : GaussianDecoder n k) (C : ℝ) :
+    (dec : GaussianDecoder n k)
+    (hcoerc : Tendsto (fun z ↦ Real.log (dec.covDet z) + ‖z‖ ^ 2) (cocompact _) atTop)
+    (C : ℝ) :
     IsCompact {p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k) |
       jpmapEnergy1Prod M dec p ≤ C} :=
-  isCompact_sublevel_jpmapEnergy1 M dec C
+  isCompact_sublevel_jpmapEnergy1 M dec hcoerc C
 
 /-- For every $z \in \mathbb{R}^k$, $\min_{x \in \mathbb{R}^n} J_1(x, z)$ has a unique global
-minimizer, given by `xMin M dec z` (Equation (8), ). -/
+minimizer, given by `xMin M dec z` (Equation (8), `eq:xmin`). -/
 theorem hasUniqueXMinOn_univ_jpmapEnergy1Prod (M : LinearDegradationModel n m)
     (dec : GaussianDecoder n k) (z : EuclideanSpace ℝ (Fin k)) :
     HasUniqueXMinOn (jpmapEnergy1Prod M dec) Set.univ z := by
@@ -166,7 +173,7 @@ theorem hasUniqueXMinOn_univ_jpmapEnergy1Prod (M : LinearDegradationModel n m)
   exact (isMinOn_univ_jpmapEnergy1_fst_iff M dec x z).mp fun x' _ ↦ hx x' (Set.mem_univ x')
 
 /-- For every $x \in \mathbb{R}^n$, $\min_{z \in \mathbb{R}^k} J_2(x, z)$ has a unique global
-minimizer, given by `zMin enc x` (Equation (14), ). -/
+minimizer, given by `zMin enc x` (Equation (14), `eq:zmin`). -/
 theorem hasUniqueZMinOn_univ_jpmapEnergy2Prod (M : LinearDegradationModel n m)
     (enc : GaussianEncoder n k) (x : EuclideanSpace ℝ (Fin n)) :
     HasUniqueZMinOn (jpmapEnergy2Prod M enc) Set.univ x := by
@@ -183,7 +190,7 @@ section ExactApproximation
 
 variable {n m k : ℕ}
 
-/-- **Assumption 1** (, `body.tex` lines 143–145): the variational
+/-- **Assumption 1** (`exact-approximation`, `body.tex` lines 143–145): the variational
 autoencoder approximation is exact, i.e., $J_1(x, z) = J_2(x, z)$ for all $x, z$. -/
 @[expose] def ExactApproximation (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k) : Prop :=
@@ -197,8 +204,7 @@ theorem exactApproximation_def (M : LinearDegradationModel n m) (dec : GaussianD
 @[simp, grind =]
 theorem exactApproximation_iff (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k) :
-    ExactApproximation M dec enc ↔ ∀ x z, jpmapEnergy1 M dec x z = jpmapEnergy2 M enc x z :=
-  Iff.rfl
+    ExactApproximation M dec enc ↔ ∀ x z, jpmapEnergy1 M dec x z = jpmapEnergy2 M enc x z := by rfl
 
 /-- Under Assumption 1 (`ExactApproximation`), `jpmapEnergy1Prod M dec = jpmapEnergy2Prod M enc`. -/
 theorem ExactApproximation.jpmapEnergy1Prod_eq {M : LinearDegradationModel n m}
@@ -245,7 +251,7 @@ section Algorithm1
 
 variable {n m k : ℕ}
 
-/-- Single iteration step of **Algorithm 1** (, `body.tex` lines 151–165):
+/-- Single iteration step of **Algorithm 1** (`alg:JPMAPexact`, `body.tex` lines 151–165):
 $z_{t+1} = \mathrm{argmin}_z J_2(x_t, z) = z_{\min}(x_t)$ (Step 2) and
 $x_{t+1} = \mathrm{argmin}_x J_1(x, z_{t+1}) = x_{\min}(z_{t+1})$ (Step 3). -/
 noncomputable def jpmapExactStep (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
@@ -258,22 +264,23 @@ noncomputable def jpmapExactStep (M : LinearDegradationModel n m) (dec : Gaussia
 theorem jpmapExactStep_def (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k) (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) :
     jpmapExactStep M dec enc p = (xMin M dec (zMin enc p.1), zMin enc p.1) := by
-  unfold jpmapExactStep; rfl
+  unfold jpmapExactStep
+  exact Eq.refl (xMin M dec (zMin enc p.1), zMin enc p.1)
 
 @[simp]
 theorem jpmapExactStep_fst (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k) (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) :
     (jpmapExactStep M dec enc p).1 = xMin M dec (zMin enc p.1) := by
-  rw [jpmapExactStep_def]
+  rw [jpmapExactStep_def M dec enc p]
 
 @[simp]
 theorem jpmapExactStep_snd (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k) (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) :
     (jpmapExactStep M dec enc p).2 = zMin enc p.1 := by
-  rw [jpmapExactStep_def]
+  rw [jpmapExactStep_def M dec enc p]
 
 /-- Iterate sequence $(x_t, z_t)_{t \in \mathbb{N}}$ of **Algorithm 1**
-(, `body.tex` lines 151–165) starting from $(x_0, z_0)$. -/
+(`alg:JPMAPexact`, `body.tex` lines 151–165) starting from $(x_0, z_0)$. -/
 noncomputable def jpmapExactSeq (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k) (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k))
     (t : ℕ) : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k) :=
@@ -283,13 +290,14 @@ theorem jpmapExactSeq_def (M : LinearDegradationModel n m) (dec : GaussianDecode
     (enc : GaussianEncoder n k) (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k))
     (t : ℕ) :
     jpmapExactSeq M dec enc x₀ z₀ t = (jpmapExactStep M dec enc)^[t] (x₀, z₀) := by
-  unfold jpmapExactSeq; rfl
+  unfold jpmapExactSeq
+  exact Eq.refl ((jpmapExactStep M dec enc)^[t] (x₀, z₀))
 
 @[simp]
 theorem jpmapExactSeq_zero (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k) (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k)) :
     jpmapExactSeq M dec enc x₀ z₀ 0 = (x₀, z₀) := by
-  rw [jpmapExactSeq_def, Function.iterate_zero_apply]
+  rw [jpmapExactSeq_def M dec enc x₀ z₀, Function.iterate_zero_apply]
 
 @[simp]
 theorem jpmapExactSeq_succ (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
@@ -297,9 +305,10 @@ theorem jpmapExactSeq_succ (M : LinearDegradationModel n m) (dec : GaussianDecod
     (t : ℕ) :
     jpmapExactSeq M dec enc x₀ z₀ (t + 1) =
       jpmapExactStep M dec enc (jpmapExactSeq M dec enc x₀ z₀ t) := by
-  rw [jpmapExactSeq_def, jpmapExactSeq_def, Function.iterate_succ_apply']
+  rw [jpmapExactSeq_def M dec enc x₀ z₀, jpmapExactSeq_def M dec enc x₀ z₀,
+    Function.iterate_succ_apply']
 
-/-- Canonical $x_0$-only initialization of **Algorithm 1** (, `body.tex`
+/-- Canonical $x_0$-only initialization of **Algorithm 1** (`alg:JPMAPexact`, `body.tex`
 line 155), initializing $(x_0, z_{\min}(x_0))$ so every step depends solely on `x₀`. -/
 noncomputable def jpmapExactSeqInit (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k) (x₀ : EuclideanSpace ℝ (Fin n)) (t : ℕ) :
@@ -309,7 +318,8 @@ noncomputable def jpmapExactSeqInit (M : LinearDegradationModel n m) (dec : Gaus
 theorem jpmapExactSeqInit_def (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k) (x₀ : EuclideanSpace ℝ (Fin n)) (t : ℕ) :
     jpmapExactSeqInit M dec enc x₀ t = jpmapExactSeq M dec enc x₀ (zMin enc x₀) t := by
-  unfold jpmapExactSeqInit; rfl
+  unfold jpmapExactSeqInit
+  exact Eq.refl (jpmapExactSeq M dec enc x₀ (zMin enc x₀) t)
 
 /-- From iteration `t + 1 ≥ 1` onward, `jpmapExactSeq M dec enc x₀ z₀` depends only on `x₀` and
 agrees identically with `jpmapExactSeqInit M dec enc x₀ (t + 1)`. -/
@@ -317,13 +327,13 @@ theorem jpmapExactSeq_succ_eq_init (M : LinearDegradationModel n m) (dec : Gauss
     (enc : GaussianEncoder n k) (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k))
     (t : ℕ) :
     jpmapExactSeq M dec enc x₀ z₀ (t + 1) = jpmapExactSeqInit M dec enc x₀ (t + 1) := by
-  rw [jpmapExactSeqInit_def]
+  rw [jpmapExactSeqInit_def M dec enc x₀]
   induction t with
   | zero =>
-    rw [jpmapExactSeq_succ, jpmapExactSeq_succ, jpmapExactSeq_zero, jpmapExactSeq_zero,
-      jpmapExactStep_def, jpmapExactStep_def]
+    rw [jpmapExactSeq_succ M dec enc, jpmapExactSeq_succ M dec enc,
+      jpmapExactSeq_zero, jpmapExactSeq_zero, jpmapExactStep_def, jpmapExactStep_def]
   | succ t ih =>
-    rw [jpmapExactSeq_succ, ih, ← jpmapExactSeq_succ]
+    rw [jpmapExactSeq_succ M dec enc, ih, ← jpmapExactSeq_succ M dec enc]
 
 /-- Under Assumption 1 (`ExactApproximation`), Algorithm 1 generates an exact `z`-then-`x`
 Alternate Convex Search sequence for $J_1$ on $\mathbb{R}^n \times \mathbb{R}^k$
@@ -363,7 +373,7 @@ section CandidateSelectors
 variable {α : Type*}
 
 /-- Select the candidate among `a, b : α` attaining the smaller value of `f : α → ℝ`
-(Step 4 of Algorithm 3, , `body.tex` line 230). -/
+(Step 4 of Algorithm 3, `alg:JPMAP3`, `body.tex` line 230). -/
 noncomputable def argminTwo (f : α → ℝ) (a b : α) : α :=
   by classical exact if f a ≤ f b then a else b
 
@@ -399,7 +409,7 @@ theorem le_of_argminTwo_snd (f : α → ℝ) (a b : α) :
   · exact le_rfl
 
 /-- Select the candidate among `a, b, c : α` attaining the minimum value of `f : α → ℝ`
-(Step 5 of Algorithm 2, , `body.tex` line 200). -/
+(Step 5 of Algorithm 2, `alg:JPMAP2`, `body.tex` line 200). -/
 noncomputable def argminThree (f : α → ℝ) (a b c : α) : α :=
   argminTwo f a (argminTwo f b c)
 
@@ -442,7 +452,7 @@ section Algorithm2
 variable {n m k : ℕ}
 
 /-- Latent variable update $z_{t+1} \in \{z^0, z^1, z^2\}$ in Steps 2–5 of **Algorithm 2**
-(, `body.tex` lines 197–200). -/
+(`alg:JPMAP2`, `body.tex` lines 197–200). -/
 noncomputable def jpmapApproxZUpdate (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k)
     (gd : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k))
@@ -460,9 +470,11 @@ theorem jpmapApproxZUpdate_def (M : LinearDegradationModel n m) (dec : GaussianD
     jpmapApproxZUpdate M dec enc gd p =
       argminThree (jpmapEnergy1 M dec p.1)
         (gd p.1 p.2) (zMin enc p.1) (gd p.1 (zMin enc p.1)) := by
-  unfold jpmapApproxZUpdate; rfl
+  unfold jpmapApproxZUpdate
+  exact Eq.refl (argminThree (jpmapEnergy1 M dec p.1)
+    (gd p.1 p.2) (zMin enc p.1) (gd p.1 (zMin enc p.1)))
 
-/-- Single iteration step of **Algorithm 2** (, `body.tex` lines 189–206). -/
+/-- Single iteration step of **Algorithm 2** (`alg:JPMAP2`, `body.tex` lines 189–206). -/
 noncomputable def jpmapApproxStep (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k)
     (gd : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k))
@@ -477,7 +489,9 @@ theorem jpmapApproxStep_def (M : LinearDegradationModel n m) (dec : GaussianDeco
     (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) :
     jpmapApproxStep M dec enc gd p =
       (xMin M dec (jpmapApproxZUpdate M dec enc gd p), jpmapApproxZUpdate M dec enc gd p) := by
-  unfold jpmapApproxStep; rfl
+  unfold jpmapApproxStep
+  exact Eq.refl
+    (xMin M dec (jpmapApproxZUpdate M dec enc gd p), jpmapApproxZUpdate M dec enc gd p)
 
 @[simp]
 theorem jpmapApproxStep_fst (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
@@ -485,7 +499,7 @@ theorem jpmapApproxStep_fst (M : LinearDegradationModel n m) (dec : GaussianDeco
     (gd : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k))
     (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) :
     (jpmapApproxStep M dec enc gd p).1 = xMin M dec (jpmapApproxZUpdate M dec enc gd p) := by
-  rw [jpmapApproxStep_def]
+  rw [jpmapApproxStep_def M dec enc gd p]
 
 @[simp]
 theorem jpmapApproxStep_snd (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
@@ -493,9 +507,9 @@ theorem jpmapApproxStep_snd (M : LinearDegradationModel n m) (dec : GaussianDeco
     (gd : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k))
     (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) :
     (jpmapApproxStep M dec enc gd p).2 = jpmapApproxZUpdate M dec enc gd p := by
-  rw [jpmapApproxStep_def]
+  rw [jpmapApproxStep_def M dec enc gd p]
 
-/-- Iterate sequence $(x_t, z_t)_{t \in \mathbb{N}}$ of **Algorithm 2** (,
+/-- Iterate sequence $(x_t, z_t)_{t \in \mathbb{N}}$ of **Algorithm 2** (`alg:JPMAP2`,
 `body.tex` lines 189–206) starting from $(x_0, z_0)$. -/
 noncomputable def jpmapApproxSeq (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k)
@@ -509,7 +523,8 @@ theorem jpmapApproxSeq_def (M : LinearDegradationModel n m) (dec : GaussianDecod
     (gd : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k))
     (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k)) (t : ℕ) :
     jpmapApproxSeq M dec enc gd x₀ z₀ t = (jpmapApproxStep M dec enc gd)^[t] (x₀, z₀) := by
-  unfold jpmapApproxSeq; rfl
+  unfold jpmapApproxSeq
+  exact Eq.refl ((jpmapApproxStep M dec enc gd)^[t] (x₀, z₀))
 
 @[simp]
 theorem jpmapApproxSeq_zero (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
@@ -517,7 +532,7 @@ theorem jpmapApproxSeq_zero (M : LinearDegradationModel n m) (dec : GaussianDeco
     (gd : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k))
     (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k)) :
     jpmapApproxSeq M dec enc gd x₀ z₀ 0 = (x₀, z₀) := by
-  rw [jpmapApproxSeq_def, Function.iterate_zero_apply]
+  rw [jpmapApproxSeq_def M dec enc gd x₀ z₀, Function.iterate_zero_apply]
 
 @[simp]
 theorem jpmapApproxSeq_succ (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
@@ -526,7 +541,8 @@ theorem jpmapApproxSeq_succ (M : LinearDegradationModel n m) (dec : GaussianDeco
     (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k)) (t : ℕ) :
     jpmapApproxSeq M dec enc gd x₀ z₀ (t + 1) =
       jpmapApproxStep M dec enc gd (jpmapApproxSeq M dec enc gd x₀ z₀ t) := by
-  rw [jpmapApproxSeq_def, jpmapApproxSeq_def, Function.iterate_succ_apply']
+  rw [jpmapApproxSeq_def M dec enc gd x₀ z₀, jpmapApproxSeq_def M dec enc gd x₀ z₀,
+    Function.iterate_succ_apply']
 
 end Algorithm2
 
@@ -536,7 +552,7 @@ section Algorithm3
 
 variable {n m k : ℕ}
 
-/-- Latent variable update $z_{t+1}$ in Steps 2–9 of **Algorithm 3** (,
+/-- Latent variable update $z_{t+1}$ in Steps 2–9 of **Algorithm 3** (`alg:JPMAP3`,
 `body.tex` lines 227–235). -/
 noncomputable def jpmapFastZUpdate (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k)
@@ -569,7 +585,7 @@ theorem jpmapFastZUpdate_def (M : LinearDegradationModel n m) (dec : GaussianDec
            z1)) := by
   unfold jpmapFastZUpdate; rfl
 
-/-- Single iteration step of **Algorithm 3** (, `body.tex` lines 219–241). -/
+/-- Single iteration step of **Algorithm 3** (`alg:JPMAP3`, `body.tex` lines 219–241). -/
 noncomputable def jpmapFastStep (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k)
     (gd : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k))
@@ -587,7 +603,10 @@ theorem jpmapFastStep_def (M : LinearDegradationModel n m) (dec : GaussianDecode
     jpmapFastStep M dec enc gd nMin iter p =
       (xMin M dec (jpmapFastZUpdate M dec enc gd nMin iter p),
         jpmapFastZUpdate M dec enc gd nMin iter p) := by
-  unfold jpmapFastStep; rfl
+  unfold jpmapFastStep
+  exact Eq.refl
+    (xMin M dec (jpmapFastZUpdate M dec enc gd nMin iter p),
+      jpmapFastZUpdate M dec enc gd nMin iter p)
 
 @[simp]
 theorem jpmapFastStep_fst (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
@@ -597,7 +616,7 @@ theorem jpmapFastStep_fst (M : LinearDegradationModel n m) (dec : GaussianDecode
     (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) :
     (jpmapFastStep M dec enc gd nMin iter p).1 =
       xMin M dec (jpmapFastZUpdate M dec enc gd nMin iter p) := by
-  rw [jpmapFastStep_def]
+  rw [jpmapFastStep_def M dec enc gd nMin iter p]
 
 @[simp]
 theorem jpmapFastStep_snd (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
@@ -607,9 +626,9 @@ theorem jpmapFastStep_snd (M : LinearDegradationModel n m) (dec : GaussianDecode
     (p : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin k)) :
     (jpmapFastStep M dec enc gd nMin iter p).2 =
       jpmapFastZUpdate M dec enc gd nMin iter p := by
-  rw [jpmapFastStep_def]
+  rw [jpmapFastStep_def M dec enc gd nMin iter p]
 
-/-- Iterate sequence $(x_t, z_t)_{t \in \mathbb{N}}$ of **Algorithm 3** (,
+/-- Iterate sequence $(x_t, z_t)_{t \in \mathbb{N}}$ of **Algorithm 3** (`alg:JPMAP3`,
 `body.tex` lines 219–241) starting from $(x_0, z_0)$ with threshold iteration $n_{\min}$. -/
 noncomputable def jpmapFastSeq (M : LinearDegradationModel n m) (dec : GaussianDecoder n k)
     (enc : GaussianEncoder n k)
@@ -625,6 +644,7 @@ theorem jpmapFastSeq_zero (M : LinearDegradationModel n m) (dec : GaussianDecode
     (gd : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k))
     (nMin : ℕ) (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k)) :
     jpmapFastSeq M dec enc gd nMin x₀ z₀ 0 = (x₀, z₀) := by
+  show jpmapFastSeq M dec enc gd nMin x₀ z₀ 0 = (x₀, z₀)
   unfold jpmapFastSeq; rfl
 
 @[simp]
@@ -634,6 +654,8 @@ theorem jpmapFastSeq_succ (M : LinearDegradationModel n m) (dec : GaussianDecode
     (nMin : ℕ) (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k)) (t : ℕ) :
     jpmapFastSeq M dec enc gd nMin x₀ z₀ (t + 1) =
       jpmapFastStep M dec enc gd nMin t (jpmapFastSeq M dec enc gd nMin x₀ z₀ t) := by
+  show jpmapFastSeq M dec enc gd nMin x₀ z₀ (t + 1) =
+    jpmapFastStep M dec enc gd nMin t (jpmapFastSeq M dec enc gd nMin x₀ z₀ t)
   conv_lhs => unfold jpmapFastSeq; rfl
 
 end Algorithm3
@@ -644,7 +666,7 @@ section Assumption2AndMonotonicity
 
 variable {n m k : ℕ}
 
-/-- **Assumption 2(A)** (, `body.tex` lines 248–249): for every
+/-- **Assumption 2(A)** (`z-convexity1`, `body.tex` lines 248–249): for every
 $x \in \mathbb{R}^n$ and any initialization $z_{\mathrm{init}} \in \mathbb{R}^k$ with
 $J_1(x, z_{\mathrm{init}}) \le J_1(x, z_{\min}(x))$, `gd x zInit` is a global minimizer of
 $z \mapsto J_1(x, z)$. -/
@@ -672,9 +694,10 @@ theorem assumption2A_iff (M : LinearDegradationModel n m) (dec : GaussianDecoder
       ∀ (x : EuclideanSpace ℝ (Fin n)) (zInit : EuclideanSpace ℝ (Fin k)),
         jpmapEnergy1 M dec x zInit ≤ jpmapEnergy1 M dec x (zMin enc x) →
           ∀ z : EuclideanSpace ℝ (Fin k),
-            jpmapEnergy1 M dec x (gd x zInit) ≤ jpmapEnergy1 M dec x z := Iff.rfl
+            jpmapEnergy1 M dec x (gd x zInit) ≤ jpmapEnergy1 M dec x z :=
+  by rfl
 
-/-- **Assumption 2(B)** (, `body.tex` line 250): for every
+/-- **Assumption 2(B)** (`z-convexity1`, `body.tex` line 250): for every
 $x \in \mathbb{R}^n$, the map $z \mapsto J_1(x, z)$ has a unique global minimizer on
 $\mathbb{R}^k$. -/
 @[expose] def Assumption2B (M : LinearDegradationModel n m) (dec : GaussianDecoder n k) : Prop :=
@@ -688,7 +711,7 @@ theorem assumption2B_def (M : LinearDegradationModel n m) (dec : GaussianDecoder
 theorem assumption2B_iff (M : LinearDegradationModel n m) (dec : GaussianDecoder n k) :
     Assumption2B M dec ↔
       ∀ x : EuclideanSpace ℝ (Fin n), HasUniqueZMinOn (jpmapEnergy1Prod M dec) Set.univ x :=
-  Iff.rfl
+  by rfl
 
 /-- Assumption 1 (`ExactApproximation`) implies Assumption 2(B) (`Assumption2B`). -/
 theorem ExactApproximation.assumption2B {M : LinearDegradationModel n m}
@@ -697,7 +720,7 @@ theorem ExactApproximation.assumption2B {M : LinearDegradationModel n m}
     Assumption2B M dec :=
   fun x ↦ hExact.hasUniqueZMinOn_univ_jpmapEnergy1Prod x
 
-/-- **Lemma 4 (Monotonicity of Algorithm 1)** (, `newdemo.tex` lines 105–111):
+/-- **Lemma 4 (Monotonicity of Algorithm 1)** (`monotonicity`, `newdemo.tex` lines 105–111):
 under Assumption 1 (`ExactApproximation`), Algorithm 1 is energy non-increasing. -/
 theorem antitone_jpmapEnergy1_jpmapExactSeq {M : LinearDegradationModel n m}
     {dec : GaussianDecoder n k} {enc : GaussianEncoder n k}
@@ -714,7 +737,7 @@ theorem antitone_jpmapEnergy1_jpmapExactSeqInit {M : LinearDegradationModel n m}
     Antitone (fun t ↦ jpmapEnergy1Prod M dec (jpmapExactSeqInit M dec enc x₀ t)) :=
   (hExact.isACSSeqOn_jpmapExactSeqInit x₀).antitone
 
-/-- **Lemma 4 (Monotonicity of Algorithm 2 under non-increasing `gd`)** (,
+/-- **Lemma 4 (Monotonicity of Algorithm 2 under non-increasing `gd`)** (`monotonicity`,
 `newdemo.tex` lines 105, 112–114): whenever `gd` does not increase $J_1(x, \cdot)$ from its initial
 point, Algorithm 2 is energy non-increasing. -/
 theorem antitone_jpmapEnergy1_jpmapApproxSeq_of_descent {M : LinearDegradationModel n m}
@@ -769,7 +792,7 @@ theorem Assumption2A.isACSSeqOn_jpmapApproxSeq {M : LinearDegradationModel n m}
     exact jpmapEnergy1_xMin_le M dec x
       (jpmapApproxZUpdate M dec enc gd (jpmapApproxSeq M dec enc gd x₀ z₀ t))
 
-/-- **Lemma 4 (Monotonicity of Algorithm 2 under Assumption 2(A))** (,
+/-- **Lemma 4 (Monotonicity of Algorithm 2 under Assumption 2(A))** (`monotonicity`,
 `newdemo.tex` lines 105, 112–114): under Assumption 2(A), Algorithm 2 is energy non-increasing. -/
 theorem antitone_jpmapEnergy1_jpmapApproxSeq {M : LinearDegradationModel n m}
     {dec : GaussianDecoder n k} {enc : GaussianEncoder n k}
@@ -814,7 +837,29 @@ theorem Assumption2A.jpmapEnergy1_jpmapFastZUpdate_le_of_gt {M : LinearDegradati
       (le_of_argminTwo_snd (jpmapEnergy1 M dec p.1) p.2 (zMin enc p.1)) z
   · exact False.elim (hcond (Or.inr hiter))
 
-/-- **Lemma 4 (Monotonicity of Algorithm 3)** (,
+/-- **Lemma 4 (Monotonicity of Algorithm 3 under non-increasing `gd`)** (`monotonicity`,
+`newdemo.tex` lines 105, 115–116): whenever `gd` does not increase $J_1(x, \cdot)$ from its initial
+point, Algorithm 3 is energy non-increasing. -/
+theorem antitone_jpmapEnergy1_jpmapFastSeq_of_descent {M : LinearDegradationModel n m}
+    {dec : GaussianDecoder n k} {enc : GaussianEncoder n k}
+    {gd : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin k)}
+    (hgd : ∀ x z, jpmapEnergy1 M dec x (gd x z) ≤ jpmapEnergy1 M dec x z)
+    (nMin : ℕ) (x₀ : EuclideanSpace ℝ (Fin n)) (z₀ : EuclideanSpace ℝ (Fin k)) :
+    Antitone (fun t ↦ jpmapEnergy1Prod M dec (jpmapFastSeq M dec enc gd nMin x₀ z₀ t)) := by
+  classical
+  refine antitone_nat_of_succ_le fun t ↦ ?_
+  set p := jpmapFastSeq M dec enc gd nMin x₀ z₀ t
+  rw [jpmapFastSeq_succ]
+  simp only [jpmapFastStep_def, jpmapEnergy1Prod_apply]
+  refine (jpmapEnergy1_xMin_le M dec p.1 (jpmapFastZUpdate M dec enc gd nMin t p)).trans ?_
+  rw [jpmapFastZUpdate_def]
+  dsimp only
+  split_ifs with hcond
+  · exact (hgd p.1 _).trans (le_of_argminTwo_fst (jpmapEnergy1 M dec p.1) p.2 (zMin enc p.1))
+  · push Not at hcond
+    exact hcond.1
+
+/-- **Lemma 4 (Monotonicity of Algorithm 3 under Assumption 2(A))** (`monotonicity`,
 `newdemo.tex` lines 105, 115–116): under Assumption 2(A), Algorithm 3 is energy non-increasing. -/
 theorem antitone_jpmapEnergy1_jpmapFastSeq {M : LinearDegradationModel n m}
     {dec : GaussianDecoder n k} {enc : GaussianEncoder n k}

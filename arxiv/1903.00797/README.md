@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1903.00797`
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Xiaoqian Gong and Matthias Kawski, *Weak Measure-Valued Solutions of a
 Nonlinear Hyperbolic Conservation Law* (`arXiv:1903.00797`, 2019-12-26 revision).
 
@@ -10,7 +12,7 @@ Nonlinear Hyperbolic Conservation Law* (`arXiv:1903.00797`, 2019-12-26 revision)
 - **Copyright**: Copyright © 2019 Xiaoqian Gong, Matthias Kawski (original arXiv preprint,
   submitted 2019-03-02, updated 2019-12-26, retained under CC BY 4.0; journal version published
   in *SIAM Journal on Mathematical Analysis*, 2021, DOI `10.1137/19m1309109`).
-- **Source**: https://arxiv.org/abs/1903.00797 (`arXiv:1903.00797`, staged manuscript
+- **Source**: https://arxiv.org/abs/1903.00797 (`arXiv:1903.00797v2`, staged manuscript
   `JGMK-Dec24.tex`, updated 2019-12-26); DOI: https://doi.org/10.1137/19m1309109 (*SIAM Journal
   on Mathematical Analysis*, 2021)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)

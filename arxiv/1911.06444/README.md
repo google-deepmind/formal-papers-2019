@@ -1,5 +1,7 @@
 # Bounds to the Normal Approximation for Linear Recursions with Two Effects
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Mongkhon Tuntapthai, *Bounds to the Normal Approximation for Linear Recursions with Two Effects* (`arXiv:1911.06444v1`, 2019-11-14).
 
 ## Formalization Notes

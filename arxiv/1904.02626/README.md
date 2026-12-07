@@ -1,5 +1,7 @@
 # Comparison between "Parametrized homology via zigzag persistence" and "Refined homology in the presence of a real-valued continuous function" (`arXiv:1904.02626v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Dan Burghelea's paper comparing the zigzag-persistence barcodes, persistence diagrams, and box measures of Carlsson, de Silva, Kališnik, and Morozov (`[CSKM]`) with the Burghelea–Haller (`[BH]`, `[B]`) refined homology vector spaces, box quotients, and pointwise multiplicities of a real-valued continuous function $f : X \to \mathbb{R}$.
 
 ## Formalization Notes

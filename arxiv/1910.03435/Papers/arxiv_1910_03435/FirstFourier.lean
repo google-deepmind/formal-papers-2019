@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell, "A
-   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v2,
+   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v4,
    https://arxiv.org/abs/1910.03435, DOI: https://doi.org/10.1016/j.physd.2020.132559. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -24,7 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 This module formalizes the first-Fourier-mode phase interaction analysis (Eqs. (38)--(42)) from
 Section 3.1 of Isam Al-Darabsah and Sue Ann Campbell, *"A Phase Model with Large Time Delayed
-Coupling"* (`arXiv:1910.03435v2`), in Lean with standard Lean axioms.
+Coupling"* (`arXiv:1910.03435v4`), in Lean with standard Lean axioms.
 
 ## Main declarations
 
@@ -44,7 +44,7 @@ Coupling"* (`arXiv:1910.03435v2`), in Lean with standard Lean axioms.
 
 ## Source correspondence
 
-Corresponds to Section 3.1, Eqs. (38)--(42) of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`):
+Corresponds to Section 3.1, Eqs. (38)--(42) of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`):
 - `firstFourierH`, `firstFourierA`, `firstFourierB`, `firstFourier_lock_eqs_iff`,
   `firstFourier_inPhase_antiPhase_iff`, `firstFourier_outOfPhase_cos_eq`,
   `firstFourier_outOfPhase_trichotomy`, `firstFourier_inPhase_antiPhase_deriv_eq_A`,

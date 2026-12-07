@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ben Wallis, "Subrearrangement-invariant
-   function spaces", arXiv:1903.04009, https://arxiv.org/abs/1903.04009. Original paper
-   copyright (c) 2019 the author(s), licensed under CC BY 4.0
+   function spaces", arXiv:1903.04009v2, https://arxiv.org/abs/1903.04009v2. Original paper
+   copyright (c) 2019-2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -18,7 +18,7 @@ public import Papers.arxiv_1903_04009.MeasureIso
 # The Schreier Function Space on $(0, \infty)$
 
 Formalization of the Schreier-type function space example in Section 2 of Ben Wallis,
-*"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009`), proved under standard Lean
+*"Subrearrangement-invariant function spaces"* (`arXiv:1903.04009v2`), proved under standard Lean
 axioms:
 
 - **Schreier family and function norm**: `schreierFamily` consists of all Lebesgue-measurable
@@ -51,7 +51,7 @@ axioms:
 
 ## Source correspondence
 
-Corresponds to `Example 2.11` of `arXiv:1903.04009`.
+Corresponds to `Example 2.11` of `arXiv:1903.04009v2`.
 -/
 
 public section

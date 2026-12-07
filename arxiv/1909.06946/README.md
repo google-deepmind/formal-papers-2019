@@ -1,5 +1,7 @@
 # A Stochastic Proximal Point Algorithm for Saddle-Point Problems (`arXiv:1909.06946v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, algorithms, convergence theorems, extensions,
 and policy-evaluation proximal formulas from Luo Luo, Cheng Chen, Yujun Li, Guangzeng Xie, and
 Zhihua Zhang, *A Stochastic Proximal Point Algorithm for Saddle-Point Problems*

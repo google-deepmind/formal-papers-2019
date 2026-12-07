@@ -2,7 +2,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jonathan Boretsky, Jenna Zomback, "A tiling
    property for actions of amenable groups along Tempelman Følner sequences",
-   arXiv:1904.10031 (v1), https://arxiv.org/abs/1904.10031. Original paper copyright (c) 2019 the
+   arXiv:1904.10031 (v4), https://arxiv.org/abs/1904.10031. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
    Modifications: mathematical statements and proofs translated and formalized in Lean 4; no
@@ -23,7 +23,7 @@ import TauCeti.GroupTheory.Amenable.Abelian
 
 Formalization of the analytic reduction from `HasTilingProperty` to almost-everywhere pointwise
 ergodic convergence for Boretsky and Zomback, *A tiling property for actions of amenable groups
-along Tempelman Følner sequences* (`arXiv:1904.10031v1`), formalized under standard Lean axioms.
+along Tempelman Følner sequences* (`arXiv:1904.10031v4`), formalized under standard Lean axioms.
 
 ## Main declarations
 
@@ -55,7 +55,7 @@ along Tempelman Følner sequences* (`arXiv:1904.10031v1`), formalized under stan
 
 ## Formalization notes
 
-In Section 3 (Theorem 4, lines 262–271) of `arXiv:1904.10031v1`, Tserunyan's reduction is stated
+In Section 3 (Theorem 4, lines 262–271) of `arXiv:1904.10031v4`, Tserunyan's reduction is stated
 for an arbitrary sequence $(F_n)$ of finite subsets of $\Gamma$ possessing the tiling property, and
 line 271 of the proof asserts that the upper orbit average
 $f^*(x) := \limsup_{n \to \infty} A_f[F_n \cdot x]$ is $\Gamma$-invariant. Without an asymptotic

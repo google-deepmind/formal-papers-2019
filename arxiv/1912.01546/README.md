@@ -1,5 +1,7 @@
 # On the deficiency of complete multipartite graphs (`arXiv:1912.01546v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Armen R. Davtyan, Gevorg M. Minasyan, and Petros A. Petrosyan, *On the deficiency of complete multipartite graphs*, `arXiv:1912.01546v1` (submitted 2019-12-03).
 
 ## Source & Attribution

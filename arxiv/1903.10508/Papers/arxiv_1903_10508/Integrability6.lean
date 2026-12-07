@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Nikolay Gromov, Amit Sever, "The
-   Holographic Fishchain", arXiv:1903.10508 (v1), https://arxiv.org/abs/1903.10508, DOI:
+   Holographic Fishchain", arXiv:1903.10508 (v3), https://arxiv.org/abs/1903.10508, DOI:
    https://doi.org/10.1103/PhysRevLett.123.081602. Original paper copyright (c) 2019 the
    author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided
    without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
@@ -23,7 +23,7 @@ import Mathlib.Analysis.Calculus.MeanValue
 
 Discrete zero-curvature condition Eq. (15), conservation of the representation `6`
 transfer matrix `𝕋^6(u)` (Eq. (16)), and the sign discrepancy resolution on `𝕋^6(0)`
-(`main.tex:286-295`) for Gromov and Sever's holographic fishchain (`arXiv:1903.10508v1`). The
+(`main.tex:286-295`) for Gromov and Sever's holographic fishchain (`arXiv:1903.10508v3`). The
 underlying algebraic rank-one, `q_i^2`, and current-charge commutator identities are proved in
 `Papers.arxiv_1903_10508.Integrability6Algebra` and re-exported here. All results use standard
 Lean axioms only.

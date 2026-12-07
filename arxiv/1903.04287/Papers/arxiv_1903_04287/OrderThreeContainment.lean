@@ -14,7 +14,7 @@ exclusivity bridge between the `(q + 1)(q² + q)` affine and projective-line sub
 disjoint-containment characterization within a fixed subset, and the worked containment
 example on the first subset family from Section 4 (lines 938–1034) of Edyta Bartnicka and Metod
 Saniga, *Affine and Projective Planes Linked with Projective Lines over Certain Rings of Lower
-Triangular Matrices* (`arXiv:1903.04287v1`), under standard Lean axioms.
+Triangular Matrices* (`arXiv:1903.04287v2`), under standard Lean axioms.
 
 ## Main declarations
 * **Canonical and general submodule containment**:

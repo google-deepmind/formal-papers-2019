@@ -23,6 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1910.06297"
     source_category: "arxiv"
     arxiv: "1910.06297"
+    arxiv_version: "v2"
     submitted_date: "2019-10-14"
     updated_date: "2020-11-15"
     venue: "Serdica Mathematical Journal Volume 46, Number 1, 2020, Serdica Math J"

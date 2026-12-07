@@ -1,5 +1,7 @@
 # *(Re)constructing Code Loops* (`arXiv:1903.02748`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Ben Nagy and David Michael Roberts, *(Re)constructing Code Loops*.
 
 ## Formalization Notes
@@ -65,7 +67,7 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 - **Title**: *(Re)constructing Code Loops*
 - **Author(s)**: Ben Nagy, David Michael Roberts
 - **Copyright**: Copyright © 2019–2020 Ben Nagy, David Michael Roberts (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1903.02748 (`arXiv:1903.02748`, submitted 2019-03-07, updated 2020-03-11, manuscript dated 10 March 2020); DOI: https://doi.org/10.1080/00029890.2021.1852047; American Mathematical Monthly 128 Issue 2 (2021) 151–161
+- **Source**: https://arxiv.org/abs/1903.02748 (`arXiv:1903.02748v2`, submitted 2019-03-07, updated 2020-03-11, manuscript dated 10 March 2020); DOI: https://doi.org/10.1080/00029890.2021.1852047; American Mathematical Monthly 128 Issue 2 (2021) 151–161
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -1,5 +1,7 @@
 # Minimization of Visibly Pushdown Automata is NP-Complete (`arXiv:1907.09563`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Olivier Gauwin, Anca Muscholl, and Michael Raskin,
 *"Minimization of visibly pushdown automata is NP-complete"* (`arXiv:1907.09563`,
 DOI `10.23638/LMCS-16(1:14)2020`).
@@ -24,7 +26,7 @@ and `Papers/arxiv_1907_09563/RepairedReductionPoly.lean`; see [Formalization Not
 - **Title**: *Minimization of visibly pushdown automata is NP-complete*
 - **Author(s)**: Olivier Gauwin, Anca Muscholl, Michael Raskin
 - **Copyright**: Copyright © 2019–2020 Olivier Gauwin, Anca Muscholl, Michael Raskin (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1907.09563 (`arXiv:1907.09563v2`, LMCS 2020 manuscript dated Feb. 13, 2020); DOI: https://doi.org/10.23638/LMCS-16(1:14)2020
+- **Source**: https://arxiv.org/abs/1907.09563 (`arXiv:1907.09563v3`, LMCS 2020 manuscript dated Feb. 13, 2020); DOI: https://doi.org/10.23638/LMCS-16(1:14)2020
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -50,7 +52,7 @@ All declarations live in `namespace Papers.arxiv_1907_09563` and are re-exported
 
 ## Source-to-Lean Index
 
-| Source item (`main.tex`, `arXiv:1907.09563v2`) | Lean declaration(s) in `Papers.arxiv_1907_09563` |
+| Source item (`main.tex`, `arXiv:1907.09563v3`) | Lean declaration(s) in `Papers.arxiv_1907_09563` |
 | :--- | :--- |
 | VPA & deterministic VPA definitions (`main.tex:245-298`) | `VPSymbol`, `VPAConfig`, `VPA`, `DVPA`, `DVPA.toVPA`, `DVPA.toVPA_isDeterministic` |
 | Stack-alphabet bound `|Γ| ≤ |Q|·|Σ_c|` (`main.tex:307-308`) | `DVPA.canonicalStack`, `DVPA.canonicalStack_language` |
@@ -81,7 +83,7 @@ All declarations live in `namespace Papers.arxiv_1907_09563` and are re-exported
 
 ## Formalization Notes
 
-During the formalization of Section 3 (`main.tex`, `arXiv:1907.09563v2`),
+During the formalization of Section 3 (`main.tex`, `arXiv:1907.09563v3`),
 three subtleties arose in the literal statements of the reduction from 3-colorability to
 `MinImmersion`. Each subtlety is witnessed by a compiling theorem under standard Lean axioms in
 `Papers/arxiv_1907_09563/SourceSection3Audit.lean`, and all downstream results — including

@@ -58,7 +58,7 @@ Read against `arXiv:1903.10884v2` (`neutronSpin.tex`) Abstract (line 74), Sectio
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -349,7 +349,7 @@ end ForwardNonlinearity
 section ResidualNonConvexity
 
 /-- Squared Frobenius norm `‖M‖_F² = ∑ i, ∑ j, (M i j) ^ 2` of a real `n × n` matrix. -/
-def matrixFrobNormSq {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : ℝ := ∑ i, ∑ j, (M i j) ^ 2
+@[expose] def matrixFrobNormSq {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) : ℝ := ∑ i, ∑ j, (M i j) ^ 2
 
 lemma matrixFrobNormSq_def {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ) :
     matrixFrobNormSq M = ∑ i, ∑ j, (M i j) ^ 2 := rfl
@@ -387,6 +387,7 @@ theorem matrixFrobNormSq_sub_rodriguesRotation {k : EuclideanSpace ℝ (Fin 3)} 
     sum_sq_sub_rodriguesRotation hk ϕ₁ ϕ₂
 
 /-- Planar $L^2(\mathbb{S}^1 \times \mathbb{R})$ squared-residual objective on `affinePlane η z`. -/
+@[expose]
 def planarSinogramResidualSq (γ_N v : ℝ) (η : EuclideanSpace ℝ (Fin 3)) (hη : ‖η‖ = 1) (z : ℝ)
     (B : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (S_meas : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 → ℝ → Matrix (Fin 3) (Fin 3) ℝ) :
@@ -931,7 +932,7 @@ end ResidualNonConvexity
 section MNKMIteration
 
 /-- Undamped Newton–Kantorovich field update `B^{n+1} = B^n + δB^n` (Eq. (18)). -/
-def mnkmStep (B δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) :
+@[expose] def mnkmStep (B δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) := B + δB
 
 lemma mnkmStep_def (B δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) :
@@ -941,7 +942,7 @@ lemma mnkmStep_def (B δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (F
     (x : EuclideanSpace ℝ (Fin 3)) : mnkmStep B δB x = B x + δB x := rfl
 
 /-- Damped Modified Newton–Kantorovich update `B^{n+1} = B^n + α • δB^n` (Eq. (20)). -/
-def dampedMNKMStep (α : ℝ) (B δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) :
+@[expose] def dampedMNKMStep (α : ℝ) (B δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) :
     EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3) := B + α • δB
 
 lemma dampedMNKMStep_def (α : ℝ) (B δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) :
@@ -956,7 +957,7 @@ theorem dampedMNKMStep_one (B δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpac
     dampedMNKMStep 1 B δB = mnkmStep B δB := by rw [dampedMNKMStep_def, mnkmStep_def, one_smul]
 
 /-- Sequence of damped MNKM iterates from `B₀` with step sizes `α_seq` and directions `δB_seq`. -/
-def dampedMNKMIterate (B₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
+@[expose] def dampedMNKMIterate (B₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3))
     (α_seq : ℕ → ℝ) (δB_seq : ℕ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) :
     ℕ → EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)
   | 0 => B₀
@@ -975,7 +976,7 @@ def dampedMNKMIterate (B₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ 
 
 /-- Exact 3-point quadratic line-search minimizer (Section 10, line 520): the vertex `-b / (2 * a)`
 of the quadratic interpolating `(0, r₀)`, `(h, r₁)`, `(2 * h, r₂)`. -/
-def quadraticLineSearchMinimizer (h r₀ r₁ r₂ : ℝ) : ℝ :=
+@[expose] def quadraticLineSearchMinimizer (h r₀ r₁ r₂ : ℝ) : ℝ :=
   h * (3 * r₀ - 4 * r₁ + r₂) / (2 * (r₀ - 2 * r₁ + r₂))
 
 lemma quadraticLineSearchMinimizer_def (h r₀ r₁ r₂ : ℝ) :
@@ -1206,6 +1207,7 @@ section CyclicRadonMNKM
 /-- Cyclic Radon Modified Newton–Kantorovich update predicate (Algorithm 1,
 line 530): on `affinePlane η z`, the three planar Radon components of `δB` equal `(v / γ_N)` times
 the cyclic `(0, 1)`, `(1, 2)`, `(2, 0)` entries of `S_meas ω s - pntmfPlanarForward ... B_n ω s`. -/
+@[expose]
 def IsCyclicRadonMNKMUpdate (γ_N v : ℝ) (η : EuclideanSpace ℝ (Fin 3)) (hη : ‖η‖ = 1) (z : ℝ)
     (S_meas : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 → ℝ → Matrix (Fin 3) (Fin 3) ℝ)
     (B_n δB : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)) : Prop :=

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bishal Deb, Ankita Sarkar, Nupur Kumari,
    Akash Rupela, Piyush Gupta, Balaji Krishnamurthy, "Multimapper: Data Density Sensitive
-   Topological Visualization", arXiv:1903.02755 (v1), https://arxiv.org/abs/1903.02755v1, DOI:
+   Topological Visualization", arXiv:1903.02755 (v2), https://arxiv.org/abs/1903.02755v2, DOI:
    https://doi.org/10.1109/ICDMW.2018.00153. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -45,7 +45,7 @@ standard Lean axioms:
 
 ## Source correspondence
 
-Formalizes Section `sec:det bad` ("Detecting a Bad Mapper") of `main.tex` (`arXiv:1903.02755v1`):
+Formalizes Section `sec:det bad` ("Detecting a Bad Mapper") of `main.tex` (`arXiv:1903.02755v2`):
 - Definition  (Reeb space and Reeb graph) and the fiber path-connectedness
   remark (`reebRel_iff_joined_of_locallyPathConnected`, `exists_reebRel_not_joined_real_codomain`).
 - Good-cover contractibility violation criterion (`β₀ > 1`) and Subsection

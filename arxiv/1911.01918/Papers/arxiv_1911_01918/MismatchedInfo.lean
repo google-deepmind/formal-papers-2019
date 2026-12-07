@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hu Qiang, Gao Feifei, Zhang Hao, Jin Shi,
    Li Geoffrey Ye, "Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and
-   Comparison", arXiv:1911.01918 (v1), https://arxiv.org/abs/1911.01918. Original paper
+   Comparison", arXiv:1911.01918 (v3), https://arxiv.org/abs/1911.01918. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -40,7 +40,7 @@ import TauCeti.Probability.Distributions.Gaussian.Sum
 # Robustness to Mismatched Statistics and Training Distributions
 
 This module formalizes Section 4 of
-`inference.tex` (`arXiv:1911.01918v1`) under standard Lean axioms:
+`inference.tex` (`arXiv:1911.01918v3`) under standard Lean axioms:
 
 - **Section 4.1 (Mismatched LMMSE)**: `lmmseMismatchedEstimator` (`\eqref{estimate}` with the
   pilot symbol `\tau`), `lmmse_mismatched_mse_eq` (`\eqref{lmmse}`), repaired

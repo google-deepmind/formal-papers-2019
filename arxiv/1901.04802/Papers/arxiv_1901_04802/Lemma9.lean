@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chula J. Jayawardene, "Star-critical Ramsey
    numbers for cycles versus the complete graph on 5 vertices", arXiv:1901.04802,
-   https://arxiv.org/abs/1901.04802v1. Original paper copyright (c) 2019 the author(s), licensed
+   https://arxiv.org/abs/1901.04802v2. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -21,7 +21,7 @@ import TauCeti.Combinatorics.SimpleGraph.CycleGraph
 /-!
 # Lemma 9(b)–(e): Classification of All $r(C_n, K_5)$-Critical Graphs for $n \ge 5$
 
-Completes Lemma 9 of Jayawardene (`arXiv:1901.04802v1`), characterizing up to
+Completes Lemma 9 of Jayawardene (`arXiv:1901.04802v2`), characterizing up to
 graph isomorphism all $r(C_n, K_5)$-critical graphs (`IsCycleK5Critical G n`) for every $n \ge 4$:
 - **Part (b)** (`lemma9b`, $n = 5$): 30 pairwise non-isomorphic critical graphs `R4n4 5 k`
   (`k : Fin 30`).

@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Pamela Fleischmann, Mitja Kulczynski, Dirk
-   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v1),
+   Nowotka, "On Collapsing Prefix Normal Words", arXiv:1905.11847 (v2),
    https://arxiv.org/abs/1905.11847. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -13,10 +13,10 @@ module
 public import Papers.arxiv_1905_11847.Collapsing
 
 /-!
-# Collapse Band and Collapsing Index Bounds (`arXiv:1905.11847v1`, Sec. 4.2)
+# Collapse Band and Collapsing Index Bounds (`arXiv:1905.11847v2`, Sec. 4.2)
 
 This module formalizes the collapse-band analysis in Section 4 (`recursiveconstr.tex`) of
-Fleischmann, Kulczynski, Nowotka, and Poulsen (`arXiv:1905.11847v1`):
+Fleischmann, Kulczynski, Nowotka, and Poulsen (`arXiv:1905.11847v2`):
 - Lemma `\ref{schlauch1}`: the lower band word `u = (1 w[1..n-1])^R` collapses with `w` and
   minimizes `f_v(i)` and `σ(v)` among all collapsing words `v ↔ w`,
 - Lemma `\ref{schlauch2}`: refutation counterexamples (`n = 5`, `n = 6`, and non-LR `n = 4`)

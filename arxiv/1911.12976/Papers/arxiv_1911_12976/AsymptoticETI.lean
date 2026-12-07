@@ -22,7 +22,7 @@ import Mathlib.Data.EReal.BigOperators
 Martingale strong laws of large numbers along TVMDP trajectories, asymptotic consistency of
 Change-Conscious Maximum Likelihood Estimation (CCMLE) in the eventually time-invariant (ETI)
 regime, and almost-sure vanishing of estimate uncertainty for *Learning and Planning for
-Time-Varying MDPs Using Maximum Likelihood Estimation* (`arXiv:1911.12976v1`), proved under
+Time-Varying MDPs Using Maximum Likelihood Estimation* (`arXiv:1911.12976v2`), proved under
 standard Lean axioms.
 
 ## Main declarations

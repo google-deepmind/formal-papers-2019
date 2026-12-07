@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Jie Han, Yoshiharu Kohayakawa, Shoham
    Letzter, Guilherme Oliveira Mota, Olaf Parczyk, "The size-Ramsey number of 3-uniform tight
-   paths", arXiv:1907.08086v2 (submitted 2019; published in Advances in Combinatorics, 2021:5),
+   paths", arXiv:1907.08086v3 (submitted 2019; published in Advances in Combinatorics, 2021:5),
    https://arxiv.org/abs/1907.08086, DOI: https://doi.org/10.19086/aic.24581. Original paper
    copyright (c) 2019–2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -23,7 +23,7 @@ public import Papers.arxiv_1907_08086.TwoThreeGraph
 This module formalizes the host hypergraph construction, monochromatic cluster extraction,
 auxiliary `(2,3)`-graph tight-path embedding, and connector-deletion cleanup under standard Lean
 axioms for *The size-Ramsey number of 3-uniform tight paths* by Han, Kohayakawa, Letzter, Mota,
-and Parczyk (`arXiv:1907.08086v2`, *Advances in Combinatorics* 2021:5):
+and Parczyk (`arXiv:1907.08086v3`, *Advances in Combinatorics* 2021:5):
 1. `graphPower` degree bounds, `graphBlowup`, `triangleHypergraph`, `clusterFinset`,
    and degree/edge bounds;
 2. `exists_majority_mono_clusters_blowup` and `exists_majority_mono_clusters`;
@@ -42,7 +42,7 @@ and Parczyk (`arXiv:1907.08086v2`, *Advances in Combinatorics* 2021:5):
 
 ## Source correspondence
 
-- `tight.tex` (`arXiv:1907.08086v2`), Section 4: host construction (lines 543–552),
+- `tight.tex` (`arXiv:1907.08086v3`), Section 4: host construction (lines 543–552),
   Ramsey clusters (lines 555–563), auxiliary $(2,3)$-graph $F$ (lines 631–648), and connector
   cleanup along $P_{\ell n}^k$ (lines 672–712).
 

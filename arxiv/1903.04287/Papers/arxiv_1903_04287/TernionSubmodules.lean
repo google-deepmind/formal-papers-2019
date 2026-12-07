@@ -9,7 +9,7 @@ import Mathlib.Tactic.LinearCombination
 
 This module formalizes Section 3 (up to Example 1) of Edyta Bartnicka and Metod Saniga,
 *Affine and Projective Planes Linked with Projective Lines over Certain Rings of Lower Triangular
-Matrices* (`arXiv:1903.04287v1`), under standard Lean axioms, classifying all free and non-free left
+Matrices* (`arXiv:1903.04287v2`), under standard Lean axioms, classifying all free and non-free left
 cyclic submodules of `TernionRing F × TernionRing F`, partitioning `ℙ(T(q))` into `q + 1` canonical
 point sets, resolving the Corollary 1 erratum, and establishing the incidence equations of
 Example 1.

@@ -17,7 +17,7 @@ public import PaperLib.Topology.TopologicalSpace.BishopSpace.Setoid
 
 This module formalizes Section 8 and the introductory quotient construction of Section 9
 (`submission.tex`, lines 2909–2939) of Petrakis, *Direct spectra of Bishop spaces and their
-limits* (`arXiv:1907.03273v2`, LMCS 17(2:4), 2021).
+limits* (`arXiv:1907.03273v4`, LMCS 17(2:4), 2021).
 
 It develops set-indexed families of Bishop subsets (`BishopSubsetFamily`), family-of-subsets maps
 (`BishopSubsetFamilyMap`) and equivalence (`BishopSubsetFamilyEquiv`, `BishopSubsetFamily.Equiv`),
@@ -55,7 +55,7 @@ quotient `eqlQuot` used to construct direct limits.
 
 ## Source correspondence
 
-- `arXiv:1907.03273v2` (`submission.tex`, LMCS 17(2:4), 2021):
+- `arXiv:1907.03273v4` (`submission.tex`, LMCS 17(2:4), 2021):
   - Definition 8.1: `BishopSubsetFamily`, `BishopSubsetFamily.subset`,
     `BishopSubsetFamily.transport_comp`, `BishopSubsetFamily.subsetEquiv_of_rel`,
     `BishopSubsetFamily.obj_equiv_of_rel`, `constSubsetFamily`. (The transport laws

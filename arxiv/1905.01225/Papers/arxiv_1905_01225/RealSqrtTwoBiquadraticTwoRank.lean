@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -45,7 +45,7 @@ import TauCeti.RingTheory.Norm.Quadratic
 Formalizes Kučera's odd class number theorem for $L_p^+ = \mathbb{Q}(\sqrt{2}, \sqrt{p})$
 ($p \equiv 1 \pmod 8$, $(2/p)_4 \ne (p/2)_4$) and McCall–Parry–Ranalli Proposition 2 for
 $\mathbb{Q}(\sqrt{2}, \sqrt{-pq})$ and $\mathbb{Q}(\sqrt{2}, \sqrt{-q_1 q_2})$ used in
-Section 5 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`).
+Section 5 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v4`).
 
 ## Main declarations
 
@@ -58,7 +58,7 @@ Section 5 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`).
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`):
+- `main.tex` (`arXiv:1905.01225v4`):
   - Section 5.3, proof of Proposition 5.8 (`\cite[Theorem 2]{kuvcera1995parity}`, lines 715–717).
   - Section 5.4, proofs of Theorems 5.16–5.17 (`\cite[Proposition 2]{mccall1995imaginary}`,
     lines 976, 996).

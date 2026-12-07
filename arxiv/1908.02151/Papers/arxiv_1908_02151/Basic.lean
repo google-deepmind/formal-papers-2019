@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stanley Rabinowitz, "Relationships Between
-   Six Incircles", arXiv:1908.02151 (v1), https://arxiv.org/abs/1908.02151v1. Original paper
+   Six Incircles", arXiv:1908.02151 (v2), https://arxiv.org/abs/1908.02151v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -29,7 +29,7 @@ import Mathlib.Geometry.Euclidean.Volume.Triangle
 # Six Cevian Subtriangles and Basic Inradius/Area Identities
 
 This module sets up the geometric configuration of Stanley Rabinowitz, *Relationships Between Six
-Incircles* (`arXiv:1908.02151v1`, Sections 2 and 7): given a Euclidean triangle `T` with vertices
+Incircles* (`arXiv:1908.02151v2`, Sections 2 and 7): given a Euclidean triangle `T` with vertices
 `A = T.points 0`, `B = T.points 1`, `C = T.points 2` and an interior point `M ∈ T.interior`,
 the cevians through `M` meet the opposite sides at `D = T.cevianPoint M 0`,
 `E = T.cevianPoint M 1`, and `F = T.cevianPoint M 2`, partitioning `T` counterclockwise into six

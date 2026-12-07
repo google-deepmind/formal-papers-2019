@@ -1,10 +1,12 @@
-# Enriched Categories and Tropical Mathematics (`arXiv:1909.07620v1`)
+# Enriched Categories and Tropical Mathematics (`arXiv:1909.07620v2`)
 
-A complete, `sorry`-free Lean 4 formalization of Soichiro Fujii, *Enriched categories and tropical mathematics* (`arXiv:1909.07620v1`), proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) strictly inside `namespace Papers.arxiv_1909_07620`.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+A complete, `sorry`-free Lean 4 formalization of Soichiro Fujii, *Enriched categories and tropical mathematics* (`arXiv:1909.07620v2`), proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) strictly inside `namespace Papers.arxiv_1909_07620`.
 
 ## Formalization Notes
 
-The notes below record mathematical statement and formula discrepancies identified in the compiled LaTeX source (`0paper.tex`, `arXiv:1909.07620v1`: Soichiro Fujii, *Enriched categories and tropical mathematics*, 2019) during formalization in Lean 4, together with the verified Lean counterexamples and amended statements.
+The notes below record mathematical statement and formula discrepancies identified in the compiled LaTeX source (`0paper.tex`, `arXiv:1909.07620v2`: Soichiro Fujii, *Enriched categories and tropical mathematics*, 2019) during formalization in Lean 4, together with the verified Lean counterexamples and amended statements.
 
 ### 1. Legendre–Fenchel biconjugate order direction and $-\infty$-dichotomy (`ex:Legendre_Fenchel`, lines 790 and 977–979)
 
@@ -44,7 +46,7 @@ The notes below record mathematical statement and formula discrepancies identifi
 - **Title**: *Enriched categories and tropical mathematics*
 - **Author(s)**: Soichiro Fujii
 - **Copyright**: Copyright © 2019 Soichiro Fujii (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1909.07620 (`arXiv:1909.07620v1`); arXiv math.CT (2019)
+- **Source**: https://arxiv.org/abs/1909.07620 (`arXiv:1909.07620v2`); arXiv math.CT (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

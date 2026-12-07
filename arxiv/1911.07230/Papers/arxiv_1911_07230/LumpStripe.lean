@@ -103,7 +103,7 @@ with closed-form antiderivatives for constant and linear `b(t)` (Figs. 3–5).
   recovers the true value `√(88 / 27)` (`lumpStripeTheta6RawComplex_eq_lumpStripeTheta6`).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -116,7 +116,7 @@ open scoped ContDiff Interval ComplexOrder
 
 /-- Mixed lump–stripe ansatz `ξ = ζ^2 + ς^2 + ϑ₅(t) + α₁₄(t) exp(ϑ₁₃(t) + ϑ₁₀ x + ϑ₁₁ y + ϑ₁₂ z)`
 combining the quadratic lump polynomial with an exponential stripe wave. -/
-def lumpStripeXi (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ)
+@[expose] def lumpStripeXi (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ)
     (ϑ₄ ϑ₅ ϑ₉ ϑ₁₃ α₁₄ : ℝ → ℝ) (p : Spacetime) : ℝ :=
   quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₄ ϑ₅ ϑ₉ p +
     α₁₄ (coordT p) *
@@ -597,30 +597,56 @@ theorem expandedBilinearBkpResidual_lumpStripeXi
 /-! ### 2. Parameter Solution (Eq. (15)) and Bilinear / BKP Verification -/
 
 /-- Cancelled real branch `ϑ₆ = ε₁ √(ϑ₆^2)` of Eq. (15). -/
-def lumpStripeTheta6 (ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] def lumpStripeTheta6 (ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   ε₁ * Real.sqrt (lumpStripeTheta6Sq ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂)
 
+theorem lumpStripeTheta6_def (ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) :
+    lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ =
+      ε₁ * Real.sqrt (lumpStripeTheta6Sq ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂) := rfl
+
 /-- Inner radicand of the numerator square root in the uncancelled Eq. (15) formula for `ϑ₆`. -/
-def lumpStripeTheta6NumRadicand (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] def lumpStripeTheta6NumRadicand (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   -(ϑ₂ ^ 3 * ϑ₁₀ ^ 2 * (ϑ₁₀ + ϑ₁₁ + ϑ₁₂) *
     (ϑ₁₁ ^ 2 + 2 * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₁₂ ^ 2) *
     lumpStripeQ1 ϑ₁₀ ϑ₁₁ ϑ₁₂ * lumpStripeQ2 ϑ₁₀ ϑ₁₁ ϑ₁₂) /
     (ϑ₁₁ ^ 2 * (lumpStripeD ϑ₁₀ ϑ₁₁ ϑ₁₂) ^ 3)
 
+theorem lumpStripeTheta6NumRadicand_def (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) :
+    lumpStripeTheta6NumRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ =
+      -(ϑ₂ ^ 3 * ϑ₁₀ ^ 2 * (ϑ₁₀ + ϑ₁₁ + ϑ₁₂) *
+        (ϑ₁₁ ^ 2 + 2 * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₁₂ ^ 2) *
+        lumpStripeQ1 ϑ₁₀ ϑ₁₁ ϑ₁₂ * lumpStripeQ2 ϑ₁₀ ϑ₁₁ ϑ₁₂) /
+        (ϑ₁₁ ^ 2 * (lumpStripeD ϑ₁₀ ϑ₁₁ ϑ₁₂) ^ 3) := rfl
+
 /-- Inner radicand of the denominator square root in the uncancelled Eq. (15) formula for `ϑ₆`. -/
-def lumpStripeTheta6DenRadicand (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] def lumpStripeTheta6DenRadicand (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   ϑ₂ * (ϑ₁₀ + ϑ₁₁ + ϑ₁₂) * (ϑ₁₁ ^ 2 + 2 * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₁₂ ^ 2) *
     lumpStripeQ1 ϑ₁₀ ϑ₁₁ ϑ₁₂ / lumpStripeD ϑ₁₀ ϑ₁₁ ϑ₁₂
 
+theorem lumpStripeTheta6DenRadicand_def (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) :
+    lumpStripeTheta6DenRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ =
+      ϑ₂ * (ϑ₁₀ + ϑ₁₁ + ϑ₁₂) * (ϑ₁₁ ^ 2 + 2 * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₁₂ ^ 2) *
+        lumpStripeQ1 ϑ₁₀ ϑ₁₁ ϑ₁₂ / lumpStripeD ϑ₁₀ ϑ₁₁ ϑ₁₂ := rfl
+
 /-- Literal real two-radical formula for `ϑ₆` printed in Eq. (15). -/
-def lumpStripeTheta6RawReal (ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] def lumpStripeTheta6RawReal (ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   (ε₁ * Real.sqrt (lumpStripeTheta6NumRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂)) /
     (Real.sqrt 3 * Real.sqrt (lumpStripeTheta6DenRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂))
 
+theorem lumpStripeTheta6RawReal_def (ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) :
+    lumpStripeTheta6RawReal ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ =
+      (ε₁ * Real.sqrt (lumpStripeTheta6NumRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂)) /
+        (Real.sqrt 3 * Real.sqrt (lumpStripeTheta6DenRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂)) := rfl
+
 /-- Literal principal-branch complex two-radical formula for `ϑ₆` in Eq. (15). -/
-def lumpStripeTheta6RawComplex (ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℂ :=
+@[expose] def lumpStripeTheta6RawComplex (ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℂ :=
   ((ε₁ : ℂ) * Complex.sqrt (lumpStripeTheta6NumRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℂ)) /
     ((Real.sqrt 3 : ℂ) * Complex.sqrt (lumpStripeTheta6DenRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℂ))
+
+theorem lumpStripeTheta6RawComplex_def (ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) :
+    lumpStripeTheta6RawComplex ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ =
+      ((ε₁ : ℂ) * Complex.sqrt (lumpStripeTheta6NumRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℂ)) /
+        ((Real.sqrt 3 : ℂ) * Complex.sqrt (lumpStripeTheta6DenRadicand ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℂ)) := rfl
 
 private lemma lumpStripeTheta6NumRadicand_div_three_mul_denRadicand
     {ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ}
@@ -684,33 +710,59 @@ theorem lumpStripeTheta6RawComplex_eq_lumpStripeTheta6
   rw [hcancel, hreal]
 
 /-- Variable coefficient `a(t)` determined by `b(t)` in Eq. (15). -/
-def lumpStripeACoeff (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpStripeACoeff (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   2 * (ϑ₁₁ ^ 2 + 2 * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₁₂ ^ 2) * b t /
     (ϑ₁₀ * ϑ₁₁ * (ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2))
 
+theorem lumpStripeACoeff_def (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) (b : ℝ → ℝ) (t : ℝ) :
+    lumpStripeACoeff ϑ₁₀ ϑ₁₁ ϑ₁₂ b t =
+      2 * (ϑ₁₁ ^ 2 + 2 * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₁₂ ^ 2) * b t /
+        (ϑ₁₀ * ϑ₁₁ * (ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2)) := rfl
+
 /-- Phase function `ϑ₄(t)` of the first quadratic wave in Eq. (15). -/
-def lumpStripeTheta4 (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpStripeTheta4 (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   let ϑ₃ := lumpStripeTheta3 ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
   let ϑ₆ := lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
   η₁₅ + ∫ s in (1 : ℝ)..t,
     (ϑ₁ - ϑ₂ - ϑ₃) * (ϑ₃ ^ 2 - ϑ₆ ^ 2) * b s / ((ϑ₂ + ϑ₃) ^ 2 + ϑ₆ ^ 2)
 
+theorem lumpStripeTheta4_def (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ : ℝ) (b : ℝ → ℝ) (t : ℝ) :
+    lumpStripeTheta4 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ b t =
+      (let ϑ₃ := lumpStripeTheta3 ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+      let ϑ₆ := lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+      η₁₅ + ∫ s in (1 : ℝ)..t,
+        (ϑ₁ - ϑ₂ - ϑ₃) * (ϑ₃ ^ 2 - ϑ₆ ^ 2) * b s / ((ϑ₂ + ϑ₃) ^ 2 + ϑ₆ ^ 2)) := rfl
+
 /-- Phase function `ϑ₉(t)` of the second quadratic wave in Eq. (15). -/
-def lumpStripeTheta9 (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₆ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpStripeTheta9 (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₆ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   let ϑ₃ := lumpStripeTheta3 ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
   let ϑ₆ := lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
   η₁₆ + ∫ s in (1 : ℝ)..t,
     (ϑ₃ ^ 2 - ϑ₆ ^ 2) * (ϑ₆ ^ 2 + ϑ₁ * (ϑ₂ + ϑ₃)) * b s /
       (ϑ₆ ^ 3 + (ϑ₂ + ϑ₃) ^ 2 * ϑ₆)
 
+theorem lumpStripeTheta9_def (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₆ : ℝ) (b : ℝ → ℝ) (t : ℝ) :
+    lumpStripeTheta9 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₆ b t =
+      (let ϑ₃ := lumpStripeTheta3 ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+      let ϑ₆ := lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+      η₁₆ + ∫ s in (1 : ℝ)..t,
+        (ϑ₃ ^ 2 - ϑ₆ ^ 2) * (ϑ₆ ^ 2 + ϑ₁ * (ϑ₂ + ϑ₃)) * b s /
+          (ϑ₆ ^ 3 + (ϑ₂ + ϑ₃) ^ 2 * ϑ₆)) := rfl
+
 /-- Phase function `ϑ₁₃(t)` of the exponential stripe wave in Eq. (15). -/
-def lumpStripeTheta13 (ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ : ℝ) (b α₁₄ : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpStripeTheta13 (ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ : ℝ) (b α₁₄ : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₁₇ - ∫ s in (1 : ℝ)..t,
     ((ϑ₁₀ - ϑ₁₁ - ϑ₁₂) * (ϑ₁₀ ^ 2 + 3 * ϑ₁₂ ^ 2) * b s /
       (ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2) + deriv α₁₄ s / α₁₄ s)
 
+theorem lumpStripeTheta13_def (ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ : ℝ) (b α₁₄ : ℝ → ℝ) (t : ℝ) :
+    lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄ t =
+      η₁₇ - ∫ s in (1 : ℝ)..t,
+        ((ϑ₁₀ - ϑ₁₁ - ϑ₁₂) * (ϑ₁₀ ^ 2 + 3 * ϑ₁₂ ^ 2) * b s /
+          (ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2) + deriv α₁₄ s / α₁₄ s) := rfl
+
 /-- Auxiliary bilinear potential `ξ(x, y, z, t)` defined by Eq. (14) and Eq. (15). -/
-def lumpStripeTau (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ : ℝ) (b α₁₄ : ℝ → ℝ) :
+@[expose] def lumpStripeTau (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ : ℝ) (b α₁₄ : ℝ → ℝ) :
     Spacetime → ℝ :=
   let ϑ₃ := lumpStripeTheta3 ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
   let ϑ₆ := lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
@@ -721,10 +773,30 @@ def lumpStripeTau (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁�
     (lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄)
     α₁₄
 
+theorem lumpStripeTau_def (ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ : ℝ) (b α₁₄ : ℝ → ℝ)
+    (p : Spacetime) :
+    lumpStripeTau ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄ p =
+      (let ϑ₃ := lumpStripeTheta3 ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+      let ϑ₆ := lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+      lumpStripeXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ (-(ϑ₁ * ϑ₂) / ϑ₆) (-(ϑ₁ * ϑ₃) / ϑ₆) ϑ₁₀ ϑ₁₁ ϑ₁₂
+        (lumpStripeTheta4 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ b)
+        (fun _ ↦ 0)
+        (lumpStripeTheta9 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₆ b)
+        (lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄)
+        α₁₄ p) := rfl
+
 private lemma contDiff_deriv_of_contDiff_succ {f : ℝ → ℝ} {k : ℕ}
     (hf : ContDiff ℝ (k + 1 : ℕ) f) : ContDiff ℝ k (deriv f) := by
   rw [Nat.cast_add_one, contDiff_succ_iff_deriv] at hf
   exact hf.2.2
+
+private lemma lumpStripeTheta13_eq_add_integral
+    (ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ : ℝ) (b α₁₄ : ℝ → ℝ) :
+    lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄ = fun t : ℝ ↦
+      η₁₇ + ∫ s in (1 : ℝ)..t,
+        -((ϑ₁₀ - ϑ₁₁ - ϑ₁₂) * (ϑ₁₀ ^ 2 + 3 * ϑ₁₂ ^ 2) * b s /
+          (ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2) + deriv α₁₄ s / α₁₄ s) := by
+  ext t; dsimp only [lumpStripeTheta13]; rw [intervalIntegral.integral_neg, sub_eq_add_neg]
 
 /-- The parameter family of Eq. (15) solves the expanded bilinear BKP equation (Eq. (3))
 everywhere on `ℝ⁴`. -/
@@ -761,16 +833,12 @@ theorem isExpandedBilinearBkpOn_lumpStripe
   intro p _
   have h4 := primitive_hasDerivAt_of_continuous hg4_cont η₁₅ (coordT p)
   have h9 := primitive_hasDerivAt_of_continuous hg9_cont η₁₆ (coordT p)
-  have h13_eq : lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄ = fun t : ℝ ↦
-      η₁₇ + ∫ s in (1 : ℝ)..t,
-        -((ϑ₁₀ - ϑ₁₁ - ϑ₁₂) * (ϑ₁₀ ^ 2 + 3 * ϑ₁₂ ^ 2) * b s /
-          (ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2) + deriv α₁₄ s / α₁₄ s) := by
-    ext t; dsimp only [lumpStripeTheta13]; rw [intervalIntegral.integral_neg, sub_eq_add_neg]
   have h13 : HasDerivAt (lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄)
       (-((ϑ₁₀ - ϑ₁₁ - ϑ₁₂) * (ϑ₁₀ ^ 2 + 3 * ϑ₁₂ ^ 2) * b (coordT p) /
         (ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2) + deriv α₁₄ (coordT p) / α₁₄ (coordT p)))
       (coordT p) := by
-    rw [h13_eq]; exact primitive_hasDerivAt_of_continuous hg13_cont η₁₇ (coordT p)
+    rw [lumpStripeTheta13_eq_add_integral]
+    exact primitive_hasDerivAt_of_continuous hg13_cont η₁₇ (coordT p)
   have h14_at : HasDerivAt α₁₄ (deriv α₁₄ (coordT p)) (coordT p) :=
     (h14.differentiable one_ne_zero (coordT p)).hasDerivAt
   have hred := expandedBilinearBkpResidual_lumpStripeXi (lumpStripeACoeff ϑ₁₀ ϑ₁₁ ϑ₁₂ b) b
@@ -837,20 +905,15 @@ private lemma contDiff_lumpStripeTau_of_contDiff
   have h9_cd : ContDiff ℝ (k + 1 : ℕ) (lumpStripeTheta9 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₆ b) :=
     contDiff_primitive ((contDiff_const.mul hb).div_const _) η₁₆
   have hd14_cd : ContDiff ℝ k (deriv α₁₄) := contDiff_deriv_of_contDiff_succ h14
-  have h13_eq : lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄ = fun t : ℝ ↦
-      η₁₇ + ∫ s in (1 : ℝ)..t,
-        -((ϑ₁₀ - ϑ₁₁ - ϑ₁₂) * (ϑ₁₀ ^ 2 + 3 * ϑ₁₂ ^ 2) * b s /
-          (ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2) + deriv α₁₄ s / α₁₄ s) := by
-    ext t; dsimp only [lumpStripeTheta13]; rw [intervalIntegral.integral_neg, sub_eq_add_neg]
   have h13_cd : ContDiff ℝ (k + 1 : ℕ) (lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄) := by
-    rw [h13_eq]
+    rw [lumpStripeTheta13_eq_add_integral]
     exact contDiff_primitive
       ((((contDiff_const.mul hb).div_const _).add
         (hd14_cd.div (h14.of_le (by norm_cast; omega)) h14_ne)).neg) η₁₇
   exact contDiff_lumpStripeXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ (-(ϑ₁ * ϑ₂) / ϑ₆) (-(ϑ₁ * ϑ₃) / ϑ₆) ϑ₁₀ ϑ₁₁ ϑ₁₂
     h4_cd contDiff_const h9_cd h13_cd h14
 
-/-- Under `C^4` regularity of `b`, `C^5` regularity of `α₁₄`, and `α₁₄ > 0`, the potential
+/-- Under continuity of `b`, `C^1` regularity of `α₁₄`, and `α₁₄ > 0`, the potential
 `lumpStripeTau` is globally strictly positive on `ℝ⁴` and its Cole–Hopf transform solves the
 variable-coefficient `(3 + 1)`-D BKP equation (Eq. (1)) everywhere on `ℝ⁴`. -/
 theorem coleHopfTransform_lumpStripe_solves_bkp
@@ -859,31 +922,56 @@ theorem coleHopfTransform_lumpStripe_solves_bkp
     (hε : ε₁ ^ 2 = 1) (hsq_pos : 0 < lumpStripeTheta6Sq ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂)
     (hϑ₁₀ : ϑ₁₀ ≠ 0) (hϑ₁₁ : ϑ₁₁ ≠ 0) (hD : lumpStripeD ϑ₁₀ ϑ₁₁ ϑ₁₂ ≠ 0)
     (hdenom : ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2 ≠ 0)
-    (hb : ContDiff ℝ 4 b) (h14 : ContDiff ℝ 5 α₁₄) (h14_pos : ∀ t, 0 < α₁₄ t) :
+    (hb : Continuous b) (h14 : ContDiff ℝ 1 α₁₄) (h14_pos : ∀ t, 0 < α₁₄ t) :
     (∀ p : Spacetime, 0 < lumpStripeTau ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄ p) ∧
       IsBkpSolutionOn ρ (lumpStripeACoeff ϑ₁₀ ϑ₁₁ ϑ₁₂ b) b
         (coleHopfTransform ρ (lumpStripeTau ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄))
         Set.univ := by
   have h14_ne : ∀ t, α₁₄ t ≠ 0 := fun t ↦ (h14_pos t).ne'
   have hpos := lumpStripeTau_pos ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄ h14_pos
-  have hτ_cd : ContDiff ℝ 5 (lumpStripeTau ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄) := by
-    simpa using contDiff_lumpStripeTau_of_contDiff
-      ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ (k := 4) hb (by simpa using h14) h14_ne
   have hexp := isExpandedBilinearBkpOn_lumpStripe ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄
-    hε hsq_pos hϑ₁₀ hϑ₁₁ hD hdenom hb.continuous (h14.of_le (by norm_num)) h14_ne
+    hε hsq_pos hϑ₁₀ hϑ₁₁ hD hdenom hb h14 h14_ne
+  set ϑ₃ := lumpStripeTheta3 ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+  set ϑ₆ := lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+  have hb0 : ContDiff ℝ 0 b := contDiff_zero.mpr hb
+  have h4_cd : ContDiff ℝ 1 (lumpStripeTheta4 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ b) := by
+    rw [show (1 : ℕ∞ω) = ((0 + 1 : ℕ) : ℕ∞ω) by norm_num]
+    exact contDiff_primitive ((contDiff_const.mul hb0).div_const _) η₁₅
+  have h9_cd : ContDiff ℝ 1 (lumpStripeTheta9 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₆ b) := by
+    rw [show (1 : ℕ∞ω) = ((0 + 1 : ℕ) : ℕ∞ω) by norm_num]
+    exact contDiff_primitive ((contDiff_const.mul hb0).div_const _) η₁₆
+  have hd14_cd : ContDiff ℝ 0 (deriv α₁₄) :=
+    contDiff_deriv_of_contDiff_succ (k := 0) (by simpa using h14)
+  have h13_cd : ContDiff ℝ 1 (lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄) := by
+    rw [lumpStripeTheta13_eq_add_integral]
+    simpa using contDiff_primitive
+      ((((contDiff_const.mul hb0).div_const _).add
+        (hd14_cd.div (h14.of_le (by norm_num)) h14_ne)).neg) η₁₇
+  let F : (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ × ℝ) → ℝ := fun z ↦
+    (z.2.1 + ϑ₁ * z.1.1 + ϑ₂ * z.1.2.1 + ϑ₃ * z.1.2.2) ^ 2 +
+      (z.2.2.1 + ϑ₆ * z.1.1 + (-(ϑ₁ * ϑ₂) / ϑ₆) * z.1.2.1 +
+        (-(ϑ₁ * ϑ₃) / ϑ₆) * z.1.2.2) ^ 2 +
+      0 +
+      z.2.2.2.2 * Real.exp (z.2.2.2.1 + ϑ₁₀ * z.1.1 + ϑ₁₁ * z.1.2.1 + ϑ₁₂ * z.1.2.2)
+  let θ : ℝ → ℝ × ℝ × ℝ × ℝ := fun t ↦
+    (lumpStripeTheta4 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ b t,
+      lumpStripeTheta9 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₆ b t,
+      lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄ t, α₁₄ t)
+  have hF : ContDiff ℝ 5 F := by dsimp only [F]; fun_prop
+  have hθ : ContDiff ℝ 1 θ := h4_cd.prodMk (h9_cd.prodMk (h13_cd.prodMk h14))
+  have hτ_eq : lumpStripeTau ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄ =
+      fun q ↦ F (spatialProj q, θ (coordT q)) := by
+    ext q; rfl
   refine ⟨hpos, fun p _ ↦ ?_⟩
-  have hb_diff : DifferentiableAt ℝ b (coordT p) := hb.differentiable (by norm_num) (coordT p)
-  have ha_diff : DifferentiableAt ℝ (lumpStripeACoeff ϑ₁₀ ϑ₁₁ ϑ₁₂ b) (coordT p) := by
-    change DifferentiableAt ℝ (fun t ↦ 2 * (ϑ₁₁ ^ 2 + 2 * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₁₂ ^ 2) * b t /
-      (ϑ₁₀ * ϑ₁₁ * (ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2))) (coordT p)
-    exact (hb_diff.const_mul _).div_const _
-  exact coleHopfTransform_solves_bkp_of_expanded ρ hρ (lumpStripeACoeff ϑ₁₀ ϑ₁₁ ϑ₁₂ b) b
-    isOpen_univ hτ_cd.contDiffOn (fun q _ ↦ hpos q) hexp (Set.mem_univ p) ha_diff hb_diff
+  rw [hτ_eq] at hpos hexp ⊢
+  exact coleHopfTransform_solves_bkp_of_expanded_spatial_time ρ hρ
+    (lumpStripeACoeff ϑ₁₀ ϑ₁₁ ϑ₁₂ b) b hF hθ isOpen_univ
+    (fun q _ ↦ hpos q) hexp (Set.mem_univ p)
 
 /-! ### 3. Explicit Solution (Eq. (16)) and Benchmark Parameters (Eq. (17), Figs. 3–5) -/
 
 /-- Explicit lump–stripe interaction solution `u(x, y, z, t)` of Eq. (16). -/
-def lumpStripeSol (ρ ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ : ℝ)
+@[expose] def lumpStripeSol (ρ ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ : ℝ)
     (b α₁₄ : ℝ → ℝ) (p : Spacetime) : ℝ :=
   let ϑ₃ := lumpStripeTheta3 ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
   let ϑ₆ := lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
@@ -895,6 +983,20 @@ def lumpStripeSol (ρ ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η�
     Real.exp (lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄ (coordT p) +
       ϑ₁₀ * coordX p + ϑ₁₁ * coordY p + ϑ₁₂ * coordZ p)
   (6 * (ϑ₁₀ * E + 2 * ϑ₁ * ζ + 2 * ϑ₆ * ς)) / (ρ * (E + ζ ^ 2 + ς ^ 2))
+
+theorem lumpStripeSol_def (ρ ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ : ℝ)
+    (b α₁₄ : ℝ → ℝ) (p : Spacetime) :
+    lumpStripeSol ρ ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄ p =
+      let ϑ₃ := lumpStripeTheta3 ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+      let ϑ₆ := lumpStripeTheta6 ε₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂
+      let ζ := lumpStripeTheta4 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ b (coordT p) +
+        ϑ₁ * coordX p + ϑ₂ * coordY p + ϑ₃ * coordZ p
+      let ς := lumpStripeTheta9 ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₆ b (coordT p) +
+        ϑ₆ * coordX p - ϑ₁ * ϑ₂ * coordY p / ϑ₆ - ϑ₁ * ϑ₃ * coordZ p / ϑ₆
+      let E := α₁₄ (coordT p) *
+        Real.exp (lumpStripeTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₇ b α₁₄ (coordT p) +
+          ϑ₁₀ * coordX p + ϑ₁₁ * coordY p + ϑ₁₂ * coordZ p)
+      (6 * (ϑ₁₀ * E + 2 * ϑ₁ * ζ + 2 * ϑ₆ * ς)) / (ρ * (E + ζ ^ 2 + ς ^ 2)) := rfl
 
 /-- The Cole–Hopf transform `(6 / ρ) (ln ξ)_x` of `lumpStripeTau` equals the explicit closed-form
 solution `lumpStripeSol` (Eq. (16)) everywhere on `ℝ⁴`. -/
@@ -929,7 +1031,7 @@ theorem lumpStripeSol_solves_bkp
     (hε : ε₁ ^ 2 = 1) (hsq_pos : 0 < lumpStripeTheta6Sq ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂)
     (hϑ₁₀ : ϑ₁₀ ≠ 0) (hϑ₁₁ : ϑ₁₁ ≠ 0) (hD : lumpStripeD ϑ₁₀ ϑ₁₁ ϑ₁₂ ≠ 0)
     (hdenom : ϑ₁₀ ^ 2 - 3 * (ϑ₁₁ + ϑ₁₂) ^ 2 ≠ 0)
-    (hb : ContDiff ℝ 4 b) (h14 : ContDiff ℝ 5 α₁₄) (h14_pos : ∀ t, 0 < α₁₄ t) :
+    (hb : Continuous b) (h14 : ContDiff ℝ 1 α₁₄) (h14_pos : ∀ t, 0 < α₁₄ t) :
     IsBkpSolutionOn ρ (lumpStripeACoeff ϑ₁₀ ϑ₁₁ ϑ₁₂ b) b
       (lumpStripeSol ρ ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄) Set.univ := by
   have hsol := (coleHopfTransform_lumpStripe_solves_bkp ρ hρ
@@ -937,7 +1039,7 @@ theorem lumpStripeSol_solves_bkp
   have heq : coleHopfTransform ρ (lumpStripeTau ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄) =
       lumpStripeSol ρ ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄ :=
     funext (coleHopfTransform_lumpStripe_eq ρ ε₁ ϑ₁ ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ η₁₅ η₁₆ η₁₇ b α₁₄
-      hε hsq_pos hb.continuous (h14.of_le (by norm_num)) h14_pos)
+      hε hsq_pos hb h14 h14_pos)
   rwa [heq] at hsol
 
 /-- Value of `lumpStripeD` at the Eq. (17) parameters `ϑ₁₀ = 2, ϑ₁₁ = -3, ϑ₁₂ = 0`. -/
@@ -989,16 +1091,22 @@ theorem lumpStripeACoeff_benchmark (b : ℝ → ℝ) (t : ℝ) :
   dsimp only [lumpStripeACoeff]; ring
 
 /-- Benchmark bilinear potential `ξ` for the Eq. (17) parameter choice. -/
-def lumpStripeBenchmarkTau (b : ℝ → ℝ) : Spacetime → ℝ :=
+@[expose] def lumpStripeBenchmarkTau (b : ℝ → ℝ) : Spacetime → ℝ :=
   lumpStripeTau 1 3 (-1) 2 (-3) 0 0 0 0 b (fun _ ↦ 1)
 
+theorem lumpStripeBenchmarkTau_def (b : ℝ → ℝ) :
+    lumpStripeBenchmarkTau b = lumpStripeTau 1 3 (-1) 2 (-3) 0 0 0 0 b (fun _ ↦ 1) := rfl
+
 /-- Benchmark explicit lump–stripe solution `u` for the Eq. (17) parameter choice. -/
-def lumpStripeBenchmarkSol (b : ℝ → ℝ) : Spacetime → ℝ :=
+@[expose] def lumpStripeBenchmarkSol (b : ℝ → ℝ) : Spacetime → ℝ :=
   lumpStripeSol 1 1 3 (-1) 2 (-3) 0 0 0 0 b (fun _ ↦ 1)
 
-/-- For any `C^4` profile `b`, `lumpStripeBenchmarkTau b` is globally strictly positive on `ℝ⁴`
+theorem lumpStripeBenchmarkSol_def (b : ℝ → ℝ) :
+    lumpStripeBenchmarkSol b = lumpStripeSol 1 1 3 (-1) 2 (-3) 0 0 0 0 b (fun _ ↦ 1) := rfl
+
+/-- For any continuous profile `b`, `lumpStripeBenchmarkTau b` is globally strictly positive on `ℝ⁴`
 and `lumpStripeBenchmarkSol b` solves Eq. (1) with `a(t) = (3 / 23) b(t)` everywhere on `ℝ⁴`. -/
-theorem lumpStripeBenchmarkTau_pos_and_solves_bkp {b : ℝ → ℝ} (hb : ContDiff ℝ 4 b) :
+theorem lumpStripeBenchmarkTau_pos_and_solves_bkp {b : ℝ → ℝ} (hb : Continuous b) :
     (∀ p : Spacetime, 0 < lumpStripeBenchmarkTau b p) ∧
       IsBkpSolutionOn 1 (fun t ↦ (3 / 23) * b t) b
         (coleHopfTransform 1 (lumpStripeBenchmarkTau b)) Set.univ ∧
@@ -1074,7 +1182,7 @@ theorem lumpStripeBenchmarkSol_const_fig3_fig4
   rcases lumpStripeBenchmark_const_antiderivs t with ⟨h4, h9, h13⟩
   have ha1 : (fun s : ℝ ↦ (3 / 23 : ℝ) * 1) = fun _ : ℝ ↦ (3 / 23 : ℝ) := funext fun _ ↦ mul_one _
   have hsol := (lumpStripeBenchmarkTau_pos_and_solves_bkp
-    (contDiff_const : ContDiff ℝ 4 (fun _ : ℝ ↦ (1 : ℝ)))).2.2
+    (continuous_const : Continuous (fun _ : ℝ ↦ (1 : ℝ)))).2.2
     (mkSpacetime x y 0 t) (Set.mem_univ _)
   rw [ha1] at hsol
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
@@ -1120,7 +1228,7 @@ theorem lumpStripeBenchmarkSol_linear_fig5
         (lumpStripeBenchmarkSol id) (mkSpacetime x y 0 t) = 0 := by
   rcases lumpStripeBenchmark_linear_antiderivs t with ⟨h4, h9, h13⟩
   have hsol := (lumpStripeBenchmarkTau_pos_and_solves_bkp
-    (contDiff_id : ContDiff ℝ 4 id)).2.2 (mkSpacetime x y 0 t) (Set.mem_univ _)
+    (continuous_id : Continuous id)).2.2 (mkSpacetime x y 0 t) (Set.mem_univ _)
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx
   rcases hx with rfl | rfl | rfl <;>
   · refine ⟨?_, hsol⟩

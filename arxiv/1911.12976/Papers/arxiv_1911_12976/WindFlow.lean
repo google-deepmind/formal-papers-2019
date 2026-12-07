@@ -24,7 +24,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 Formalization of the Section 6.4 (`\label{wfe}`, `main.tex:625-657`) pilot-balloon wind flow
 estimation model from *Learning and Planning for Time-Varying MDPs Using Maximum Likelihood
-Estimation* (`arXiv:1911.12976v1`), proved under standard Lean axioms.
+Estimation* (`arXiv:1911.12976v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

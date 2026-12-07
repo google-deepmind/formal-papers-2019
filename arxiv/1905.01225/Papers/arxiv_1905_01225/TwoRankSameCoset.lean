@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,7 +26,7 @@ import TauCeti.NumberTheory.NumberField.PrimeIdeal
 # $2$-Rank of $\mathrm{Cl}(L_d)$ When All Prime Divisors Lie in One Coset Modulo $8$
 
 Formalizes Section 4.1 (`Case 1: The prime divisors of d are in the same coset of Z/8Z`) of
-Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`), computing the unit-norm index $e_d$ and the
+Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v4`), computing the unit-norm index $e_d$ and the
 $2$-rank $r_2(d)$ of the ideal class group of $L_d = \mathbb{Q}(\zeta_8, \sqrt{d})$ whenever all
 prime factors of $d$ lie in the same congruence class modulo $8$, together with the concrete
 numerical evaluations closing Section 4.1 under standard Lean axioms.
@@ -79,7 +79,7 @@ numerical evaluations closing Section 4.1 under standard Lean axioms.
 
 ## Source correspondence
 
-- `main.tex` (Section 4.1, lines 328–488, `arXiv:1905.01225v1`):
+- `main.tex` (Section 4.1, lines 328–488, `arXiv:1905.01225v4`):
   - Theorem 4.4 (, lines 328–340), Theorem 4.5 (,
     lines 344–359, generalized beyond composite $d$), Lemma 4.6 (,
     lines 363–391), Lemma 4.8 (, lines 408–438),

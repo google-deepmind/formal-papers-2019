@@ -43,7 +43,7 @@ domains is true in all dimensions* (`arXiv:1904.12262v4`), under standard Lean a
 
 ## Source correspondence
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 5.1–5.2 (lines
-1704–1815, `\label{lemJ2.11}`, `\label{lemJ2.14}`, `\label{lemJ2.5}`, `\label{lemJ2.6}`).
+1704–1815, Lemmas 5.1–5.4).
 -/
 
 public section

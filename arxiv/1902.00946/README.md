@@ -1,7 +1,9 @@
-# Distributed Dynamic Pricing of Multiscale Transportation Networks (`arXiv:1902.00946v1`)
+# Distributed Dynamic Pricing of Multiscale Transportation Networks (`arXiv:1902.00946v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Giacomo Como and Rosario Maggistro, *Distributed Dynamic Pricing of
-Multiscale Transportation Networks* (`arXiv:1902.00946v1`), proved under standard Lean axioms
+Multiscale Transportation Networks* (`arXiv:1902.00946v3`), proved under standard Lean axioms
 (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution
@@ -9,7 +11,7 @@ Multiscale Transportation Networks* (`arXiv:1902.00946v1`), proved under standar
 - **Title**: *Distributed Dynamic Pricing of Multiscale Transportation Networks*
 - **Author(s)**: Giacomo Como, Rosario Maggistro
 - **Copyright**: Copyright © 2019 Giacomo Como, Rosario Maggistro (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1902.00946 (`arXiv:1902.00946v1`, `arXiv:1902.00946`); arXiv
+- **Source**: https://arxiv.org/abs/1902.00946 (`arXiv:1902.00946v3`, `arXiv:1902.00946`); arXiv
   math.DS (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
   (https://creativecommons.org/licenses/by/4.0/, legal code:
@@ -24,7 +26,7 @@ Multiscale Transportation Networks* (`arXiv:1902.00946v1`), proved under standar
 
 This formalization covers all definitions, lemmas, propositions, theorems, corollaries, remarks,
 and concrete example networks in Sections II–IV, Section VI (numerical simulation setup), and
-Appendices A–B of `arXiv:1902.00946v1` under standard Lean axioms (`propext`, `Classical.choice`,
+Appendices A–B of `arXiv:1902.00946v3` under standard Lean axioms (`propext`, `Classical.choice`,
 `Quot.sound`):
 
 - **Directed multigraph traffic networks and min-cut feasibility** (Section II.1–II.2):
@@ -76,13 +78,12 @@ prose conclusion.
 
 ## Module Mapping
 
-| Module | Compiled Source Correspondence (`arXiv:1902.00946v1`) | Main Contents |
+| Module | Compiled Source Correspondence (`arXiv:1902.00946v3`) | Main Contents |
 | :--- | :--- | :--- |
-| `Papers/arxiv_1902_00946.lean` | Umbrella module | Re-exports all 19 leaf modules |
 | `Papers/arxiv_1902_00946/Network.lean` | Section II.1–II.2 (Eqs. (1)–(3)) | `IsTrafficNetwork`, `nodeLinkMatrix`, `linkPathMatrix`, `eqFlow`, `feasibleFlows`, `feasiblePathPrefs`, `minCutCapacity`, max-flow min-cut feasibility |
 | `Papers/arxiv_1902_00946/Latency.lean` | Section II.2, Assumption 1, Lemma 1, Appendix A | `IsFlowDensity`, `linkCapacity`, `invFlowDensity`, `latencyReal`, `latency`, Lemma 1 regularity/convexity, `expFlowDensity` |
-| `Papers/arxiv_1902_00946/Wardrop.lean` | Section II.2 (Eq. (8)) & Section III (Eq. (23)) | `totalLatency`, `socialOptimum`, `IsPricingPolicy`, `IsMonotonePricing`, `IsDecentralizedPricing`, `IsGenWardropEq` |
-| `Papers/arxiv_1902_00946/Beckmann.lean` | Section III, Proposition 1, Remark 2, Appendix B | `beckmannTerm`, `beckmannPotential`, `pathPotential`, `existsUnique_genWardropEq`, `wardropEq`, `weighted_wardrop_iff` |
+| `Papers/arxiv_1902_00946/Wardrop.lean` | Section II.2 (Eq. (8)) & Section III (Definitions 1–2, Eq. (23)) | `totalLatency`, `socialOptimum`, `IsPricingPolicy`, `IsMonotonePricing`, `IsDecentralizedPricing`, `IsGenWardropEqOf`, `IsGenWardropEq` |
+| `Papers/arxiv_1902_00946/Beckmann.lean` | Section III, Proposition 1, Remark 2, Appendix B | `beckmannTermOf`, `beckmannTerm`, `beckmannPotentialOf`, `beckmannPotential`, `pathPotential`, `existsUnique_genWardropEq_of_latency*`, `existsUnique_genWardropEq_of_unbounded_latency_policy`, `existsUnique_genWardropEq`, `wardropEq`, `weighted_wardrop_iff` |
 | `Papers/arxiv_1902_00946/MarginalCost.lean` | Section III (marginal cost pricing, Remarks 4 & 5) | `marginalCostTollLink`, `constMarginalTollLink`, `wardropEq_marginalCostTollLink_eq_socialOptimum` |
 | `Papers/arxiv_1902_00946/FastDynamics.lean` | Section II.3 (Eqs. (12)–(20)) & Lemma 2 | `localChoice`, `routingMatrix`, `flowDrift`, Lemma 2 (`lemma_l1_openPathPrefs`, `lemma_l1_multigraph`), `IsAcyclicNetwork`, `dagWeight` |
 | `Papers/arxiv_1902_00946/FastLyapunov.lean` | Section IV (fast-scale Lyapunov function, Lemma 3, integral bounds) | `eqDensity`, `lyapV`, `lyapW`, `weightedLyapW`, `cyclicLyapWeight`, Lemma 3 dissipation & trajectory chain-rule bounds |
@@ -97,15 +98,15 @@ prose conclusion.
 | `Papers/arxiv_1902_00946/MultiscaleStability.lean` | Section III (Theorem 1, Corollary 1, Remark 4) & Section IV | `IsZeroFlowTraj`, `theorem_main_zero_lam`, `theorem_main_admissible`, `theorem_main_barrier`, `theorem_main_logit`, `theorem_main_lipschitz`, Corollary 1 & constant-toll theorems |
 | `Papers/arxiv_1902_00946/Benchmarks.lean` | Section II (Example 1, Figure 1), Remark 4, Section VI (Braess network) | `Ex1Q`, `BraessQ`, `braessOptFlow`, `socialOptimum_braessQ_expFlowDensity_two`, `Parallel2Q` static constant-toll non-robustness |
 | `Papers/arxiv_1902_00946/ClosedLoopBenchmarks.lean` | Section VI, Section II (`Ex1Q`), Remark 4 (`Parallel2Q`) | `braessSimFlowDensity`, `braessSimX0`, `braessSimZ0`, `closedLoop_braess_*`, `ex1FlowDensity`, `closedLoop_ex1Q_*`, `closedLoop_parallel2Q_*` |
-| `Papers/arxiv_1902_00946/Counterexamples.lean` | Companion counterexamples for [Formalization Notes](#formalization-notes) | `c2OnlyFlowDensity`, `isFlowDensity_arctan`, `discMonoTollLink`, `nonMonoTollFlowDensity`, `Ex1Q` & `BraessQ` sharpness disproofs |
+| `Papers/arxiv_1902_00946/Counterexamples.lean` | Companion counterexamples for [Formalization Notes](#formalization-notes) | `c2OnlyFlowDensity`, `isFlowDensity_arctan`, `discMonoTollLink`, `not_exists_isGenWardropEqOf_boundedLatency`, `nonMonoTollFlowDensity`, `Ex1Q` & `BraessQ` sharpness disproofs |
 
 ## Formalization Notes
 
 This document records mathematical statement and proof-step discrepancies encountered while
 formalizing Giacomo Como and Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale
-Transportation Networks* (`arXiv:1902.00946v1`, compiled source
+Transportation Networks* (`arXiv:1902.00946v3`, compiled source
 `tolls_TAC_rev_2_submitted_Arxiv.tex`, lines 1–2109) under standard
-Lean axioms. Each item below cites the compiled source location in `arXiv:1902.00946v1`, documents
+Lean axioms. Each item below cites the compiled source location in `arXiv:1902.00946v3`, documents
 any counterexample or quantifier/domain clarification on genuine flow-density functions and
 transportation networks satisfying all standing assumptions of the paper, and states the sharp
 theorem proved in `Papers.arxiv_1902_00946`.
@@ -114,7 +115,7 @@ theorem proved in `Papers.arxiv_1902_00946`.
 
 ### 1. Latency Regularity at Zero Flow and Vanishing Second Derivatives (Lemma 1 and Appendix A)
 
-- **Compiled source location**: `arXiv:1902.00946v1`, Section II, Lemma 1 (lines 716–720) and
+- **Compiled source location**: `arXiv:1902.00946v3`, Section II, Lemma 1 (lines 716–720) and
   Appendix A (lines 1853–1876).
 - **Discrepancy**: Under Assumption 1 (lines 687–691), each
   flow-density function $\varphi_i : \mathbb{R}_+ \to \mathbb{R}_+$ is $C^2$ on $[0, \infty)$,
@@ -128,8 +129,8 @@ theorem proved in `Papers.arxiv_1902_00946`.
      $[0, \infty)$ guarantees $\tau_i \in C^1([0, C_i)) \cap C^2((0, C_i))$, whereas $C^2$
      regularity of $\tau_i$ at $y = 0$ requires $C^3$ regularity of $\varphi_i$ near $0$. For
      $\varphi(x) = \int_0^x (1 + s^{3/2})^{-1}\,ds$ ($x \ge 0$), $\varphi$ satisfies Assumption 1
-     with $\varphi''(x) = -\frac{3}{2} x^{1/2} (1 + x^{3/2})^{-2}$, while $\tau'(y)$ behaves like
-     $c\,y^{-1/2}$ as $y \to 0^+$ and is not differentiable at $y = 0$.
+     with $\varphi''(x) = -\frac{3}{2} x^{1/2} (1 + x^{3/2})^{-2}$, while $\tau'(y)/y$ behaves like
+     $c\,y^{-1/2}$ as $y \to 0^+$ and $\tau'$ is not differentiable at $y = 0$.
   2. Strict concavity of a $C^2$ function allows isolated points where $\varphi_i''(x) = 0$. For
      $\varphi(x) = \arctan(x)$ on $[0, \infty)$, $\varphi$ satisfies Assumption 1 with
      $\varphi''(0) = 0$, so the right-hand second derivative of $y \mapsto y \tau(y)$ at $y = 0$
@@ -154,9 +155,9 @@ theorem proved in `Papers.arxiv_1902_00946`.
 
 ---
 
-### 2. Continuity Hypothesis and Latency Specialization for Generalized Wardrop Equilibrium Existence (Proposition 1)
+### 2. Continuity and Finite-Capacity Boundary Blow-Up for Generalized Wardrop Equilibrium Existence (Proposition 1)
 
-- **Compiled source location**: `arXiv:1902.00946v1`, Section III, Proposition 1 (lines 977–987)
+- **Compiled source location**: `arXiv:1902.00946v3`, Section III, Proposition 1 (lines 977–987)
   and Appendix B (lines 1878–1880).
 - **Discrepancy**:
   1. Proposition 1 states existence and uniqueness of a generalized Wardrop equilibrium $y^{(\omega)}$
@@ -166,27 +167,46 @@ theorem proved in `Papers.arxiv_1902_00946`.
      Patriksson's variational-inequality theorems). On the two-link parallel network `Parallel2Q`
      with $\varphi_e = \mathrm{expFlowDensity}\ 3$ and throughput $\lambda = 1$, a step-function
      monotone decentralized toll jumping at $y_0 = 1/2$ admits no generalized Wardrop equilibrium.
-  2. Proposition 1 in the paper is stated for abstract strictly increasing latency functions
-     $\tau_i$, whereas the formalization specializes $\tau_i$ to `latencyReal (φ e)` induced by
-     flow-density functions satisfying `IsFlowDensity` (Assumption 1), matching the paper's
-     dynamical network setting.
-- **Lean counterexample**:
-  `Papers.arxiv_1902_00946.discMonoTollLink`,
-  `Papers.arxiv_1902_00946.isPricingPolicy_discMonoTollLink`,
-  `Papers.arxiv_1902_00946.isMonotonePricing_discMonoTollLink`,
-  `Papers.arxiv_1902_00946.isDecentralizedPricing_discMonoTollLink`,
-  `Papers.arxiv_1902_00946.not_exists_isGenWardropEq_discMonoTollLink`
-  (`Papers/arxiv_1902_00946/Counterexamples.lean`).
-- **Repaired Lean statement**:
-  `Papers.arxiv_1902_00946.existsUnique_genWardropEq` (`Papers/arxiv_1902_00946/Beckmann.lean`),
-  assuming linkwise continuity `ContinuousOn (ωLink e) (subCapacity (linkCapacity (φ e)))` alongside
-  nonnegativity and monotonicity, for `latencyReal (φ e)` under `IsFlowDensity`.
+  2. Proposition 1 states existence and uniqueness for arbitrary strictly increasing latency functions
+     $\tau_i$ on feasible link flows $\mathcal{F} = \{y \in \mathbb{R}_+^{\mathcal{E}} : y_i < C_i\}$,
+     without assuming $\lim_{y_i \to C_i^-} \tau_i(y_i) = +\infty$ when $C_i < +\infty$. When
+     $C_i < +\infty$, bounded latencies need not deter saturation at the open capacity boundary: on
+     `Parallel2Q` with finite capacities $C_e = 2$, throughput $\lambda = 3 < 4$, zero tolls
+     $\omega = 0$, and continuous strictly increasing affine latencies $\tau_0(s) = 1 + s$,
+     $\tau_1(s) = 10 + s$, no capacity-feasible generalized Wardrop equilibrium exists. When
+     $C_i = +\infty$ everywhere (or when $\tau_i$ diverges at any finite $C_i$, as holds
+     automatically for `latencyReal (φ e)`), existence and uniqueness hold for arbitrary
+     continuous, nonnegative, strictly increasing link latencies $\tau_i$.
+- **Lean counterexamples**:
+  - `Papers.arxiv_1902_00946.discMonoTollLink`,
+    `Papers.arxiv_1902_00946.isPricingPolicy_discMonoTollLink`,
+    `Papers.arxiv_1902_00946.isMonotonePricing_discMonoTollLink`,
+    `Papers.arxiv_1902_00946.isDecentralizedPricing_discMonoTollLink`,
+    `Papers.arxiv_1902_00946.not_exists_isGenWardropEq_discMonoTollLink`
+    (`Papers/arxiv_1902_00946/Counterexamples.lean`).
+  - `Papers.arxiv_1902_00946.not_exists_isGenWardropEqOf_boundedLatency`
+    (`Papers/arxiv_1902_00946/Counterexamples.lean`).
+- **Repaired Lean statements**:
+  - General latency profile `(C, τ)` (including uncapacitated `C_e = ⊤` with no blow-up or min-cut
+    hypothesis, and finite `C_e < ⊤` with boundary blow-up):
+    `Papers.arxiv_1902_00946.isGenWardropEqOf_iff_isMinOn_beckmannPotentialOf`,
+    `Papers.arxiv_1902_00946.existsUnique_genWardropEq_of_latency`,
+    `Papers.arxiv_1902_00946.existsUnique_genWardropEq_of_latency_monotone`,
+    `Papers.arxiv_1902_00946.existsUnique_genWardropEq_of_latency_policy`, and
+    `Papers.arxiv_1902_00946.existsUnique_genWardropEq_of_unbounded_latency_policy`
+    (`Papers/arxiv_1902_00946/Beckmann.lean`).
+  - Specialization to flow-density latencies `latencyReal (φ e)` (automatically continuous and
+    diverging at finite capacity):
+    `Papers.arxiv_1902_00946.existsUnique_genWardropEq`,
+    `Papers.arxiv_1902_00946.existsUnique_genWardropEq_of_monotone`, and
+    `Papers.arxiv_1902_00946.existsUnique_genWardropEq_of_policy`
+    (`Papers/arxiv_1902_00946/Beckmann.lean`).
 
 ---
 
 ### 3. Codomain of Logit Best Response When $\min_i C_i \le \lambda < C^{\text{min cut}}_{o, d}$
 
-- **Compiled source location**: `arXiv:1902.00946v1`, Section II (Eq. (18), lines 889–897) and
+- **Compiled source location**: `arXiv:1902.00946v3`, Section II (Eq. (18), lines 889–897) and
   Section IV (general perturbed best response, lines 1235–1248).
 - **Discrepancy**: Line 889 types the explicit logit best response
   $F^{(\beta)}(l, w) = \lambda \exp(-\beta A'(l + w)) / (\mathbf{1}' \exp(-\beta A'(l + w)))$ into
@@ -223,7 +243,7 @@ theorem proved in `Papers.arxiv_1902_00946`.
 
 ### 4. Local Lipschitzness and Perceived-Cost Monotonicity of Dynamic Marginal Cost Tolls
 
-- **Compiled source location**: `arXiv:1902.00946v1`, Section III, Theorem 1 (line 1124) and
+- **Compiled source location**: `arXiv:1902.00946v3`, Section III, Theorem 1 (line 1124) and
   Corollary 1 (marginal cost pricing, lines 1154–1168).
 - **Discrepancy**: Line 1158 states that dynamic marginal cost tolls
   $\omega_i(y_i) = y_i \tau_i'(y_i)$ are increasing functions of $y_i$ so that Theorem 1 (stated on
@@ -260,7 +280,7 @@ theorem proved in `Papers.arxiv_1902_00946`.
 
 ### 5. Fast-Scale $\ell_1$ Dissipation on Series and Cyclic Networks (Lemma 3)
 
-- **Compiled source location**: `arXiv:1902.00946v1`, Section IV, Lemma 3 (lines 1312–1358).
+- **Compiled source location**: `arXiv:1902.00946v3`, Section IV, Lemma 3 (lines 1312–1358).
 - **Discrepancy**: In the proof of Lemma 3 (line 1342), the displayed chain writes
   $\delta_i \ge \min_{k \in \overline{\mathcal{E}}} \delta_k \ge \|\delta\|_1 / |\mathcal{E}|$ for
   $\delta_i = |y_i - y_i^z|$, reversing $\min$ and $\max$. For the unweighted $\ell_1$ Lyapunov
@@ -292,7 +312,7 @@ theorem proved in `Papers.arxiv_1902_00946`.
 
 ### 6. Eventual vs. Initial-Time Uniform Sub-Capacity Flow Bound (Lemma 5)
 
-- **Compiled source location**: `arXiv:1902.00946v1`, Section IV, Lemma 5 (lines 1403–1409 and
+- **Compiled source location**: `arXiv:1902.00946v3`, Section IV, Lemma 5 (lines 1403–1409 and
   1458–1460).
 - **Discrepancy**: Lemma 5 states that there exist constants $\tilde{C}_i < C_i$ independent of the
   initial condition $(z(0), x(0)) \in \mathcal{Z}^\circ \times \mathbb{R}_+^{\mathcal{E}}$ such that
@@ -313,7 +333,7 @@ theorem proved in `Papers.arxiv_1902_00946`.
 
 ### 7. Outgoing Routing Lower Bound on Multigraphs and Boundary Points (Lemma 2)
 
-- **Compiled source location**: `arXiv:1902.00946v1`, Section IV, Lemma 2.
+- **Compiled source location**: `arXiv:1902.00946v3`, Section IV, Lemma 2.
 - **Clarification**: Lemma 2 states a $|V|^{-1}$ lower bound on positive outgoing routing fractions
   $G_i(z)$ for $z \in \mathcal{Z}^\circ$. The formalization establishes this exact $|V|^{-1}$ bound
   on `openPathPrefs` (`Papers.arxiv_1902_00946.lemma_l1_openPathPrefs`) and on all nonnegative path
@@ -326,7 +346,7 @@ theorem proved in `Papers.arxiv_1902_00946`.
 
 ### 8. Compact Interior Trapping Quantifiers (Lemma 6)
 
-- **Compiled source location**: `arXiv:1902.00946v1`, Section IV, Lemma 6.
+- **Compiled source location**: `arXiv:1902.00946v3`, Section IV, Lemma 6.
 - **Clarification**: In `Papers.arxiv_1902_00946.lemma_limitesupT`
   (`Papers/arxiv_1902_00946/SingularPerturbation.lean`), two quantifier dependencies left implicit
   in the source statement are made explicit: the theorem includes the upper threshold

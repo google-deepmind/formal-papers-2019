@@ -51,21 +51,26 @@ Formalizes Section 2 ("Integration of the $1/R$ potential", Eqs. (4)–(7)) of M
 
 ## Source correspondence
 
-* `Manuscript.tex`, Section 2 (Eqs. (4)–(7), lines 219–441):
-  - Lines 277–289 (and Figure 2): `rParam`, `Rmid`, `RDist`, `cosPhi`, `phiAngle`,
+* `Manuscript.tex`, Section 2 (`sec:analysis:switch`, Eqs. (4)–(7), lines 219–441) and Section 4
+  (`sec:testing`, lines 882–995):
+  - Figure 1 (`fig:analysis:laplace`, lines 228–233): $1/R$ Laplace potential over a triangle.
+  - Figure 2 (`fig:error`, lines 270–289): `rParam`, `Rmid`, `RDist`, `cosPhi`, `phiAngle`,
     `RDist_rParam_sq`, `rParam_div_RDist_zero_eq_one`.
   - Eq. (4) (lines 290–310): `legendreInvRSum`, `invRRemainder`, `invR_eq_tsum_legendre`,
     `invRRemainder_eq_tsum_tail`.
-  - Eq. (5) (lines 311–352): `legendreAsympTerm`, `asympTailSeries`, `asympTailClosed`,
+  - Eq. (5) (`equ:error`, lines 311–352): `legendreAsympTerm`, `asympTailSeries`, `asympTailClosed`,
     `asympTrigTailSeries`, `asympErrorEstimate`.
-  - Eqs. (6)–(7) (lines 357–383): `errorEnvelope`, `norm_asympTailClosed_eq_errorEnvelope`,
-    `abs_asympErrorEstimate_le_errorEnvelope`, `errorEnvelope_at_one`.
+  - Eqs. (6)–(7) (`equ:error:abs`, `equ:error:abs:1`, lines 357–383): `errorEnvelope`,
+    `norm_asympTailClosed_eq_errorEnvelope`, `abs_asympErrorEstimate_le_errorEnvelope`,
+    `errorEnvelope_at_one`.
+  - Figures 3–4 (`fig:error:check`, `fig:error:Q`, lines 390–408): `benchmark_geometry_nonvacuous`,
+    `errorEnvelope_lt_paperLine350ErrorExpr`.
   - Lines 410–425: `rParamAtMin`, `exists_errorEnvelope_lt`, and `requiredLegendreOrder`.
 
 ## Formalization notes
 
-* Section 2, Eq. (5) (line 350): the closed-form geometric-series numerator is printed as
-  $(t\cos\phi\,\mathrm{e}^{\phi})^{Q+1}$ without the imaginary unit $\mathrm{j}$, whereas the
+* Section 2, Eq. (5) (`equ:error`, line 350): the closed-form geometric-series numerator is printed
+  as $(t\cos\phi\,\mathrm{e}^{\phi})^{Q+1}$ without the imaginary unit $\mathrm{j}$, whereas the
   preceding sum on line 345 sums $(t\cos\phi\,\mathrm{e}^{\mathrm{j}\phi})^q$. We formalize the
   consistent expression in `asympErrorEstimate`, record the printed expression as
   `paperLine350ErrorExpr` (`paperLine350TailClosed`), prove `norm_paperLine350TailClosed_eq`
@@ -73,17 +78,14 @@ Formalizes Section 2 ("Integration of the $1/R$ potential", Eqs. (4)–(7)) of M
   verify the difference (`paperLine350ErrorExpr_ne_asympErrorEstimate`,
   `errorEnvelope_lt_paperLine350ErrorExpr`) at $r_{\mathrm{mid}} = 1/2$, $z = 1/10$, $t = 1$,
   $Q = 5$.
-* Section 2 (lines 417–418): line 417 writes $t = (r_{\mathrm{mid}} - r_{\min}) / \overline{r}$
+* Section 2 (line 417): line 417 writes $t = (r_{\mathrm{mid}} - r_{\min}) / \overline{r}$
   (where $\overline{r}$ is not introduced until Section 3.1) rather than
   $(r_{\mathrm{mid}} - r_{\min}) / r_{\mathrm{mid}}$, which is required by
   $r = r_{\mathrm{mid}} - t r_{\mathrm{mid}}$ (line 279) and $t = 1$ at $r_{\min} = 0$ (line 374);
-  `rParamAtMin` uses $(r_{\mathrm{mid}} - r_{\min}) / r_{\mathrm{mid}}$. In addition,
-  `requiredLegendreOrder` uses 0-indexed `Nat.find` (returning $Q = 0$ when $E_0 < \varepsilon$),
-  whereas line 418 iterates $Q = 1, 2, \dots$; `one_le_requiredLegendreOrder_of_le` shows
-  $1 \le Q$ whenever $\varepsilon \le E_0$.
+  `rParamAtMin` uses $(r_{\mathrm{mid}} - r_{\min}) / r_{\mathrm{mid}}$.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -97,7 +99,7 @@ namespace Papers.arxiv_1902_05501
 def rParam (rmid t : ℝ) : ℝ := rmid - t * rmid
 
 /-- Definitional unfolding of `rParam`. -/
-lemma rParam_def (rmid t : ℝ) : rParam rmid t = rmid - t * rmid := rfl
+lemma rParam_def (rmid t : ℝ) : rParam rmid t = rmid - t * rmid := by rfl
 
 /-- Evaluation of `rParam` at `t = 0`. -/
 @[simp, grind =] theorem rParam_zero (rmid : ℝ) : rParam rmid 0 = rmid := by
@@ -127,7 +129,7 @@ theorem rParam_mem_Icc {rmid t : ℝ} (hrmid : 0 ≤ rmid) (ht : t ∈ Set.Icc (
 def Rmid (rmid z : ℝ) : ℝ := Real.sqrt (rmid ^ 2 + z ^ 2)
 
 /-- Definitional unfolding of `Rmid`. -/
-lemma Rmid_def (rmid z : ℝ) : Rmid rmid z = Real.sqrt (rmid ^ 2 + z ^ 2) := rfl
+lemma Rmid_def (rmid z : ℝ) : Rmid rmid z = Real.sqrt (rmid ^ 2 + z ^ 2) := by rfl
 
 /-- Nonnegativity of `Rmid`. -/
 theorem Rmid_nonneg (rmid z : ℝ) : 0 ≤ Rmid rmid z := Real.sqrt_nonneg _
@@ -148,7 +150,7 @@ theorem Rmid_pos {rmid : ℝ} (hrmid : 0 < rmid) (z : ℝ) : 0 < Rmid rmid z :=
 def RDist (r z : ℝ) : ℝ := Real.sqrt (r ^ 2 + z ^ 2)
 
 /-- Definitional unfolding of `RDist`. -/
-lemma RDist_def (r z : ℝ) : RDist r z = Real.sqrt (r ^ 2 + z ^ 2) := rfl
+lemma RDist_def (r z : ℝ) : RDist r z = Real.sqrt (r ^ 2 + z ^ 2) := by rfl
 
 /-- Nonnegativity of `RDist`. -/
 theorem RDist_nonneg (r z : ℝ) : 0 ≤ RDist r z := Real.sqrt_nonneg _
@@ -168,7 +170,7 @@ theorem RDist_pos_of_ne_zero {r z : ℝ} (h : r ≠ 0 ∨ z ≠ 0) : 0 < RDist r
 def cosPhi (rmid z : ℝ) : ℝ := rmid / Rmid rmid z
 
 /-- Definitional unfolding of `cosPhi`. -/
-lemma cosPhi_def (rmid z : ℝ) : cosPhi rmid z = rmid / Rmid rmid z := rfl
+lemma cosPhi_def (rmid z : ℝ) : cosPhi rmid z = rmid / Rmid rmid z := by rfl
 
 /-- Nonnegativity of `cosPhi` when `0 ≤ rmid`. -/
 theorem cosPhi_nonneg {rmid : ℝ} (hrmid : 0 ≤ rmid) (z : ℝ) : 0 ≤ cosPhi rmid z :=
@@ -205,7 +207,7 @@ theorem cosPhi_mem_Icc {rmid : ℝ} (hrmid : 0 ≤ rmid) (z : ℝ) :
 def phiAngle (rmid z : ℝ) : ℝ := Real.arccos (cosPhi rmid z)
 
 /-- Definitional unfolding of `phiAngle`. -/
-lemma phiAngle_def (rmid z : ℝ) : phiAngle rmid z = Real.arccos (cosPhi rmid z) := rfl
+lemma phiAngle_def (rmid z : ℝ) : phiAngle rmid z = Real.arccos (cosPhi rmid z) := by rfl
 
 /-- Cosine of `phiAngle rmid z` recovers `cosPhi rmid z` for `0 ≤ rmid`. -/
 @[simp, grind =] theorem cos_phiAngle {rmid : ℝ} (hrmid : 0 ≤ rmid) (z : ℝ) :
@@ -311,7 +313,7 @@ lemma legendreInvRSum_def (rmid z t : ℝ) (Q : ℕ) :
     legendreInvRSum rmid z t Q =
       (Rmid rmid z)⁻¹ *
         ∑ q ∈ Finset.range (Q + 1),
-          (t * cosPhi rmid z) ^ q * (Polynomial.legendre q).eval (cosPhi rmid z) := rfl
+          (t * cosPhi rmid z) ^ q * (Polynomial.legendre q).eval (cosPhi rmid z) := by rfl
 
 /-- Evaluation of `legendreInvRSum` at `t = 0`. -/
 @[simp, grind =] theorem legendreInvRSum_zero_t (rmid z : ℝ) (Q : ℕ) :
@@ -327,7 +329,7 @@ def invRRemainder (rmid z t : ℝ) (Q : ℕ) : ℝ :=
 
 /-- Definitional unfolding of `invRRemainder`. -/
 lemma invRRemainder_def (rmid z t : ℝ) (Q : ℕ) :
-    invRRemainder rmid z t Q = (RDist (rParam rmid t) z)⁻¹ - legendreInvRSum rmid z t Q := rfl
+    invRRemainder rmid z t Q = (RDist (rParam rmid t) z)⁻¹ - legendreInvRSum rmid z t Q := by rfl
 
 /-- Evaluation of `invRRemainder` at `t = 0`. -/
 @[simp, grind =] theorem invRRemainder_zero_t (rmid z : ℝ) (Q : ℕ) :
@@ -512,7 +514,7 @@ def legendreAsympTerm (φ : ℝ) (q : ℕ) : ℝ :=
 lemma legendreAsympTerm_def (φ : ℝ) (q : ℕ) :
     legendreAsympTerm φ q =
       Real.sqrt (2 / (Real.pi * (q : ℝ) * Real.sin φ)) *
-        Real.cos (((q : ℝ) + 1 / 2) * φ - Real.pi / 4) := rfl
+        Real.cos (((q : ℝ) + 1 / 2) * φ - Real.pi / 4) := by rfl
 
 /-- Trigonometric reduction of `legendreAsympTerm` to a sine-cosine sum. -/
 theorem legendreAsympTerm_eq (φ : ℝ) (q : ℕ) :
@@ -548,7 +550,7 @@ lemma asympTailSeries_def (Rmid_val φ t : ℝ) (Q : ℕ) :
       ((1 + Complex.I : ℂ) / (Rmid_val : ℂ)) *
         (Complex.exp (Complex.I * (φ : ℂ) / 2) /
           (Real.sqrt (Real.pi * ((Q : ℝ) + 1) * Real.sin φ) : ℂ)) *
-        ∑' q : ℕ, ((t : ℂ) * Real.cos φ * Complex.exp (Complex.I * (φ : ℂ))) ^ (q + Q + 1) :=
+        ∑' q : ℕ, ((t : ℂ) * Real.cos φ * Complex.exp (Complex.I * (φ : ℂ))) ^ (q + Q + 1) := by
   rfl
 
 /-- Evaluation of `asympTailSeries` at `t = 0`. -/
@@ -571,7 +573,7 @@ lemma asympTailClosed_def (Rmid_val φ t : ℝ) (Q : ℕ) :
         (Complex.exp (Complex.I * (φ : ℂ) / 2) /
           (Real.sqrt (Real.pi * ((Q : ℝ) + 1) * Real.sin φ) : ℂ)) *
         (((t : ℂ) * Real.cos φ * Complex.exp (Complex.I * (φ : ℂ))) ^ (Q + 1) /
-          (1 - (t : ℂ) * Real.cos φ * Complex.exp (Complex.I * (φ : ℂ)))) := rfl
+          (1 - (t : ℂ) * Real.cos φ * Complex.exp (Complex.I * (φ : ℂ)))) := by rfl
 
 /-- Evaluation of `asympTailClosed` at `t = 0`. -/
 @[simp, grind =] theorem asympTailClosed_zero_t (Rmid_val φ : ℝ) (Q : ℕ) :
@@ -584,7 +586,7 @@ def asympErrorEstimate (Rmid_val φ t : ℝ) (Q : ℕ) : ℝ :=
 
 /-- Definitional unfolding of `asympErrorEstimate`. -/
 lemma asympErrorEstimate_def (Rmid_val φ t : ℝ) (Q : ℕ) :
-    asympErrorEstimate Rmid_val φ t Q = (asympTailClosed Rmid_val φ t Q).im := rfl
+    asympErrorEstimate Rmid_val φ t Q = (asympTailClosed Rmid_val φ t Q).im := by rfl
 
 /-- Evaluation of `asympErrorEstimate` at `t = 0`. -/
 @[simp, grind =] theorem asympErrorEstimate_zero_t (Rmid_val φ : ℝ) (Q : ℕ) :
@@ -607,7 +609,7 @@ lemma asympTrigTailSeries_def (Rmid_val φ t : ℝ) (Q : ℕ) :
         ∑' q : ℕ,
           (t * Real.cos φ) ^ (q + Q + 1) *
             (Real.cos ((((q + Q + 1 : ℕ) : ℝ) + 1 / 2) * φ) +
-              Real.sin ((((q + Q + 1 : ℕ) : ℝ) + 1 / 2) * φ)) := rfl
+              Real.sin ((((q + Q + 1 : ℕ) : ℝ) + 1 / 2) * φ)) := by rfl
 
 /-- Evaluation of `asympTrigTailSeries` at `t = 0`. -/
 @[simp, grind =] theorem asympTrigTailSeries_zero_t (Rmid_val φ : ℝ) (Q : ℕ) :
@@ -712,7 +714,7 @@ lemma paperLine350TailClosed_def (Rmid_val φ t : ℝ) (Q : ℕ) :
         (Complex.exp (Complex.I * (φ : ℂ) / 2) /
           (Real.sqrt (Real.pi * ((Q : ℝ) + 1) * Real.sin φ) : ℂ)) *
         (((t : ℂ) * Real.cos φ * Real.exp φ) ^ (Q + 1) /
-          (1 - (t : ℂ) * Real.cos φ * Complex.exp (Complex.I * (φ : ℂ)))) := rfl
+          (1 - (t : ℂ) * Real.cos φ * Complex.exp (Complex.I * (φ : ℂ)))) := by rfl
 
 /-- Literal real error expression from the source closed form (`paperLine350TailClosed.im`). -/
 def paperLine350ErrorExpr (Rmid_val φ t : ℝ) (Q : ℕ) : ℝ :=
@@ -720,7 +722,7 @@ def paperLine350ErrorExpr (Rmid_val φ t : ℝ) (Q : ℕ) : ℝ :=
 
 /-- Definitional unfolding of `paperLine350ErrorExpr`. -/
 lemma paperLine350ErrorExpr_def (Rmid_val φ t : ℝ) (Q : ℕ) :
-    paperLine350ErrorExpr Rmid_val φ t Q = (paperLine350TailClosed Rmid_val φ t Q).im := rfl
+    paperLine350ErrorExpr Rmid_val φ t Q = (paperLine350TailClosed Rmid_val φ t Q).im := by rfl
 
 /-- Evaluation of `paperLine350ErrorExpr` at `t = 0`. -/
 @[simp, grind =] theorem paperLine350ErrorExpr_zero_t (Rmid_val φ : ℝ) (Q : ℕ) :
@@ -738,7 +740,7 @@ lemma errorEnvelope_def (Rmid_val φ t : ℝ) (Q : ℕ) :
     errorEnvelope Rmid_val φ t Q =
       Rmid_val⁻¹ * Real.sqrt (2 / (Real.pi * Real.sin φ)) *
         (|t| ^ (Q + 1) / Real.sqrt ((Q : ℝ) + 1)) *
-        (Real.cos φ ^ (Q + 1) / Real.sqrt ((1 - t) ^ 2 * Real.cos φ ^ 2 + Real.sin φ ^ 2)) := rfl
+        (Real.cos φ ^ (Q + 1) / Real.sqrt ((1 - t) ^ 2 * Real.cos φ ^ 2 + Real.sin φ ^ 2)) := by rfl
 
 /-- Evaluation of `errorEnvelope` at `t = 0`. -/
 @[simp, grind =] theorem errorEnvelope_zero_t (Rmid_val φ : ℝ) (Q : ℕ) :
@@ -1063,7 +1065,7 @@ $t = (r_{\mathrm{mid}} - r_{\min}) / r_{\mathrm{mid}}$. -/
 def rParamAtMin (rmid rmin : ℝ) : ℝ := (rmid - rmin) / rmid
 
 /-- Definitional unfolding of `rParamAtMin`. -/
-lemma rParamAtMin_def (rmid rmin : ℝ) : rParamAtMin rmid rmin = (rmid - rmin) / rmid := rfl
+lemma rParamAtMin_def (rmid rmin : ℝ) : rParamAtMin rmid rmin = (rmid - rmin) / rmid := by rfl
 
 /-- Recovery of `rmin` under `rParam` when `rmid ≠ 0`. -/
 theorem rParam_rParamAtMin {rmid : ℝ} (hrmid : rmid ≠ 0) (rmin : ℝ) :
@@ -1134,56 +1136,75 @@ theorem exists_pos_and_errorEnvelope_lt {Rmid_val φ t ε : ℝ} (hR : 0 < Rmid_
   have htabs : 0 < |t| := abs_pos.mpr ht0
   positivity
 
-/-- Minimum Legendre polynomial order `Q` for which `errorEnvelope Rmid_val φ t Q < ε`, returning
-`0` if no such order exists. -/
+/-- Minimum Legendre polynomial order `Q ≥ 1` for which `errorEnvelope Rmid_val φ t Q < ε`
+(matching `Manuscript.tex:418-420`, testing $Q = 1, 2, \dots$), returning `1` if no such order
+exists. -/
 def requiredLegendreOrder (Rmid_val φ t ε : ℝ) : ℕ :=
-  @dite ℕ (∃ Q : ℕ, errorEnvelope Rmid_val φ t Q < ε) (Classical.propDecidable _)
-    (fun h ↦ @Nat.find (fun Q : ℕ ↦ errorEnvelope Rmid_val φ t Q < ε)
+  @dite ℕ (∃ Q : ℕ, 1 ≤ Q ∧ errorEnvelope Rmid_val φ t Q < ε) (Classical.propDecidable _)
+    (fun h ↦ @Nat.find (fun Q : ℕ ↦ 1 ≤ Q ∧ errorEnvelope Rmid_val φ t Q < ε)
       (fun _ ↦ Classical.propDecidable _) h)
-    (fun _ ↦ 0)
+    (fun _ ↦ 1)
 
 /-- Definitional unfolding of `requiredLegendreOrder`. -/
 lemma requiredLegendreOrder_def (Rmid_val φ t ε : ℝ) :
     requiredLegendreOrder Rmid_val φ t ε =
-      @dite ℕ (∃ Q : ℕ, errorEnvelope Rmid_val φ t Q < ε) (Classical.propDecidable _)
-        (fun h ↦ @Nat.find (fun Q : ℕ ↦ errorEnvelope Rmid_val φ t Q < ε)
+      @dite ℕ (∃ Q : ℕ, 1 ≤ Q ∧ errorEnvelope Rmid_val φ t Q < ε) (Classical.propDecidable _)
+        (fun h ↦ @Nat.find (fun Q : ℕ ↦ 1 ≤ Q ∧ errorEnvelope Rmid_val φ t Q < ε)
           (fun _ ↦ Classical.propDecidable _) h)
-        (fun _ ↦ 0) := rfl
+        (fun _ ↦ 1) := by rfl
 
-/-- Upper bound `requiredLegendreOrder Rmid_val φ t ε ≤ Q` whenever `errorEnvelope ... Q < ε`. -/
-theorem requiredLegendreOrder_le_of_lt {Rmid_val φ t ε : ℝ} {Q : ℕ}
+/-- `requiredLegendreOrder` is always at least `1`
+(matching the 1-based search $Q = 1, 2, \dots$). -/
+theorem one_le_requiredLegendreOrder (Rmid_val φ t ε : ℝ) :
+    1 ≤ requiredLegendreOrder Rmid_val φ t ε := by
+  rw [requiredLegendreOrder_def]
+  split_ifs with h
+  · exact (@Nat.find_spec _ (fun _ ↦ Classical.propDecidable _) h).1
+  · exact le_rfl
+
+/-- Compatibility alias for `one_le_requiredLegendreOrder`: when the `Q = 0` error envelope fails
+to meet `ε`, `requiredLegendreOrder` is at least `1`. -/
+theorem one_le_requiredLegendreOrder_of_le (Rmid_val φ : ℝ) {t ε : ℝ}
+    (_ht : |t * Real.cos φ| < 1) (_hε : 0 < ε) (_h0 : ε ≤ errorEnvelope Rmid_val φ t 0) :
+    1 ≤ requiredLegendreOrder Rmid_val φ t ε :=
+  one_le_requiredLegendreOrder Rmid_val φ t ε
+
+/-- Upper bound `requiredLegendreOrder Rmid_val φ t ε ≤ Q` whenever `1 ≤ Q` and
+`errorEnvelope ... Q < ε`. -/
+theorem requiredLegendreOrder_le_of_lt {Rmid_val φ t ε : ℝ} {Q : ℕ} (hQ1 : 1 ≤ Q)
     (hQ : errorEnvelope Rmid_val φ t Q < ε) :
     requiredLegendreOrder Rmid_val φ t ε ≤ Q := by
-  have h : ∃ Q' : ℕ, errorEnvelope Rmid_val φ t Q' < ε := ⟨Q, hQ⟩
+  have h : ∃ Q' : ℕ, 1 ≤ Q' ∧ errorEnvelope Rmid_val φ t Q' < ε := ⟨Q, hQ1, hQ⟩
   rw [requiredLegendreOrder_def, dite_eq_left_of_eq_true (eq_true h)]
-  exact @Nat.find_min' _ (fun _ ↦ Classical.propDecidable _) h Q hQ
+  exact @Nat.find_min' _ (fun _ ↦ Classical.propDecidable _) h Q ⟨hQ1, hQ⟩
+
+private lemma exists_ge_one_errorEnvelope_lt (Rmid_val φ : ℝ) {t ε : ℝ}
+    (ht : |t * Real.cos φ| < 1) (hε : 0 < ε) :
+    ∃ Q : ℕ, 1 ≤ Q ∧ errorEnvelope Rmid_val φ t Q < ε :=
+  (((tendsto_errorEnvelope_atTop Rmid_val φ ht).eventually (Iio_mem_nhds hε)).and
+    (Filter.eventually_ge_atTop 1)).exists.imp fun _ ⟨h1, h2⟩ ↦ ⟨h2, h1⟩
 
 /-- Specification of `requiredLegendreOrder`: the selected order meets the tolerance `ε`. -/
 theorem requiredLegendreOrder_spec (Rmid_val φ : ℝ) {t ε : ℝ} (ht : |t * Real.cos φ| < 1)
     (hε : 0 < ε) :
     errorEnvelope Rmid_val φ t (requiredLegendreOrder Rmid_val φ t ε) < ε := by
-  have h : ∃ Q : ℕ, errorEnvelope Rmid_val φ t Q < ε := exists_errorEnvelope_lt Rmid_val φ ht hε
+  have h : ∃ Q : ℕ, 1 ≤ Q ∧ errorEnvelope Rmid_val φ t Q < ε :=
+    exists_ge_one_errorEnvelope_lt Rmid_val φ ht hε
   rw [requiredLegendreOrder_def, dite_eq_left_of_eq_true (eq_true h)]
-  exact @Nat.find_spec _ (fun _ ↦ Classical.propDecidable _) h
+  exact (@Nat.find_spec _ (fun _ ↦ Classical.propDecidable _) h).2
 
-/-- Minimality of `requiredLegendreOrder`: every smaller order has `ε ≤ errorEnvelope ... Q`. -/
+/-- Minimality of `requiredLegendreOrder`: every smaller positive order `1 ≤ Q` has
+`ε ≤ errorEnvelope ... Q`. -/
 theorem requiredLegendreOrder_min (Rmid_val φ : ℝ) {t ε : ℝ} (ht : |t * Real.cos φ| < 1)
     (hε : 0 < ε) :
-    ∀ Q < requiredLegendreOrder Rmid_val φ t ε, ε ≤ errorEnvelope Rmid_val φ t Q := by
-  have h : ∃ Q : ℕ, errorEnvelope Rmid_val φ t Q < ε := exists_errorEnvelope_lt Rmid_val φ ht hε
+    ∀ Q, 1 ≤ Q → Q < requiredLegendreOrder Rmid_val φ t ε →
+      ε ≤ errorEnvelope Rmid_val φ t Q := by
+  have h : ∃ Q : ℕ, 1 ≤ Q ∧ errorEnvelope Rmid_val φ t Q < ε :=
+    exists_ge_one_errorEnvelope_lt Rmid_val φ ht hε
   rw [requiredLegendreOrder_def, dite_eq_left_of_eq_true (eq_true h)]
-  intro Q hQ
-  exact not_lt.mp (@Nat.find_min _ (fun _ ↦ Classical.propDecidable _) h Q hQ)
-
-/-- When the `Q = 0` error envelope fails to meet `ε`, `requiredLegendreOrder` is at least `1`. -/
-theorem one_le_requiredLegendreOrder_of_le (Rmid_val φ : ℝ) {t ε : ℝ}
-    (ht : |t * Real.cos φ| < 1) (hε : 0 < ε) (h0 : ε ≤ errorEnvelope Rmid_val φ t 0) :
-    1 ≤ requiredLegendreOrder Rmid_val φ t ε := by
-  by_contra hlt
-  have hz : requiredLegendreOrder Rmid_val φ t ε = 0 := by omega
-  have hspec := requiredLegendreOrder_spec Rmid_val φ ht hε
-  rw [hz] at hspec
-  linarith
+  intro Q hQ1 hQ
+  have hnot := @Nat.find_min _ (fun _ ↦ Classical.propDecidable _) h Q hQ
+  exact not_lt.mp fun hlt ↦ hnot ⟨hQ1, hlt⟩
 
 /-- Exponential convergence of the exact truncation remainder `invRRemainder rmid z t Q` to `0` as
 `Q → ∞` for `0 < rmid`, `z ≠ 0`, and `t ∈ [-1, 1]`. -/

@@ -1,5 +1,7 @@
 # Restricted Colorings of $(d,s)$-Edge Colorable Graphs (`arXiv:1904.07728v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Lan Anh Pham, *"On restricted colorings of $(d,s)$-edge colorable graphs"*, `arXiv:1904.07728v2` (updated 2019-05-25; originally submitted 2019-04-15), under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with no external axiomatized theorems or conjectures.
 
 ## Formalization Notes

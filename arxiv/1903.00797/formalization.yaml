@@ -24,6 +24,7 @@ sources:
     url: "https://arxiv.org/abs/1903.00797"
     source_category: "arxiv"
     arxiv: "1903.00797"
+    arxiv_version: "v2"
     submitted_date: "2019-03-02"
     updated_date: "2019-12-26"
     doi: "10.1137/19m1309109"

@@ -1,5 +1,7 @@
 # Lebesgue Spaces and Inclusion Relation (`arXiv:1910.00422v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the mathematical definitions, lemmas, examples, and theorems of
 C. Ganesa Moorthy, *Lebesgue Spaces and Inclusion Relation* (`arXiv:1910.00422v1`), verified
 under standard Lean axioms.
@@ -33,14 +35,9 @@ the paper proves in `main.tex:192` that $\sup_{E \in \mathscr{M}_\infty} \mu(E) 
 that the dual of $L^1(X, \mu)$ is isometrically isomorphic to $L^\infty_{qt}(X, \mu)$, and states
 this as an equivalence; however, the converse implication $(i) \Rightarrow (ii)$ is false on general
 positive measure spaces (for example, on $(\mathbb{N}, \text{counting measure})$). See
-[Refuted Key Results](#refuted-key-results) and [Formalization Notes](#formalization-notes)
-for details. All other definitions, lemmas, examples, observations, and theorems in the paper are
-formalized in full, together with the valid direction $(ii) \Rightarrow (i)$ and the sharp
-single-set reduction equivalence of `main.tex:192`.
-
-## Refuted Key Results
-
-- **Theorem 5.2 (`main.tex:194-200`, `arXiv:1910.00422v1`, final theorem of Section 5 *Dual and Predual of $L^1$*; Lean prefix `thm4_2_*`):** Refuted by `Papers.arxiv_1910_00422.thm4_2_converse_disproof` and `Papers.arxiv_1910_00422.counterexample_thm4_2_converse_nat_count` (standing-hypothesis non-vacuity: `Papers.arxiv_1910_00422.thm4_2_standing_hypotheses_nonvacuous`, standard Lean axioms only). Note that compiled **Theorem 4.2** (`main.tex:139-146`, Section 4 *The space $C_0$*) is true and proved unconditionally as `Papers.arxiv_1910_00422.thm3_2_c0_subset_lp_tfae` and `Papers.arxiv_1910_00422.thm3_2_c0_subset_lp_iff`. For Theorem 5.2, the stated equivalence between "(i) Dual of $L^1$ is (isomorphic with) $L^\infty_{qt}$" and "(ii) $\sup_{E \in \mathscr{M}_\infty} \mu(E) < \infty$" fails in the converse direction $(i) \Rightarrow (ii)$ on general positive measure spaces: on $(\mathbb{N}, \text{counting measure})$, $\sup_{E \in \mathscr{M}_\infty} \mu(E) = \infty$ while the canonical integral pairing $L^\infty_{qt}(\mathbb{N}, \mu) \to (L^1(\mathbb{N}, \mu))^*$ is a surjective linear isometry. The valid implication $(ii) \Rightarrow (i)$ proved in `main.tex:192` (`Papers.arxiv_1910_00422.thm4_2_l1_dual_isomorphic_linftyQt_of_iSup_lt_top`, `Papers.arxiv_1910_00422.l1DualEquivLinftyQtOfSupLtTop`) and the sharp single-set reduction equivalence (`Papers.arxiv_1910_00422.thm4_2_repaired_single_set_reduction_iff`) are formalized; there are no omitted downstream results depending on Theorem 5.2 (this is the final theorem of the paper). See [Formalization Notes](#formalization-notes).
+[Formalization Notes](#formalization-notes) for details. All other definitions, lemmas, examples,
+observations, and theorems in the paper are formalized in full, together with the valid direction
+$(ii) \Rightarrow (i)$ and the sharp single-set reduction equivalence of `main.tex:192`.
 
 ## Module Map
 
@@ -105,8 +102,9 @@ single-set reduction equivalence of `main.tex:192`.
 
 In compiled Section 5 (*Dual and Predual of $L^1$*, `main.tex:185-200`; Lean identifiers use the
 0-indexed `obs4_2_*` / `thm4_2_*` prefixes matching –, distinct
-from compiled **Theorem 4.2** at `main.tex:139-146` in Section 4 *The space $C_0$* which is
-formalized as `thm3_2_c0_subset_lp_tfae`), the paper observes the equivalence of:
+from compiled **Theorem 4.2** at `main.tex:139-146` in Section 4 *The space $C_0$*, which is
+true and proved unconditionally as `Papers.arxiv_1910_00422.thm3_2_c0_subset_lp_tfae` and
+`Papers.arxiv_1910_00422.thm3_2_c0_subset_lp_iff`), the paper observes the equivalence of:
 - $(i)$ the existence of a measurable partition $X = E_1 \cup E_2$ with $E_1 \cap E_2 = \emptyset$, $E_1 \in \mathscr{M}_\infty$, and every measurable subset of $E_2$ having measure $0$ or $\infty$ (stated in `main.tex:187` as "$\mu(E_2) = 0$ or $E_2$ is an atom of infinite measure"); and
 - $(ii)$ $\sup_{E \in \mathscr{M}_\infty} \mu(E) < \infty$.
 

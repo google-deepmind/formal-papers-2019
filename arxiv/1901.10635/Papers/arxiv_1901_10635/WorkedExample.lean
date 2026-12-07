@@ -195,6 +195,25 @@ theorem exBasis_numBasis_eq : exBasis.numBasis = exNumBasis :=
 theorem exStencil_nodes_eq : exStencil.nodes = exNodes := by
   simp only [exStencil]
 
+/-- Endpoint evaluation of the Section 3.2 basis `exBasis` at `exStencil.leftNode k`. -/
+theorem exBasis_leftNode_val (k : Fin 4) (n : Fin (exBasis.numBasis k)) :
+    exBasis.basis k n (exStencil.leftNode k) = if n.1 = 0 then 1 else 0 := by
+  have hmem : exStencil.leftNode k ∈ exStencil.meshInterval k :=
+    exStencil.leftNode_mem_meshInterval k
+  simp only [exBasis_basis_apply, exBasisFun, hmem, ↓reduceIte]
+  rw [exStencil_leftNode]
+  fin_cases k <;> fin_cases n <;> simp [exBasisRaw, exNodes] <;> norm_num
+
+/-- Endpoint evaluation of the Section 3.2 basis `exBasis` at `exStencil.rightNode k`. -/
+theorem exBasis_rightNode_val (k : Fin 4) (n : Fin (exBasis.numBasis k)) :
+    exBasis.basis k n (exStencil.rightNode k) =
+      if k.1 = 0 ∨ k.1 = 3 ∨ n.1 = 1 then 1 else 0 := by
+  have hmem : exStencil.rightNode k ∈ exStencil.meshInterval k :=
+    exStencil.rightNode_mem_meshInterval k
+  simp only [exBasis_basis_apply, exBasisFun, hmem, ↓reduceIte]
+  rw [exStencil_rightNode]
+  fin_cases k <;> fin_cases n <;> simp [exBasisRaw, exNodes] <;> norm_num
+
 /-- Equivalence `Fin 6 ≃ BasisIdx exBasis.numBasis` enumerating the 6 global basis functions
 `(φ_1^1, φ_1^2, φ_2^2, φ_1^3, φ_2^3, φ_1^4)`. -/
 def exIdxEquiv : Fin 6 ≃ BasisIdx (K := 5) exBasis.numBasis where
@@ -620,6 +639,22 @@ theorem exGenQ6_row0 (j : Fin 6) :
     exGenQ6 0 j = match j with | 0 => -4 | 1 => 8 | 2 => -4 | _ => 0 := by
   fin_cases j <;> simp [exGenQ6, exGenQ6Entry]
 
+theorem exGenQ6_row1 (j : Fin 6) :
+    exGenQ6 1 j = match j with | 1 => -3 | 2 => 3 | _ => 0 := by
+  fin_cases j <;> simp [exGenQ6, exGenQ6Entry]
+
+theorem exGenQ6_row2 (j : Fin 6) :
+    exGenQ6 2 j = match j with | 1 => -1 | 2 => -1 | 3 => 4 | 4 => -2 | _ => 0 := by
+  fin_cases j <;> simp [exGenQ6, exGenQ6Entry]
+
+theorem exGenQ6_row3 (j : Fin 6) :
+    exGenQ6 3 j = match j with | 3 => -3 | 4 => 3 | _ => 0 := by
+  fin_cases j <;> simp [exGenQ6, exGenQ6Entry]
+
+theorem exGenQ6_row4 (j : Fin 6) :
+    exGenQ6 4 j = match j with | 3 => -1 | 4 => -1 | 5 => 2 | _ => 0 := by
+  fin_cases j <;> simp [exGenQ6, exGenQ6Entry]
+
 theorem exGenQ6_row5 (j : Fin 6) :
     exGenQ6 5 j = match j with | 5 => -2 | _ => 0 := by
   fin_cases j <;> simp [exGenQ6, exGenQ6Entry]
@@ -758,6 +793,41 @@ theorem exB11_neg_neg_eq (T : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin 6) :
   rw [exTwoPhase_dgGenQ_eq T, exGenQ_eq]
   fin_cases i <;> fin_cases j <;>
     simp [exTwoPhaseModel, exSignPart, exIdxEquiv]
+
+private theorem exTwoPhase_driftY_pos_of_le (T : Matrix (Fin 2) (Fin 2) ℝ) {x : ℝ}
+    (hx : x ≤ 5 / 4) : (exTwoPhaseModel T).driftY 0 x = 1 := by
+  simp [exTwoPhaseModel, hx]
+
+/-- Nonzero evaluation of `dgRateWeight` on `exTwoPhaseModel` and `exBasis` mesh `0` (`𝒟_1`). -/
+theorem exRateWeight_00 (T : Matrix (Fin 2) (Fin 2) ℝ) :
+    dgRateWeight exBasis (exTwoPhaseModel T).driftY 0 ⟨0, by decide⟩ ⟨0, by decide⟩ = 1 / 4 := by
+  rw [dgRateWeight_def]
+  have hcongr : (∫ x in exStencil.leftNode ⟨0, by decide⟩..exStencil.rightNode ⟨0, by decide⟩,
+        (exTwoPhaseModel T).driftY 0 x * exBasis.basis ⟨0, by decide⟩ ⟨0, by decide⟩ x) =
+      ∫ x in exStencil.leftNode ⟨0, by decide⟩..exStencil.rightNode ⟨0, by decide⟩,
+        exBasis.basis ⟨0, by decide⟩ ⟨0, by decide⟩ x := by
+    refine intervalIntegral.integral_congr fun x hx ↦ ?_
+    have hxle : x ≤ 5 / 4 := by
+      rw [Set.uIcc_of_le (le_of_lt (exStencil.leftNode_lt_rightNode ⟨0, by decide⟩))] at hx
+      have hr : exStencil.rightNode ⟨0, by decide⟩ = 1 / 4 := by
+        simp [exStencil_rightNode, exNodes]
+      linarith [hx.2]
+    rw [exTwoPhase_driftY_pos_of_le T hxle, one_mul]
+  rw [hcongr, ← basisIntegral_def]
+  exact exBasisIntegral_00
+
+/-- Nonzero evaluation of `dgRateInvBlockR` on `exSignPart` mesh `0` (`γ_1^+`). -/
+theorem exRateInvBlockR_00 (T : Matrix (Fin 2) (Fin 2) ℝ) :
+    dgRateInvBlockR exBasis exSignPart
+      (fun i a ↦ dgRateWeight exBasis (exTwoPhaseModel T).driftY i a.1 a.2)
+      0 .pos (exIdxEquiv 0) (exIdxEquiv 0) = 4 := by
+  rw [dgRateInvBlockR_apply]
+  have hsign : exSignPart.signOf 0 (exIdxEquiv 0).1 = .pos := by
+    simp [exSignPart, exIdxEquiv]
+  simp only [↓reduceIte, hsign]
+  change |(dgRateWeight exBasis (exTwoPhaseModel T).driftY 0 ⟨0, by decide⟩ ⟨0, by decide⟩)|⁻¹ = 4
+  rw [exRateWeight_00 T]
+  norm_num
 
 end Papers.arxiv_1901_10635
 end

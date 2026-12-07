@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Isam Al-Darabsah, Sue Ann Campbell, "A
-   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v2,
+   Phase Model with Large Time Delayed Coupling", arXiv:1910.03435v4,
    https://arxiv.org/abs/1910.03435, DOI: https://doi.org/10.1016/j.physd.2020.132559. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -24,7 +24,7 @@ import Mathlib.Topology.Order.IntermediateValue
 # Morris--Lecar Parameter Set I: Alternating In-Phase Solutions at $\tau = 90$
 
 This module formalizes Section 4.1 of Isam Al-Darabsah and Sue Ann Campbell, *"A Phase Model with
-Large Time Delayed Coupling"* (`arXiv:1910.03435v2`), in Lean with standard Lean axioms.
+Large Time Delayed Coupling"* (`arXiv:1910.03435v4`), in Lean with standard Lean axioms.
 
 ## Main declarations
 
@@ -34,7 +34,7 @@ Large Time Delayed Coupling"* (`arXiv:1910.03435v2`), in Lean with standard Lean
 
 ## Source correspondence
 
-Corresponds to Section 4.1 of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v2`):
+Corresponds to Section 4.1 of `AC_I_arxiv_Final.tex` (`arXiv:1910.03435v4`):
 - `setI_tau90_inPhase_alternating_solutions`.
 -/
 

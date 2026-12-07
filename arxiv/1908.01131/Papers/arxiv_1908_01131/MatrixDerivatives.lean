@@ -1,6 +1,6 @@
 module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
-Changqing Xu, Kaijie Xu, "Random Tensors and their Normal Distributions", arXiv:1908.01131 (v1),
+Changqing Xu, Kaijie Xu, "Random Tensors and their Normal Distributions", arXiv:1908.01131 (v3),
 https://arxiv.org/abs/1908.01131. Original paper copyright (c) 2019 the author(s), licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
 https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements and
@@ -56,7 +56,7 @@ standard Lean axioms.
 
 ## Source correspondence
 
-* Section 2 of `arXiv:1908.01131v1` (`main.tex`, lines 340–574):
+* Section 2 of `arXiv:1908.01131v3` (`main.tex`, lines 340–574):
   * Slot-pair products, contractions, mode products, composition, and recursive powers (lines
     343–361, 427–430, 447–451, 568–574).
   * Proposition 2.1 (lines 363–393, Eq. (2.1)): `tensor4ContractRight_matModePairProd`,

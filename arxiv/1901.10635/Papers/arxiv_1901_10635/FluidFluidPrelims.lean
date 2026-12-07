@@ -18,6 +18,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
@@ -50,14 +51,15 @@ operator `𝔻(s)`, Riccati equation (Theorem 2.2), and stationary distribution 
 ## Source correspondence
 
 * `BNOS-030718.tex` (Section 2, lines 239--540):
-  - Eqs. (1)--(3): `posDomain`, `negDomain`, `zeroDomain`,
-    `posDomain_union_negDomain_union_zeroDomain`.
-  - Section 2.1 (Cases 1--3, lines 357--422): `leftBoundary`, `rightBoundary`,
-    `leftMinusRightBoundary`, `rightMinusLeftBoundary`, `MeasureDensityState`, `infinitesimalOpB`.
-  - Section 2.2 (Lemma 2.1, Theorem 2.2): `rateInvOpR`, `schurGeneratorOp`,
-    `satisfiesOperatorRiccati`.
-  - Section 2.3 (Eqs. (8)--(9), Theorem 2.3 / Eqs. (10)--(13)): `stationaryHittingEquations`,
-    `stationaryDensityEquations`.
+  - Eqs. (1)--(3) (lines 256--263): `posDomain`, `negDomain`,
+    `zeroDomain`, `posDomain_union_negDomain_union_zeroDomain`.
+  - Section 2.1 (Eq. (7), Cases 1--3, lines 307--422): `leftBoundary`,
+    `rightBoundary`, `leftMinusRightBoundary`, `rightMinusLeftBoundary`, `MeasureDensityState`,
+    `infinitesimalOpB`.
+  - Section 2.2 (Lemma 2.1, lines 459--471): `rateInvOpR`, `schurGeneratorOp`.
+  - Section 2.2 (Theorem 2.2, `theo:Psi`, lines 475--484): `satisfiesOperatorRiccati`.
+  - Section 2.3 (Eqs. (8)--(9), lines 496--505; Theorem 2.3, `theo:density`, `eqn:mass`,
+    Eqs. (10)--(13), lines 519--538): `stationaryHittingEquations`, `stationaryDensityEquations`.
 -/
 
 public section
@@ -65,11 +67,44 @@ public section
 namespace Papers.arxiv_1901_10635
 
 /-- Sign classification `{+, -, 0}` for the second-fluid rate `r_i(x)`. -/
-inductive RateSign : Type
-  | pos
-  | neg
-  | zero
-  deriving DecidableEq, Repr
+@[ext]
+structure RateSign : Type where
+  /-- Index `0`, `1`, `2` encoding `+`, `-`, `0`. -/
+  val : Fin 3
+  deriving Repr
+
+namespace RateSign
+
+instance : DecidableEq RateSign
+  | ⟨a⟩, ⟨b⟩ =>
+    if h : a = b then isTrue (congrArg RateSign.mk h)
+    else isFalse fun hab ↦ h (congrArg RateSign.val hab)
+
+/-- Positive second-fluid rate sign `+`. -/
+@[expose] def pos : RateSign := ⟨0⟩
+
+/-- Negative second-fluid rate sign `-`. -/
+@[expose] def neg : RateSign := ⟨1⟩
+
+/-- Zero second-fluid rate sign `0`. -/
+@[expose] def zero : RateSign := ⟨2⟩
+
+/-- Exhaustive three-way case split on `RateSign`. -/
+theorem eq_pos_or_neg_or_zero (r : RateSign) : r = pos ∨ r = neg ∨ r = zero := by
+  rcases r with ⟨⟨v, hv⟩⟩
+  match v with
+  | 0 => exact Or.inl rfl
+  | 1 => exact Or.inr (Or.inl rfl)
+  | 2 => exact Or.inr (Or.inr rfl)
+
+@[simp] theorem pos_ne_neg : pos ≠ neg := by decide
+@[simp] theorem neg_ne_pos : neg ≠ pos := by decide
+@[simp] theorem pos_ne_zero : pos ≠ zero := by decide
+@[simp] theorem zero_ne_pos : zero ≠ pos := by decide
+@[simp] theorem neg_ne_zero : neg ≠ zero := by decide
+@[simp] theorem zero_ne_neg : zero ≠ neg := by decide
+
+end RateSign
 
 /-- A real square matrix `T` is a continuous-time Markov chain generator (Q-matrix) when its
 off-diagonal entries are nonnegative and every row sums to zero. -/
@@ -110,23 +145,27 @@ def fluidStateSpace : Set ℝ := Set.Ici 0
 theorem mem_fluidStateSpace_iff {x : ℝ} : x ∈ fluidStateSpace ↔ 0 ≤ x :=
   Iff.rfl
 
-/-- Region `ℱ_i^+ = {u ∈ ℱ : r_i(u) > 0}` where the second fluid increases in phase `i`. -/
+/-- Region `ℱ_i^+ = {u ∈ ℱ : r_i(u) > 0}` where the second fluid increases in phase `i`
+(Eq. (1), `BNOS-030718.tex:258`). -/
 def posDomain {ι : Type*} (r : ι → ℝ → ℝ) (i : ι) : Set ℝ :=
   {u ∈ fluidStateSpace | 0 < r i u}
 
-/-- Region `ℱ_i^- = {u ∈ ℱ : r_i(u) < 0}` where the second fluid decreases in phase `i`. -/
+/-- Region `ℱ_i^- = {u ∈ ℱ : r_i(u) < 0}` where the second fluid decreases in phase `i`
+(Eq. (2), `BNOS-030718.tex:260`). -/
 def negDomain {ι : Type*} (r : ι → ℝ → ℝ) (i : ι) : Set ℝ :=
   {u ∈ fluidStateSpace | r i u < 0}
 
-/-- Region `ℱ_i^0 = {u ∈ ℱ : r_i(u) = 0}` where the second fluid stays constant in phase `i`. -/
+/-- Region `ℱ_i^0 = {u ∈ ℱ : r_i(u) = 0}` where the second fluid stays constant in phase `i`
+(Eq. (3), `BNOS-030718.tex:262`). -/
 def zeroDomain {ι : Type*} (r : ι → ℝ → ℝ) (i : ι) : Set ℝ :=
   {u ∈ fluidStateSpace | r i u = 0}
 
 /-- Sign-indexed subdomain `ℱ_i^ℓ` for `ℓ ∈ {+, -, 0}`. -/
-@[expose] def signDomain {ι : Type*} (r : ι → ℝ → ℝ) (i : ι) : RateSign → Set ℝ
-  | .pos => posDomain r i
-  | .neg => negDomain r i
-  | .zero => zeroDomain r i
+@[expose] def signDomain {ι : Type*} (r : ι → ℝ → ℝ) (i : ι) (ℓ : RateSign) : Set ℝ :=
+  match ℓ.val.1 with
+  | 0 => posDomain r i
+  | 1 => negDomain r i
+  | _ => zeroDomain r i
 
 @[simp]
 theorem mem_posDomain_iff {ι : Type*} {r : ι → ℝ → ℝ} {i : ι} {u : ℝ} :
@@ -206,10 +245,11 @@ def zeroPhases {ι : Type*} (r : ι → ℝ → ℝ) : Set ι :=
   {i | (zeroDomain r i).Nonempty}
 
 /-- Sign-indexed active phase set `𝒮_ℓ` for `ℓ ∈ {+, -, 0}`. -/
-def signPhases {ι : Type*} (r : ι → ℝ → ℝ) : RateSign → Set ι
-  | .pos => posPhases r
-  | .neg => negPhases r
-  | .zero => zeroPhases r
+def signPhases {ι : Type*} (r : ι → ℝ → ℝ) (ℓ : RateSign) : Set ι :=
+  match ℓ.val.1 with
+  | 0 => posPhases r
+  | 1 => negPhases r
+  | _ => zeroPhases r
 
 /-- Representation of a measure vector `μ = (μ_i^ℓ)` in the generator domain via its Lebesgue
 density `ν_i^ℓ(x)` and boundary point mass `p_i^ℓ` at `x = 0` (Section 2.1). -/
@@ -220,20 +260,35 @@ structure MeasureDensityState (ι : Type*) where
   pointMass : ι → RateSign → ℂ
 
 /-- Endpoint inclusion type for a test interval `𝒜` with endpoints `u ≤ v`. -/
-inductive BoundaryType : Type
-  | openBoth
-  | openLeft
-  | openRight
-  | closed
+@[ext]
+structure BoundaryType : Type where
+  /-- Index `0..3` encoding `{openBoth, openLeft, openRight, closed}`. -/
+  val : Fin 4
   deriving DecidableEq, Repr
+
+namespace BoundaryType
+
+/-- Open test interval `(u, v)`. -/
+def openBoth : BoundaryType := ⟨0⟩
+
+/-- Half-open test interval `(u, v]`. -/
+def openLeft : BoundaryType := ⟨1⟩
+
+/-- Half-open test interval `[u, v)`. -/
+def openRight : BoundaryType := ⟨2⟩
+
+/-- Closed test interval `[u, v]`. -/
+def closed : BoundaryType := ⟨3⟩
+
+end BoundaryType
 
 /-- Underlying real set of a bounded test interval with endpoints `(u, v)` and boundary type. -/
 def intervalOfEndpoints (bt : BoundaryType) (u v : ℝ) : Set ℝ :=
-  match bt with
-  | .openBoth => Set.Ioo u v
-  | .openLeft => Set.Ioc u v
-  | .openRight => Set.Ico u v
-  | .closed => Set.Icc u v
+  match bt.val.1 with
+  | 0 => Set.Ioo u v
+  | 1 => Set.Ioc u v
+  | 2 => Set.Ico u v
+  | _ => Set.Icc u v
 
 /-- Left boundary points `∂_L[𝒢]` of the closure of `𝒢 ⊆ ℝ`: points `x ∈ closure 𝒢` with no
 points of `closure 𝒢` immediately to their left (Section 2.1, Case 3). -/
@@ -398,8 +453,8 @@ noncomputable def infinitesimalOpB {ι : Type*} [Fintype ι] [DecidableEq ι]
         base
 
 /-- Rate multiplication operator `(μ_i^ℓ ℝ_i^ℓ)(𝒜) = ∫_{𝒜 ∩ ℱ_i^ℓ} (1 / r_i(x)) dμ_i^ℓ(x)`
-with signed rate `r_i(x)` (Section 2.2, Lemma 2.1; reproduced from Bean--O'Reilly 2014,
-Lemma 4). -/
+with signed rate `r_i(x)` (Section 2.2, Lemma 2.1, `BNOS-030718.tex:459-471`; reproduced from
+Bean--O'Reilly 2014, Lemma 4). -/
 noncomputable def rateInvOpR {ι : Type*} [Fintype ι] (M : FluidFluidModel ι)
     (μ : MeasureDensityState ι) (i : ι) (ℓ : RateSign) (A : Set ℝ) (u v : ℝ) : ℂ := by
   classical
@@ -411,28 +466,29 @@ noncomputable def rateInvOpR {ι : Type*} [Fintype ι] (M : FluidFluidModel ι)
 
 /-- Algebraic ring template for the Schur-complement generator block
 `𝔻^{ℓ m}(s) = ℝ^ℓ (𝔹^{ℓ m} - s I + 𝔹^{ℓ 0}(s I - 𝔹^{00})⁻¹ 𝔹^{0 m})` for `ℓ, m ∈ {+, -}`
-(Section 2.2, Lemma 2.1). -/
+(Section 2.2, Lemma 2.1, `BNOS-030718.tex:459-471`). -/
 def schurGeneratorOp {Op : Type*} [Ring Op]
     (R_l B_lm I_lm B_l0 inv_sI_B00 B_0m : Op) (s : Op) : Op :=
   R_l * (B_lm - s * I_lm + B_l0 * inv_sI_B00 * B_0m)
 
 /-- Algebraic equation template over `[Ring Op]` mirroring the operator Riccati equation satisfied
-by the return-probability operator `Ψ(s)` for `Re(s) ≥ 0` (Section 2.2, Theorem 2.2). -/
+by the return-probability operator `Ψ(s)` for `Re(s) ≥ 0` (Section 2.2, Theorem 2.2, `theo:Psi`,
+`BNOS-030718.tex:475-484`). -/
 def satisfiesOperatorRiccati {Op : Type*} [Ring Op]
     (D_pp D_pm D_mp D_mm Psi : Op) : Prop :=
   D_pm + Psi * D_mp * Psi + D_pp * Psi + Psi * D_mm = 0
 
 /-- Algebraic equation template over `[Ring Op]` mirroring the stationary hitting-level-0 balance
 and normalization equations for the embedded process `{X_{θ_n}, φ_{θ_n}}_{n ≥ 1}` (Section 2.3,
-Eqs. (8)--(9)). -/
+Eqs. (8)--(9), `BNOS-030718.tex:496-505`). -/
 def stationaryHittingEquations {Op : Type*} [Ring Op]
     (xi inv_negB_mm inv_negB_m0 B_mp B_0p Psi : Op) (xiTotalMass : Op) : Prop :=
   (xi * inv_negB_mm * B_mp + xi * inv_negB_m0 * B_0p) * Psi = xi ∧
   xiTotalMass = 1
 
 /-- Algebraic equation template over `[Ring Op]` mirroring the stationary density, boundary-mass,
-and total-probability normalization system of Section 2.3, Theorem 2.3 (Eqs. (10)--(13), with
-Eq. (12) giving the boundary mass). -/
+and total-probability normalization system of Section 2.3, Theorem 2.3 (`theo:density`, `eqn:mass`,
+Eqs. (10)--(13), `BNOS-030718.tex:519-538`). -/
 def stationaryDensityEquations {Op : Type*} [Ring Op]
     (pi_p pi_m pi_0 p_m p_0 xi B_p0 B_m0 inv_negB00 B_mp B_0p expKy Psi R_p R_m
       inv_negB_mm inv_negB_m0 alpha totalIntegralMass totalBoundaryMass : Op) : Prop :=
@@ -485,6 +541,84 @@ theorem schurComplement_block_mul {m n R : Type*} [Fintype m] [Fintype n]
             abel
       _ = -(C * S_inv * B * D_inv) + 1 + (1 : Matrix n n R) * C * S_inv * B * D_inv := by rw [hD]
       _ = 1 := by simp
+
+/-- Nonzero evaluation witness for `rateInvOpR` on a concrete two-phase model with constant
+positive drift `r = 2` on `[0, ∞)` and unit Lebesgue density over `(0, 1]`. -/
+theorem rateInvOpR_nonzero :
+    let M : FluidFluidModel (Fin 2) :=
+      { generator := Matrix.of fun i j ↦ if i = j then -1 else 1
+        driftX := fun _ ↦ 1
+        driftY := fun _ _ ↦ 2 }
+    let μ : MeasureDensityState (Fin 2) := ⟨fun _ _ _ ↦ 1, fun _ _ ↦ 0⟩
+    rateInvOpR M μ 0 .pos (Set.Ioc 0 1) 0 1 = 1 / 2 := by
+  intro M μ
+  unfold rateInvOpR
+  have h0 : (0 : ℝ) ∉ Set.Ioc (0 : ℝ) 1 ∩ signDomain M.driftY 0 .pos := by simp
+  simp only [h0, ↓reduceIte, add_zero]
+  rw [intervalIntegral.integral_of_le zero_le_one]
+  have hset : (∫ x in Set.Ioc (0 : ℝ) 1,
+        Set.indicator (Set.Ioc (0 : ℝ) 1 ∩ signDomain M.driftY 0 .pos)
+          (fun x ↦ μ.density 0 .pos x / ((M.driftY 0 x : ℝ) : ℂ)) x) =
+      ∫ _ in Set.Ioc (0 : ℝ) 1, ((1 / 2 : ℝ) : ℂ) := by
+    refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioc fun x hx ↦ ?_
+    have hmem : x ∈ Set.Ioc (0 : ℝ) 1 ∩ signDomain M.driftY 0 .pos := by
+      refine ⟨hx, ?_⟩
+      simp only [signDomain_pos, mem_posDomain_iff, M]
+      exact ⟨le_of_lt hx.1, by norm_num⟩
+    rw [Set.indicator_of_mem hmem]
+    simp [M, μ]
+  rw [hset, MeasureTheory.setIntegral_const, Real.volume_real_Ioc_of_le zero_le_one,
+    Complex.real_smul]
+  norm_num
+
+/-- Nonzero evaluation witness for `infinitesimalOpB` (Case 1) on a concrete two-phase model. -/
+theorem infinitesimalOpB_nonzero :
+    let M : FluidFluidModel (Fin 2) :=
+      { generator := Matrix.of fun i j ↦ if i = j then -3 else 3
+        driftX := fun _ ↦ 1
+        driftY := fun _ _ ↦ 2 }
+    let μ : MeasureDensityState (Fin 2) := ⟨fun _ _ _ ↦ 1, fun _ _ ↦ 0⟩
+    infinitesimalOpB M μ 0 1 .pos .neg .openLeft 0 1 = 3 := by
+  intro M μ
+  unfold infinitesimalOpB
+  have hne : (0 : Fin 2) ≠ 1 := by decide
+  have hc : ¬ M.driftX 1 ≤ 0 := by simp [M]
+  have hinter : intervalOfEndpoints .openLeft 0 1 = Set.Ioc 0 1 := rfl
+  simp only [hne, ne_eq, not_false_eq_true, ↓reduceIte, hc, hinter, μ, ite_self, add_zero]
+  rw [intervalIntegral.integral_of_le zero_le_one]
+  have hset : (∫ x in Set.Ioc (0 : ℝ) 1,
+        Set.indicator (Set.Ioc (0 : ℝ) 1 ∩ signDomain M.driftY 0 .pos)
+          (fun _ ↦ (1 : ℂ)) x) =
+      ∫ _ in Set.Ioc (0 : ℝ) 1, (1 : ℂ) := by
+    refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioc fun x hx ↦ ?_
+    have hmem : x ∈ Set.Ioc (0 : ℝ) 1 ∩ signDomain M.driftY 0 .pos := by
+      refine ⟨hx, ?_⟩
+      simp only [signDomain_pos, mem_posDomain_iff, M]
+      exact ⟨le_of_lt hx.1, by norm_num⟩
+    rw [Set.indicator_of_mem hmem]
+  rw [hset, MeasureTheory.setIntegral_const, Real.volume_real_Ioc_of_le zero_le_one,
+    Complex.real_smul]
+  simp [M]
+
+/-- Non-degenerate witness over `Matrix (Fin 2) (Fin 2) ℝ` and `ℝ` showing the Section 2
+operator equation templates `satisfiesOperatorRiccati`, `stationaryHittingEquations`, and
+`stationaryDensityEquations` are jointly satisfiable with nonzero entries. -/
+theorem operatorEquations_witness :
+    satisfiesOperatorRiccati ((-2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ))
+      ((3 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) (1 : Matrix (Fin 2) (Fin 2) ℝ)
+      ((-2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) 1 ∧
+    stationaryHittingEquations (1 : Matrix (Fin 2) (Fin 2) ℝ)
+      ((1 / 2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ))
+      ((1 / 2 : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) 1 1 1 1 ∧
+    stationaryDensityEquations (1 / 4 : ℝ) (1 / 4) (1 / 4) (1 / 8) (1 / 8) 1
+      (1 / 2) (1 / 2) 1 1 1 1 1 1 1 (1 / 2) (1 / 2) (1 / 4) (3 / 4) (1 / 4) := by
+  refine ⟨?_, ⟨?_, rfl⟩, ?_⟩
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · ext i j
+    fin_cases i <;> fin_cases j <;> simp <;> norm_num
+  · unfold stationaryDensityEquations
+    norm_num
 
 end Papers.arxiv_1901_10635
 end

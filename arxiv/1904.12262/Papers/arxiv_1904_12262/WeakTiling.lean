@@ -49,8 +49,8 @@ standard Lean axioms.
 
 ## Source correspondence
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 1.3 (lines
-382–425), Section 2.3 (lines 659–702, `\label{eqP1.2}`, `\label{lemC1.7}`), and Section 2.4 (lines
-707–803, `\label{lemA8.7}`, `\label{lemA8.2}`, `\label{corA8.1}`).
+382–425), Section 2.3 (lines 659–702, Equation (2.1), Lemma 2.3), and Section 2.4 (lines
+707–803, Lemmas 2.4–2.5, Corollary 2.6).
 -/
 
 public section

@@ -12,9 +12,11 @@ statements and proofs translated and formalized in Lean 4; no endorsement by the
 is implied. See README.md. -/
 
 public import Papers.arxiv_1912_13154.BregmanAdaptation
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Regularized Adaptive Dynamics Prediction, Observers, and Recurrent Neural Networks
@@ -120,7 +122,7 @@ All references are to `arXiv:1912.13154v7`:
   $k + 1 > 0$.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -195,11 +197,11 @@ private lemma exists_prediction_error_deriv_bound
         add_le_add (add_le_add (norm_sub_le _ _) le_rfl) le_rfl
     _ ≤ M := by dsimp [M]; linarith
 
-/-- **Lyapunov derivative for regularized adaptive dynamics prediction (Proposition 4.1)**:
-for error dynamics `e' = (f(x_hat) - f(x) + g(x_hat, x)) + Y(x_hat)(a_hat - a)` with general
-two-argument feedback `g(x_hat, x)` and mirror-descent law
-`d/dt ∇ψ(a_hat) = -γ Y(x_hat)ᵀ Γ e` with symmetric `Γ`, the Lyapunov function
-`V = (1/2) eᵀ Γ e + (1/γ) D_ψ(a, a_hat)` has exact derivative
+/-- **Lyapunov derivative for regularized adaptive dynamics prediction (Proposition 4.1,
+label: `prop:dyn_predict_gen`)**: for error dynamics
+`e' = (f(x_hat) - f(x) + g(x_hat, x)) + Y(x_hat)(a_hat - a)` with general two-argument feedback
+`g(x_hat, x)` and mirror-descent law `d/dt ∇ψ(a_hat) = -γ Y(x_hat)ᵀ Γ e` with symmetric `Γ`, the
+Lyapunov function `V = (1/2) eᵀ Γ e + (1/γ) D_ψ(a, a_hat)` has exact derivative
 `V' = ⟪e, Γ (f(x_hat) - f(x) + g(x_hat, x))⟫`. -/
 theorem adaptive_dynamics_prediction_lyapunov
     {ψ : EuclideanSpace ℝ (Fin p) → ℝ}
@@ -267,9 +269,9 @@ theorem adaptive_dynamics_prediction_lyapunov
   field_simp [hγ.ne']
   ring
 
-/-- **Convergence of regularized adaptive dynamics prediction (Proposition 4.1)**:
-for general two-argument feedback `g : ℝ^n → ℝ^n → ℝ^n` vanishing on the diagonal
-(`∀ u, g u u = 0`), under uniform input-dependent metric contraction
+/-- **Convergence of regularized adaptive dynamics prediction (Proposition 4.1,
+label: `prop:dyn_predict_gen`)**: for general two-argument feedback `g : ℝ^n → ℝ^n → ℝ^n`
+vanishing on the diagonal (`∀ u, g u u = 0`), under uniform input-dependent metric contraction
 `⟪v - w, Γ ((f v + g v u) - (f w + g w u))⟫ ≤ -c_contr * quadForm Γ (v - w)` (`c_contr > 0`)
 with positive-definite `Γ`, continuous `f`, `g`, and `Y`, continuous bounded plant state `x` on
 `[0, ∞)`, and convex potential `ψ` whose Bregman divergence `v ↦ D_ψ(a, v)` is radially unbounded,
@@ -411,9 +413,9 @@ section AdaptiveObserver
 
 variable {m n p : ℕ}
 
-/-- **Lyapunov derivative for regularized adaptive observer design (Proposition 4.4)**:
-with linear output `y = C x`, `y_hat = C x_hat`, `y_tilde = y_hat - y`, general two-argument
-feedback `g_fb(y_hat, y)`, error dynamics
+/-- **Lyapunov derivative for regularized adaptive observer design (Proposition 4.4,
+label: `prop:adaptive_observer`)**: with linear output `y = C x`, `y_hat = C x_hat`,
+`y_tilde = y_hat - y`, general two-argument feedback `g_fb(y_hat, y)`, error dynamics
 `y_tilde' = C (Y(y_hat) (a_hat - a) + (Y(y_hat) - Y(y)) a + g_fb(y_hat, y))`, and
 adaptation law `d/dt ∇ψ(a_hat) = -γ Y(y_hat)ᵀ Cᵀ Γ y_tilde`, the Lyapunov function
 `V = (1/2) y_tildeᵀ Γ y_tilde + (1/γ) D_ψ(a, a_hat)` has exact derivative
@@ -488,7 +490,8 @@ theorem adaptive_observer_lyapunov
       (g_fb (y_hat t) (y t)).ofLp))) i
   rw [hvec]
 
-/-- **Convergence of regularized adaptive observer design (Proposition 4.4)**:
+/-- **Convergence of regularized adaptive observer design (Proposition 4.4,
+label: `prop:adaptive_observer`)**:
 for general two-argument feedback `g_fb : ℝ^m → ℝ^m → ℝ^n` vanishing on the diagonal
 (`∀ u, g_fb u u = 0`), under uniform input-dependent output-space metric contraction
 `⟪v - w, Γ C (((Y v) a + g_fb v u) - ((Y w) a + g_fb w u))⟫ ≤ -c_contr * quadForm Γ (v - w)`
@@ -593,7 +596,8 @@ theorem adaptive_observer_convergence
   · refine (hlaw t ht).congr_deriv ?_
     simp only [Y_out, Matrix.transpose_mul, Matrix.mulVec_mulVec, Matrix.mul_assoc]
 
-/-- **Necessity of observability for full-state convergence in Proposition 4.4**:
+/-- **Necessity of observability for full-state convergence in Proposition 4.4
+(label: `prop:adaptive_observer`)**:
 with `m = 1 < n = 2`, full-row-rank readout `C = [1, 0]`, `Y ≡ 0`, contracting output feedback
 `g_fb(y_hat, y) = -(y_hat - y) • e₀` (`g_fb(u, u) = 0`, output contraction rate `c_contr = 1` in
 `Γ = I`), plant state `x(t) = (0, 0)`, and observer state `x_hat(t) = (0, 1)`, all hypotheses of
@@ -667,7 +671,8 @@ private lemma continuous_of_abs_sub_le {φ : ℝ → ℝ} {L : ℝ} (hL : 0 < L)
     _ < L * (ε / L) := mul_lt_mul_of_pos_left huv hL
     _ = ε := mul_div_cancel₀ ε hL.ne'
 
-/-- **Lyapunov decay for regularized recurrent neural network dynamics prediction**:
+/-- **Lyapunov decay for regularized recurrent neural network dynamics prediction (Proposition 4.5,
+label: `prop:rec_net`)**:
 for `n × n` weight matrices viewed in `EuclideanSpace ℝ (Fin n × Fin n)`, coordinatewise
 `L_i`-Lipschitz monotone nondecreasing activations `σ_i` (`L_i > 0`), and mirror-descent weight
 update `d/dt ∇ψ(Θ_hat)_{ij} = -γ (σ_i((Θ_hat x)_i) - σ_i((Θ x)_i)) x_j`, the Lyapunov function
@@ -752,7 +757,8 @@ theorem rnn_predictor_lyapunov_decay
       exact hsq
     linarith
 
-/-- **Prediction error convergence for regularized recurrent neural network predictors**:
+/-- **Prediction error convergence for regularized recurrent neural network predictors
+(Proposition 4.5, label: `prop:rec_net`)**:
 for coordinatewise `L_i`-Lipschitz monotone nondecreasing activations `σ_i` (`L_i > 0`, including
 unbounded activations such as ReLU and softplus without assuming boundedness of `x` or `σ`),
 continuous firing-rate trajectory `x` on `[0, ∞)`, convex potential `ψ`, mirror-descent law

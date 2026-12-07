@@ -27,7 +27,7 @@ sources:
     url: "https://arxiv.org/abs/1903.02755"
     source_category: "arxiv"
     arxiv: "1903.02755"
-    arxiv_version: "v1"
+    arxiv_version: "v2"
     submitted_date: "2019-03-07"
     updated_date: "2019-03-10"
     doi: "10.1109/ICDMW.2018.00153"

@@ -17,7 +17,7 @@ public import Papers.arxiv_1907_03273.EquivalenceClasses
 # Direct Limits of Direct Spectra of Bishop Spaces
 
 Formalization of the first part of Section 9 (`submission.tex`, lines 2944–3406) of Iosif Petrakis,
-"Direct spectra of Bishop spaces and their limits" (`arXiv:1907.03273v2`, LMCS 17(2:4), 2021),
+"Direct spectra of Bishop spaces and their limits" (`arXiv:1907.03273v4`, LMCS 17(2:4), 2021),
 under standard Lean axioms: the direct limit Bishop set (`directLimitSet`) and canonical insertions
 (`directLimitIncl`), the direct limit Bishop topology (`directLimitTopology`) and direct limit
 Bishop space (`directLimitSpace`), the direct limit of a constant direct spectrum, the universal
@@ -49,7 +49,7 @@ property of the direct limit (`directLimitDesc`, `directLimitSpace_universal`,
 
 ## Source correspondence
 
-`arXiv:1907.03273v2` (`submission.tex`), Section 9: Definition 9.1, Remark 9.2, Definition 9.3,
+`arXiv:1907.03273v4` (`submission.tex`), Section 9: Definition 9.1, Remark 9.2, Definition 9.3,
 Remark 9.4, Proposition 9.5, Definition 9.6, Proposition 9.7, Theorem 9.8, and Proposition 9.9.
 
 ## Implementation notes

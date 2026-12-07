@@ -4,7 +4,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1903.04009"
-  description: "Lean 4 formalization of \"Subrearrangement-invariant function spaces\" (arXiv:1903.04009)."
+  description: "Lean 4 formalization of \"Subrearrangement-invariant function spaces\" (arXiv:1903.04009v2)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -20,9 +20,10 @@ sources:
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2019
-    url: "https://arxiv.org/abs/1903.04009"
+    url: "https://arxiv.org/abs/1903.04009v2"
     source_category: "arxiv"
     arxiv: "1903.04009"
+    arxiv_version: "v2"
     submitted_date: "2019-03-10"
     updated_date: "2021-01-05"
 

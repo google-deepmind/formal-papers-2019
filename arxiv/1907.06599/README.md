@@ -1,5 +1,7 @@
 # Note on a Lyapunov-Type Inequality for a Fractional Boundary Value Problem with Caputo–Fabrizio Derivative (`arXiv:1907.06599`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Zaid Laadjal's *Note on a Lyapunov-type inequality for a fractional boundary value problem with Caputo-Fabrizio derivative* (`arXiv:1907.06599`, Sections 1–2), proving every definition, Green's function extremum, equivalence, Lyapunov-type inequality, and counterexample under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) with zero `sorry`s and no additional axioms.
 
 ## Source & Attribution
@@ -7,7 +9,7 @@ Lean 4 formalization of Zaid Laadjal's *Note on a Lyapunov-type inequality for a
 - **Title**: *Note on a Lyapunov-type inequality for a fractional boundary value problem with Caputo-Fabrizio derivative*
 - **Author(s)**: Zaid Laadjal
 - **Copyright**: Copyright © 2019 Zaid Laadjal (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1907.06599 (`arXiv:1907.06599`); arXiv math.AP (2019); staged TeX last revised `2020-01-21`
+- **Source**: https://arxiv.org/abs/1907.06599 (`arXiv:1907.06599v3`); arXiv math.AP (2019); staged TeX last revised `2020-01-21`
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and accompanying documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

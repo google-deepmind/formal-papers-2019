@@ -1,5 +1,7 @@
 # A Syntactic Approach to Continuity of T-Definable Functionals (`arXiv:1904.09794`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Chuangjie Xu, *"A syntactic approach to continuity of T-definable
 functionals"*, `arXiv:1904.09794` (*Logical Methods in Computer Science*, Vol. 16, Issue 1, 2020,
 DOI: `10.23638/LMCS-16(1:22)2020`).
@@ -16,7 +18,7 @@ None.
 - **Title**: *A syntactic approach to continuity of T-definable functionals*
 - **Author(s)**: Chuangjie Xu
 - **Copyright**: Copyright © 2019 Chuangjie Xu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1904.09794 (`arXiv:1904.09794`); DOI: https://doi.org/10.23638/LMCS-16(1:22)2020; Logical Methods in Computer Science, Volume 16, Issue 1 (February 20, 2020) lmcs:5394
+- **Source**: https://arxiv.org/abs/1904.09794 (`arXiv:1904.09794v4`); DOI: https://doi.org/10.23638/LMCS-16(1:22)2020; Logical Methods in Computer Science, Volume 16, Issue 1 (February 20, 2020) lmcs:5394
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

@@ -1,5 +1,7 @@
 # Semi-Grundy Function, an Hereditary Approach to Grundy Function
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 - **Standing finiteness, nonemptiness, and consecutiveness conventions**: Following C. Berge (*Graphs*, 1985), results in the paper that take maxima over $V(D)$ or $V(\alpha_u)$, peel finite vertex sets to exhaustion, or pick vertices in each disjoint fiber $\alpha_u$ carry explicit `[Finite]` / `[Nonempty]` typeclass assumptions where mathematically required, while results that hold over arbitrary (possibly infinite) vertex sets—such as `Papers.arxiv_1901_04845.IsSemiGrundy.isSemiKernel_minFiber`, `Papers.arxiv_1901_04845.IsSemiGrundy.cartesianSum`, `Papers.arxiv_1901_04845.IsSemiGrundy.of_sigmaLexProd_fiber`, and `Papers.arxiv_1901_04845.IsSemiGrundy.isSemiKernel_of_sigmaLexProd`—are proved without finiteness restrictions. At the close of Section 3 (Remark 3.3), the paper normalizes semi-Grundy functions to take consecutive integer values starting from $0$; `Papers.arxiv_1901_04845.IsTightSemiGrundy` and `Papers.arxiv_1901_04845.normalizeSemiGrundy` formalize this normalization explicitly and connect both predicates throughout Sections 3 and 4.

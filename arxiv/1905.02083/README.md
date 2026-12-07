@@ -1,5 +1,7 @@
 # Formalization of *Arboretum for a generalization of Ramanujan polynomials* (`arXiv:1905.02083v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Lucas Randazzo, *"Arboretum for a generalization of Ramanujan polynomials"* (`arXiv:1905.02083v1`, `math.CO`, May 2019; compiled source `greg.tex`). All declarations reside in `namespace Papers.arxiv_1905_02083` under `Papers/arxiv_1905_02083/`.
 
 ## Source & Attribution

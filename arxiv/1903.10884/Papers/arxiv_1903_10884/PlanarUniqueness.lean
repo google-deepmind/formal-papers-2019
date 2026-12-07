@@ -51,7 +51,7 @@ Read against `arXiv:1903.10884v2` (`neutronSpin.tex`):
 - Section 4 (Definition 1, Theorem 1): imported via
   `MeasureTheory.IsPlanarGaugeEquivalent` and
   `MeasureTheory.eskin_planar_nonAbelianRadonTransform_gaugeUnique`.
-- Section 5 (Section 5, Theorem 2,
+- Section 5 (Theorem 2,
   lines 329–345, together with Figure 1 multi-slice rotation geometry on line 249):
   `isPlanarGaugeEquivalent_planarLarmorHiggs_iff`,
   `eqOn_affinePlane_of_pntmfForwardMap_eq`,
@@ -60,7 +60,7 @@ Read against `arXiv:1903.10884v2` (`neutronSpin.tex`):
   `eqOn_affinePlane_of_neutron_pntmfForwardMap_eq`,
   `spinTransportMatrix_eq_on_affinePlane`,
   `eq_of_pntmfForwardMap_eq_perp_axis`.
-- Section 6 (lines 385–389, injectivity of $D\mathcal{S}_B$ on an affine plane):
+- Section 6 (lines 385–389, Eq. (13), injectivity of $D\mathcal{S}_B$ on an affine plane):
   `dPntmfForwardMap_sub`,
   `eq_zero_on_affinePlane_of_dPntmfForwardMap_eq_zero`,
   `eqOn_affinePlane_of_dPntmfForwardMap_eq`.
@@ -69,7 +69,7 @@ Read against `arXiv:1903.10884v2` (`neutronSpin.tex`):
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 

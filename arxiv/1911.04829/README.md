@@ -1,5 +1,7 @@
 # Formalization of *On Leinster groups of order $pqrs$* (`arXiv:1911.04829v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Sekhar Jyoti Baishya, *On Leinster groups of order $pqrs$*
 (`arXiv:1911.04829v1`, 2019-11-12, `CC0 1.0`), inside `namespace Papers.arxiv_1911_04829`.
 All definitions, lemmas, propositions, theorems, remarks, examples, and concluding

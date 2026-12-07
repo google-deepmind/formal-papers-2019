@@ -18,7 +18,7 @@ public import Papers.arxiv_1907_03273.InverseLimit
 # Duality Between Direct and Inverse Limits of Bishop Spaces
 
 Formalization of Section 11 of Iosif Petrakis, "Direct spectra of Bishop spaces and their limits"
-(`arXiv:1907.03273v2`, LMCS 17(2:4), 2021) — duality between direct and inverse limits of Bishop
+(`arXiv:1907.03273v4`, LMCS 17(2:4), 2021) — duality between direct and inverse limits of Bishop
 spaces via pointwise exponential Bishop spaces — under standard Lean axioms.
 
 ## Main declarations
@@ -48,7 +48,7 @@ spaces via pointwise exponential Bishop spaces — under standard Lean axioms.
 
 ## Source correspondence
 
-`arXiv:1907.03273v2` (`submission.tex`), Section 11: Propositions 11.1–11.2, Theorem 11.3,
+`arXiv:1907.03273v4` (`submission.tex`), Section 11: Propositions 11.1–11.2, Theorem 11.3,
 Proposition 11.4, Theorem 11.5, and Proposition 11.6.
 -/
 @[expose] public section

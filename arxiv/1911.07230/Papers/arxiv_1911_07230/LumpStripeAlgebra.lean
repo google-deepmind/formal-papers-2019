@@ -18,7 +18,7 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_1911_07230.BilinearForm
+public import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # Algebraic Parameter Definitions and Residual Vanishing for Section 3 (Eq. (15))
@@ -48,12 +48,12 @@ polynomial factorization that the cleared polynomial vanishes identically.
   rational formula from Eq. (15), and `Errata.lean` documents the uncancelled singularity.
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1911_07230
 
 /-- Auxiliary cubic denominator `D = 3 ϑ₁₁ ϑ₁₂ (ϑ₁₁ + ϑ₁₂) - ϑ₁₀^2 (ϑ₁₁ + 2 ϑ₁₂)` in Eq. (15). -/
-def lumpStripeD (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] def lumpStripeD (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   3 * ϑ₁₁ * ϑ₁₂ * (ϑ₁₁ + ϑ₁₂) - ϑ₁₀ ^ 2 * (ϑ₁₁ + 2 * ϑ₁₂)
 
 /-- Definitional unfolding of `lumpStripeD`. -/
@@ -62,7 +62,7 @@ theorem lumpStripeD_def (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) :
       3 * ϑ₁₁ * ϑ₁₂ * (ϑ₁₁ + ϑ₁₂) - ϑ₁₀ ^ 2 * (ϑ₁₁ + 2 * ϑ₁₂) := rfl
 
 /-- Wave-number parameter `ϑ₃` determined by Eq. (15). -/
-noncomputable def lumpStripeTheta3 (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] noncomputable def lumpStripeTheta3 (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   ϑ₂ * ((2 * ϑ₁₁ ^ 2 + 3 * ϑ₁₂ * ϑ₁₁ + 2 * ϑ₁₂ ^ 2) * ϑ₁₀ ^ 2 +
     3 * ϑ₁₁ * ϑ₁₂ ^ 2 * (ϑ₁₁ + ϑ₁₂)) / (ϑ₁₁ * lumpStripeD ϑ₁₀ ϑ₁₁ ϑ₁₂)
 
@@ -73,7 +73,7 @@ theorem lumpStripeTheta3_def (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) :
         3 * ϑ₁₁ * ϑ₁₂ ^ 2 * (ϑ₁₁ + ϑ₁₂)) / (ϑ₁₁ * lumpStripeD ϑ₁₀ ϑ₁₁ ϑ₁₂) := rfl
 
 /-- Common quadratic factor `Q₁` in the numerator and denominator radicals of `ϑ₆` in Eq. (15). -/
-def lumpStripeQ1 (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] def lumpStripeQ1 (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   (ϑ₁₁ + 2 * ϑ₁₂) * ϑ₁₀ ^ 2 + 2 * ϑ₁₁ * ϑ₁₂ * ϑ₁₀ + 3 * ϑ₁₁ * ϑ₁₂ * (ϑ₁₁ + ϑ₁₂)
 
 /-- Definitional unfolding of `lumpStripeQ1`. -/
@@ -82,7 +82,7 @@ theorem lumpStripeQ1_def (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) :
       (ϑ₁₁ + 2 * ϑ₁₂) * ϑ₁₀ ^ 2 + 2 * ϑ₁₁ * ϑ₁₂ * ϑ₁₀ + 3 * ϑ₁₁ * ϑ₁₂ * (ϑ₁₁ + ϑ₁₂) := rfl
 
 /-- Quartic factor `Q₂` governing `ϑ₆^2` in Eq. (15). -/
-def lumpStripeQ2 (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] def lumpStripeQ2 (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   (5 * ϑ₁₁ ^ 2 + 4 * ϑ₁₂ * ϑ₁₁ + 4 * ϑ₁₂ ^ 2) * ϑ₁₀ ^ 4 -
     6 * ϑ₁₁ * (ϑ₁₁ + 2 * ϑ₁₂) * (2 * ϑ₁₁ ^ 2 + ϑ₁₂ * ϑ₁₁ + ϑ₁₂ ^ 2) * ϑ₁₀ ^ 2 -
     27 * ϑ₁₁ ^ 2 * ϑ₁₂ ^ 2 * (ϑ₁₁ + ϑ₁₂) ^ 2
@@ -95,7 +95,7 @@ theorem lumpStripeQ2_def (ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) :
         27 * ϑ₁₁ ^ 2 * ϑ₁₂ ^ 2 * (ϑ₁₁ + ϑ₁₂) ^ 2 := rfl
 
 /-- Cancelled real square `ϑ₆^2 = -(ϑ₂^2 ϑ₁₀^2 Q₂) / (3 ϑ₁₁^2 D^2)` of Eq. (15). -/
-noncomputable def lumpStripeTheta6Sq (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
+@[expose] noncomputable def lumpStripeTheta6Sq (ϑ₂ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ) : ℝ :=
   -(ϑ₂ ^ 2 * ϑ₁₀ ^ 2 * lumpStripeQ2 ϑ₁₀ ϑ₁₁ ϑ₁₂) /
     (3 * ϑ₁₁ ^ 2 * (lumpStripeD ϑ₁₀ ϑ₁₁ ϑ₁₂) ^ 2)
 

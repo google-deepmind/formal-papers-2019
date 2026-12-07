@@ -22,6 +22,7 @@ sources:
     url: "https://arxiv.org/abs/1911.05998"
     source_category: "arxiv"
     arxiv: "1911.05998"
+    arxiv_version: "v1"
     venue: "\"Cycles of any length in digraphs with large semi-degrees\", Academy Nauk Armyan SSR, Doklady 75(4) (1982) 147-152"
 
 related_formalizations:

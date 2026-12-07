@@ -95,7 +95,7 @@ Read against `arXiv:1903.10884v2` (`neutronSpin.tex`):
 
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -110,6 +110,7 @@ open scoped InnerProductSpace Matrix Matrix.Norms.L2Operator Topology
 `R(B / ‖B‖, γ_N ‖B‖ Δs / v) = rodriguesRotation (‖B‖⁻¹ • B) (γ_N * ‖B‖ * Δs / v)`
 for a constant magnetic field `B : EuclideanSpace ℝ (Fin 3)` across ray length `Δs` at neutron
 speed `v` and gyromagnetic ratio `γ_N`, defaulting to `1` when `B = 0` or `Δs = 0`. -/
+@[expose]
 def voxelRodriguesStep (γ_N v : ℝ) (B : EuclideanSpace ℝ (Fin 3)) (Δs : ℝ) :
     Matrix (Fin 3) (Fin 3) ℝ :=
   rodriguesRotation (‖B‖⁻¹ • B) (γ_N * ‖B‖ * Δs / v)
@@ -169,6 +170,7 @@ theorem eq_voxelRodriguesStep_mul_of_hasDerivWithinAt {v : ℝ} (hv : v ≠ 0) (
 
 /-- Ordered product of single-voxel Rodrigues rotation steps across `m` contiguous ray segments
 `[s i.castSucc, s i.succ]` with constant voxel magnetic fields `B_vox i`. -/
+@[expose]
 def voxelPropagatorProd (γ_N v : ℝ) :
     ∀ {m : ℕ}, (Fin (m + 1) → ℝ) → (Fin m → EuclideanSpace ℝ (Fin 3)) → Matrix (Fin 3) (Fin 3) ℝ
   | 0, _, _ => 1
@@ -249,6 +251,7 @@ theorem eq_voxelPropagatorProd_of_hasDerivWithinAt {v : ℝ} (hv : v ≠ 0) (γ_
 
 /-- The three-dimensional affine plane `P_{η, z} = {x ∈ ℝ³ | ⟪x, η⟫_ℝ = z}` normal to `η` at
 signed offset `z`. -/
+@[expose]
 def affinePlane (η : EuclideanSpace ℝ (Fin 3)) (z : ℝ) : Set (EuclideanSpace ℝ (Fin 3)) :=
   {x | ⟪x, η⟫_ℝ = z}
 
@@ -283,6 +286,7 @@ private lemma planeBasisU₁_spec (η : EuclideanSpace ℝ (Fin 3)) :
 
 /-- Second tangent basis vector `u₂ = η × u₁`, completing `(η, u₁, u₂)` to a right-handed
 orthonormal frame of `ℝ³` whenever `‖η‖ = 1`. -/
+@[expose]
 def planeBasisU₂ (η : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
   cross3 η (planeBasisU₁ η)
 
@@ -334,6 +338,7 @@ theorem eq_inner_smul_add_planeBasis {η : EuclideanSpace ℝ (Fin 3)} (hη : �
 
 /-- Linear isometric embedding `p ↦ p 0 • u₁ + p 1 • u₂` of `ℝ²` onto the tangent subspace
 `(ℝ ∙ η)ᗮ ⊂ ℝ³` for a unit normal `η` (`‖η‖ = 1`). -/
+@[expose]
 def planeTangentIsometry (η : EuclideanSpace ℝ (Fin 3)) (hη : ‖η‖ = 1) :
     EuclideanSpace ℝ (Fin 2) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3) where
   toFun p := p 0 • planeBasisU₁ η + p 1 • planeBasisU₂ η
@@ -371,6 +376,7 @@ theorem norm_planeTangentIsometry (η : EuclideanSpace ℝ (Fin 3)) (hη : ‖η
 
 /-- Orthogonal coordinate projection `x ↦ (⟪x, u₁⟫_ℝ, ⟪x, u₂⟫_ℝ)` from `ℝ³` to `ℝ²`, realized as
 the continuous linear Hilbert-space adjoint of `planeTangentIsometry η hη`. -/
+@[expose]
 def affinePlaneCoord (η : EuclideanSpace ℝ (Fin 3)) (hη : ‖η‖ = 1) :
     EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 2) :=
   (planeTangentIsometry η hη).toContinuousLinearMap.adjoint
@@ -410,6 +416,7 @@ theorem planeTangentIsometry_affinePlaneCoord_of_inner_eq_zero {η y : Euclidean
 /-- Bijection between the planar unit circle `Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1` and
 the set `{ξ : EuclideanSpace ℝ (Fin 3) | ‖ξ‖ = 1 ∧ ⟪η, ξ⟫_ℝ = 0}` of unit tangent directions on
 `affinePlane η z`. -/
+@[expose]
 def planeTangentSphereEquiv (η : EuclideanSpace ℝ (Fin 3)) (hη : ‖η‖ = 1) :
     Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 ≃
       {ξ : EuclideanSpace ℝ (Fin 3) | ‖ξ‖ = 1 ∧ ⟪η, ξ⟫_ℝ = 0} where
@@ -449,6 +456,7 @@ theorem bijOn_planeTangentIsometry_sphere (η : EuclideanSpace ℝ (Fin 3)) (hη
 
 /-- Isometric affine parametrization `p ↦ z • η + planeTangentIsometry η hη p` of the plane
 `affinePlane η z` (`‖η‖ = 1`) by `ℝ²`. -/
+@[expose]
 def affinePlaneMap (η : EuclideanSpace ℝ (Fin 3)) (hη : ‖η‖ = 1) (z : ℝ)
     (p : EuclideanSpace ℝ (Fin 2)) : EuclideanSpace ℝ (Fin 3) :=
   z • η + planeTangentIsometry η hη p
@@ -513,6 +521,7 @@ variable {E : Type*}
 /-- Frame-independent `C^∞` smoothness of a field `B : EuclideanSpace ℝ (Fin 3) → E` along the
 affine plane `affinePlane η z`: `B (z • η + φ ·)` is `ContDiff ℝ (⊤ : ℕ∞)` on `ℝ²` for every
 isometric tangent frame `φ : ℝ² →ₗᵢ[ℝ] ℝ³` orthogonal to `η`. -/
+@[expose]
 def IsSmoothOnAffinePlane [NormedAddCommGroup E] [NormedSpace ℝ E]
     (η : EuclideanSpace ℝ (Fin 3)) (z : ℝ) (B : EuclideanSpace ℝ (Fin 3) → E) : Prop :=
   ∀ (φ : EuclideanSpace ℝ (Fin 2) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)),
@@ -527,6 +536,7 @@ theorem isSmoothOnAffinePlane_def [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- Frame-independent compact support of a field `B : EuclideanSpace ℝ (Fin 3) → E` along the
 affine plane `affinePlane η z`: `B (z • η + φ ·)` has compact support on `ℝ²` for every isometric
 tangent frame `φ : ℝ² →ₗᵢ[ℝ] ℝ³` orthogonal to `η`. -/
+@[expose]
 def HasCompactSupportOnAffinePlane [Zero E]
     (η : EuclideanSpace ℝ (Fin 3)) (z : ℝ) (B : EuclideanSpace ℝ (Fin 3) → E) : Prop :=
   ∀ (φ : EuclideanSpace ℝ (Fin 2) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)),
@@ -618,6 +628,7 @@ end PlaneRegularity
 
 /-- The planar scalar X-ray transform `X(f)(x, ξ) = ∫ s : ℝ, f (x + s • ξ)` along the line
 through `x` in direction `ξ` on `ℝ²`. -/
+@[expose]
 def planarXRayTransform (f : EuclideanSpace ℝ (Fin 2) → ℝ)
     (x ξ : EuclideanSpace ℝ (Fin 2)) : ℝ :=
   ∫ s : ℝ, f (x + s • ξ)

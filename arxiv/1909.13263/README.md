@@ -1,5 +1,7 @@
 # Arc-Length-Based WENO Scheme for Hamilton–Jacobi Equations (`arXiv:1909.13263`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Formalization Notes
 
 Two typographical discrepancies appear in the explicit fifth-order polynomial evaluation formulas in Section 2, Step 1, Eqs. (7) and (9) of Samala Rathan and Biswarup Biswas, *Arc length based WENO scheme for Hamilton-Jacobi Equations* (`document.tex`, `arXiv:1909.13263`). Both concern printed stencil coefficients in Step 1 and do not affect the underlying cell-average definitions in Eqs. (6) and (8) or the quadratic substencil formulas in Steps 2–5. Two minor transcription notes (for Step 2 and Example 3.13) are also recorded below.
@@ -43,7 +45,7 @@ Two typographical discrepancies appear in the explicit fifth-order polynomial ev
 - **Title**: *Arc length based WENO scheme for Hamilton-Jacobi Equations*
 - **Author(s)**: Samala Rathan, Biswarup Biswas
 - **Copyright**: Copyright © 2019 Samala Rathan, Biswarup Biswas (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1909.13263 (`arXiv:1909.13263`); DOI: https://doi.org/10.1007/s42967-020-00091-5; Published (`math.NA`, *Communications on Applied Mathematics and Computation*, DOI `10.1007/s42967-020-00091-5`)
+- **Source**: https://arxiv.org/abs/1909.13263 (`arXiv:1909.13263v1`); DOI: https://doi.org/10.1007/s42967-020-00091-5; Published (`math.NA`, *Communications on Applied Mathematics and Computation*, DOI `10.1007/s42967-020-00091-5`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

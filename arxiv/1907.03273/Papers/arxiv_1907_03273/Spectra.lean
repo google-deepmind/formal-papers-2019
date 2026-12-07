@@ -17,7 +17,7 @@ public import Papers.arxiv_1907_03273.Families
 # Direct Spectra of Bishop Spaces
 
 Formalization of Section 7 of Iosif Petrakis, "Direct spectra of Bishop spaces and their limits"
-(`arXiv:1907.03273v2`, LMCS 17(2:4), 2021): set-indexed spectra (`BishopSpectrum`), covariant and
+(`arXiv:1907.03273v4`, LMCS 17(2:4), 2021): set-indexed spectra (`BishopSpectrum`), covariant and
 contravariant direct spectra (`BishopDirectSpectrum`, `BishopContraSpectrum`), continuous
 spectrum-maps and equivalence, contravariant topology families, sum Bishop spaces
 (`BishopDirectSpectrum.sumBishopSpace`), section pullbacks
@@ -37,7 +37,7 @@ spectrum-maps and equivalence, contravariant topology families, sum Bishop space
 
 ## Source correspondence
 
-`arXiv:1907.03273v2` (`submission.tex`), Section 7: Definitions 7.1–7.2, Remarks 7.3–7.4,
+`arXiv:1907.03273v4` (`submission.tex`), Section 7: Definitions 7.1–7.2, Remarks 7.3–7.4,
 Definition 7.5, Lemma 7.6, and Proposition 7.7.
 -/
 @[expose] public section

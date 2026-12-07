@@ -27,8 +27,9 @@ sources:
     url: "https://arxiv.org/abs/1906.12334"
     source_category: "arxiv"
     arxiv: "1906.12334"
+    arxiv_version: "v1"
     submitted_date: "2019-01-01"
-    updated_date: "2019-01-01"
+    updated_date: "2019-06-27"
     venue: "arXiv:1906.12334"
     language: "en"
 

@@ -19,10 +19,9 @@ module
 -/
 
 public import PaperLib.Analysis.PDE.HirotaBilinear.Basic
-public import PaperLib.Analysis.PDE.HirotaBilinear.Logarithmic
-public import PaperLib.Analysis.PDE.HirotaBilinear.Witnesses
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
+import PaperLib.Analysis.PDE.HirotaBilinear.Logarithmic
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -63,13 +62,16 @@ and the algebraic polynomial reduction of Eq. (3) under the quadratic two-wave a
   equivalence between the Hirota bilinear form (Eq. (2)) and expanded bilinear form (Eq. (3)) on
   open `C^4` domains.
 * `Papers.arxiv_1911_07230.coleHopfTransform_solves_bkp_of_expanded`,
-  `Papers.arxiv_1911_07230.coleHopfTransform_solves_bkp_of_hirota`:
-  logarithmic reduction showing `u = (6 / ρ) (ln ξ)_x` solves Eq. (1) on open `C^5` positivity
-  domains of Eq. (3) or Eq. (2).
+  `Papers.arxiv_1911_07230.coleHopfTransform_solves_bkp_of_hirota`,
+  `Papers.arxiv_1911_07230.coleHopfTransform_solves_bkp_of_expanded_spatial_time`:
+  logarithmic reduction showing `u = (6 / ρ) (ln ξ)_x` solves Eq. (1) on open positivity
+  domains of Eq. (3) or Eq. (2) (either isotropically `C^5` or `C^5` in space and `C^1` in time).
 * `Papers.arxiv_1911_07230.quadraticAnsatzXi`,
   `Papers.arxiv_1911_07230.expandedBilinearBkpResidual_quadraticAnsatz`,
-  `Papers.arxiv_1911_07230.contDiff_quadraticAnsatzXi`:
-  quadratic two-wave ansatz (Eq. (4)), smoothness, and polynomial residual reduction.
+  `Papers.arxiv_1911_07230.contDiff_quadraticAnsatzXi`,
+  `Papers.arxiv_1911_07230.coleHopfTransform_quadraticAnsatz_solves_bkp`:
+  quadratic two-wave ansatz (Eq. (4)), smoothness, polynomial residual reduction, and Eq. (1)
+  solution theorem.
 
 ## Source correspondence
 
@@ -82,12 +84,14 @@ and the algebraic polynomial reduction of Eq. (3) under the quadratic two-wave a
   `IsExpandedBilinearBkpOn`, `hirotaBkpResidual_eq_two_mul_expanded`,
   `isHirotaBkpSolutionOn_iff_expanded`.
 * Logarithmic reduction `Eq. (3) → Eq. (1)`: `coleHopfTransform_solves_bkp_of_expanded`,
-  `coleHopfTransform_solves_bkp_of_hirota`.
+  `coleHopfTransform_solves_bkp_of_hirota`,
+  `coleHopfTransform_solves_bkp_of_expanded_spatial_time`.
 * Eq. (4) (quadratic two-wave ansatz): `quadraticAnsatzXi`,
-  `expandedBilinearBkpResidual_quadraticAnsatz`, `contDiff_quadraticAnsatzXi`.
+  `expandedBilinearBkpResidual_quadraticAnsatz`, `contDiff_quadraticAnsatzXi`,
+  `coleHopfTransform_quadraticAnsatz_solves_bkp`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -102,28 +106,28 @@ open scoped ContDiff Interval Topology
 abbrev Spacetime := EuclideanSpace ℝ (Fin 4)
 
 /-- Spatial `x`-coordinate index (`0`) in `(3 + 1)`-dimensional spacetime. -/
-def idxX : Fin 4 := 0
+@[expose] def idxX : Fin 4 := 0
 
 /-- Spatial `y`-coordinate index (`1`) in `(3 + 1)`-dimensional spacetime. -/
-def idxY : Fin 4 := 1
+@[expose] def idxY : Fin 4 := 1
 
 /-- Spatial `z`-coordinate index (`2`) in `(3 + 1)`-dimensional spacetime. -/
-def idxZ : Fin 4 := 2
+@[expose] def idxZ : Fin 4 := 2
 
 /-- Temporal `t`-coordinate index (`3`) in `(3 + 1)`-dimensional spacetime. -/
-def idxT : Fin 4 := 3
+@[expose] def idxT : Fin 4 := 3
 
 /-- Spatial `x`-coordinate projection on `Spacetime`. -/
-def coordX (p : Spacetime) : ℝ := p idxX
+@[expose] def coordX (p : Spacetime) : ℝ := p idxX
 
 /-- Spatial `y`-coordinate projection on `Spacetime`. -/
-def coordY (p : Spacetime) : ℝ := p idxY
+@[expose] def coordY (p : Spacetime) : ℝ := p idxY
 
 /-- Spatial `z`-coordinate projection on `Spacetime`. -/
-def coordZ (p : Spacetime) : ℝ := p idxZ
+@[expose] def coordZ (p : Spacetime) : ℝ := p idxZ
 
 /-- Temporal `t`-coordinate projection on `Spacetime`. -/
-def coordT (p : Spacetime) : ℝ := p idxT
+@[expose] def coordT (p : Spacetime) : ℝ := p idxT
 
 theorem coordX_def (p : Spacetime) : coordX p = p idxX := rfl
 theorem coordY_def (p : Spacetime) : coordY p = p idxY := rfl
@@ -136,7 +140,7 @@ theorem idxZ_def : idxZ = 2 := rfl
 theorem idxT_def : idxT = 3 := rfl
 
 /-- Constructor for a spacetime point `(x, y, z, t)` in `EuclideanSpace ℝ (Fin 4)`. -/
-def mkSpacetime (x y z t : ℝ) : Spacetime :=
+@[expose] def mkSpacetime (x y z t : ℝ) : Spacetime :=
   WithLp.toLp 2 ![x, y, z, t]
 
 @[simp]
@@ -177,7 +181,7 @@ theorem contDiff_coordT : ContDiff ℝ ⊤ coordT :=
 
 /-- Left-hand side residual of the generalized `(3 + 1)`-dimensional variable-coefficient BKP
 equation (Eq. (1)). -/
-def bkpResidual (ρ : ℝ) (a b : ℝ → ℝ) (u : Spacetime → ℝ) (p : Spacetime) : ℝ :=
+@[expose] def bkpResidual (ρ : ℝ) (a b : ℝ → ℝ) (u : Spacetime → ℝ) (p : Spacetime) : ℝ :=
   ρ * a (coordT p) *
       (HirotaBilinear.coordSliceDeriv [idxX] u p * HirotaBilinear.coordSliceDeriv [idxX, idxY] u p +
         HirotaBilinear.coordSliceDeriv [idxY] u p *
@@ -207,6 +211,7 @@ theorem bkpResidual_def (ρ : ℝ) (a b : ℝ → ℝ) (u : Spacetime → ℝ) (
 
 /-- Predicate asserting that `u` solves the generalized `(3 + 1)`-dimensional variable-coefficient
 BKP equation (Eq. (1)) on `s`. -/
+@[expose]
 def IsBkpSolutionOn (ρ : ℝ) (a b : ℝ → ℝ) (u : Spacetime → ℝ) (s : Set Spacetime) : Prop :=
   ∀ p ∈ s, bkpResidual ρ a b u p = 0
 
@@ -214,7 +219,7 @@ theorem isBkpSolutionOn_iff (ρ : ℝ) (a b : ℝ → ℝ) (u : Spacetime → �
     IsBkpSolutionOn ρ a b u s ↔ ∀ p ∈ s, bkpResidual ρ a b u p = 0 := Iff.rfl
 
 /-- Cole–Hopf logarithmic transformation `u = (6 / ρ) (ln ξ)_x`. -/
-def coleHopfTransform (ρ : ℝ) (ξ : Spacetime → ℝ) (p : Spacetime) : ℝ :=
+@[expose] def coleHopfTransform (ρ : ℝ) (ξ : Spacetime → ℝ) (p : Spacetime) : ℝ :=
   (6 / ρ) * HirotaBilinear.coordSliceDeriv [idxX] (fun q ↦ Real.log (ξ q)) p
 
 theorem coleHopfTransform_def (ρ : ℝ) (ξ : Spacetime → ℝ) (p : Spacetime) :
@@ -236,7 +241,7 @@ theorem coleHopfTransform_eq_div (ρ : ℝ) {ξ : Spacetime → ℝ} {s : Set Sp
     HirotaBilinear.coordSliceDeriv_singleton, hlog.2]
 
 /-- Left-hand side residual of the Hirota bilinear BKP equation (Eq. (2)). -/
-def hirotaBkpResidual (a b : ℝ → ℝ) (ξ : Spacetime → ℝ) (p : Spacetime) : ℝ :=
+@[expose] def hirotaBkpResidual (a b : ℝ → ℝ) (ξ : Spacetime → ℝ) (p : Spacetime) : ℝ :=
   HirotaBilinear.hirotaCoord [idxT, idxX] ξ ξ p +
     a (coordT p) * HirotaBilinear.hirotaCoord [idxX, idxX, idxX, idxY] ξ ξ p +
     HirotaBilinear.hirotaCoord [idxT, idxY] ξ ξ p +
@@ -256,6 +261,7 @@ theorem hirotaBkpResidual_def (a b : ℝ → ℝ) (ξ : Spacetime → ℝ) (p : 
             HirotaBilinear.hirotaCoord [idxZ, idxZ] ξ ξ p) := rfl
 
 /-- Predicate asserting that `ξ` solves the Hirota bilinear BKP equation (Eq. (2)) on `s`. -/
+@[expose]
 def IsHirotaBkpSolutionOn (a b : ℝ → ℝ) (ξ : Spacetime → ℝ) (s : Set Spacetime) : Prop :=
   ∀ p ∈ s, hirotaBkpResidual a b ξ p = 0
 
@@ -263,7 +269,7 @@ theorem isHirotaBkpSolutionOn_iff (a b : ℝ → ℝ) (ξ : Spacetime → ℝ) (
     IsHirotaBkpSolutionOn a b ξ s ↔ ∀ p ∈ s, hirotaBkpResidual a b ξ p = 0 := Iff.rfl
 
 /-- Left-hand side residual of the expanded bilinear BKP equation (Eq. (3)). -/
-def expandedBilinearBkpResidual (a b : ℝ → ℝ) (ξ : Spacetime → ℝ) (p : Spacetime) : ℝ :=
+@[expose] def expandedBilinearBkpResidual (a b : ℝ → ℝ) (ξ : Spacetime → ℝ) (p : Spacetime) : ℝ :=
   3 * a (coordT p) * HirotaBilinear.coordSliceDeriv [idxX, idxY] ξ p *
       HirotaBilinear.coordSliceDeriv [idxX, idxX] ξ p -
     3 * a (coordT p) * HirotaBilinear.coordSliceDeriv [idxX] ξ p *
@@ -305,6 +311,7 @@ theorem expandedBilinearBkpResidual_def (a b : ℝ → ℝ) (ξ : Spacetime → 
         a (coordT p) * ξ p * HirotaBilinear.coordSliceDeriv [idxX, idxX, idxX, idxY] ξ p := rfl
 
 /-- Predicate asserting that `ξ` solves the expanded bilinear BKP equation (Eq. (3)) on `s`. -/
+@[expose]
 def IsExpandedBilinearBkpOn (a b : ℝ → ℝ) (ξ : Spacetime → ℝ) (s : Set Spacetime) : Prop :=
   ∀ p ∈ s, expandedBilinearBkpResidual a b ξ p = 0
 
@@ -411,25 +418,30 @@ private lemma contDiffOn_coordSliceDeriv_spacetime {f : Spacetime → ℝ} {s : 
 
 private lemma lineDeriv_idxX_comp_coordT_mul {c : ℝ → ℝ} {F : Spacetime → ℝ}
     {s : Set Spacetime} (hs : IsOpen s) (hF : ContDiffOn ℝ 1 F s)
-    {p : Spacetime} (hp : p ∈ s) (hc : DifferentiableAt ℝ c (coordT p)) :
+    {p : Spacetime} (hp : p ∈ s) :
     LineDifferentiableAt ℝ (fun q ↦ c (coordT q) * F q) p (EuclideanSpace.single idxX 1) ∧
       lineDeriv ℝ (fun q ↦ c (coordT q) * F q) p (EuclideanSpace.single idxX 1) =
         c (coordT p) * lineDeriv ℝ F p (EuclideanSpace.single idxX 1) := by
-  have hc_st : DifferentiableAt ℝ (fun q : Spacetime ↦ c (coordT q)) p :=
-    hc.comp p (contDiff_coordT.differentiable (by simp) p)
   have hF_st : DifferentiableAt ℝ F p :=
     (hF.differentiableOn one_ne_zero p hp).differentiableAt (hs.mem_nhds hp)
-  have hc_ld := hc_st.lineDifferentiableAt (v := EuclideanSpace.single idxX 1)
   have hF_ld := hF_st.lineDifferentiableAt (v := EuclideanSpace.single idxX 1)
-  have hc_zero :
-      lineDeriv ℝ (fun q : Spacetime ↦ c (coordT q)) p (EuclideanSpace.single idxX 1) = 0 := by
-    refine HirotaBilinear.lineDeriv_eq_zero_of_const_along fun h ↦ ?_
+  have hfn : (fun h : ℝ ↦ c (coordT (p + h • EuclideanSpace.single idxX 1)) *
+      F (p + h • EuclideanSpace.single idxX 1)) =
+      fun h : ℝ ↦ c (coordT p) * F (p + h • EuclideanSpace.single idxX 1) := by
+    ext h
     have ht : coordT (p + h • EuclideanSpace.single idxX 1) = coordT p := by
       simp [coordT, idxX, idxT]
     rw [ht]
-  refine ⟨(hc_ld.hasLineDerivAt.mul hF_ld.hasLineDerivAt).differentiableAt, ?_⟩
-  rw [HirotaBilinear.lineDeriv_mul_of_lineDifferentiableAt hc_ld hF_ld, hc_zero]
-  ring
+  have hd : HasLineDerivAt ℝ (fun q ↦ c (coordT q) * F q)
+      (c (coordT p) * lineDeriv ℝ F p (EuclideanSpace.single idxX 1)) p
+      (EuclideanSpace.single idxX 1) := by
+    change HasDerivAt
+      (fun h : ℝ ↦ c (coordT (p + h • EuclideanSpace.single idxX 1)) *
+        F (p + h • EuclideanSpace.single idxX 1))
+      (c (coordT p) * lineDeriv ℝ F p (EuclideanSpace.single idxX 1)) 0
+    rw [hfn]
+    exact hF_ld.hasLineDerivAt.const_mul (c (coordT p))
+  exact ⟨hd.differentiableAt, hd.deriv⟩
 
 private lemma lineDeriv_idxX_hirota_pair_div {ξ : Spacetime → ℝ} {s : Set Spacetime}
     (hs : IsOpen s) (hξ : ContDiffOn ℝ 5 ξ s) (hpos : ∀ q ∈ s, 0 < ξ q)
@@ -456,14 +468,11 @@ private lemma lineDeriv_idxX_hirota_pair_div {ξ : Spacetime → ℝ} {s : Set S
     ← HirotaBilinear.coordSliceDeriv_append]
   rfl
 
-/-- Logarithmic reduction (`Eq. (2) → Eq. (1)`): if `ξ` is positive and `C^5` on an open set `s`,
-solves the Hirota bilinear BKP equation (Eq. (2)) on `s`, `ρ ≠ 0`, and `a, b` are differentiable at
-`coordT p` (`p ∈ s`), then `u = (6 / ρ) (ln ξ)_x` solves Eq. (1) at `p`. -/
-theorem coleHopfTransform_solves_bkp_of_hirota (ρ : ℝ) (hρ : ρ ≠ 0) (a b : ℝ → ℝ)
+private lemma coleHopfTransform_solves_bkp_of_hirota_along_x (ρ : ℝ) (hρ : ρ ≠ 0) (a b : ℝ → ℝ)
     {ξ : Spacetime → ℝ} {s : Set Spacetime} (hs : IsOpen s) (hξ : ContDiffOn ℝ 5 ξ s)
-    (hpos : ∀ q ∈ s, 0 < ξ q) (hsol : IsHirotaBkpSolutionOn a b ξ s)
-    {p : Spacetime} (hp : p ∈ s)
-    (ha : DifferentiableAt ℝ a (coordT p)) (hb : DifferentiableAt ℝ b (coordT p)) :
+    (hpos : ∀ q ∈ s, 0 < ξ q) {p : Spacetime} (hp : p ∈ s)
+    (hsol : ∀ᶠ h : ℝ in 𝓝 0,
+      hirotaBkpResidual a b ξ (p + h • EuclideanSpace.single idxX 1) = 0) :
     bkpResidual ρ a b (coleHopfTransform ρ ξ) p = 0 := by
   let Ψ : Spacetime → ℝ := fun q ↦ Real.log (ξ q)
   have hΨ : ContDiffOn ℝ 5 Ψ s := hξ.log fun q hq ↦ (hpos q hq).ne'
@@ -482,7 +491,7 @@ theorem coleHopfTransform_solves_bkp_of_hirota (ρ : ℝ) (hρ : ρ ≠ 0) (a b 
       HirotaBilinear.hirotaCoord_four_uuuv_div_eq_log_of_contDiffOn hs
         (hξ.of_le (by norm_num)) hpos hq
         idxX idxY
-  have haQ4 := lineDeriv_idxX_comp_coordT_mul hs hQ4_cd hp ha
+  have haQ4 := lineDeriv_idxX_comp_coordT_mul (c := a) hs hQ4_cd hp
   have hQxx := lineDeriv_idxX_hirota_pair_div hs hξ hpos hp idxX idxX
   have hQzz := lineDeriv_idxX_hirota_pair_div hs hξ hpos hp idxZ idxZ
   have hQtx := lineDeriv_idxX_hirota_pair_div hs hξ hpos hp idxT idxX
@@ -503,7 +512,7 @@ theorem coleHopfTransform_solves_bkp_of_hirota (ρ : ℝ) (hρ : ρ ≠ 0) (a b 
         hpos hq idxX idxX,
         HirotaBilinear.hirotaCoord_pair_div_eq_log_of_contDiffOn hs (hξ.of_le (by norm_num))
         hpos hq idxZ idxZ]
-  have hbQ := lineDeriv_idxX_comp_coordT_mul hs hQxz_cd hp hb
+  have hbQ := lineDeriv_idxX_comp_coordT_mul (c := b) hs hQxz_cd hp
   let R : Spacetime → ℝ := fun q ↦
     HirotaBilinear.hirotaCoord [idxT, idxX] ξ ξ q / (2 * (ξ q) ^ 2) +
       a (coordT q) *
@@ -513,18 +522,21 @@ theorem coleHopfTransform_solves_bkp_of_hirota (ρ : ℝ) (hρ : ρ ≠ 0) (a b 
       b (coordT q) *
         (HirotaBilinear.hirotaCoord [idxX, idxX] ξ ξ q / (2 * (ξ q) ^ 2) +
           HirotaBilinear.hirotaCoord [idxZ, idxZ] ξ ξ q / (2 * (ξ q) ^ 2))
-  have hR_zero : R =ᶠ[𝓝 p] 0 := by
-    filter_upwards [hs.mem_nhds hp] with q hq
-    have hq0 : (2 * (ξ q) ^ 2) ≠ 0 := by positivity [hpos q hq]
-    have heq := hsol q hq
+  have hR_zero : (fun h : ℝ ↦ R (p + h • EuclideanSpace.single idxX 1)) =ᶠ[𝓝 (0 : ℝ)] 0 := by
+    have hs_x : ∀ᶠ h : ℝ in 𝓝 (0 : ℝ), p + h • EuclideanSpace.single idxX 1 ∈ s :=
+      (hs.preimage (continuous_const.add
+        (continuous_id.smul continuous_const))).mem_nhds (by simpa using hp)
+    filter_upwards [hs_x, hsol] with h hq heq
+    have hq0 : (2 * (ξ (p + h • EuclideanSpace.single idxX 1)) ^ 2) ≠ 0 := by
+      positivity [hpos _ hq]
     rw [hirotaBkpResidual_def] at heq
     dsimp only [R, Pi.zero_apply]
     field_simp [hq0]
     rw [heq]
     ring
   have hR_deriv : lineDeriv ℝ R p (EuclideanSpace.single idxX 1) = 0 := by
-    rw [hR_zero.lineDeriv_eq]
-    exact HirotaBilinear.lineDeriv_eq_zero_of_const_along fun _ ↦ rfl
+    rw [lineDeriv, hR_zero.deriv_eq]
+    simp
   have h1 : LineDifferentiableAt ℝ
       (fun q ↦ HirotaBilinear.hirotaCoord [idxT, idxX] ξ ξ q / (2 * (ξ q) ^ 2) +
         a (coordT q) *
@@ -683,17 +695,309 @@ theorem coleHopfTransform_solves_bkp_of_hirota (ρ : ℝ) (hρ : ρ ≠ 0) (a b 
           ring
     _ = 0 := by rw [hR_deriv, mul_zero]
 
+/-- Logarithmic reduction (`Eq. (2) → Eq. (1)`): if `ξ` is positive and `C^5` on an open set `s`,
+solves the Hirota bilinear BKP equation (Eq. (2)) on `s`, and `ρ ≠ 0`, then
+`u = (6 / ρ) (ln ξ)_x` solves Eq. (1) at every `p ∈ s`. -/
+theorem coleHopfTransform_solves_bkp_of_hirota (ρ : ℝ) (hρ : ρ ≠ 0) (a b : ℝ → ℝ)
+    {ξ : Spacetime → ℝ} {s : Set Spacetime} (hs : IsOpen s) (hξ : ContDiffOn ℝ 5 ξ s)
+    (hpos : ∀ q ∈ s, 0 < ξ q) (hsol : IsHirotaBkpSolutionOn a b ξ s)
+    {p : Spacetime} (hp : p ∈ s) :
+    bkpResidual ρ a b (coleHopfTransform ρ ξ) p = 0 := by
+  refine coleHopfTransform_solves_bkp_of_hirota_along_x ρ hρ a b hs hξ hpos hp ?_
+  have hs_x : ∀ᶠ h : ℝ in 𝓝 (0 : ℝ), p + h • EuclideanSpace.single idxX 1 ∈ s :=
+    (hs.preimage (continuous_const.add
+      (continuous_id.smul continuous_const))).mem_nhds (by simpa using hp)
+  filter_upwards [hs_x] with h hq
+  exact hsol _ hq
+
 /-- Logarithmic reduction (`Eq. (3) → Eq. (1)`): if `ξ` is positive and `C^5` on an open set `s`,
-solves the expanded bilinear BKP equation (Eq. (3)) on `s`, `ρ ≠ 0`, and `a, b` are differentiable
-at `coordT p` (`p ∈ s`), then `u = (6 / ρ) (ln ξ)_x` solves Eq. (1) at `p`. -/
+solves the expanded bilinear BKP equation (Eq. (3)) on `s`, and `ρ ≠ 0`, then
+`u = (6 / ρ) (ln ξ)_x` solves Eq. (1) at every `p ∈ s`. -/
 theorem coleHopfTransform_solves_bkp_of_expanded (ρ : ℝ) (hρ : ρ ≠ 0) (a b : ℝ → ℝ)
     {ξ : Spacetime → ℝ} {s : Set Spacetime} (hs : IsOpen s) (hξ : ContDiffOn ℝ 5 ξ s)
     (hpos : ∀ q ∈ s, 0 < ξ q) (hsol : IsExpandedBilinearBkpOn a b ξ s)
-    {p : Spacetime} (hp : p ∈ s)
-    (ha : DifferentiableAt ℝ a (coordT p)) (hb : DifferentiableAt ℝ b (coordT p)) :
+    {p : Spacetime} (hp : p ∈ s) :
     bkpResidual ρ a b (coleHopfTransform ρ ξ) p = 0 :=
   coleHopfTransform_solves_bkp_of_hirota ρ hρ a b hs hξ hpos
-    ((isHirotaBkpSolutionOn_iff_expanded a b hs (hξ.of_le (by norm_num))).mpr hsol) hp ha hb
+    ((isHirotaBkpSolutionOn_iff_expanded a b hs (hξ.of_le (by norm_num))).mpr hsol) hp
+
+/-- Spatial coordinate projection `(x, y, z)` on `Spacetime`. -/
+@[expose] def spatialProj : Spacetime →L[ℝ] (ℝ × ℝ × ℝ) :=
+  (EuclideanSpace.proj (𝕜 := ℝ) idxX).prod
+    ((EuclideanSpace.proj (𝕜 := ℝ) idxY).prod (EuclideanSpace.proj (𝕜 := ℝ) idxZ))
+
+private def spatialDir (i : Fin 4) : ℝ × ℝ × ℝ :=
+  spatialProj (EuclideanSpace.single i 1)
+
+private lemma spatialProj_single_idxT : spatialProj (EuclideanSpace.single idxT 1) = 0 := by
+  ext <;> simp [spatialProj, idxX, idxY, idxZ, idxT]
+
+private lemma coordT_add_smul_single_of_ne {q : Spacetime} {i : Fin 4} (hi : i ≠ idxT) (h : ℝ) :
+    coordT (q + h • EuclideanSpace.single i 1) = coordT q := by
+  simp [coordT, Ne.symm hi]
+
+private lemma coordT_add_smul_single_idxT (q : Spacetime) (h : ℝ) :
+    coordT (q + h • EuclideanSpace.single idxT 1) = coordT q + h := by
+  simp [coordT, idxT]
+
+private lemma coordSliceDeriv_eq_of_eqOn_open_slice {f₁ f₂ : Spacetime → ℝ} {U : Set Spacetime}
+    (hU : IsOpen U) {t₀ : ℝ}
+    (heq : ∀ q ∈ U, coordT q = t₀ → f₁ q = f₂ q) :
+    ∀ α : List (Fin 4), (∀ i ∈ α, i ≠ idxT) →
+      ∀ q ∈ U, coordT q = t₀ →
+        HirotaBilinear.coordSliceDeriv α f₁ q = HirotaBilinear.coordSliceDeriv α f₂ q
+  | [], _, q, hqU, hqt => heq q hqU hqt
+  | i :: α, hα, q, hqU, hqt => by
+    have hi : i ≠ idxT := hα i (by simp)
+    have hα' : ∀ j ∈ α, j ≠ idxT := fun j hj ↦ hα j (by simp [hj])
+    have hstep : ∀ r ∈ U, coordT r = t₀ →
+        HirotaBilinear.coordSliceDeriv [i] f₁ r = HirotaBilinear.coordSliceDeriv [i] f₂ r := by
+      intro r hrU hrt
+      have hev : (fun h : ℝ ↦ f₁ (r + h • EuclideanSpace.single i 1)) =ᶠ[𝓝 0]
+          fun h : ℝ ↦ f₂ (r + h • EuclideanSpace.single i 1) := by
+        have hr_nhds : ∀ᶠ h : ℝ in 𝓝 0, r + h • EuclideanSpace.single i 1 ∈ U :=
+          (hU.preimage (continuous_const.add
+            (continuous_id.smul continuous_const))).mem_nhds (by simpa using hrU)
+        filter_upwards [hr_nhds] with h hh
+        exact heq _ hh (by rw [coordT_add_smul_single_of_ne hi, hrt])
+      rw [HirotaBilinear.coordSliceDeriv_singleton, HirotaBilinear.coordSliceDeriv_singleton,
+        lineDeriv, lineDeriv, hev.deriv_eq]
+    rw [show i :: α = [i] ++ α from rfl, HirotaBilinear.coordSliceDeriv_append,
+      HirotaBilinear.coordSliceDeriv_append]
+    exact coordSliceDeriv_eq_of_eqOn_open_slice hU hstep α hα' q hqU hqt
+
+private lemma coordSliceDeriv_spatial_comp {E' : Type*} [NormedAddCommGroup E']
+    [NormedSpace ℝ E'] {G : (ℝ × ℝ × ℝ) × E' → ℝ} {θ : ℝ → E'} {q : Spacetime}
+    (hG : DifferentiableAt ℝ G (spatialProj q, θ (coordT q))) {i : Fin 4} (hi : i ≠ idxT) :
+    HirotaBilinear.coordSliceDeriv [i] (fun r ↦ G (spatialProj r, θ (coordT r))) q =
+      fderiv ℝ G (spatialProj q, θ (coordT q)) (spatialDir i, 0) := by
+  have hfn : (fun h : ℝ ↦
+      G (spatialProj (q + h • EuclideanSpace.single i 1),
+        θ (coordT (q + h • EuclideanSpace.single i 1)))) =
+      fun h : ℝ ↦ G (spatialProj q + h • spatialDir i, θ (coordT q)) := by
+    ext h
+    rw [map_add, map_smul, coordT_add_smul_single_of_ne hi]
+    rfl
+  have hpath : HasDerivAt (fun h : ℝ ↦ (spatialProj q + h • spatialDir i, θ (coordT q)))
+      (spatialDir i, (0 : E')) 0 := by
+    have h1 : HasDerivAt (fun h : ℝ ↦ spatialProj q + h • spatialDir i) (spatialDir i) 0 := by
+      simpa using ((hasDerivAt_id (0 : ℝ)).smul_const (spatialDir i)).const_add (spatialProj q)
+    exact h1.prodMk (hasDerivAt_const 0 (θ (coordT q)))
+  have hG0 : HasFDerivAt G (fderiv ℝ G (spatialProj q, θ (coordT q)))
+      (spatialProj q + (0 : ℝ) • spatialDir i, θ (coordT q)) := by
+    simpa using hG.hasFDerivAt
+  have hc := hG0.comp_hasDerivAt 0 hpath
+  rw [HirotaBilinear.coordSliceDeriv_singleton, lineDeriv, hfn]
+  exact hc.deriv
+
+private lemma coordSliceDeriv_idxT_comp {E' : Type*} [NormedAddCommGroup E']
+    [NormedSpace ℝ E'] {G : (ℝ × ℝ × ℝ) × E' → ℝ} {θ : ℝ → E'} {q : Spacetime}
+    (hG : DifferentiableAt ℝ G (spatialProj q, θ (coordT q)))
+    {θ' : E'} (hθ : HasDerivAt θ θ' (coordT q)) :
+    HirotaBilinear.coordSliceDeriv [idxT] (fun r ↦ G (spatialProj r, θ (coordT r))) q =
+      fderiv ℝ G (spatialProj q, θ (coordT q)) (0, θ') := by
+  have hfn : (fun h : ℝ ↦
+      G (spatialProj (q + h • EuclideanSpace.single idxT 1),
+        θ (coordT (q + h • EuclideanSpace.single idxT 1)))) =
+      fun h : ℝ ↦ G (spatialProj q, θ (coordT q + h)) := by
+    ext h
+    rw [map_add, map_smul, spatialProj_single_idxT, smul_zero, add_zero,
+      coordT_add_smul_single_idxT]
+  have hshift : HasDerivAt (fun h : ℝ ↦ θ (coordT q + h)) θ' 0 := by
+    have h1 : HasDerivAt (fun h : ℝ ↦ coordT q + h) 1 0 := by
+      simpa using (hasDerivAt_id (0 : ℝ)).const_add (coordT q)
+    have hθ0 : HasDerivAt θ θ' (coordT q + 0) := by simpa using hθ
+    simpa [Function.comp_def] using hθ0.scomp 0 h1
+  have hpath : HasDerivAt (fun h : ℝ ↦ (spatialProj q, θ (coordT q + h))) ((0 : ℝ × ℝ × ℝ), θ') 0 :=
+    (hasDerivAt_const (0 : ℝ) (spatialProj q)).prodMk hshift
+  have hG0 : HasFDerivAt G (fderiv ℝ G (spatialProj q, θ (coordT q)))
+      (spatialProj q, θ (coordT q + 0)) := by
+    simpa using hG.hasFDerivAt
+  have hc := hG0.comp_hasDerivAt 0 hpath
+  rw [HirotaBilinear.coordSliceDeriv_singleton, lineDeriv, hfn]
+  exact hc.deriv
+
+/-- Anisotropic logarithmic reduction (`Eq. (3) → Eq. (1)`): if `ξ(x, y, z, t) = F((x, y, z), θ(t))`
+is `C^5` in its arguments (`F`) and `C^1` in time (`θ`), positive on an open set `s`, and solves
+the expanded bilinear BKP equation (Eq. (3)) on `s`, then `u = (6 / ρ) (ln ξ)_x` solves Eq. (1)
+at every `p ∈ s`, with no differentiability assumptions on `a` or `b`. -/
+theorem coleHopfTransform_solves_bkp_of_expanded_spatial_time (ρ : ℝ) (hρ : ρ ≠ 0) (a b : ℝ → ℝ)
+    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
+    {F : (ℝ × ℝ × ℝ) × E' → ℝ} (hF : ContDiff ℝ 5 F)
+    {θ : ℝ → E'} (hθ : ContDiff ℝ 1 θ)
+    {s : Set Spacetime} (hs : IsOpen s)
+    (hpos : ∀ q ∈ s, 0 < F (spatialProj q, θ (coordT q)))
+    (hsol : IsExpandedBilinearBkpOn a b (fun q ↦ F (spatialProj q, θ (coordT q))) s)
+    {p : Spacetime} (hp : p ∈ s) :
+    bkpResidual ρ a b (coleHopfTransform ρ (fun q ↦ F (spatialProj q, θ (coordT q)))) p = 0 := by
+  let t₀ : ℝ := coordT p
+  let θ' : E' := deriv θ t₀
+  let θ_lin : ℝ → E' := fun t ↦ θ t₀ + (t - t₀) • θ'
+  let ξ : Spacetime → ℝ := fun q ↦ F (spatialProj q, θ (coordT q))
+  let ξ_lin : Spacetime → ℝ := fun q ↦ F (spatialProj q, θ_lin (coordT q))
+  have hθ_at : HasDerivAt θ θ' t₀ :=
+    (hθ.differentiable one_ne_zero t₀).hasDerivAt
+  have hθ_lin_cd : ContDiff ℝ ⊤ θ_lin :=
+    contDiff_const.add ((contDiff_id.sub contDiff_const).smul contDiff_const)
+  have hθ_lin_at : HasDerivAt θ_lin θ' t₀ := by
+    have hs1 : HasDerivAt (fun t : ℝ ↦ (t - t₀) • θ') θ' t₀ := by
+      simpa using ((hasDerivAt_id t₀).sub_const t₀).smul_const θ'
+    exact ((hasDerivAt_const t₀ (θ t₀)).add hs1).congr_deriv (zero_add θ')
+  have hξ_lin_cd : ContDiff ℝ 5 ξ_lin :=
+    hF.comp (spatialProj.contDiff.prodMk ((hθ_lin_cd.comp contDiff_coordT).of_le le_top))
+  let s_lin : Set Spacetime := {q : Spacetime | 0 < ξ_lin q}
+  have hs_lin : IsOpen s_lin := isOpen_lt continuous_const hξ_lin_cd.continuous
+  have hp_lin : p ∈ s_lin := by
+    simpa [s_lin, ξ_lin, θ_lin, t₀] using hpos p hp
+  let U : Set Spacetime := s ∩ s_lin
+  have hU : IsOpen U := hs.inter hs_lin
+  have hpU : p ∈ U := ⟨hp, hp_lin⟩
+  have hF_diff : ∀ z : (ℝ × ℝ × ℝ) × E', DifferentiableAt ℝ F z :=
+    fun z ↦ hF.differentiable (by norm_num) z
+  have hF1_cd : ContDiff ℝ 4 (fderiv ℝ F) := hF.fderiv_right (by norm_num)
+  have hF1_diff : ∀ z : (ℝ × ℝ × ℝ) × E', DifferentiableAt ℝ (fderiv ℝ F) z :=
+    fun z ↦ hF1_cd.differentiable (by norm_num) z
+  have hξ_eq_slice : ∀ q : Spacetime, coordT q = t₀ → ξ_lin q = ξ q := by
+    intro q hqt
+    simp [ξ_lin, ξ, θ_lin, hqt, t₀]
+  have hres_slice : ∀ q ∈ U, coordT q = t₀ →
+      hirotaBkpResidual a b ξ_lin q = 0 := by
+    intro q hqU hqt
+    rw [hirotaBkpResidual_eq_two_mul_expanded a b hs_lin (hξ_lin_cd.contDiffOn.of_le (by norm_num))
+      hqU.2]
+    have hsp : ∀ α : List (Fin 4), (∀ i ∈ α, i ≠ idxT) →
+        HirotaBilinear.coordSliceDeriv α ξ_lin q = HirotaBilinear.coordSliceDeriv α ξ q :=
+      fun α hα ↦ coordSliceDeriv_eq_of_eqOn_open_slice isOpen_univ
+        (fun r _ hr ↦ hξ_eq_slice r hr) α hα q trivial hqt
+    have hT : HirotaBilinear.coordSliceDeriv [idxT] ξ_lin q =
+        HirotaBilinear.coordSliceDeriv [idxT] ξ q := by
+      have hqt_lin : HasDerivAt θ_lin θ' (coordT q) := by rwa [hqt]
+      have hqt_orig : HasDerivAt θ θ' (coordT q) := by rwa [hqt]
+      rw [coordSliceDeriv_idxT_comp (hF_diff _) hqt_lin,
+        coordSliceDeriv_idxT_comp (hF_diff _) hqt_orig]
+      simp [θ_lin, hqt, t₀]
+    have h_jT : ∀ j : Fin 4, j ≠ idxT →
+        HirotaBilinear.coordSliceDeriv [j, idxT] ξ_lin q =
+          HirotaBilinear.coordSliceDeriv [j, idxT] ξ q := by
+      intro j hj
+      let Fj : (ℝ × ℝ × ℝ) × E' → ℝ := fun z ↦ fderiv ℝ F z (spatialDir j, 0)
+      have hFj_diff : DifferentiableAt ℝ Fj (spatialProj q, θ t₀) :=
+        (hF1_diff _).clm_apply (differentiableAt_const _)
+      have h1 : HirotaBilinear.coordSliceDeriv [j] ξ_lin =
+          fun r ↦ Fj (spatialProj r, θ_lin (coordT r)) :=
+        funext fun r ↦ coordSliceDeriv_spatial_comp (hF_diff _) hj
+      have h2 : HirotaBilinear.coordSliceDeriv [j] ξ =
+          fun r ↦ Fj (spatialProj r, θ (coordT r)) :=
+        funext fun r ↦ coordSliceDeriv_spatial_comp (hF_diff _) hj
+      rw [show [j, idxT] = [j] ++ [idxT] from rfl,
+        HirotaBilinear.coordSliceDeriv_append, HirotaBilinear.coordSliceDeriv_append, h1, h2]
+      have hqt_lin : HasDerivAt θ_lin θ' (coordT q) := by rwa [hqt]
+      have hqt_orig : HasDerivAt θ θ' (coordT q) := by rwa [hqt]
+      have hFj_lin : DifferentiableAt ℝ Fj (spatialProj q, θ_lin (coordT q)) := by
+        simpa [θ_lin, hqt, t₀] using hFj_diff
+      have hFj_orig : DifferentiableAt ℝ Fj (spatialProj q, θ (coordT q)) := by
+        simpa [hqt, t₀] using hFj_diff
+      rw [coordSliceDeriv_idxT_comp hFj_lin hqt_lin,
+        coordSliceDeriv_idxT_comp hFj_orig hqt_orig]
+      simp [θ_lin, hqt, t₀]
+    have hexp_eq : expandedBilinearBkpResidual a b ξ_lin q =
+        expandedBilinearBkpResidual a b ξ q := by
+      rw [expandedBilinearBkpResidual_def, expandedBilinearBkpResidual_def,
+        hξ_eq_slice q hqt,
+        hsp [idxX] (by decide), hsp [idxY] (by decide), hsp [idxZ] (by decide),
+        hsp [idxX, idxY] (by decide), hsp [idxX, idxX] (by decide), hsp [idxZ, idxZ] (by decide),
+        hsp [idxX, idxX, idxY] (by decide), hsp [idxX, idxX, idxX] (by decide),
+        hsp [idxX, idxX, idxX, idxY] (by decide),
+        hT, h_jT idxX (by decide), h_jT idxY (by decide), h_jT idxZ (by decide)]
+    rw [hexp_eq, hsol q hqU.1, mul_zero]
+  have hsol_x : ∀ᶠ h : ℝ in 𝓝 0,
+      hirotaBkpResidual a b ξ_lin (p + h • EuclideanSpace.single idxX 1) = 0 := by
+    have hU_x : ∀ᶠ h : ℝ in 𝓝 (0 : ℝ), p + h • EuclideanSpace.single idxX 1 ∈ U :=
+      (hU.preimage (continuous_const.add
+        (continuous_id.smul continuous_const))).mem_nhds (by simpa using hpU)
+    filter_upwards [hU_x] with h hh
+    exact hres_slice _ hh (coordT_add_smul_single_of_ne (by decide) h)
+  have hlin_bkp : bkpResidual ρ a b (coleHopfTransform ρ ξ_lin) p = 0 :=
+    coleHopfTransform_solves_bkp_of_hirota_along_x ρ hρ a b hs_lin hξ_lin_cd.contDiffOn
+      (fun _ hq ↦ hq) hp_lin hsol_x
+  let Ω : Set ((ℝ × ℝ × ℝ) × E') := {z | 0 < F z}
+  have hΩ : IsOpen Ω := isOpen_lt continuous_const hF.continuous
+  let G : (ℝ × ℝ × ℝ) × E' → ℝ := fun z ↦ Real.log (F z)
+  have hG_cd : ContDiffOn ℝ 5 G Ω := hF.contDiffOn.log fun z hz ↦ hz.ne'
+  have hG1_cd : ContDiffOn ℝ 4 (fderiv ℝ G) Ω := hG_cd.fderiv_of_isOpen hΩ (by norm_num)
+  let G₁ : (ℝ × ℝ × ℝ) × E' → ℝ := fun z ↦ (6 / ρ) * fderiv ℝ G z (spatialDir idxX, 0)
+  have hG₁_cd : ContDiffOn ℝ 4 G₁ Ω :=
+    contDiffOn_const.mul (hG1_cd.clm_apply contDiffOn_const)
+  have hG₁_1_cd : ContDiffOn ℝ 3 (fderiv ℝ G₁) Ω := hG₁_cd.fderiv_of_isOpen hΩ (by norm_num)
+  have hu_eq_on : ∀ r ∈ s, coleHopfTransform ρ ξ r = G₁ (spatialProj r, θ (coordT r)) := by
+    intro r hr
+    have hGr : DifferentiableAt ℝ G (spatialProj r, θ (coordT r)) :=
+      (hG_cd.differentiableOn (by norm_num) _ (hpos r hr)).differentiableAt
+        (hΩ.mem_nhds (hpos r hr))
+    rw [coleHopfTransform_def, coordSliceDeriv_spatial_comp hGr (by decide)]
+  have hu_lin_eq_on : ∀ r ∈ s_lin,
+      coleHopfTransform ρ ξ_lin r = G₁ (spatialProj r, θ_lin (coordT r)) := by
+    intro r hr
+    have hGr : DifferentiableAt ℝ G (spatialProj r, θ_lin (coordT r)) :=
+      (hG_cd.differentiableOn (by norm_num) _ hr).differentiableAt (hΩ.mem_nhds hr)
+    rw [coleHopfTransform_def, coordSliceDeriv_spatial_comp hGr (by decide)]
+  have hu_slice_eq : ∀ r ∈ U, coordT r = t₀ →
+      coleHopfTransform ρ ξ r = coleHopfTransform ρ ξ_lin r := by
+    intro r hrU hrt
+    rw [hu_eq_on r hrU.1, hu_lin_eq_on r hrU.2]
+    simp [θ_lin, hrt, t₀]
+  have hu_sp : ∀ α : List (Fin 4), (∀ i ∈ α, i ≠ idxT) →
+      HirotaBilinear.coordSliceDeriv α (coleHopfTransform ρ ξ) p =
+        HirotaBilinear.coordSliceDeriv α (coleHopfTransform ρ ξ_lin) p :=
+    fun α hα ↦ coordSliceDeriv_eq_of_eqOn_open_slice hU hu_slice_eq α hα p hpU rfl
+  have hu_jT : ∀ j : Fin 4, j ≠ idxT →
+      HirotaBilinear.coordSliceDeriv [j, idxT] (coleHopfTransform ρ ξ) p =
+        HirotaBilinear.coordSliceDeriv [j, idxT] (coleHopfTransform ρ ξ_lin) p := by
+    intro j hj
+    let G₂ : (ℝ × ℝ × ℝ) × E' → ℝ := fun z ↦ fderiv ℝ G₁ z (spatialDir j, 0)
+    have hG₂_cd : ContDiffOn ℝ 3 G₂ Ω := hG₁_1_cd.clm_apply contDiffOn_const
+    have hG₂_diff : DifferentiableAt ℝ G₂ (spatialProj p, θ t₀) :=
+      (hG₂_cd.differentiableOn (by norm_num) _ (hpos p hp)).differentiableAt
+        (hΩ.mem_nhds (hpos p hp))
+    have hev_u : HirotaBilinear.coordSliceDeriv [j] (coleHopfTransform ρ ξ) =ᶠ[𝓝 p]
+        fun r ↦ G₂ (spatialProj r, θ (coordT r)) := by
+      filter_upwards [hs.mem_nhds hp] with r hr
+      have hG₁r : DifferentiableAt ℝ G₁ (spatialProj r, θ (coordT r)) :=
+        (hG₁_cd.differentiableOn (by norm_num) _ (hpos r hr)).differentiableAt
+          (hΩ.mem_nhds (hpos r hr))
+      have hcd_eq : coleHopfTransform ρ ξ =ᶠ[𝓝 r] fun y ↦ G₁ (spatialProj y, θ (coordT y)) := by
+        filter_upwards [hs.mem_nhds hr] with y hy
+        exact hu_eq_on y hy
+      rw [HirotaBilinear.coordSliceDeriv_singleton, hcd_eq.lineDeriv_eq,
+        ← HirotaBilinear.coordSliceDeriv_singleton, coordSliceDeriv_spatial_comp hG₁r hj]
+    have hev_ulin : HirotaBilinear.coordSliceDeriv [j] (coleHopfTransform ρ ξ_lin) =ᶠ[𝓝 p]
+        fun r ↦ G₂ (spatialProj r, θ_lin (coordT r)) := by
+      filter_upwards [hs_lin.mem_nhds hp_lin] with r hr
+      have hG₁r : DifferentiableAt ℝ G₁ (spatialProj r, θ_lin (coordT r)) :=
+        (hG₁_cd.differentiableOn (by norm_num) _ hr).differentiableAt (hΩ.mem_nhds hr)
+      have hcd_eq : coleHopfTransform ρ ξ_lin =ᶠ[𝓝 r]
+          fun y ↦ G₁ (spatialProj y, θ_lin (coordT y)) := by
+        filter_upwards [hs_lin.mem_nhds hr] with y hy
+        exact hu_lin_eq_on y hy
+      rw [HirotaBilinear.coordSliceDeriv_singleton, hcd_eq.lineDeriv_eq,
+        ← HirotaBilinear.coordSliceDeriv_singleton, coordSliceDeriv_spatial_comp hG₁r hj]
+    rw [show [j, idxT] = [j] ++ [idxT] from rfl,
+      HirotaBilinear.coordSliceDeriv_append, HirotaBilinear.coordSliceDeriv_append,
+      HirotaBilinear.coordSliceDeriv_singleton, HirotaBilinear.coordSliceDeriv_singleton,
+      hev_u.lineDeriv_eq, hev_ulin.lineDeriv_eq,
+      ← HirotaBilinear.coordSliceDeriv_singleton, ← HirotaBilinear.coordSliceDeriv_singleton,
+      coordSliceDeriv_idxT_comp hG₂_diff hθ_at,
+      coordSliceDeriv_idxT_comp (by simpa [θ_lin, t₀] using hG₂_diff)
+        (by simpa [t₀] using hθ_lin_at)]
+    simp [θ_lin, t₀]
+  have hbkp_eq : bkpResidual ρ a b (coleHopfTransform ρ ξ) p =
+      bkpResidual ρ a b (coleHopfTransform ρ ξ_lin) p := by
+    rw [bkpResidual_def, bkpResidual_def,
+      hu_sp [idxX] (by decide), hu_sp [idxX, idxY] (by decide), hu_sp [idxY] (by decide),
+      hu_sp [idxX, idxX] (by decide), hu_sp [idxX, idxX, idxX, idxY] (by decide),
+      hu_sp [idxZ, idxZ] (by decide),
+      hu_jT idxZ (by decide), hu_jT idxY (by decide), hu_jT idxX (by decide)]
+  rw [hbkp_eq, hlin_bkp]
 
 /-! ### 4. Reusable Space-Time Calculus Helpers -/
 
@@ -784,7 +1088,7 @@ theorem contDiff_primitive {g : ℝ → ℝ} {k : ℕ} (hg : ContDiff ℝ k g) (
 
 /-- Quadratic two-wave ansatz `ξ = ζ^2 + ς^2 + ϑ₅(t)` of Eq. (4) with
 `ζ = ϑ₄(t) + ϑ₁ x + ϑ₂ y + ϑ₃ z` and `ς = ϑ₉(t) + ϑ₆ x + ϑ₇ y + ϑ₈ z`. -/
-def quadraticAnsatzXi (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ : ℝ) (ϑ₄ ϑ₅ ϑ₉ : ℝ → ℝ) (p : Spacetime) : ℝ :=
+@[expose] def quadraticAnsatzXi (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ : ℝ) (ϑ₄ ϑ₅ ϑ₉ : ℝ → ℝ) (p : Spacetime) : ℝ :=
   (ϑ₄ (coordT p) + ϑ₁ * coordX p + ϑ₂ * coordY p + ϑ₃ * coordZ p) ^ 2 +
     (ϑ₉ (coordT p) + ϑ₆ * coordX p + ϑ₇ * coordY p + ϑ₈ * coordZ p) ^ 2 +
     ϑ₅ (coordT p)
@@ -1123,5 +1427,34 @@ theorem expandedBilinearBkpResidual_quadraticAnsatz
   dsimp only [ξ]
   rw [quadraticAnsatzXi_def]
   ring
+
+/-- Cole–Hopf reduction for `quadraticAnsatzXi`: if `ϑ₄, ϑ₅, ϑ₉` are `C^1` and the quadratic
+ansatz solves Eq. (3) on `Set.univ`, then `u = (6 / ρ) (ln ξ)_x` solves Eq. (1) at every
+positivity point `p`, with no differentiability assumptions on `a` or `b`. -/
+theorem coleHopfTransform_quadraticAnsatz_solves_bkp (ρ : ℝ) (hρ : ρ ≠ 0) (a b : ℝ → ℝ)
+    (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ : ℝ) {ϑ₄ ϑ₅ ϑ₉ : ℝ → ℝ}
+    (h4 : ContDiff ℝ 1 ϑ₄) (h5 : ContDiff ℝ 1 ϑ₅) (h9 : ContDiff ℝ 1 ϑ₉)
+    (hsol : IsExpandedBilinearBkpOn a b
+      (quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₄ ϑ₅ ϑ₉) Set.univ)
+    {p : Spacetime}
+    (hpos : 0 < quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₄ ϑ₅ ϑ₉ p) :
+    bkpResidual ρ a b
+      (coleHopfTransform ρ (quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₄ ϑ₅ ϑ₉)) p = 0 := by
+  let F : (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) → ℝ := fun z ↦
+    (z.2.1 + ϑ₁ * z.1.1 + ϑ₂ * z.1.2.1 + ϑ₃ * z.1.2.2) ^ 2 +
+      (z.2.2.2 + ϑ₆ * z.1.1 + ϑ₇ * z.1.2.1 + ϑ₈ * z.1.2.2) ^ 2 + z.2.2.1
+  let θ : ℝ → ℝ × ℝ × ℝ := fun t ↦ (ϑ₄ t, ϑ₅ t, ϑ₉ t)
+  have hF : ContDiff ℝ 5 F := by dsimp only [F]; fun_prop
+  have hθ : ContDiff ℝ 1 θ := h4.prodMk (h5.prodMk h9)
+  have hξ_eq : quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₄ ϑ₅ ϑ₉ =
+      fun q ↦ F (spatialProj q, θ (coordT q)) := by
+    ext q; rfl
+  let s : Set Spacetime := {q : Spacetime | 0 < F (spatialProj q, θ (coordT q))}
+  have hs : IsOpen s := isOpen_lt continuous_const
+    (hF.continuous.comp
+      (spatialProj.continuous.prodMk (hθ.continuous.comp contDiff_coordT.continuous)))
+  rw [hξ_eq] at hsol hpos ⊢
+  exact coleHopfTransform_solves_bkp_of_expanded_spatial_time ρ hρ a b hF hθ hs
+    (fun _ hq ↦ hq) (fun q _ ↦ hsol q (Set.mem_univ q)) hpos
 
 end Papers.arxiv_1911_07230

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Hesam Mahzoon and Rahim Kargar,
 "Further results for a subclass of univalent functions related with differential equation",
-arXiv:1901.02408 (v1), https://arxiv.org/abs/1901.02408. Original paper copyright (c) 2019
+arXiv:1901.02408 (v2), https://arxiv.org/abs/1901.02408. Original paper copyright (c) 2019
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -24,7 +24,7 @@ This module formalizes under standard Lean axioms the core definitions, fundamen
 estimates, bounded integral representation, and concrete example functions for the Peng–Zhong
 subclass $\Omega$ of normalized analytic functions on the open unit disc `Metric.ball (0 : ℂ) 1`
 studied in Hesam Mahzoon and Rahim Kargar, *Further results for a subclass of univalent functions
-related with differential equation* (`arXiv:1901.02408v1`). All declarations in this module live
+related with differential equation* (`arXiv:1901.02408v2`). All declarations in this module live
 in `namespace Papers.arxiv_1901_02408`.
 
 A normalized holomorphic function $f \in \mathcal{A}$ (`Complex.IsNormalizedAnalytic`) belongs to
@@ -62,7 +62,7 @@ $$f(z) = z + \frac{1}{2} z^2 \int_0^1 \varphi(t z)\, \mathrm{d}t, \qquad |\varph
 
 ## Source correspondence
 
-In `HM-RK.tex` (`arXiv:1901.02408v1`):
+In `HM-RK.tex` (`arXiv:1901.02408v2`):
 
 - Section 1 (`lines 87–91`, definition of $\Omega$): `IsPengZhong`, `isPengZhong_def`,
   `isPengZhong_iff`, `IsPengZhong.isNormalizedAnalytic`, `IsPengZhong.norm_mul_deriv_sub_lt`,
@@ -94,7 +94,7 @@ In `HM-RK.tex` (`arXiv:1901.02408v1`):
 
 ## Formalization Notes
 
-Two localized statement discrepancies in `arXiv:1901.02408v1` touch declarations in this module
+Two localized statement discrepancies in `arXiv:1901.02408v2` touch declarations in this module
 (documented in detail in `README.md` under `## Formalization Notes`):
 
 1. **Integral representation kernel class (Eq. (3.1), line 214)**: The proof of Lemma 3.1

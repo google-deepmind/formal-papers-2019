@@ -1,5 +1,7 @@
 # Formalization of *Optimized Score Transformation for Consistent Fair Classification* (`arXiv:1906.00066v3` / JMLR 22 (2021))
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Optimized Score Transformation for Consistent Fair Classification*

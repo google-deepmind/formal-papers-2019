@@ -26,7 +26,7 @@ Lipschitz bounds on compact sub-capacity intervals and flow boxes, strict monoto
 induced perceived link cost, coincidence of the Beckmann potential with total network latency,
 and alignment of the generalized Wardrop equilibrium with the social optimum for Giacomo Como and
 Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation Networks*
-(`arXiv:1902.00946v1`), under standard Lean axioms.
+(`arXiv:1902.00946v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -57,16 +57,16 @@ Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation Net
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 3, `\eqref{marginalcost}` and Corollary 1 (`\label{Corollary}`, lines 1153–1193):
+* Section III, Eq. (28) and Corollary 1 (lines 1153–1193):
   `marginalCostTollLink`, `contDiffOn_one_marginalCostTollLink`,
   `exists_lipschitzOnWith_marginalCostTollLink_Icc`,
   `strictMonoOn_latencyReal_add_marginalCostTollLink`,
   `beckmannPotential_marginalCostTollLink`,
   `isGenWardropEq_marginalCost_socialOptimum`,
   `wardropEq_marginalCostTollLink_eq_socialOptimum`.
-* Section 3, Remark 4 (`\label{rem}`, `\eqref{constolls}`, lines 1194–1204):
+* Section III, Remark 4 (Eq. (30), lines 1194–1204):
   `constMarginalTollLink`, `isGenWardropEq_constMarginal_socialOptimum`,
   `wardropEq_constMarginalTollLink_eq_socialOptimum`.
 * Section 3, Remark 5 (lines 1205–1217): `marginalCostTollLink_apply_flow`.
@@ -337,7 +337,8 @@ theorem isGenWardropEq_marginalCost_socialOptimum [Fintype V] [DecidableEq V]
     beckmannPotential_marginalCostTollLink φ hy.1]
   exact hspec.2.2.1 hy
 
-/-- **Alignment of Wardrop equilibrium and social optimum under dynamic marginal cost tolls**:
+/-- **Corollary 1 (label: `Corollary`, Eq. (29))**: **Alignment of Wardrop equilibrium and social
+optimum under dynamic marginal cost tolls**:
 `wardropEq Q φ (fun e ↦ marginalCostTollLink (φ e)) o d lam = socialOptimum Q φ o d lam`. -/
 theorem wardropEq_marginalCostTollLink_eq_socialOptimum [Fintype V] [DecidableEq V]
     {Q : V → V → Type*} [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)]
@@ -384,7 +385,8 @@ theorem isGenWardropEq_constMarginal_socialOptimum [Fintype V] [DecidableEq V]
     ext e; simp
   simpa only [isGenWardropEq_iff, heq] using hd
 
-/-- **Alignment of Wardrop equilibrium and social optimum under constant marginal cost tolls**:
+/-- **Remark 4 (label: `rem`, label: `constolls`, Eq. (30))**: **Alignment of Wardrop equilibrium
+and social optimum under constant marginal cost tolls**:
 `wardropEq Q φ (constMarginalTollLink Q φ o d lam) o d lam = socialOptimum Q φ o d lam`. -/
 theorem wardropEq_constMarginalTollLink_eq_socialOptimum [Fintype V] [DecidableEq V]
     {Q : V → V → Type*} [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)]

@@ -18,9 +18,9 @@ import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Measure.Prod
 
 /-!
-# Example 3.4 (`\label{expA8.3}`), Part I: Quadratic Shear Tiling, Spectrum, and Line Truncations
+# Example 3.4, Part I: Quadratic Shear Tiling, Spectrum, and Line Truncations
 
-First part of the formalization of Example 3.4 (`\label{expA8.3}`, Section 3.3, lines 1081–1130) of
+First part of the formalization of Example 3.4 (Section 3.3, lines 1081–1130) of
 Nir Lev and Máté Matolcsi, *The Fuglede conjecture for convex domains is true in all dimensions*
 (`arXiv:1904.12262v4`), under standard Lean axioms:
 
@@ -44,7 +44,7 @@ $\Lambda_\alpha = \{(n, n^2\alpha + m) : n, m \in \mathbb{Z}\}$:
 
 Vague convergence via Weyl equidistribution, distributional Fourier duality
 $\widehat{\gamma} = \sigma$, and the mixed pure-point / singular-continuous weak tiling of
-$\Omega^\complement$ are proved in `Papers/arxiv-1904.12262/QuadraticShearExample.lean`.
+$\Omega^\complement$ are proved in `Papers/arxiv_1904_12262/QuadraticShearExample.lean`.
 
 ## Main declarations
 
@@ -61,7 +61,7 @@ $\Omega^\complement$ are proved in `Papers/arxiv-1904.12262/QuadraticShearExampl
 ## Source correspondence
 
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 3.3 (lines
-1081–1125, `\label{expA8.3}`).
+1081–1125, Example 3.4).
 -/
 
 public section
@@ -461,7 +461,7 @@ private lemma integral_Icc_unit_int_eq_zero {k : ℤ} (hk : k ≠ 0) :
       Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
   rw [heq, sub_self]
 
-/-- **Spectrum property in Example 3.4 (`\label{expA8.3}`)**: for every real `α`,
+/-- **Spectrum property in Example 3.4**: for every real `α`,
 `quadraticShearSet α` is a Lebesgue spectrum for `centeredUnitSquare` (proved directly via Fubini
 and 1D Fourier uniqueness under standard Lean axioms). -/
 theorem hasLebesgueSpectrum_quadraticShear (α : ℝ) :
@@ -956,7 +956,7 @@ private lemma finset_sum_measure_apply_two {ι : Type*} (F : Finset ι)
   | insert a F ha ih => simp [Finset.sum_insert ha, ih]
 
 /-- **Exact truncation cardinality and vertical-line decomposition in Example 3.4
-(`\label{expA8.3}`, `main.tex:1110–1115`)**: for every `α : ℝ` and `N ≥ 1`,
+(`main.tex:1110–1115`)**: for every `α : ℝ` and `N ≥ 1`,
 `quadraticShearTruncation α N` has cardinality `4 * N ^ 2`, and the finite-average measure
 `ν_N = |Λ_N|⁻¹ • (δ_Λ ∗ δ_{-Λ_N})` decomposes across vertical lines `{h} × ℝ` (`h ∈ ℤ`) as
 $$\nu_N = \sum_{h \in \mathbb{Z}} (2N)^{-1} \sum_{n \in [-N, N)} \sum_{k \in \mathbb{Z}}

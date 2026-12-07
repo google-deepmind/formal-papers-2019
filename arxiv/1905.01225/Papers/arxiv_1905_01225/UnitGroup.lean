@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -49,7 +49,7 @@ trivial, cyclic nontrivial, $(2, 2)$, and $(2, 2, 2)$ $2$-class groups.
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`):
+- `main.tex` (`arXiv:1905.01225v4`):
   - Lemma 2.5 (, lines 221–229): `units_cyclotomicEightField_eq_closure`.
   - Section 2 & Section 4 unit-norm index characterizations: `unitNormIndex_eq_zero_iff`,
     `unitNormIndex_eq_one_iff`, `unitNormIndex_eq_two_iff`.

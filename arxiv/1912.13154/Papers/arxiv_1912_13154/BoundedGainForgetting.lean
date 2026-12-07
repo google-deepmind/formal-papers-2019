@@ -11,11 +11,13 @@ M. Boffi and Jean-Jacques E. Slotine, licensed under CC BY 4.0
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
 is implied. See README.md. -/
 
+public import Papers.arxiv_1912_13154.BregmanAdaptation
 public import Papers.arxiv_1912_13154.SlidingBootstrap
 
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Bounded Gain Forgetting Least Squares Adaptation Laws
@@ -58,7 +60,7 @@ writing $D_2 < \frac{1}{2}$ whereas Proposition E.4 itself correctly states $D_2
 $D_2 > \frac{1}{2}$ and $\mu > (4 D_2 - 2 + (2 D_1 + 1)^2) / (\beta (4 D_2 - 1))$.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -72,6 +74,7 @@ section RiccatiInvariance
 variable {p : ℕ}
 
 /-- The rank-one outer product matrix `v vᵀ` for `v : EuclideanSpace ℝ (Fin p)`. -/
+@[expose]
 def outerProd (v : EuclideanSpace ℝ (Fin p)) : Matrix (Fin p) (Fin p) ℝ :=
   Matrix.of fun i j ↦ v i * v j
 
@@ -93,6 +96,7 @@ theorem quadForm_outerProd (v x : EuclideanSpace ℝ (Fin p)) :
 
 /-- Euclidean operator norm `‖M‖ = sup_{‖x‖ ≤ 1} ‖M x‖₂` of a real `p × p` matrix acting on
 `EuclideanSpace ℝ (Fin p)`. -/
+@[expose]
 noncomputable def matOpNorm (M : Matrix (Fin p) (Fin p) ℝ) : ℝ :=
   ‖LinearMap.toContinuousLinearMap (Matrix.toEuclideanLin M)‖
 
@@ -147,6 +151,7 @@ theorem hasDerivAt_inv_of_efls
   rw [hQ'_eq]; simp [Matrix.add_apply, Matrix.neg_apply, Matrix.smul_apply, smul_eq_mul]
 
 /-- The bounded-gain forgetting factor `λ(t) = λ₀ * (1 - ‖P‖ / P₀)`. -/
+@[expose]
 noncomputable def bgfForgettingFactor (lam₀ P₀ normP : ℝ) : ℝ :=
   lam₀ * (1 - normP / P₀)
 
@@ -771,11 +776,11 @@ section BGFComposite
 
 variable {m p : ℕ}
 
-/-- **First-order composite adaptation law with bounded gain forgetting**:
-for an `(m + 1)`-st order sliding system `(x, x_d, s)` with bounded `x_d`, locally bounded `Y`,
-`s' = -η s + ⟪Y(x, t), a_hat - a⟫`, `a_hat' = -(s + f̃) P(t) Y(x, t)`, and BGF Riccati gain `P(t)`,
-all trajectories `(s, a_hat, x)` remain bounded, `f̃, s ∈ L² ∩ L^∞`, `s(t) → 0`, and
-`x(t) - x_d(t) → 0`. -/
+/-- **First-order composite adaptation law with bounded gain forgetting** (Proposition E.1,
+label: `prop:bgf_1`): for an `(m + 1)`-st order sliding system `(x, x_d, s)` with bounded `x_d`,
+locally bounded `Y`, `s' = -η s + ⟪Y(x, t), a_hat - a⟫`, `a_hat' = -(s + f̃) P(t) Y(x, t)`, and
+BGF Riccati gain `P(t)`, all trajectories `(s, a_hat, x)` remain bounded, `f̃, s ∈ L² ∩ L^∞`,
+`s(t) → 0`, and `x(t) - x_d(t) → 0`. -/
 theorem bgf_composite_firstOrder_convergence
     {x x_d : ℝ → EuclideanSpace ℝ (Fin (m + 1))} {s : ℝ → ℝ}
     {Y : EuclideanSpace ℝ (Fin (m + 1)) → ℝ → EuclideanSpace ℝ (Fin p)}
@@ -863,12 +868,12 @@ theorem bgf_composite_firstOrder_convergence
   exact ⟨combine_firstOrder_bounds (Real.sqrt_nonneg _) hs_bd ha_bd hx_bd,
     hf_bd, hf_L2, hs_L2, hs_lim, hx_lim⟩
 
-/-- **Higher-order composite adaptation law with bounded gain forgetting**:
-for an `(m + 1)`-st order sliding system `(x, x_d, s)` with bounded `x_d`, locally bounded `Y`,
-`s' = -η s + f̃`, `v_hat' = -(s + f̃) P(t) Y(x, t)`, `a_hat' = β N(t) P(t) (v_hat - a_hat)` with
-`N(t) = 1 + μ ‖Y(x, t)‖^2` and `μ > (3 η + 2) / (2 η β)`, and BGF Riccati gain `P(t)`, all
-trajectories `(s, v_hat, a_hat, x)` remain bounded, `f̃, s ∈ L² ∩ L^∞`, `a_hat - v_hat ∈ L²`,
-`s(t) → 0`, and `x(t) - x_d(t) → 0`. -/
+/-- **Higher-order composite adaptation law with bounded gain forgetting** (Proposition E.2,
+label: `prop:bgf_2`): for an `(m + 1)`-st order sliding system `(x, x_d, s)` with bounded `x_d`,
+locally bounded `Y`, `s' = -η s + f̃`, `v_hat' = -(s + f̃) P(t) Y(x, t)`,
+`a_hat' = β N(t) P(t) (v_hat - a_hat)` with `N(t) = 1 + μ ‖Y(x, t)‖^2` and
+`μ > (3 η + 2) / (2 η β)`, and BGF Riccati gain `P(t)`, all trajectories `(s, v_hat, a_hat, x)`
+remain bounded, `f̃, s ∈ L² ∩ L^∞`, `a_hat - v_hat ∈ L²`, `s(t) → 0`, and `x(t) - x_d(t) → 0`. -/
 theorem bgf_composite_higherOrder_convergence
     {x x_d : ℝ → EuclideanSpace ℝ (Fin (m + 1))} {s : ℝ → ℝ}
     {Y : EuclideanSpace ℝ (Fin (m + 1)) → ℝ → EuclideanSpace ℝ (Fin p)}
@@ -1017,10 +1022,10 @@ end BGFComposite
 
 section BGFNonlinear
 
-/-- **Single-layer bi-Lipschitz sufficient condition for `IsTyukinLowerBounded`**:
-for `f(x, θ, t) = λ(x, t) * f_m(x, ⟪φ(x, t), θ⟫, t)` and `α(x, t) = λ(x, t) • φ(x, t)`,
-if `m_lo * |u - v| ≤ |f_m(x, u, t) - f_m(x, v, t)|` (`m_lo > 0`), then `IsTyukinLowerBounded`
-holds with constant `D₂ = m_lo`. -/
+/-- **Single-layer bi-Lipschitz sufficient condition for `IsTyukinLowerBounded`** (Assumption E.1,
+label: `assmp:lower_bound`): for `f(x, θ, t) = λ(x, t) * f_m(x, ⟪φ(x, t), θ⟫, t)` and
+`α(x, t) = λ(x, t) • φ(x, t)`, if `m_lo * |u - v| ≤ |f_m(x, u, t) - f_m(x, v, t)|` (`m_lo > 0`),
+then `IsTyukinLowerBounded` holds with constant `D₂ = m_lo`. -/
 theorem isTyukinLowerBounded_of_singleLayer {n p : ℕ}
     {lam : EuclideanSpace ℝ (Fin n) → ℝ → ℝ}
     {φ : EuclideanSpace ℝ (Fin n) → ℝ → EuclideanSpace ℝ (Fin p)}
@@ -1036,7 +1041,8 @@ theorem isTyukinLowerBounded_of_singleLayer {n p : ℕ}
   exact (by ring : m_lo * (|lam x t| * |⟪φ x t, a_hat⟫ - ⟪φ x t, a⟫|) =
     |lam x t| * (m_lo * |⟪φ x t, a_hat⟫ - ⟪φ x t, a⟫|)).trans_le h2
 
-/-- **First-order Tyukin adaptation law with bounded gain forgetting**:
+/-- **First-order Tyukin adaptation law with bounded gain forgetting (Proposition E.3,
+label: `prop:bgf_3`)**:
 for an `(m + 1)`-st order sliding system `(x, x_d, s)` with bounded `x_d`, uniformly-in-time
 locally bounded `f`, `IsTyukinMonotone f α a D₁`, and `IsTyukinLowerBounded f α a D₂` assuming
 `D₁ < 2 * D₂ ^ 2 ∨ 1 / 2 < D₂`, with `a_hat' = -f̃ P(t) α(x, t)` and BGF Riccati gain `P(t)`,
@@ -1116,7 +1122,8 @@ theorem bgf_tyukin_firstOrder_convergence {m p : ℕ}
     errorModel_convergence_of_integrableOn hη hsys hB_d hx_d ha_bd hf_loc hs_deriv hf_cont hf_L2
   exact ⟨combine_firstOrder_bounds hB_s_nn hs_bd ha_bd hx_bd, hf_bd, hf_L2, hs_L2, hs_lim, hx_lim⟩
 
-/-- **Higher-order Tyukin momentum law with bounded gain forgetting**:
+/-- **Higher-order Tyukin momentum law with bounded gain forgetting (Proposition E.4,
+label: `prop:bgf_4`)**:
 for an `(m + 1)`-st order sliding system `(x, x_d, s)` with bounded `x_d`, uniformly-in-time
 locally bounded `f`, `IsTyukinMonotone f α a D₁`, and `IsTyukinLowerBounded f α a D₂` with
 `1 / 2 < D₂`, `v_hat' = -f̃ P(t) α(x, t)`, `a_hat' = β N(t) P(t) (v_hat - a_hat)` where

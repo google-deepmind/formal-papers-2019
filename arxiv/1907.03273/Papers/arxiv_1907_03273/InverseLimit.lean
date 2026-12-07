@@ -17,7 +17,7 @@ public import Papers.arxiv_1907_03273.Spectra
 # Inverse Limits of Contravariant Direct Spectra of Bishop Spaces
 
 Formalization of products of directed sets and cofinal subsets (Proposition 9.13(i)) and Section 10
-of Iosif Petrakis, "Direct spectra of Bishop spaces and their limits" (`arXiv:1907.03273v2`, LMCS
+of Iosif Petrakis, "Direct spectra of Bishop spaces and their limits" (`arXiv:1907.03273v4`, LMCS
 17(2:4), 2021), together with subbase lifting for the inverse limit topology (`submission.tex`,
 lines 4562–4566), under standard Lean axioms.
 
@@ -48,7 +48,7 @@ lines 4562–4566), under standard Lean axioms.
 
 ## Source correspondence
 
-`arXiv:1907.03273v2` (`submission.tex`): Proposition 9.13(i), Definition 10.1, lines 4562–4566,
+`arXiv:1907.03273v4` (`submission.tex`): Proposition 9.13(i), Definition 10.1, lines 4562–4566,
 Proposition 10.2 and line 4056, Theorem 10.3, Proposition 10.4, Theorem 10.5, and Proposition 10.6.
 -/
 @[expose] public section

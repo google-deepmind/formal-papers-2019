@@ -1,5 +1,7 @@
 # Actions of Monoidal Categories and Representations of Cartan Type Lie Algebras (`arXiv:1908.02549v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Y. Pei, Y. Sheng, R. Tang, and K. Zhao, *Actions of monoidal categories
 and representations of Cartan type Lie algebras* (*Journal of the Institute of Mathematics of
 Jussieu*, 22 (5) (2023), 2367–2402, DOI `10.1017/S147474802200007X`), `arXiv:1908.02549v3`.

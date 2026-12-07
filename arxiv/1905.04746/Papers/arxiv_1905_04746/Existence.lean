@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Amanda Burcroff, Eric Winsor, "Generalized
-   Lyndon Factorizations of Infinite Words", arXiv:1905.04746 (v1),
-   https://arxiv.org/abs/1905.04746v1. Original paper copyright (c) 2019 the author(s), licensed
+   Lyndon Factorizations of Infinite Words", arXiv:1905.04746 (v2),
+   https://arxiv.org/abs/1905.04746v2. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -70,7 +70,7 @@ Corresponds to `main.tex` Section 4:
 
 ## Formalization notes
 
-- **Lemma 6 (, `main.tex:199–200`, `arXiv:1905.04746v1`)**: The literal statement
+- **Lemma 6 (, `main.tex:199–200`, `arXiv:1905.04746v2`)**: The literal statement
   asserts that $\ell^\omega$ has finitely many generalized Lyndon prefixes whenever $\ell$ is not
   generalized Lyndon. Under `List.altLexOrder` on `Fin 2`, `ℓ = [0, 1, 0, 1]` is not generalized
   Lyndon (as a square) while its $\omega$-power `(01)^ω` has infinitely many generalized Lyndon
@@ -341,7 +341,7 @@ theorem lemma6_counterexample_infinite_prefixes :
     lemma6_counterexample_isGenLyndon_prefix
 
 /-- Explicit disproof of the literal statement of Lemma 6 (, `main.tex:199–200`,
-`arXiv:1905.04746v1`): dropping the hypothesis that `l` is not a power of a generalized Lyndon
+`arXiv:1905.04746v2`): dropping the hypothesis that `l` is not a power of a generalized Lyndon
 word renders the statement false, as witnessed by `l = [0, 1, 0, 1]` under `List.altLexOrder` on
 `Fin 2`. -/
 theorem lemma6_literal_false :

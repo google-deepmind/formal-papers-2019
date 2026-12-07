@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Giacomo Como, Rosario Maggistro,
-   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v1),
+   "Distributed Dynamic Pricing of Multiscale Transportation Networks", arXiv:1902.00946 (v3),
    https://arxiv.org/abs/1902.00946. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -27,7 +27,7 @@ This module formalizes network capacity profiles, coordinatewise flow and latenc
 with Lipschitz bounds on compact flow boxes, total network latency, existence and uniqueness of
 the social optimum equilibrium flow, feedback pricing policies, generalized Wardrop equilibria,
 and their variational inequality characterizations for Giacomo Como and Rosario Maggistro,
-*Distributed Dynamic Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v1`),
+*Distributed Dynamic Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v3`),
 under standard Lean axioms.
 
 ## Main declarations
@@ -54,24 +54,29 @@ under standard Lean axioms.
   `Papers.arxiv_1902_00946.decentralizedPolicy`,
   `Papers.arxiv_1902_00946.IsDecentralizedPricing`,
   `Papers.arxiv_1902_00946.lipschitzOnWith_decentralizedPolicy`,
-  `Papers.arxiv_1902_00946.IsGenWardropEq`,
+  `Papers.arxiv_1902_00946.latencyVecOf`,
+  `Papers.arxiv_1902_00946.IsGenWardropEqOf`, `Papers.arxiv_1902_00946.IsGenWardropEq`,
+  `Papers.arxiv_1902_00946.isGenWardropEq_iff_isGenWardropEqOf`,
   `Papers.arxiv_1902_00946.wardrop_variational_iff`,
+  `Papers.arxiv_1902_00946.isGenWardropEqOf_iff_vi_feasible`,
+  `Papers.arxiv_1902_00946.isGenWardropEqOf_iff_vi_simplex`,
   `Papers.arxiv_1902_00946.isGenWardropEq_iff_vi_feasible`,
   `Papers.arxiv_1902_00946.isGenWardropEq_iff_vi_simplex`,
   `Papers.arxiv_1902_00946.weighted_wardrop_iff`.
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 2, `\eqref{deef:latency}` and `\eqref{SO-def}` (lines 726–736):
+* Section II.2, Eqs. (7)–(8) (lines 726–736):
   `totalLatency`, `totalLatencyReal`, `totalLatency_lt_top_iff`,
   `strictConvexOn_totalLatencyReal`, `existsUnique_socialOptimum`, `socialOptimum`.
-* Section 3, Definitions 1 & 2 (`\eqref{omega}`, `\eqref{Wardrop}`, lines 938–968):
+* Section III, Definitions 1–2 (Eqs. (21), (23), lines 938–968):
   `IsPricingPolicy`, `IsMonotonePricing`, `decentralizedPolicy`, `IsDecentralizedPricing`,
-  `IsGenWardropEq`, `wardrop_variational_iff`, `isGenWardropEq_iff_vi_feasible`,
-  `isGenWardropEq_iff_vi_simplex`.
-* Section 3, Remark 2 (lines 989–990): `weighted_wardrop_iff`.
+  `latencyVecOf`, `IsGenWardropEqOf`, `IsGenWardropEq`, `wardrop_variational_iff`,
+  `isGenWardropEqOf_iff_vi_feasible`, `isGenWardropEqOf_iff_vi_simplex`,
+  `isGenWardropEq_iff_vi_feasible`, `isGenWardropEq_iff_vi_simplex`.
+* Section III, Remark 2 (lines 989–990): `weighted_wardrop_iff`.
 
 ## Formalization notes
 
@@ -673,8 +678,8 @@ section PricingAndWardrop
 
 variable {V : Type*}
 
-/-- A feedback pricing policy `ω : F → ℝ_+^E` assigns nonnegative link tolls to every
-capacity-feasible link flow. -/
+/-- **Definition 1**: a feedback pricing policy `ω : F → ℝ_+^E` assigns nonnegative link tolls to
+every capacity-feasible link flow. -/
 def IsPricingPolicy {Q : V → V → Type*} (C : Link Q → ℝ≥0∞)
     (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q)) : Prop :=
   ∀ y ∈ feasibleFlows C, ∀ e, 0 ≤ ω y e
@@ -689,7 +694,8 @@ theorem isPricingPolicy_iff {Q : V → V → Type*} (C : Link Q → ℝ≥0∞)
     (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q)) :
     IsPricingPolicy C ω ↔ ∀ y ∈ feasibleFlows C, ∀ e, 0 ≤ ω y e := by rfl
 
-/-- Entrywise monotonicity of a feedback pricing policy on `feasibleFlows C`. -/
+/-- **Definition 1 (i)**: entrywise monotonicity of a feedback pricing policy on
+`feasibleFlows C`. -/
 def IsMonotonePricing {Q : V → V → Type*} (C : Link Q → ℝ≥0∞)
     (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q)) : Prop :=
   ∀ y ∈ feasibleFlows C, ∀ y' ∈ feasibleFlows C, (∀ e, y' e ≤ y e) → ∀ e, ω y' e ≤ ω y e
@@ -733,8 +739,8 @@ theorem lipschitzOnWith_decentralizedPolicy [Fintype V] {Q : V → V → Type*}
       {y : EuclideanSpace ℝ (Link Q) | ∀ e, y e ∈ S e} :=
   lipschitzOnWith_coord_euclideanSpace hK
 
-/-- A feedback pricing policy `ω` is decentralized on `feasibleFlows C` if the toll on each link
-`e` depends only on the flow `y e` on link `e`. -/
+/-- **Definition 1 (ii)**: a feedback pricing policy `ω` is decentralized on `feasibleFlows C` if
+the toll on each link `e` depends only on the flow `y e` on link `e`. -/
 def IsDecentralizedPricing {Q : V → V → Type*} (C : Link Q → ℝ≥0∞)
     (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q)) : Prop :=
   ∃ ωLink : Link Q → ℝ → ℝ, ∀ y ∈ feasibleFlows C, ∀ e, ω y e = ωLink e (y e)
@@ -772,10 +778,85 @@ theorem isMonotonePricing_decentralizedPolicy {Q : V → V → Type*} {C : Link 
   fun y hy y' hy' hle e ↦ h e ((mem_feasibleFlows_iff_subCapacity C y').mp hy' e)
     ((mem_feasibleFlows_iff_subCapacity C y).mp hy e) (hle e)
 
-/-- Generalized Wardrop equilibrium with feedback pricing `ω`: a capacity-feasible link flow
-`y ∈ feasibleFlows (netCap φ)` represented as `y = eqFlow Q o d z` for some
-`z ∈ pathSimplex Q o d lam` supported on paths of minimum perceived cost
-`pathCost Q o d (latencyVec φ y + ω y)`. -/
+/-- Coordinatewise evaluation `y ↦ (τ_e(y_e))_{e ∈ E}` of arbitrary link latency functions on
+`EuclideanSpace ℝ (Link Q)`. -/
+def latencyVecOf {Q : V → V → Type*} (τ : Link Q → ℝ → ℝ)
+    (y : EuclideanSpace ℝ (Link Q)) : EuclideanSpace ℝ (Link Q) :=
+  WithLp.toLp 2 fun e ↦ τ e (y e)
+
+/-- Definitional expansion of `latencyVecOf`. -/
+theorem latencyVecOf_def {Q : V → V → Type*} (τ : Link Q → ℝ → ℝ)
+    (y : EuclideanSpace ℝ (Link Q)) :
+    latencyVecOf τ y = WithLp.toLp 2 fun e ↦ τ e (y e) := by rfl
+
+@[simp, grind =]
+theorem latencyVecOf_apply {Q : V → V → Type*} (τ : Link Q → ℝ → ℝ)
+    (y : EuclideanSpace ℝ (Link Q)) (e : Link Q) :
+    latencyVecOf τ y e = τ e (y e) := by rfl
+
+/-- **Definition 2 (label: `WED`, label: `Wardrop`, Eq. (23), general latency form)**:
+generalized Wardrop equilibrium with feedback pricing `ω` for an arbitrary capacity profile `C`
+and link latency functions `τ`: a capacity-feasible link flow `y ∈ feasibleFlows C` represented
+as `y = eqFlow Q o d z` for some `z ∈ pathSimplex Q o d lam` supported on paths of minimum
+perceived cost `pathCost Q o d (latencyVecOf τ y + ω y)`. -/
+def IsGenWardropEqOf [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
+    [∀ u v, DecidableEq (Q u v)] (C : Link Q → ℝ≥0∞) (τ : Link Q → ℝ → ℝ)
+    (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q))
+    (o d : V) (lam : ℝ) (y : EuclideanSpace ℝ (Link Q)) : Prop :=
+  y ∈ feasibleFlows C ∧
+    ∃ z ∈ pathSimplex Q o d lam, y = eqFlow Q o d z ∧
+      ∀ γ, 0 < z γ → ∀ γ',
+        pathCost Q o d (latencyVecOf τ y + ω y) γ ≤ pathCost Q o d (latencyVecOf τ y + ω y) γ'
+
+/-- Definitional expansion of `IsGenWardropEqOf`. -/
+theorem isGenWardropEqOf_def [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
+    [∀ u v, DecidableEq (Q u v)] (C : Link Q → ℝ≥0∞) (τ : Link Q → ℝ → ℝ)
+    (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q))
+    (o d : V) (lam : ℝ) (y : EuclideanSpace ℝ (Link Q)) :
+    IsGenWardropEqOf C τ ω o d lam y =
+      (y ∈ feasibleFlows C ∧
+        ∃ z ∈ pathSimplex Q o d lam, y = eqFlow Q o d z ∧
+          ∀ γ, 0 < z γ → ∀ γ',
+            pathCost Q o d (latencyVecOf τ y + ω y) γ ≤
+              pathCost Q o d (latencyVecOf τ y + ω y) γ') := by rfl
+
+@[simp, grind =]
+theorem isGenWardropEqOf_iff [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
+    [∀ u v, DecidableEq (Q u v)] (C : Link Q → ℝ≥0∞) (τ : Link Q → ℝ → ℝ)
+    (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q))
+    (o d : V) (lam : ℝ) (y : EuclideanSpace ℝ (Link Q)) :
+    IsGenWardropEqOf C τ ω o d lam y ↔
+      y ∈ feasibleFlows C ∧
+        ∃ z ∈ pathSimplex Q o d lam, y = eqFlow Q o d z ∧
+          ∀ γ, 0 < z γ → ∀ γ',
+            pathCost Q o d (latencyVecOf τ y + ω y) γ ≤
+              pathCost Q o d (latencyVecOf τ y + ω y) γ' := by rfl
+
+/-- Every general-latency generalized Wardrop equilibrium is an `o`–`d` equilibrium flow of
+throughput `lam`. -/
+theorem IsGenWardropEqOf.isEqFlow [Fintype V] [DecidableEq V] {Q : V → V → Type*}
+    [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] {C : Link Q → ℝ≥0∞}
+    {τ : Link Q → ℝ → ℝ} {ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q)}
+    {o d : V} {lam : ℝ} {y : EuclideanSpace ℝ (Link Q)} (hy : IsGenWardropEqOf C τ ω o d lam y) :
+    IsEqFlow Q o d lam y := by
+  obtain ⟨_, z, hz, rfl, _⟩ := hy
+  exact isEqFlow_eqFlow hz
+
+/-- `IsGenWardropEqOf C τ ω o d lam y` depends on `ω` only through its values on
+`feasibleFlows C`. -/
+theorem isGenWardropEqOf_congr_policy [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
+    [∀ u v, DecidableEq (Q u v)] {C : Link Q → ℝ≥0∞} {τ : Link Q → ℝ → ℝ}
+    {ω₁ ω₂ : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q)}
+    (hω : ∀ y ∈ feasibleFlows C, ω₁ y = ω₂ y) {o d : V} {lam : ℝ}
+    {y : EuclideanSpace ℝ (Link Q)} :
+    IsGenWardropEqOf C τ ω₁ o d lam y ↔ IsGenWardropEqOf C τ ω₂ o d lam y := by
+  simp only [isGenWardropEqOf_iff]
+  exact and_congr_right fun hy ↦ by rw [hω y hy]
+
+/-- **Definition 2 (label: `WED`, label: `Wardrop`, Eq. (23))**: generalized Wardrop
+equilibrium with feedback pricing `ω`: a capacity-feasible link flow `y ∈ feasibleFlows (netCap φ)`
+represented as `y = eqFlow Q o d z` for some `z ∈ pathSimplex Q o d lam` supported on paths of
+minimum perceived cost `pathCost Q o d (latencyVec φ y + ω y)`. -/
 def IsGenWardropEq [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
     [∀ u v, DecidableEq (Q u v)] (φ : Link Q → ℝ → ℝ)
     (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q))
@@ -784,6 +865,16 @@ def IsGenWardropEq [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)
     ∃ z ∈ pathSimplex Q o d lam, y = eqFlow Q o d z ∧
       ∀ γ, 0 < z γ → ∀ γ',
         pathCost Q o d (latencyVec φ y + ω y) γ ≤ pathCost Q o d (latencyVec φ y + ω y) γ'
+
+/-- `IsGenWardropEq` coincides with `IsGenWardropEqOf` specialized to `(netCap φ)` and
+`fun e ↦ latencyReal (φ e)`. -/
+theorem isGenWardropEq_iff_isGenWardropEqOf [Fintype V] {Q : V → V → Type*}
+    [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)] (φ : Link Q → ℝ → ℝ)
+    (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q))
+    (o d : V) (lam : ℝ) (y : EuclideanSpace ℝ (Link Q)) :
+    IsGenWardropEq φ ω o d lam y ↔
+      IsGenWardropEqOf (netCap φ) (fun e ↦ latencyReal (φ e)) ω o d lam y := by
+  rfl
 
 /-- Definitional expansion of `IsGenWardropEq`. -/
 theorem isGenWardropEq_def [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
@@ -963,6 +1054,55 @@ theorem wardrop_variational_iff [Fintype V] {Q : V → V → Type*} [∀ u v, Fi
     have hmul_nn : 0 ≤ δ * (c γ' - c γ) := by linarith
     have hsub_nn : 0 ≤ c γ' - c γ := nonneg_of_mul_nonneg_right hmul_nn hδ_pos
     linarith
+
+/-- Variational inequality characterization of `IsGenWardropEqOf` over `feasiblePathPrefs`. -/
+theorem isGenWardropEqOf_iff_vi_feasible [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
+    [∀ u v, DecidableEq (Q u v)] (C : Link Q → ℝ≥0∞) (τ : Link Q → ℝ → ℝ)
+    (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q))
+    (o d : V) (lam : ℝ) (y : EuclideanSpace ℝ (Link Q)) :
+    IsGenWardropEqOf C τ ω o d lam y ↔
+      ∃ z ∈ feasiblePathPrefs Q C o d lam, y = eqFlow Q o d z ∧
+        ∀ z' ∈ feasiblePathPrefs Q C o d lam,
+          ⟪pathCost Q o d (latencyVecOf τ y + ω y), z⟫ ≤
+            ⟪pathCost Q o d (latencyVecOf τ y + ω y), z'⟫ := by
+  constructor
+  · rintro ⟨hyF, z, hzS, rfl, hward⟩
+    have hz : z ∈ feasiblePathPrefs Q C o d lam :=
+      (mem_feasiblePathPrefs_iff Q C o d lam z).mpr ⟨hzS, hyF⟩
+    exact ⟨z, hz, rfl, (wardrop_variational_iff hz _).mp hward⟩
+  · rintro ⟨z, hz, rfl, hvi⟩
+    obtain ⟨hzS, hzF⟩ := (mem_feasiblePathPrefs_iff Q C o d lam z).mp hz
+    exact ⟨hzF, z, hzS, rfl, (wardrop_variational_iff hz _).mpr hvi⟩
+
+/-- Variational inequality characterization of `IsGenWardropEqOf` over the full simplex
+`pathSimplex Q o d lam`. -/
+theorem isGenWardropEqOf_iff_vi_simplex [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
+    [∀ u v, DecidableEq (Q u v)] (C : Link Q → ℝ≥0∞) (τ : Link Q → ℝ → ℝ)
+    (ω : EuclideanSpace ℝ (Link Q) → EuclideanSpace ℝ (Link Q))
+    (o d : V) (lam : ℝ) (y : EuclideanSpace ℝ (Link Q)) :
+    IsGenWardropEqOf C τ ω o d lam y ↔
+      y ∈ feasibleFlows C ∧
+        ∃ z ∈ pathSimplex Q o d lam, y = eqFlow Q o d z ∧
+          ∀ z' ∈ pathSimplex Q o d lam,
+            ⟪pathCost Q o d (latencyVecOf τ y + ω y), z⟫ ≤
+              ⟪pathCost Q o d (latencyVecOf τ y + ω y), z'⟫ := by
+  rw [isGenWardropEqOf_iff_vi_feasible]
+  constructor
+  · rintro ⟨z, hz, rfl, hvi⟩
+    obtain ⟨hzS, hzF⟩ := (mem_feasiblePathPrefs_iff Q C o d lam z).mp hz
+    have hward := (wardrop_variational_iff hz _).mpr hvi
+    have htop : z ∈ feasiblePathPrefs Q (fun _ ↦ ⊤) o d lam :=
+      (mem_feasiblePathPrefs_iff Q (fun _ ↦ ⊤) o d lam z).mpr
+        ⟨hzS, (mem_feasibleFlows_iff _ _).mpr fun e ↦
+          ⟨((mem_feasibleFlows_iff _ _).mp hzF e).1, ENNReal.ofReal_lt_top⟩⟩
+    have hvi_top := (wardrop_variational_iff htop _).mp hward
+    refine ⟨hzF, z, hzS, rfl, fun z' hz' ↦ hvi_top z' ?_⟩
+    exact (mem_feasiblePathPrefs_iff Q (fun _ ↦ ⊤) o d lam z').mpr
+      ⟨hz', (mem_feasibleFlows_iff _ _).mpr fun e ↦
+        ⟨eqFlow_nonneg ((mem_pathSimplex_iff Q o d lam z').mp hz').1 e, ENNReal.ofReal_lt_top⟩⟩
+  · rintro ⟨hyF, z, hzS, rfl, hvi⟩
+    exact ⟨z, (mem_feasiblePathPrefs_iff Q C o d lam z).mpr ⟨hzS, hyF⟩, rfl,
+      fun z' hz' ↦ hvi z' ((mem_feasiblePathPrefs_iff Q C o d lam z').mp hz').1⟩
 
 /-- Variational inequality characterization of `IsGenWardropEq` over `feasiblePathPrefs`. -/
 theorem isGenWardropEq_iff_vi_feasible [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]

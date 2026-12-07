@@ -38,11 +38,12 @@ Michael Carley, "Closed-form evaluation of potential integrals in the Boundary E
 
 ## Source correspondence
 
-* Appendix A ("Basic integrals") of `arXiv:1902.05501v1`:
-  - Eqs. (34)–(35): closed-form antiderivatives for $L_c$ and $L_s$.
-  - Eqs. (38) and (42): base integrals $I_{0,c}$ and $I_{0,s}$.
-  - Eqs. (40) and (44): $z$-derivatives $\partial I_{0,c}/\partial z$ and
-    $\partial I_{0,s}/\partial z$.
+* Appendix A (`sec:basic:integrals`, "Basic integrals") of `arXiv:1902.05501v1`:
+  - Eqs. (34)–(35) (`equ:integrals:log:cos`, `equ:integrals:log:sin`, lines 1217–1238): closed-form
+    antiderivatives for $L_c$ and $L_s$.
+  - Eqs. (38) and (42) (lines 1245, 1274): base integrals $I_{0,c}$ and $I_{0,s}$.
+  - Eqs. (40) and (44) (lines 1259–1265, 1288–1294): $z$-derivatives $\partial I_{0,c}/\partial z$
+    and $\partial I_{0,s}/\partial z$.
 
 ## Formalization notes
 
@@ -52,7 +53,7 @@ Michael Carley, "Closed-form evaluation of potential integrals in the Boundary E
   (Eq. (42)).
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Real Set
 open scoped Real Interval Topology
@@ -76,7 +77,7 @@ lemma logCosAntideriv_def (α θ : ℝ) :
       Real.sin θ * Real.log ((deltaFactor α θ - alphaPrime α) / (deltaFactor α θ + alphaPrime α)) +
         Real.log ((deltaFactor α θ + alphaPrime α * Real.sin θ) /
           (deltaFactor α θ - alphaPrime α * Real.sin θ)) -
-        2 * (alphaPrime α / α) * Real.arcsin (α * Real.sin θ) := rfl
+        2 * (alphaPrime α / α) * Real.arcsin (α * Real.sin θ) := by rfl
 
 @[simp, grind =] lemma logCosAntideriv_zero_right (α : ℝ) : logCosAntideriv α 0 = 0 := by
   simp [logCosAntideriv]
@@ -100,7 +101,7 @@ def logSinAntideriv (α θ : ℝ) : ℝ :=
 lemma logSinAntideriv_def (α θ : ℝ) :
     logSinAntideriv α θ =
       -Real.cos θ * Real.log ((deltaFactor α θ - alphaPrime α) / (deltaFactor α θ + alphaPrime α)) +
-        2 * (alphaPrime α / α) * Real.log (α * Real.cos θ + deltaFactor α θ) := rfl
+        2 * (alphaPrime α / α) * Real.log (α * Real.cos θ + deltaFactor α θ) := by rfl
 
 @[simp, grind =] lemma logSinAntideriv_neg_right (α θ : ℝ) :
     logSinAntideriv α (-θ) = logSinAntideriv α θ := by simp [logSinAntideriv]
@@ -114,7 +115,7 @@ def logCosIntegral (α a b : ℝ) : ℝ :=
 /-- Unfolding identity for `logCosIntegral`. -/
 lemma logCosIntegral_def (α a b : ℝ) :
     logCosIntegral α a b = ∫ θ in a..b, Real.cos θ *
-      Real.log ((deltaFactor α θ - alphaPrime α) / (deltaFactor α θ + alphaPrime α)) := rfl
+      Real.log ((deltaFactor α θ - alphaPrime α) / (deltaFactor α θ + alphaPrime α)) := by rfl
 
 @[simp, grind =] lemma logCosIntegral_self (α a : ℝ) : logCosIntegral α a a = 0 := by
   simp [logCosIntegral]
@@ -130,7 +131,7 @@ def logSinIntegral (α a b : ℝ) : ℝ :=
 /-- Unfolding identity for `logSinIntegral`. -/
 lemma logSinIntegral_def (α a b : ℝ) :
     logSinIntegral α a b = ∫ θ in a..b, Real.sin θ *
-      Real.log ((deltaFactor α θ - alphaPrime α) / (deltaFactor α θ + alphaPrime α)) := rfl
+      Real.log ((deltaFactor α θ - alphaPrime α) / (deltaFactor α θ + alphaPrime α)) := by rfl
 
 @[simp, grind =] lemma logSinIntegral_self (α a : ℝ) : logSinIntegral α a a = 0 := by
   simp [logSinIntegral]
@@ -268,7 +269,7 @@ def baseICos (s z a b : ℝ) : ℝ :=
 /-- Unfolding identity for `baseICos`. -/
 lemma baseICos_def (s z a b : ℝ) :
     baseICos s z a b =
-      (s / 2) * (b - a) + (|z| / 4) * logCosIntegral (|z| / √(s ^ 2 + z ^ 2)) a b := rfl
+      (s / 2) * (b - a) + (|z| / 4) * logCosIntegral (|z| / √(s ^ 2 + z ^ 2)) a b := by rfl
 
 @[simp, grind =] lemma baseICos_self (s z a : ℝ) : baseICos s z a a = 0 := by simp [baseICos]
 @[simp, grind =] lemma baseICos_neg (s z a b : ℝ) : baseICos s (-z) a b = baseICos s z a b := by
@@ -284,7 +285,7 @@ def baseISin (s z a b : ℝ) : ℝ :=
 lemma baseISin_def (s z a b : ℝ) :
     baseISin s z a b =
       -(s / 2) * (Real.log (Real.cos b) - Real.log (Real.cos a)) +
-        (|z| / 4) * logSinIntegral (|z| / √(s ^ 2 + z ^ 2)) a b := rfl
+        (|z| / 4) * logSinIntegral (|z| / √(s ^ 2 + z ^ 2)) a b := by rfl
 
 @[simp, grind =] lemma baseISin_self (s z a : ℝ) : baseISin s z a a = 0 := by simp [baseISin]
 @[simp, grind =] lemma baseISin_neg (s z a b : ℝ) : baseISin s (-z) a b = baseISin s z a b := by

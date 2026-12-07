@@ -1,7 +1,7 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Stanley Rabinowitz, "Relationships Between
-   Six Incircles", arXiv:1908.02151 (v1), https://arxiv.org/abs/1908.02151v1. Original paper
+   Six Incircles", arXiv:1908.02151 (v2), https://arxiv.org/abs/1908.02151v2. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import Mathlib.Geometry.Euclidean.Volume.Triangle
 
 This module formalizes the general trigonometric parameterization of the six cevian subtriangles
 of an interior point `M` of a Euclidean triangle `T` from Stanley Rabinowitz, *Relationships
-Between Six Incircles* (`arXiv:1908.02151v1`, Section 6 and Section 7).
+Between Six Incircles* (`arXiv:1908.02151v2`, Section 6 and Section 7).
 
 ## Main definitions
 

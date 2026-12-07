@@ -347,8 +347,8 @@ theorem setConvGe_iff_enhGe (S T : Set R) :
     rw [toRes_apply, toRes_apply, res_le_iff, convGe_def] at hts
     exact RT.comb_mono Subset.rfl (singleton_subset_iff.mpr hs) hts
 
-/-- **Compatibility of `⊠` and `⪰`** (Lemma 5): if
-`S ⪰ T`, then `S ⊠ U ⪰ T ⊠ U` for any subset `U ⊆ R`. -/
+/-- **Compatibility of `⊠` and `⪰`** (Lemma 5): if `S ⪰ T`, then `S ⊠ U ⪰ T ⊠ U` for any
+subset `U ⊆ R`. -/
 theorem comb_setConvGe_right {S T : Set R} (hST : RT.setConvGe S T) (U : Set R) :
     RT.setConvGe (RT.comb S U) (RT.comb T U) := by
   rw [setConvGe_def] at hST ⊢
@@ -372,6 +372,10 @@ lemma convEquiv_iff_antisymmRel (r s : R) :
 
 /-! ### Resource Monotones and the Broad Scheme -/
 
+/-- An order-preserving map between preordered sets (Definition 10): `a₁ ≤ a₂ → M a₁ ≤ M a₂`. -/
+abbrev OrderPreserving {A B : Type*} [Preorder A] [Preorder B] (M : A → B) : Prop :=
+  Monotone M
+
 /-- A resource monotone (Definition 11, Eq. (15)) is an extended-real-valued function
 `M : R → EReal` satisfying `r ⪰ s → M s ≤ M r`. -/
 def ResourceMonotone (M : R → EReal) : Prop :=
@@ -392,11 +396,11 @@ theorem broadScheme_pullback {A : Type*} [Preorder A] {σ₁ : R → A}
 
 /-! ### Downward and Upward Closed Sets, Free Image, and Free Preimage -/
 
-/-- A subset `D ⊆ R` is downward closed with respect to `RT.preorder`. -/
+/-- A subset `D ⊆ R` is downward closed with respect to `RT.preorder` (Definition 13). -/
 def IsDownwardClosed (D : Set R) : Prop :=
   IsLowerSet (RT.toRes '' D)
 
-/-- A subset `U ⊆ R` is upward closed with respect to `RT.preorder`. -/
+/-- A subset `U ⊆ R` is upward closed with respect to `RT.preorder` (Definition 13). -/
 def IsUpwardClosed (U : Set R) : Prop :=
   IsUpperSet (RT.toRes '' U)
 
@@ -436,7 +440,8 @@ def freeImage (r : R) : LowerSet RT.Res where
   carrier := {x : RT.Res | RT.convGe r x.val}
   lower' _ _ hst hs := RT.convGe_trans hs hst
 
-/-- The free preimage map `↑ : R → UpperSet RT.Res`, sending `r` to `{s | r ∈ R_free ⊠ {s}}`. -/
+/-- The free preimage map `↑ : R → UpperSet RT.Res`, sending `r` to `{s | r ∈ R_free ⊠ {s}}`
+(Definition 15). -/
 def freePreimage (r : R) : UpperSet RT.Res where
   carrier := {x : RT.Res | RT.convGe x.val r}
   upper' _ _ hst hs := RT.convGe_trans hst hs

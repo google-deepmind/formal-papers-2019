@@ -18,7 +18,7 @@ public import Papers.arxiv_1911_12976.Defs
 
 Definitions and API for extended CCMLEs, slice sets in `EuclideanSpace ℝ S`, estimate uncertainty
 `U^t_{σ,α}(s,a)`, and active learning and control-policy optimization objectives for *Learning and
-Planning for Time-Varying MDPs Using Maximum Likelihood Estimation* (`arXiv:1911.12976v1`),
+Planning for Time-Varying MDPs Using Maximum Likelihood Estimation* (`arXiv:1911.12976v2`),
 formalized under standard Lean axioms.
 
 ## Main declarations

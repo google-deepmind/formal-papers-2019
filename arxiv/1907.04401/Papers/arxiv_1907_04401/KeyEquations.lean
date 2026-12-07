@@ -11,6 +11,9 @@ module
    endorsement by the original authors is implied. See README.md.
 -/
 
+public import PaperLib.InformationTheory.Coding.InterleavedReedSolomon.BKY
+public import PaperLib.InformationTheory.Coding.InterleavedReedSolomon.BMS
+public import PaperLib.InformationTheory.Coding.InterleavedReedSolomon.Basic
 public import Papers.arxiv_1907_04401.LinearSystemSetup
 
 import Mathlib.RingTheory.Polynomial.DegreeLT
@@ -19,13 +22,18 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 /-!
 # GLZ Evaluation Threshold, Pointwise Kernel Reduction, and Key-Equation Matrix
 
-Formalization of Section 2 (Remark 1 and Eq. (5)) and Section 3 (Eqs. (6)–(9), Remarks 2–3,
-Proposition 1, and Lemma 1) of E. Guerrini, R. Lebreton, and I. Zappatore, *Polynomial Linear
-System Solving with Errors by Simultaneous Polynomial Reconstruction of Interleaved Reed-Solomon
-Codes* (`arXiv:1907.04401v1`), under standard Lean axioms.
+Formalization of Section 2 (Definition 1, Remark 1, Eq. (5), Theorems 2–3 via `PaperLib`) and
+Section 3 (Eqs. (6)–(9), Remarks 2–3, Proposition 1, and Lemma 1) of E. Guerrini, R. Lebreton, and
+I. Zappatore, *Polynomial Linear System Solving with Errors by Simultaneous Polynomial
+Reconstruction of Interleaved Reed-Solomon Codes* (`arXiv:1907.04401v1`), under standard Lean
+axioms.
 
 ## Main declarations
 
+* `IsSPRInstance`, `sprKeyEquationMatrix`, `sprKeyEquationMatrix_apply_inl`,
+  `sprKeyEquationMatrix_apply_inr`, `spr_bky_unique_kernel_prob_bound`,
+  `spr_bms_unique_kernel_prob_bound`: recalls of Definition 1, Eq. (5), Theorem 2 (BKY), and
+  Theorem 3 (BMS) from `PaperLib.InformationTheory.Coding.InterleavedReedSolomon`.
 * `lGLZ`, `lGLZ_def`, `le_lGLZ_iff`, `mul_sub_ge_of_lGLZ_le`, `lGLZ_le_lBK`: the evaluation-point
   bound `L_GLZ = df + e + 1 + dg + (e + n - 1) / n`, its integer inequality equivalence
   `n * (L - (df + dg + e + 1)) ≥ e`, and its comparison `L_GLZ ≤ L_BK` against Kaltofen–Boyer.
@@ -37,67 +45,117 @@ Codes* (`arXiv:1907.04401v1`), under standard Lean axioms.
 * `IsGLZKeySolution`, `glzKeyEqMatrix`, `glzKeyPolyKer`, `kerGlzKeyEqEquiv`,
   `glzKeyEqMatrix_eq_sprKeyEquationMatrix_of_dg_zero`, `glzErrorLocatorSolution`,
   `glzErrorLocatorSolution_mem_ker`, `one_le_finrank_ker_glzKeyEqMatrix`: the GLZ homogeneous key
-  equations, their coefficient matrix `M_y`, bridge to
-  `PaperLib.InformationTheory.Coding.sprKeyEquationMatrix` when `g = 1`, and canonical
-  error-locator kernel vector `(Λ f, Λ g)`.
+  equations, their coefficient matrix `M_y`, bridge to `Coding.sprKeyEquationMatrix` when `g = 1`
+  (Remark 1), and canonical error-locator kernel vector `(Λ f, Λ g)`.
 * `glzSpliceY`, `exists_finrank_ker_glzKeyEqMatrix_eq_one`: deterministic planted error assignment
-  `y_E°` producing a `1`-dimensional right kernel of `M_y` when `L ≥ L_GLZ`.
+  `y_E°` producing a `1`-dimensional right kernel of `M_y` when `L ≥ L_GLZ` (Lemma 1).
 
 ## Source correspondence
 
 * `arXiv:1907.04401v1`:
-  * Section 2, Remark 1 and Eq. (5): `glzKeyEqMatrix_eq_sprKeyEquationMatrix_of_dg_zero`.
-  * Section 3, Eq. (6) and Remark 2: `lGLZ`, `le_lGLZ_iff`, `mul_sub_ge_of_lGLZ_le`,
-    `lGLZ_le_lBK`.
-  * Section 3, Eq. (7), Remark 3, Proposition 1, and Eq. (8): `augCoeffMat`,
+  * Section 2, Definition 1 (`main.tex:169-180`): `IsSPRInstance`.
+  * Section 2, Remark 1 (`main.tex:186-195`) and Eq. (5) (`main.tex:198-204`):
+    `sprKeyEquationMatrix`, `sprKeyEquationMatrix_apply_inl`, `sprKeyEquationMatrix_apply_inr`,
+    `glzKeyEqMatrix_eq_sprKeyEquationMatrix_of_dg_zero`.
+  * Section 2, Theorem 2 (`main.tex:208-219`): `spr_bky_unique_kernel_prob_bound`.
+  * Section 2, Theorem 3 (`main.tex:230-241`): `spr_bms_unique_kernel_prob_bound`.
+  * Section 3, Eq. (6) (`main.tex:282-284`) and Remark 2 (`main.tex:296-301`): `lGLZ`,
+    `le_lGLZ_iff`, `mul_sub_ge_of_lGLZ_le`, `lGLZ_le_lBK`.
+  * Section 3, Eq. (7) (`main.tex:308-310`), Remark 3 (`main.tex:312-317`), Proposition 1
+    (`main.tex:319-326`), and Eq. (8) (`main.tex:336-338`): `augCoeffMat`,
     `rank_augCoeffMat_eq_of_square`, `rank_augCoeffMat_cases`, `kernel_generator_ratio_eq`,
     `extractedPointwiseSol`, `extractedPointwiseSol_eq_of_not_mem_errorSet`.
-  * Section 3, Eq. (9) and `M_y`: `IsGLZKeySolution`, `glzKeyEqMatrix`, `kerGlzKeyEqEquiv`,
-    `glzErrorLocatorSolution_mem_ker`, `one_le_finrank_ker_glzKeyEqMatrix`.
-  * Section 3, Lemma 1: `glzSpliceY`, `exists_finrank_ker_glzKeyEqMatrix_eq_one`.
+  * Section 3, Eq. (9) (`main.tex:359-365`) and `M_y` (`main.tex:380-391`): `IsGLZKeySolution`,
+    `glzKeyEqMatrix`, `kerGlzKeyEqEquiv`, `glzErrorLocatorSolution_mem_ker`,
+    `one_le_finrank_ker_glzKeyEqMatrix`.
+  * Section 3, Lemma 1 (`main.tex:413-415`): `glzSpliceY`,
+    `exists_finrank_ker_glzKeyEqMatrix_eq_one`.
 -/
 
 public section
 
 noncomputable section
 
-namespace PaperLib.InformationTheory.Coding
-
-/-- Key-equation matrix for simultaneous polynomial reconstruction (SPR). -/
-def sprKeyEquationMatrix {K : Type*} [CommRing K] {L : ℕ} (α : Fin L → K)
-    (n k e : ℕ) (Y : Matrix (Fin n) (Fin L) K) :
-    Matrix (Fin n × Fin L) ((Fin n × Fin (k + e)) ⊕ Fin (e + 1)) K :=
-  Matrix.of fun p c ↦
-    match c with
-    | Sum.inl (i', d) => if p.1 = i' then (α p.2) ^ (d : ℕ) else 0
-    | Sum.inr d => -(Y p.1 p.2 * (α p.2) ^ (d : ℕ))
-
-@[simp]
-theorem sprKeyEquationMatrix_apply_inl {K : Type*} [CommRing K] {L : ℕ} (α : Fin L → K)
-    (n k e : ℕ) (Y : Matrix (Fin n) (Fin L) K)
-    (i : Fin n) (l : Fin L) (i' : Fin n) (d : Fin (k + e)) :
-    sprKeyEquationMatrix α n k e Y (i, l) (Sum.inl (i', d)) =
-      if i = i' then (α l) ^ (d : ℕ) else 0 :=
-  (rfl)
-
-@[simp]
-theorem sprKeyEquationMatrix_apply_inr {K : Type*} [CommRing K] {L : ℕ} (α : Fin L → K)
-    (n k e : ℕ) (Y : Matrix (Fin n) (Fin L) K)
-    (i : Fin n) (l : Fin L) (d : Fin (e + 1)) :
-    sprKeyEquationMatrix α n k e Y (i, l) (Sum.inr d) = -(Y i l * (α l) ^ (d : ℕ)) :=
-  (rfl)
-
-end PaperLib.InformationTheory.Coding
-
-open Polynomial PaperLib.InformationTheory.Coding
+open Polynomial
 open scoped Matrix
 
 namespace Papers.arxiv_1907_04401
 
+section SPRRecall
+
+/-- **Definition 1** (Simultaneous Polynomial Reconstruction, `main.tex:169-180`): recall of
+`Coding.IsSPRInstance` from `PaperLib.InformationTheory.Coding.InterleavedReedSolomon.Basic`. -/
+abbrev IsSPRInstance := @Coding.IsSPRInstance
+
+/-- **Eq. (5)** (`main.tex:198-204`): key-equation matrix for Simultaneous
+Polynomial Reconstruction, recalled from
+`PaperLib.InformationTheory.Coding.InterleavedReedSolomon.Basic`. -/
+abbrev sprKeyEquationMatrix := @Coding.sprKeyEquationMatrix
+
+/-- Left-block entry of `sprKeyEquationMatrix` at column `Sum.inl (i', d)`, recalled from
+`PaperLib.InformationTheory.Coding.InterleavedReedSolomon.Basic`. -/
+theorem sprKeyEquationMatrix_apply_inl {F ι : Type*} [Field F] (α : ι → F) (r k e : ℕ)
+    (y : Matrix (Fin r) ι F) (i : Fin r) (j : ι) (i' : Fin r) (d : Fin (k + e)) :
+    sprKeyEquationMatrix α r k e y (i, j) (Sum.inl (i', d)) =
+      if i = i' then (α j) ^ (d : ℕ) else 0 :=
+  Coding.sprKeyEquationMatrix_apply_inl α r k e y i j i' d
+
+/-- Right-block entry of `sprKeyEquationMatrix` at column `Sum.inr d`, recalled from
+`PaperLib.InformationTheory.Coding.InterleavedReedSolomon.Basic`. -/
+theorem sprKeyEquationMatrix_apply_inr {F ι : Type*} [Field F] (α : ι → F) (r k e : ℕ)
+    (y : Matrix (Fin r) ι F) (i : Fin r) (j : ι) (d : Fin (e + 1)) :
+    sprKeyEquationMatrix α r k e y (i, j) (Sum.inr d) = -(y i j * (α j) ^ (d : ℕ)) :=
+  Coding.sprKeyEquationMatrix_apply_inr α r k e y i j d
+
+/-- **Theorem 2** (`main.tex:208-219`): BKY unique-kernel
+bound for the SPR key-equation system Eq. (5) (`main.tex:198-204`) under uniform error draws on
+`E` and uniform degree-`< k` message polynomials, recalled from
+`PaperLib.InformationTheory.Coding.InterleavedReedSolomon.BKY`. -/
+theorem spr_bky_unique_kernel_prob_bound {F ι : Type*} [Field F] [Fintype F] [Fintype ι]
+    [DecidableEq ι] {α : ι → F} (hα : Function.Injective α) {r k : ℕ} (hr : 1 ≤ r)
+    (hk : k ≤ Fintype.card ι) {E : Finset ι}
+    (hbound : (r + 1) * E.card ≤ r * (Fintype.card ι - k)) :
+    let _fDeg : Fintype (Polynomial.degreeLT F k) :=
+      Fintype.ofEquiv (Fin k → F) (Polynomial.degreeLTEquiv F k).symm.toEquiv
+    let _mSpace : MeasurableSpace ((Fin r → Polynomial.degreeLT F k) × (Fin r → E → F)) := ⊤
+    let μ : MeasureTheory.Measure ((Fin r → Polynomial.degreeLT F k) × (Fin r → E → F)) :=
+      MeasureTheory.Measure.uniformOfFinset Finset.univ
+    μ {p | 1 < Module.finrank F
+      (LinearMap.ker (Coding.sprKeyEquationMatrix α r k E.card
+        (Coding.sprSpliceY α E (fun i ↦ (p.1 i).1) p.2)).mulVecLin)} ≤
+      (E.card : ENNReal) / (Fintype.card F : ENNReal) :=
+  Coding.prob_finrank_ker_sprKeyEquationMatrix_gt_one_le_bky_uniform_msg hα hr hk hbound
+
+/-- **Theorem 3** (`main.tex:230-241`): Brown–Minder–Shokrollahi exponential failure bound
+`exp(q^(2 - r)) / (q - 1)` for the SPR key-equation system Eq. (5) (`main.tex:198-204`) when
+`(r + 1) * |E| = r * (n - k)`, recalled from
+`PaperLib.InformationTheory.Coding.InterleavedReedSolomon.BMS`. -/
+theorem spr_bms_unique_kernel_prob_bound {F ι : Type*} [Field F] [Fintype F] [Fintype ι]
+    [DecidableEq ι] {α : ι → F} (hα : Function.Injective α) {r k : ℕ} (hr : 1 ≤ r)
+    (hk : k ≤ Fintype.card ι) {E : Finset ι}
+    (hbms : (r + 1) * E.card = r * (Fintype.card ι - k))
+    {f : Fin r → F[X]} (hf : ∀ i, f i ∈ Polynomial.degreeLT F k) :
+    let _mSpace : MeasurableSpace (Fin r → E → F) := ⊤
+    let μ : MeasureTheory.Measure (Fin r → E → F) :=
+      MeasureTheory.Measure.uniformOfFinset (Finset.univ : Finset (Fin r → E → F))
+    (μ {yE | 1 < Module.finrank F
+        (LinearMap.ker (Coding.sprKeyEquationMatrix α r k E.card
+          (Coding.sprSpliceY α E f yE)).mulVecLin)}).toReal
+        ≤ Real.exp ((Fintype.card F : ℝ) ^ (2 - (r : ℤ))) / ((Fintype.card F : ℝ) - 1) ∧
+      1 - Real.exp ((Fintype.card F : ℝ) ^ (2 - (r : ℤ))) / ((Fintype.card F : ℝ) - 1) ≤
+        (μ {yE | Module.finrank F
+          (LinearMap.ker (Coding.sprKeyEquationMatrix α r k E.card
+            (Coding.sprSpliceY α E f yE)).mulVecLin) = 1}).toReal :=
+  PaperLib.InformationTheory.Coding.prob_finrank_ker_sprKeyEquationMatrix_gt_one_le_bms
+    hα hr hk hbms hf
+
+end SPRRecall
+
 section PointCount
 
-/-- Evaluation-point threshold `L_GLZ = ⌈(n * (df + e + 1 + dg) + e) / n⌉` expressed in natural
-arithmetic as `df + e + 1 + dg + (e + n - 1) / n`. -/
+/-- **Eq. (6)** (`main.tex:282-284`): evaluation-point threshold
+`L_GLZ = ⌈(n * (df + e + 1 + dg) + e) / n⌉` expressed in natural arithmetic as
+`df + e + 1 + dg + (e + n - 1) / n`. -/
 def lGLZ (n df dg e : ℕ) : ℕ :=
   df + e + 1 + dg + (e + n - 1) / n
 
@@ -149,7 +207,8 @@ theorem mul_sub_ge_of_lGLZ_le {n df dg e L : ℕ} (hn : 1 ≤ n) (hL : lGLZ n df
   have hcomm : n * (df + e + 1 + dg) = n * (df + dg + e + 1) := by ring
   omega
 
-/-- For `1 ≤ n`, `lGLZ n df dg e ≤ lBK df dg e t`. -/
+/-- **Remark 2** (`main.tex:296-301`): for `1 ≤ n`,
+`lGLZ n df dg e ≤ lBK df dg e t`. -/
 theorem lGLZ_le_lBK {n df dg e t : ℕ} (hn : 1 ≤ n) :
     lGLZ n df dg e ≤ lBK df dg e t := by
   rw [le_lGLZ_iff hn, lBK_def]
@@ -167,8 +226,8 @@ section PointwiseKernel
 
 variable {K : Type*} [Field K]
 
-/-- Augmented local coefficient matrix `C_l = [A_l | -b_l]` of the homogeneous system
-`A_l *ᵥ γ - σ • b_l = 0`. -/
+/-- **Eq. (7) & Remark 3** (`main.tex:308-317`): augmented local
+coefficient matrix `C_l = [A_l | -b_l]` of the homogeneous system `A_l *ᵥ γ - σ • b_l = 0`. -/
 def augCoeffMat {m n : ℕ} (A_l : Matrix (Fin m) (Fin n) K) (b_l : Fin m → K) :
     Matrix (Fin m) (Fin n ⊕ Unit) K :=
   Matrix.of fun r c ↦
@@ -225,8 +284,9 @@ theorem le_rank_augCoeffMat {m n : ℕ} {A_l : Matrix (Fin m) (Fin n) K} (b_l : 
           exact Submodule.subset_span ⟨Sum.inl j, by ext r; rfl⟩
     _ = (augCoeffMat A_l b_l).rank := (Matrix.rank_eq_finrank_span_cols _).symm
 
-/-- In the square case `m = n` with `A_l.rank = n`, the augmented matrix `C_l = [A_l | -b_l]` has
-rank `n` and a `1`-dimensional right kernel. -/
+/-- **Remark 3** (`main.tex:312-317`): in the square case `m = n` with
+`A_l.rank = n`, the augmented matrix `C_l = [A_l | -b_l]` has rank `n` and a `1`-dimensional right
+kernel. -/
 theorem rank_augCoeffMat_eq_of_square {n : ℕ} {A_l : Matrix (Fin n) (Fin n) K} (b_l : Fin n → K)
     (hrank : A_l.rank = n) :
     (augCoeffMat A_l b_l).rank = n ∧
@@ -266,9 +326,10 @@ theorem rank_augCoeffMat_cases {m n : ℕ} {A_l : Matrix (Fin m) (Fin n) K} (b_l
     have hrk : (augCoeffMat A_l b_l).rank = n + 1 := by omega
     exact ⟨hrk, by omega⟩
 
-/-- For any nonzero vector `(γ, σ)` in the right kernel of `augCoeffMat (A_eval l) (b_eval l)` at
-an error-free index `l ∉ errorSet f g α A_eval b_eval` with `(A_eval l).rank = n` and
-`IsTupleCoprime f g`, we have `σ ≠ 0`, `g(α_l) ≠ 0`, and `γ_i / σ = f_i(α_l) / g(α_l)`. -/
+/-- **Proposition 1** (`main.tex:319-326`): for any nonzero vector `(γ, σ)` in the right kernel of
+`augCoeffMat (A_eval l) (b_eval l)` at an error-free index `l ∉ errorSet f g α A_eval b_eval` with
+`(A_eval l).rank = n` and `IsTupleCoprime f g`, we have `σ ≠ 0`, `g(α_l) ≠ 0`, and
+`γ_i / σ = f_i(α_l) / g(α_l)`. -/
 theorem kernel_generator_ratio_eq {m n L : ℕ}
     {f : Fin n → K[X]} {g : K[X]} {α : Fin L → K}
     {A_eval : Fin L → Matrix (Fin m) (Fin n) K} {b_eval : Fin L → Fin m → K}
@@ -371,8 +432,9 @@ theorem extractedPointwiseSol_eq_of_finrank_eq_one {m n : ℕ}
     simpa [smul_eq_mul] using congrArg (fun x ↦ x.1 (Sum.inr ())) hc
   rw [← hci, ← hcσ, mul_div_mul_left _ _ hc_ne]
 
-/-- At any error-free index `l ∉ errorSet f g α A_eval b_eval` where `augCoeffMat` has rank `n`,
-`extractedPointwiseSol` equals `fun i ↦ (f i).eval (α l) / g.eval (α l)`. -/
+/-- **Proposition 1 & Eq. (8)** (`main.tex:319-338`): at any error-free index
+`l ∉ errorSet f g α A_eval b_eval` where `augCoeffMat` has rank `n`, `extractedPointwiseSol`
+equals `fun i ↦ (f i).eval (α l) / g.eval (α l)`. -/
 theorem extractedPointwiseSol_eq_of_not_mem_errorSet {m n L : ℕ}
     {f : Fin n → K[X]} {g : K[X]} {α : Fin L → K}
     {A_eval : Fin L → Matrix (Fin m) (Fin n) K} {b_eval : Fin L → Fin m → K}
@@ -405,8 +467,9 @@ section KeyEquationMatrix
 
 variable {K : Type*} [Field K]
 
-/-- Polynomial key-equation predicate `IsGLZKeySolution df dg e α y φ ψ`: `deg(φ_i) ≤ df + e`,
-`deg(ψ) ≤ dg + e`, and `φ_i(α_l) = y_{li} ψ(α_l)` for all `l` and `i`. -/
+/-- **Eq. (9)** (`main.tex:359-365`): polynomial key-equation predicate
+`IsGLZKeySolution df dg e α y φ ψ`: `deg(φ_i) ≤ df + e`, `deg(ψ) ≤ dg + e`, and
+`φ_i(α_l) = y_{li} ψ(α_l)` for all `l` and `i`. -/
 def IsGLZKeySolution {n L : ℕ} (df dg e : ℕ) (α : Fin L → K) (y : Fin L → Fin n → K)
     (φ : Fin n → K[X]) (ψ : K[X]) : Prop :=
   (∀ i : Fin n, (φ i).natDegree ≤ df + e) ∧
@@ -430,8 +493,8 @@ theorem isGLZKeySolution_iff {n L : ℕ} {df dg e : ℕ} {α : Fin L → K} {y :
         ∀ (l : Fin L) (i : Fin n), (φ i).eval (α l) = y l i * ψ.eval (α l) :=
   Iff.rfl
 
-/-- Coefficient matrix `M_y` of the homogeneous GLZ key-equation system
-`φ_i(α_l) - y_{li} ψ(α_l) = 0`. -/
+/-- **Eq. (9)** (`main.tex:359-391`): coefficient matrix `M_y` of the
+homogeneous GLZ key-equation system `φ_i(α_l) - y_{li} ψ(α_l) = 0`. -/
 def glzKeyEqMatrix {n L : ℕ} (df dg e : ℕ) (α : Fin L → K) (y : Fin L → Fin n → K) :
     Matrix (Fin n × Fin L) ((Fin n × Fin (df + e + 1)) ⊕ Fin (dg + e + 1)) K :=
   Matrix.of fun p c ↦
@@ -460,14 +523,15 @@ theorem glzKeyEqMatrix_apply_inr {n L : ℕ} (df dg e : ℕ) (α : Fin L → K) 
     glzKeyEqMatrix df dg e α y (i, l) (Sum.inr d) = -(y l i * (α l) ^ (d : ℕ)) :=
   (rfl)
 
-/-- When `dg = 0` (i.e. `g = 1`), `glzKeyEqMatrix df 0 e α y` is literally the SPR key-equation
-matrix `PaperLib.InformationTheory.Coding.sprKeyEquationMatrix α n (df + 1) e` applied to
-`Matrix.of fun i l ↦ y l i`, up to the canonical column-index reindexing
-`df + e + 1 = (df + 1) + e`. -/
+/-- **Remark 1** (`main.tex:186-195`) and **Eq. (5)** (`main.tex:198-204`): when `dg = 0` (i.e.
+`g = 1`, with `A_l = I_n` yielding `y_l = b_l`),
+`glzKeyEqMatrix df 0 e α y` is literally the SPR key-equation matrix
+`Coding.sprKeyEquationMatrix α n (df + 1) e` applied to `Matrix.of fun i l ↦ y l i`, up to the
+canonical column-index reindexing `df + e + 1 = (df + 1) + e`. -/
 theorem glzKeyEqMatrix_eq_sprKeyEquationMatrix_of_dg_zero {n L : ℕ} (df e : ℕ)
     (α : Fin L → K) (y : Fin L → Fin n → K) :
     glzKeyEqMatrix df 0 e α y =
-      (sprKeyEquationMatrix α n (df + 1) e (Matrix.of fun i l ↦ y l i)).submatrix id
+      (Coding.sprKeyEquationMatrix α n (df + 1) e (Matrix.of fun i l ↦ y l i)).submatrix id
         (Sum.map (Equiv.prodCongrRight fun _ ↦ finCongr (by omega)) (finCongr (by omega))) := by
   ext ⟨i, l⟩ (⟨i', d⟩ | d) <;> simp
 
@@ -784,10 +848,10 @@ private lemma exists_cover_card_le_of_card_le_mul_fin {ι : Type*} [DecidableEq 
             obtain ⟨j, _, hj⟩ := hxs
             exact ⟨j, hj⟩
 
-/-- **Lemma 1**: when `1 ≤ n`, `α` is injective, `GCD(f, g) = 1`, `g` is
-monic of degree `dg`, `deg(f_i) ≤ df`, `E.card = e`, `lGLZ n df dg e ≤ L`, and `g(α_l) ≠ 0` for
-all `l`, there exists an error draw `yE₀ : E → Fin n → K` such that the right kernel of
-`glzKeyEqMatrix df dg e α (glzSpliceY f g α E yE₀)` has dimension `1`. -/
+/-- **Lemma 1** (`main.tex:413-415`): when `1 ≤ n`, `α` is injective,
+`GCD(f, g) = 1`, `g` is monic of degree `dg`, `deg(f_i) ≤ df`, `E.card = e`, `lGLZ n df dg e ≤ L`,
+and `g(α_l) ≠ 0` for all `l`, there exists an error draw `yE₀ : E → Fin n → K` such that the right
+kernel of `glzKeyEqMatrix df dg e α (glzSpliceY f g α E yE₀)` has dimension `1`. -/
 theorem exists_finrank_ker_glzKeyEqMatrix_eq_one {n L df dg e : ℕ}
     (hn : 1 ≤ n) {α : Fin L → K} (hα : Function.Injective α)
     {f : Fin n → K[X]} {g : K[X]}

@@ -46,11 +46,11 @@ evaluation of potential integrals in the Boundary Element Method* (`arXiv:1902.0
 
 ## Source correspondence
 
-* `Manuscript.tex` (`arXiv:1902.05501v1`), Section 3 intro (lines 445–467) and Section 3.4
-  (lines 856–880).
+* `Manuscript.tex` (`arXiv:1902.05501v1`), Section 3 (`sec:analysis`, `fig:analysis:basic`,
+  lines 445–467) and Section 3.4 (`sec:analysis:summary`, lines 856–880).
 -/
 
-@[expose] public section
+public section
 
 open EuclideanGeometry MeasureTheory Module Set
 open scoped Matrix Real RealInnerProductSpace
@@ -67,7 +67,7 @@ noncomputable def cross3 (u v : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ
 
 /-- Definitional unfolding of `cross3`. -/
 theorem cross3_def (u v : EuclideanSpace ℝ (Fin 3)) :
-    cross3 u v = WithLp.toLp 2 (crossProduct (WithLp.ofLp u) (WithLp.ofLp v)) := rfl
+    cross3 u v = WithLp.toLp 2 (crossProduct (WithLp.ofLp u) (WithLp.ofLp v)) := by rfl
 
 /-- Coordinate evaluation of `cross3`. -/
 @[simp, grind =]
@@ -130,16 +130,16 @@ noncomputable def embedXY : EuclideanSpace ℝ (Fin 2) →ₗᵢ[ℝ] EuclideanS
     simp
 
 /-- Definitional unfolding of `embedXY`. -/
-theorem embedXY_def (p : EuclideanSpace ℝ (Fin 2)) : embedXY p = !₂[p 0, p 1, 0] := rfl
+theorem embedXY_def (p : EuclideanSpace ℝ (Fin 2)) : embedXY p = !₂[p 0, p 1, 0] := by rfl
 
 /-- Coordinate evaluation of `embedXY` at `0`. -/
-@[simp, grind =] theorem embedXY_zero (p : EuclideanSpace ℝ (Fin 2)) : embedXY p 0 = p 0 := rfl
+@[simp, grind =] theorem embedXY_zero (p : EuclideanSpace ℝ (Fin 2)) : embedXY p 0 = p 0 := by rfl
 
 /-- Coordinate evaluation of `embedXY` at `1`. -/
-@[simp, grind =] theorem embedXY_one (p : EuclideanSpace ℝ (Fin 2)) : embedXY p 1 = p 1 := rfl
+@[simp, grind =] theorem embedXY_one (p : EuclideanSpace ℝ (Fin 2)) : embedXY p 1 = p 1 := by rfl
 
 /-- Coordinate evaluation of `embedXY` at `2`. -/
-@[simp, grind =] theorem embedXY_two (p : EuclideanSpace ℝ (Fin 2)) : embedXY p 2 = 0 := rfl
+@[simp, grind =] theorem embedXY_two (p : EuclideanSpace ℝ (Fin 2)) : embedXY p 2 = 0 := by rfl
 
 /-- Coordinate projection `q ↦ !₂[q 0, q 1]` from `ℝ³` onto `ℝ²`. -/
 noncomputable def projXY : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) where
@@ -148,13 +148,13 @@ noncomputable def projXY : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace
   map_smul' c p := by ext i; fin_cases i <;> simp
 
 /-- Definitional unfolding of `projXY`. -/
-theorem projXY_def (q : EuclideanSpace ℝ (Fin 3)) : projXY q = !₂[q 0, q 1] := rfl
+theorem projXY_def (q : EuclideanSpace ℝ (Fin 3)) : projXY q = !₂[q 0, q 1] := by rfl
 
 /-- Coordinate evaluation of `projXY` at `0`. -/
-@[simp, grind =] theorem projXY_zero (q : EuclideanSpace ℝ (Fin 3)) : projXY q 0 = q 0 := rfl
+@[simp, grind =] theorem projXY_zero (q : EuclideanSpace ℝ (Fin 3)) : projXY q 0 = q 0 := by rfl
 
 /-- Coordinate evaluation of `projXY` at `1`. -/
-@[simp, grind =] theorem projXY_one (q : EuclideanSpace ℝ (Fin 3)) : projXY q 1 = q 1 := rfl
+@[simp, grind =] theorem projXY_one (q : EuclideanSpace ℝ (Fin 3)) : projXY q 1 = q 1 := by rfl
 
 /-- `projXY` is a left inverse of `embedXY`. -/
 @[simp, grind =] theorem projXY_embedXY (p : EuclideanSpace ℝ (Fin 2)) :
@@ -180,7 +180,7 @@ noncomputable def elementTangentU (T : Affine.Triangle ℝ (EuclideanSpace ℝ (
 
 /-- Definitional unfolding of `elementTangentU`. -/
 theorem elementTangentU_def (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3))) :
-    elementTangentU T = ‖T.points 1 - T.points 0‖⁻¹ • (T.points 1 - T.points 0) := rfl
+    elementTangentU T = ‖T.points 1 - T.points 0‖⁻¹ • (T.points 1 - T.points 0) := by rfl
 
 /-- Unit normal vector to a nondegenerate 3D triangular element `T`. -/
 noncomputable def elementNormal (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3))) :
@@ -192,7 +192,7 @@ noncomputable def elementNormal (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fi
 theorem elementNormal_def (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3))) :
     elementNormal T =
       ‖cross3 (T.points 1 - T.points 0) (T.points 2 - T.points 0)‖⁻¹ •
-        cross3 (T.points 1 - T.points 0) (T.points 2 - T.points 0) := rfl
+        cross3 (T.points 1 - T.points 0) (T.points 2 - T.points 0) := by rfl
 
 /-- Second in-plane unit tangent vector `elementNormal T ⨯₃ elementTangentU T`. -/
 noncomputable def elementTangentV (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3))) :
@@ -201,7 +201,7 @@ noncomputable def elementTangentV (T : Affine.Triangle ℝ (EuclideanSpace ℝ (
 
 /-- Definitional unfolding of `elementTangentV`. -/
 theorem elementTangentV_def (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3))) :
-    elementTangentV T = cross3 (elementNormal T) (elementTangentU T) := rfl
+    elementTangentV T = cross3 (elementNormal T) (elementTangentU T) := by rfl
 
 private lemma linearIndependent_edgeVecs
     (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3))) :
@@ -264,7 +264,7 @@ theorem elementFrameBasis_def (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 
     elementFrameBasis T = OrthonormalBasis.mk (elementFrame_orthonormal T)
       ((Submodule.eq_top_of_finrank_eq
         (by rw [finrank_span_eq_card (elementFrame_orthonormal T).linearIndependent,
-          Fintype.card_fin, finrank_euclideanSpace_fin])).ge) := rfl
+          Fintype.card_fin, finrank_euclideanSpace_fin])).ge) := by rfl
 
 /-- Evaluation of `elementFrameBasis T` on the three basis indices. -/
 @[simp, grind =]
@@ -345,7 +345,7 @@ noncomputable def fieldPlaneHeight (T : Affine.Triangle ℝ (EuclideanSpace ℝ 
 /-- Definitional unfolding of `fieldPlaneHeight`. -/
 theorem fieldPlaneHeight_def (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3)))
     (x : EuclideanSpace ℝ (Fin 3)) :
-    fieldPlaneHeight T x = ⟪x - T.points 0, elementNormal T⟫ := rfl
+    fieldPlaneHeight T x = ⟪x - T.points 0, elementNormal T⟫ := by rfl
 
 /-- Orthogonal foot `x - z • n` of the field point `x` onto the plane of `T`. -/
 noncomputable def fieldPlaneProj (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3)))
@@ -355,7 +355,7 @@ noncomputable def fieldPlaneProj (T : Affine.Triangle ℝ (EuclideanSpace ℝ (F
 /-- Definitional unfolding of `fieldPlaneProj`. -/
 theorem fieldPlaneProj_def (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3)))
     (x : EuclideanSpace ℝ (Fin 3)) :
-    fieldPlaneProj T x = x - fieldPlaneHeight T x • elementNormal T := rfl
+    fieldPlaneProj T x = x - fieldPlaneHeight T x • elementNormal T := by rfl
 
 /-- `fieldPlaneProj T x` lies in `affineSpan ℝ (Set.range T.points)`. -/
 theorem fieldPlaneProj_mem_affineSpan (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3)))
@@ -430,13 +430,13 @@ theorem elementPlaneIsometry_def (T : Affine.Triangle ℝ (EuclideanSpace ℝ (F
     (x : EuclideanSpace ℝ (Fin 3)) :
     elementPlaneIsometry T x =
       (AffineIsometryEquiv.vaddConst ℝ (fieldPlaneProj T x)).symm.trans
-        (elementFrameBasis T).repr.toAffineIsometryEquiv := rfl
+        (elementFrameBasis T).repr.toAffineIsometryEquiv := by rfl
 
 /-- Evaluation of `elementPlaneIsometry T x` at `p`. -/
 @[simp, grind =]
 theorem elementPlaneIsometry_apply (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3)))
     (x p : EuclideanSpace ℝ (Fin 3)) :
-    elementPlaneIsometry T x p = (elementFrameBasis T).repr (p - fieldPlaneProj T x) := rfl
+    elementPlaneIsometry T x p = (elementFrameBasis T).repr (p - fieldPlaneProj T x) := by rfl
 
 /-- `elementPlaneIsometry T x` sends the orthogonal projection of `x` to `0`. -/
 @[grind =]
@@ -609,7 +609,7 @@ noncomputable def projectedTriangle2D (T : Affine.Triangle ℝ (EuclideanSpace �
 /-- Definitional unfolding of `projectedTriangle2D`. -/
 theorem projectedTriangle2D_points (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 3)))
     (x : EuclideanSpace ℝ (Fin 3)) (i : Fin 3) :
-    (projectedTriangle2D T x).points i = projXY (elementPlaneIsometry T x (T.points i)) := rfl
+    (projectedTriangle2D T x).points i = projXY (elementPlaneIsometry T x (T.points i)) := by rfl
 
 /-- `projectedTriangle2D T x` is positively oriented in `ℝ²`, with signed determinant equal to
 `‖(T.points 1 - T.points 0) ⨯₃ (T.points 2 - T.points 0)‖`. -/

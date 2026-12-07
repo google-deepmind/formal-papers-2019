@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillaume Staerman, Pavlo Mozharovskyi, and Stephan Clémençon, "The Area of the Convex Hull of
 Sampled Curves: a Robust Functional Statistical Depth Measure", arXiv:1910.04085 (v1, 2019),
-https://arxiv.org/abs/1910.04085v1. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
+https://arxiv.org/abs/1910.04085v2. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
 Mozharovskyi, and Stephan Clémençon, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -26,7 +26,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 This module develops exact planar convex-hull area bounds for curve graphs, measure pushforward
 and finite-uniform depth computation formulas on `Curve`, and the counterexamples
 showing that ACH depth is not invariant under general functional shifts `x ↦ x + b` in
-Proposition 3.1 of Staerman, Mozharovskyi, and Clémençon (`arXiv:1910.04085v1`):
+Proposition 3.1 of Staerman, Mozharovskyi, and Clémençon (`arXiv:1910.04085v2`):
 
 - **Planar convex-hull area bounds and exact integrals**:
   `volumeReal_hullGraphBody_le_integral`,
@@ -45,23 +45,26 @@ Proposition 3.1 of Staerman, Mozharovskyi, and Clémençon (`arXiv:1910.04085v1`
   `achDepth_uniformFinProb_one`, `achDepth_uniformFinProb_two`,
   `achKernel_two_diag`, `achKernel_two_swap`, and
   `nullSingletonClass_mapProb_Icc`.
-- **Functional shift non-invariance (Proposition 3.1, Appendix A.1.1, )**:
+- **Functional shift non-invariance (Proposition 3.1, Appendix A.1.1,
+  `Robust_FSD_arxiv.tex:227,429-436`)**:
   `not_functionalShiftInvariant_achDepth_one`,
-  `not_functionalShiftInvariant_achDepth_two`, and
-  `not_functionalShiftInvariant_avgAchDepth_two`.
+  `not_functionalShiftInvariant_achDepth_two`,
+  `not_functionalShiftInvariant_avgAchDepth_two`, and
+  `not_scalarAffineInvariant_at_zero`.
 
 ## Source correspondence
 
-Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
+Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v2`).
 
-- Proposition 3.1, Appendix A.1.1 (`The case of a, b \in \mathcal{X}`).
+- Proposition 3.1, Appendix A.1.1 (`The case of a, b \in \mathcal{X}` and the
+  `a ≠ 0` guard in `Affine-invariance`, `Robust_FSD_arxiv.tex:426`).
 
 ## Formalization Notes
 
 See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal Pointwise Topology
@@ -473,6 +476,7 @@ theorem uniformIccProb_apply {a b : ℝ} (hab : a < b) (s : Set ℝ) :
   simp [uniformIccProb, Measure.restrict_apply' measurableSet_Icc]
 
 /-- Pushforward of a probability measure `μ` along a measurable curve family `f : Ω → Curve`. -/
+@[expose]
 noncomputable def mapProb {Ω : Type*} [MeasurableSpace Ω] (μ : ProbabilityMeasure Ω)
     (f : Ω → Curve) (hf : Measurable f) : ProbabilityMeasure Curve :=
   ⟨(μ : Measure Ω).map f, (Measure.isProbabilityMeasure_map_iff hf.aemeasurable).mpr inferInstance⟩
@@ -892,7 +896,8 @@ private lemma achDepth_shiftedSampleProb_two :
   norm_num
 
 /-- Degree-`1` population ACH depth `achDepth 1` is not invariant under functional shifts
-`x ↦ x + b` for general `b : Curve` (Proposition 3.1, Appendix A.1.1, ). -/
+`x ↦ x + b` for general `b : Curve`
+(Proposition 3.1, Appendix A.1.1, `Robust_FSD_arxiv.tex:227,429-436`). -/
 theorem not_functionalShiftInvariant_achDepth_one :
     ∃ (x b : Curve) (P : ProbabilityMeasure Curve),
       achDepth 1 x P ≠
@@ -905,7 +910,8 @@ theorem not_functionalShiftInvariant_achDepth_one :
   norm_num
 
 /-- Degree-`2` population ACH depth `achDepth 2` is not invariant under functional shifts
-`x ↦ x + b` for general `b : Curve` (Proposition 3.1, Appendix A.1.1, ). -/
+`x ↦ x + b` for general `b : Curve`
+(Proposition 3.1, Appendix A.1.1, `Robust_FSD_arxiv.tex:227,429-436`). -/
 theorem not_functionalShiftInvariant_achDepth_two :
     ∃ (x b : Curve) (P : ProbabilityMeasure Curve),
       achDepth 2 x P ≠
@@ -918,7 +924,8 @@ theorem not_functionalShiftInvariant_achDepth_two :
   norm_num
 
 /-- Average population ACH depth `avgAchDepth 2` is not invariant under functional shifts
-`x ↦ x + b` for general `b : Curve` (Proposition 3.1, Appendix A.1.1, ). -/
+`x ↦ x + b` for general `b : Curve`
+(Proposition 3.1, Appendix A.1.1, `Robust_FSD_arxiv.tex:227,429-436`). -/
 theorem not_functionalShiftInvariant_avgAchDepth_two :
     ∃ (x b : Curve) (P : ProbabilityMeasure Curve),
       avgAchDepth 2 x P ≠
@@ -931,6 +938,42 @@ theorem not_functionalShiftInvariant_avgAchDepth_two :
   simp only [Finset.sum_insert (by decide : (1 : ℕ) ∉ ({2} : Finset ℕ)), Finset.sum_singleton]
   rw [achDepth_shiftSampleProb_one, achDepth_shiftSampleProb_two,
     achDepth_shiftedSampleProb_one, achDepth_shiftedSampleProb_two]
+  norm_num
+
+/-- Scalar affine invariance requires `a ≠ 0` (`Robust_FSD_arxiv.tex:426`): when `a = 0`, every
+transformed curve collapses to the constant `b`, forcing the transformed depth to vanish while
+`achDepth 2 0 shiftSampleProb = 1 / 4`. -/
+theorem not_scalarAffineInvariant_at_zero (b : ℝ) :
+    ∃ (x : Curve) (P : ProbabilityMeasure Curve),
+      achDepth 2 x P ≠
+        achDepth 2 (affineCurve 0 b x)
+          (pushforwardProb (affineCurve 0 b) (continuous_affineCurve 0 b) P) := by
+  refine ⟨0, shiftSampleProb, ?_⟩
+  have hmap : pushforwardProb (affineCurve 0 b) (continuous_affineCurve 0 b) shiftSampleProb =
+      mapProb (uniformFinProb (by decide : 1 ≤ 2))
+        (fun i ↦ affineCurve 0 b (shiftBaseCurves i))
+        (measurable_of_finite _) := by
+    apply Subtype.ext
+    change (pushforwardProb (affineCurve 0 b) (continuous_affineCurve 0 b) shiftSampleProb :
+        Measure Curve) =
+      (mapProb (uniformFinProb (by decide : 1 ≤ 2))
+        (fun i ↦ affineCurve 0 b (shiftBaseCurves i)) (measurable_of_finite _) : Measure Curve)
+    rw [coe_pushforwardProb, shiftSampleProb, coe_mapProb, coe_mapProb,
+      Measure.map_map (continuous_affineCurve 0 b).measurable
+        (measurable_of_finite shiftBaseCurves)]
+    rfl
+  have hzero : achDepth 2 (affineCurve 0 b 0)
+      (pushforwardProb (affineCurve 0 b) (continuous_affineCurve 0 b) shiftSampleProb) = 0 := by
+    rw [hmap, achDepth_uniformFinProb]
+    have hker : ∀ ωs : Fin 2 → Fin 2,
+        achKernel 2 (affineCurve 0 b 0) (fun k ↦ affineCurve 0 b (shiftBaseCurves (ωs k))) = 0 := by
+      intro ωs
+      rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2),
+        volumeReal_hullGraphBody_const_eq (by decide : 1 ≤ 2) _ b
+          (fun k _ ↦ by simp [affineCurve_apply]),
+        zero_div]
+    simp [hker]
+  rw [achDepth_shiftSampleProb_two, hzero]
   norm_num
 
 end Papers.arxiv_1910_04085

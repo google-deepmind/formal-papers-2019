@@ -21,7 +21,7 @@ import Papers.arxiv_1911_12976.CCMLE
 # Estimate Uncertainty, Solution Polytopes, Vertex Attainment, and Time-Invariant Bounds
 
 Formalization of Section 4 of *Learning and Planning for Time-Varying MDPs Using
-Maximum Likelihood Estimation* (`arXiv:1911.12976v1`), proved under standard Lean axioms.
+Maximum Likelihood Estimation* (`arXiv:1911.12976v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

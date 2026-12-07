@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Hesam Mahzoon and Rahim Kargar,
 "Further results for a subclass of univalent functions related with differential equation",
-arXiv:1901.02408 (v1), https://arxiv.org/abs/1901.02408. Original paper copyright (c) 2019
+arXiv:1901.02408 (v2), https://arxiv.org/abs/1901.02408. Original paper copyright (c) 2019
 the author(s), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/),
 provided without warranties (see https://creativecommons.org/licenses/by/4.0/legalcode).
 Modifications: mathematical statements and proofs translated and formalized in Lean 4;
@@ -22,7 +22,7 @@ import TauCeti.Analysis.Complex.SlitPlane
 
 This module formalizes under standard Lean axioms Sections 2 and 3 of Hesam Mahzoon and Rahim
 Kargar, *Further results for a subclass of univalent functions related with differential equation*
-(`arXiv:1901.02408v1`). All declarations in this module live in `namespace Papers.arxiv_1901_02408`,
+(`arXiv:1901.02408v2`). All declarations in this module live in `namespace Papers.arxiv_1901_02408`,
 establishing:
 
 1. **Extremal examples and non-inclusion between $\Omega$ and $\mathcal{U}$**: univalence of the
@@ -62,7 +62,7 @@ establishing:
 
 ## Source correspondence
 
-In `HM-RK.tex` (`arXiv:1901.02408v1`):
+In `HM-RK.tex` (`arXiv:1901.02408v2`):
 
 - Section 2, Example 2.1 (`lines 124–134`): `isSchlicht_pengZhongExtremal`.
 - Section 2, Example 2.2 (Eq. (2.2), `lines 136–169`): `bddAbove_norm_pengZhongExtremal_two`,
@@ -89,7 +89,7 @@ In `HM-RK.tex` (`arXiv:1901.02408v1`):
 
 ## Formalization Notes
 
-Two localized statement discrepancies in Section 2 of `arXiv:1901.02408v1` are addressed here (see
+Two localized statement discrepancies in Section 2 of `arXiv:1901.02408v2` are addressed here (see
 `README.md` under `## Formalization Notes`):
 1. **Line 136 ($\Omega \subset \mathcal{U}$)**: Example 2.2 checks
    $\widetilde{f}_2, \widetilde{f}_3 \in \Omega \cap \mathcal{U}$ and $f_1 \in \mathcal{U}

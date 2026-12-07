@@ -12,6 +12,8 @@ statements and proofs translated and formalized in Lean 4; no endorsement by the
 is implied. See README.md. -/
 
 public import Papers.arxiv_1912_13154.SlidingBootstrap
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Convex.Strong
 
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -19,6 +21,8 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Papers.arxiv_1912_13154.BregmanAdaptation
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Natural Momentum Algorithms (Section 8)
@@ -91,7 +95,7 @@ All references are to `arXiv:1912.13154v7`:
   `natural_momentum_witness`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -436,7 +440,8 @@ section NaturalMomentum
 
 variable {m p : ℕ}
 
-/-- **Natural gradient momentum law I**:
+/-- **Natural gradient momentum law I** (Section 8, Slotine–Li specialization of Proposition 8.1,
+label: `prop:local_ho_sg_rie`):
 consider the `(m + 1)`-st order sliding hierarchy `IsSlidingSystem lam x x_d s` with bounded
 desired trajectory `x_d`, locally bounded regressor `IsRegressorLocallyBounded Y`, error dynamics
 `s' = -η s + ⟪Y(x, t), a_hat - a⟫`, mirror update `d/dt ∇ψ(v_hat) = -γ s Y(x, t)`, and momentum

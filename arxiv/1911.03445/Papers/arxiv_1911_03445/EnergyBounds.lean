@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Justin Eilertsen, Santiago Schnell, "The
    Quasi-Steady-State Approximations revisited: Timescales, small parameters, singularities, and
-   normal forms in enzyme kinetic", arXiv:1911.03445 (v1), https://arxiv.org/abs/1911.03445, DOI:
+   normal forms in enzyme kinetic", arXiv:1911.03445 (v3), https://arxiv.org/abs/1911.03445, DOI:
    https://doi.org/10.1016/j.mbs.2020.108339. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -26,29 +26,29 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 # Slowly-Varying Lyapunov Functions and Energy Bounds for sQSSA, rQSSA, and tQSSA
 
 Formalization of Appendix A.1--A.5 and Sections 4.3, 5.3, and 6.1--6.2 of Eilertsen and Schnell
-(`arXiv:1911.03445v1`):
+(`arXiv:1911.03445v3`):
 
 1. **General slowly-varying Lyapunov / energy method (Appendix A.1--A.3)**:
    - Cauchy-$\delta$ inequality (`cauchy_delta_ineq`, lines 1253, 1511, 1894),
    - Generic quadratic energy comparison (`energy_sq_bound_of_deriv`, `abs_energy_bound_of_deriv`),
-   - Fixed-slow-variable exponential decay (`fixedSlowLyapunov_exp_decay`, \ref{eq:diffINQ}),
-   - General slowly-varying Lyapunov inequality (`slowlyVaryingLyapunov_bound`, \ref{eq:bounder}
-     with the repaired factor in \ref{eq:gronwall}).
+   - Fixed-slow-variable exponential decay (`fixedSlowLyapunov_exp_decay`, Eq. (A.11)),
+   - General slowly-varying Lyapunov inequality (`slowlyVaryingLyapunov_bound`, Eq. (A.28)
+     with the repaired factor in Eq. (A.26)).
 2. **Standard QSSA energy bounds (Section 4.3)**:
-   - Substrate-depletion energy bound on $s_0 - s - p$ (\ref{eq:supSQ}, \ref{eq:LONGTIME},
-     \ref{eq:limitsup}) showing $\limsup_{t\to\infty} ((s_0 - s - p)/s_0)^2 \le \eta^2$ and
+   - Substrate-depletion energy bound on $s_0 - s - p$ (Eq. (74), Eq. (75),
+     Eq. (77)) showing $\limsup_{t\to\infty} ((s_0 - s - p)/s_0)^2 \le \eta^2$ and
      $1 - \bar{s} - \bar{p} \le \eta$,
-   - Nullcline tracking bound on $c - \frac{e_0(s_0 - p)}{K_M + s_0 - p}$ (\ref{eq:expo},
-     \ref{eq:limitsupA}, lines 1330, 1334) showing $\eta$ controls the long-time sQSSA error in
+   - Nullcline tracking bound on $c - \frac{e_0(s_0 - p)}{K_M + s_0 - p}$ (Eq. (84),
+     Eq. (86), lines 1330, 1334) showing $\eta$ controls the long-time sQSSA error in
      both $s_0 < e_0$ and $e_0 < s_0$ regimes.
 3. **Reverse QSSA energy bounds (Section 5.3)**:
-   - Substrate dissipation bound on $s(t)$ (\ref{eq:senergy}, \ref{eq:dsenergy}, line 1541)
+   - Substrate dissipation bound on $s(t)$ (Eq. (105), Eq. (106), line 1541)
      establishing $\bar{s}(\tilde{T}) \le e^{-\tilde{T}/(2\underline{\varepsilon})} +
      \underline{\varepsilon}$,
-   - Complex nullcline tracking bound (\ref{eq:finalbounder}, \ref{eq:finalbounder1},
-     \ref{eq:finalbounder11}) in $\tilde{T} = k_2 t$.
+   - Complex nullcline tracking bound (Eq. (110), Eq. (111),
+     Eq. (112)) in $\tilde{T} = k_2 t$.
 4. **Total QSSA and tightened energy bounds (Section 6.1--6.2 & Appendix A.4)**:
-   - Global tQSSA nullcline error bound (\ref{eq:EQQ}, \ref{eq:totalLIMSUP}, lines 1650, 1969)
+   - Global tQSSA nullcline error bound (Eq. (A.35), Eq. (114), lines 1650, 1969)
      with $\limsup_{t\to\infty} (c - c_0(p))^2 \le \lambda^2 \varepsilon_L^2$ and slow-time
      estimate $|\underline{c}(\bar{T}) - \bar{c}_0(\bar{p}(\bar{T}))| \le
      e^{-\bar{T}/(2\varepsilon_{SS})} + \eta$,
@@ -56,34 +56,34 @@ Formalization of Appendix A.1--A.5 and Sections 4.3, 5.3, and 6.1--6.2 of Eilert
      $\limsup_{t\to\infty} (c - h^-(p))^2 \le \lambda^2 \varepsilon_{LT}^2$.
 5. **Practical tQSSA energy bound (Appendix A.5)**:
    - Tracking error for $c_{\mathrm{prac}}(p) = \frac{e_0(s_0 - p)}{e_0 + K_M + s_0 - p}$
-     (\ref{eq:pTQ}, lines 2018--2019), proving both parameter-regime bounds unconditionally.
+     (Eq. (A.48), lines 2018--2019), proving both parameter-regime bounds unconditionally.
 
 ## Source correspondence
 
-* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v1`).
-* Appendix A.1--A.3 (`\label{eq:diffINQ}`, `\label{eq:gronwall}`, `\label{eq:bounder}`):
+* Staged manuscript: `sm_6-preprint.tex` (`arXiv:1911.03445v3`).
+* Appendix A.1--A.3 (Eq. (A.11), Eq. (A.26), Eq. (A.28)):
   `fixedSlowLyapunov_exp_decay`, `slowlyVaryingLyapunov_bound`.
-* Section 4.3 (`\label{eq:supSQ}`, `\label{eq:LONGTIME}`, `\label{eq:limitsup}`, `\label{eq:expo}`,
-  `\label{eq:limitsupA}`, lines 1330, 1334): `sQSSA_complex_energy_bound`,
+* Section 4.3 (Eq. (74), Eq. (75), Eq. (77), Eq. (84),
+  Eq. (86), lines 1330, 1334): `sQSSA_complex_energy_bound`,
   `IsStandardAssayTrajectory.sQSSA_nullcline_energy_bound`.
-* Section 5.3 (`\label{eq:senergy}`, `\label{eq:dsenergy}`, line 1541, `\label{eq:finalbounder}`--
-  `\label{eq:finalbounder11}`): `IsStandardAssayTrajectory.rQSSA_substrate_energy_bound`,
+* Section 5.3 (Eq. (105), Eq. (106), line 1541, Eq. (110)--
+  Eq. (112)): `IsStandardAssayTrajectory.rQSSA_substrate_energy_bound`,
   `IsStandardAssayTrajectory.tQSSA_nullcline_energy_bound`.
-* Section 6.1--6.2 & Appendix A.4 (`\label{eq:EQQ}`, `\label{eq:totalLIMSUP}`, lines 1650, 1688,
+* Section 6.1--6.2 & Appendix A.4 (Eq. (A.35), Eq. (114), lines 1650, 1688,
   1969): `IsStandardAssayTrajectory.tQSSA_nullcline_energy_bound`,
   `IsStandardAssayTrajectory.tQSSA_tightened_nullcline_energy_bound`.
-* Appendix A.5 (`\label{eq:pTQ}`, lines 2018--2019):
+* Appendix A.5 (Eq. (A.48), lines 2018--2019):
   `IsStandardAssayTrajectory.practicalTQSSA_energy_bound`.
 
 ## Formalization notes
 
-* Line 1905 (`\label{eq:gronwall}`) retains a factor of $2$ in the denominator of the inhomogeneous
+* Line 1905 (Eq. (A.26)) retains a factor of $2$ in the denominator of the inhomogeneous
   term after multiplying by $2$; here `slowlyVaryingLyapunov_bound` uses the exact coefficient
   $\varepsilon (\max |D_x h_0| \max |\dot{x}|)^2 / \zeta$
   (see `Papers/arxiv_1911_03445/Errata.lean`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1911_03445
 
@@ -187,7 +187,7 @@ theorem limsup_le_of_exp_decay_add {u : ℝ → ℝ} {A α L : ℝ} (hα : 0 < �
   exact (hle t ht).trans hlt.le
 
 open scoped RealInnerProductSpace in
-/-- **Fixed-slow-variable Lyapunov exponential decay** (\ref{eq:Acon}--\ref{eq:diffINQ},
+/-- **Fixed-slow-variable Lyapunov exponential decay** (Eqs. (A.10)--(A.11),
 Appendix A.2, lines 1807--1834): if $y'(t) = g(x_0, y(t))$ in a real inner product space $E$
 with equilibrium $g(x_0, y^*) = 0$ and contractivity
 $\langle y - y^*, g(x_0, y) - g(x_0, y^*) \rangle \le -\zeta \|y - y^*\|^2$, then
@@ -213,8 +213,8 @@ theorem fixedSlowLyapunov_exp_decay {E : Type*} [NormedAddCommGroup E] [InnerPro
   have hdec := ODE.le_mul_exp_of_hasDerivWithinAt_le_neg_mul hL_cont hLd hle ht
   simpa [L, mul_assoc, neg_mul] using hdec
 
-/-- **General slowly-varying Lyapunov / energy estimate** (\ref{eq:bounder} and repaired
-\ref{eq:gronwall}, Appendix A.3, lines 1848--1917): for the slow-time fast/slow system
+/-- **General slowly-varying Lyapunov / energy estimate** (Eq. (A.28) and repaired
+Eq. (A.26), Appendix A.3, lines 1848--1917): for the slow-time fast/slow system
 $\dot{x} = f(x, y)$, $\varepsilon \dot{y} = g(x, y)$ ($\varepsilon > 0$) with equilibrium curve
 $g(x, h_0(x)) = 0$, contractivity $(g(x, y_1) - g(x, y_2))(y_1 - y_2) \le -\zeta (y_1 - y_2)^2$
 ($\zeta > 0$), and uniform slow variation $|D_x h_0(x(T)) \dot{x}(T)| \le M_h M_x$, we have
@@ -280,15 +280,15 @@ section StandardQSSAEnergy
 
 variable {P : MMParams} {s c p : ℝ → ℝ}
 
-/-- **Standard QSSA complex-conservation energy bound** (\ref{eq:supSQ}, \ref{eq:LONGTIME}, and
-\ref{eq:limitsup}, Section 4.3, lines 1269--1281): along any nonnegative mass-action trajectory
+/-- **Standard QSSA complex-conservation energy bound** (Eq. (74), Eq. (75), and
+Eq. (77), Section 4.3, lines 1269--1281): along any nonnegative mass-action trajectory
 with $s(0) + c(0) + p(0) = s_0$ and $c(0) \le e_0$, the complex energy $\mathcal{E}(t) =
 s_0 - s(t) - p(t) = c(t)$ satisfies:
 1. $\mathcal{E}(t)^2 \le \mathcal{E}(0)^2 e^{-k_1 K_M t} + s_0^2 \eta^2 (1 - e^{-k_1 K_M t})$
-   (\ref{eq:supSQ});
-2. $\limsup_{t \to \infty} (\mathcal{E}(t) / s_0)^2 \le \eta^2$ (\ref{eq:LONGTIME});
+   Eq. (74);
+2. $\limsup_{t \to \infty} (\mathcal{E}(t) / s_0)^2 \le \eta^2$ Eq. (75);
 3. For a standard assay trajectory ($\mathcal{E}(0) = c(0) = 0$),
-   $1 - s(t)/s_0 - p(t)/s_0 \le \eta$ for all $t \ge 0$ (\ref{eq:limitsup}). -/
+   $1 - s(t)/s_0 - p(t)/s_0 \le \eta$ for all $t \ge 0$ Eq. (77). -/
 theorem sQSSA_complex_energy_bound (h : IsMMTrajectory P s c p)
     (hs0 : 0 ≤ s 0) (hc0 : 0 ≤ c 0) (hp0 : 0 ≤ p 0) (hce0 : c 0 ≤ P.e₀)
     (hsum0 : s 0 + c 0 + p 0 = P.s₀) :
@@ -373,15 +373,15 @@ theorem IsStandardAssayTrajectory.one_sub_s_div_sub_p_div_le_eta
     _ ≤ (P.s₀ * P.eta) / P.s₀ := div_le_div_of_nonneg_right habs P.s₀_pos.le
     _ = P.eta := by field_simp [P.s₀_pos.ne']
 
-/-- **Standard QSSA nullcline-tracking energy bound** (\ref{eq:expo}, \ref{eq:limitsupA}, and lines
+/-- **Standard QSSA nullcline-tracking energy bound** (Eq. (84), Eq. (86), and lines
 1330, 1334, Section 4.3): along any `IsStandardAssayTrajectory`, let
 $\mathcal{E}_c(t) = c(t) - \frac{e_0(s_0 - p(t))}{K_M + s_0 - p(t)}$. Then:
 1. $\mathcal{E}_c(t)^2 \le \mathcal{E}_c(0)^2 e^{-k_1 K_M t} +
    \frac{1}{(k_1 K_M)^2}\bigl(\frac{k_1 e_0^2}{4} + \frac{e_0 k_2 \lambda}{K_M}\bigr)^2$
-   (\ref{eq:expo});
+   Eq. (84);
 2. In depletion time $\bar{T} = t / t_{\mathcal{D}}$ (`t = P.tD * Tbar`),
    $|c/e_0 - \mathrm{sQSSANullcline}(s_0 - p)/e_0| \le
-   \mu e^{-\bar{T}/(2\varepsilon_{SS}\nu)} + \eta/4 + \nu\lambda/K_M$ (\ref{eq:limitsupA});
+   \mu e^{-\bar{T}/(2\varepsilon_{SS}\nu)} + \eta/4 + \nu\lambda/K_M$ Eq. (86);
 3. If $s_0 < e_0$, the bound sharpens to $\mu e^{-\bar{T}/(2\varepsilon_{SS}\nu)} + \eta/4 +
    \nu \sigma$ with $\sigma < \eta$ (line 1330);
 4. If $e_0 < s_0$, the bound sharpens to $\mu e^{-\bar{T}/(2\varepsilon_{SS}\nu)} + \frac{5}{4}\eta$
@@ -552,15 +552,15 @@ section ReverseQSSAEnergy
 
 variable {P : MMParams} {s c p : ℝ → ℝ}
 
-/-- **Reverse QSSA substrate dissipation energy bound** (\ref{eq:senergy}, \ref{eq:dsenergy}, and
+/-- **Reverse QSSA substrate dissipation energy bound** (Eq. (105), Eq. (106), and
 line 1541, Section 5.3): along any `IsStandardAssayTrajectory`,
 1. $s(t) \le s_0 e^{-k_1 (e_0 - \lambda) t / 2} + \frac{k_{-1} \lambda}{k_1 (e_0 - \lambda)}$
-   (\ref{eq:senergy});
+   Eq. (105);
 2. In slow time $\tilde{T} = k_2 t$, $\bar{s}(\tilde{T}) = s(\tilde{T}/k_2)/s_0$ satisfies
    $\bar{s}(\tilde{T}) \le e^{-\tilde{T}/(2\underline{\varepsilon}\nu)} +
    \tilde{\varepsilon} (\lambda / s_0) \le e^{-\tilde{T}/(2\underline{\varepsilon}\nu)} +
    \tilde{\varepsilon} \le e^{-\tilde{T}/(2\underline{\varepsilon})} + \underline{\varepsilon}$
-   (\ref{eq:dsenergy} & line 1541). -/
+   (Eq. (106) & line 1541). -/
 theorem IsStandardAssayTrajectory.rQSSA_substrate_energy_bound
     (h : IsStandardAssayTrajectory P s c p) :
     (∀ t ≥ 0, s t ≤ P.s₀ * Real.exp (-P.k₁ * (P.e₀ - P.lam) * t / 2) +
@@ -745,23 +745,23 @@ private theorem tQSSA_energy_of_upper_gap (h : IsStandardAssayTrajectory P s c p
   have hneg : -(P.k₁ * κ₀) * t / 2 = -P.k₁ * κ₀ * t / 2 := by ring
   simpa [E, hE0, hneg] using habs
 
-/-- **Global tQSSA and rQSSA nullcline energy bounds** (\ref{eq:EQQ}, \ref{eq:totalLIMSUP},
-\ref{eq:finalbounder}--\ref{eq:finalbounder11}, and lines 1650, 1969): along any
+/-- **Global tQSSA and rQSSA nullcline energy bounds** (Eq. (A.35), Eq. (114),
+Eqs. (110)--(112), and lines 1650, 1969): along any
 `IsStandardAssayTrajectory`,
-1. $|c(t) - h^-(p(t))| \le \lambda e^{-\zeta_T t / 2} + \lambda \varepsilon_L$ (\ref{eq:EQQ},
-   \ref{eq:finalbounder});
+1. $|c(t) - h^-(p(t))| \le \lambda e^{-\zeta_T t / 2} + \lambda \varepsilon_L$ (Eq. (A.35),
+   Eq. (110));
 2. In rQSSA slow time $\tilde{T} = k_2 t$,
    $|\underline{c}(\tilde{T}) - \bar{c}_0(\bar{p}(\tilde{T}))| \le
    e^{-\tilde{T}/(2\underline{\varepsilon}\nu)} +
    \frac{\eta\nu\underline{\varepsilon}}{(1+\eta)(1+\underline{\varepsilon})} \le
    e^{-\tilde{T}/(2\underline{\varepsilon})} + \underline{\varepsilon}$
-   (\ref{eq:finalbounder1}, \ref{eq:finalbounder11});
+   (Eq. (111), Eq. (112));
 3. In Segel depletion time $\bar{T} = t / t_{\mathcal{D}}$,
    $|\underline{c}(\bar{T}) - \bar{c}_0(\bar{p}(\bar{T}))| \le
    e^{-\bar{T}/(2\varepsilon_{SS})} + \eta$ (line 1969);
 4. In Tzafriri time $T_z = t / t_P$,
    $|\underline{c}(T_z) - \bar{c}_0(\bar{p}(T_z))| \le e^{-T_z/(2\varepsilon_D)} + \varepsilon_L$
-   (\ref{eq:totalLIMSUP});
+   Eq. (114);
 5. $\limsup_{t \to \infty} (c(t) - h^-(p(t)))^2 \le \lambda^2 \varepsilon_L^2$ (line 1650). -/
 theorem IsStandardAssayTrajectory.tQSSA_nullcline_energy_bound
     (h : IsStandardAssayTrajectory P s c p) :
@@ -1008,13 +1008,13 @@ section PracticalTQSSAEnergy
 
 variable {P : MMParams} {s c p : ℝ → ℝ}
 
-/-- **Practical tQSSA energy bound** (\ref{eq:pTQ} and lines 2018--2019, Appendix A.5): along any
+/-- **Practical tQSSA energy bound** (Eq. (A.48) and lines 2018--2019, Appendix A.5): along any
 `IsStandardAssayTrajectory`, let $\mathcal{E}_T(t) = c(t) - \frac{e_0(s_0 - p(t))}{e_0 + K_M +
 s_0 - p(t)}$. Then (strengthening the manuscript's regime split, since both bounds hold
 unconditionally for all `MMParams` via $\lambda < e_0$ and $e_0/(e_0+K_M) \le \eta$):
 1. $|\mathcal{E}_T(t)| \le |\mathcal{E}_T(0)| e^{-k_1 (K_M + e_0) t / 2} +
    \lambda \Bigl[\frac{\lambda}{e_0 + K_M} + \nu \frac{e_0}{e_0 + K_M} \frac{K_M}{e_0 + K_M}\Bigr]$
-   (\ref{eq:pTQ});
+   Eq. (A.48);
 2. In Tzafriri time $T_z = t / t_P$,
    $|\mathcal{E}_T(t_P T_z)|/\lambda \le (|\mathcal{E}_T(0)|/\lambda)
    e^{-s_0 T_z / (2\lambda \tilde{\epsilon})} + \frac{\eta(1 + \nu \tilde{\epsilon})}{1 + \eta}$;

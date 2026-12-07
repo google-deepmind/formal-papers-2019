@@ -23,7 +23,7 @@ sources:
     url: "https://arxiv.org/abs/1903.10508"
     source_category: "arxiv"
     arxiv: "1903.10508"
-    arxiv_version: "v1"
+    arxiv_version: "v3"
     submitted_date: "2019-03-25"
     updated_date: "2019-10-03"
     doi: "10.1103/PhysRevLett.123.081602"

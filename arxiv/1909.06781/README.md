@@ -1,11 +1,13 @@
 # A Vector Space Approach to Generate Dynamic Keys for Hill Cipher (`arXiv:1909.06781`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *A Vector Space Approach to Generate Dynamic Keys for Hill Cipher*
 - **Author(s)**: Sunil Kumar, Sandeep Kumar, Gaurav Mittal, Shiv Narain
 - **Copyright**: Copyright © 2019 Sunil Kumar, Sandeep Kumar, Gaurav Mittal, Shiv Narain (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1909.06781 (`arXiv:1909.06781`)
+- **Source**: https://arxiv.org/abs/1909.06781 (`arXiv:1909.06781v4`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

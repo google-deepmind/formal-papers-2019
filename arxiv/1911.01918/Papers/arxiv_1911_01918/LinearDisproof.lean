@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Hu Qiang, Gao Feifei, Zhang Hao, Jin Shi,
    Li Geoffrey Ye, "Deep Learning for MIMO Channel Estimation: Interpretation, Performance, and
-   Comparison", arXiv:1911.01918 (v1), https://arxiv.org/abs/1911.01918. Original paper
+   Comparison", arXiv:1911.01918 (v3), https://arxiv.org/abs/1911.01918. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -37,7 +37,7 @@ import TauCeti.Probability.Distributions.Gaussian.Multivariate
 /-!
 # OLS Estimator, ReLU Bump Construction, and Case-2 Refutation of Theorem 1
 
-Formalizes Section 3.3.1 (`inference.tex:272-339`, `arXiv:1911.01918v1`) via standard Lean axioms:
+Formalizes Section 3.3.1 (`inference.tex:272-339`, `arXiv:1911.01918v3`) via standard Lean axioms:
 OLS (`olsWeight`, `olsBias`, `olsBias_eq_avg_residual`, `olsEstimator`,
 `olsCovX_posDef_of_affineIndependent`, `empiricalLoss_olsEstimator_le_affine`,
 `eq_olsWeight_olsBias_of_eq_on_sample`), depth-2 size-`2d` ReLU bump (`twoLayerTemplate`,

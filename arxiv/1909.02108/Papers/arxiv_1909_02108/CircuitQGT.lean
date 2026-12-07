@@ -1,8 +1,8 @@
 module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: James Stokes, Josh Izaac, Nathan Killoran,
-   Giuseppe Carleo, "Quantum Natural Gradient", arXiv:1909.02108v2,
-   https://arxiv.org/abs/1909.02108v2, DOI: https://doi.org/10.22331/q-2020-05-25-269. Public
+   Giuseppe Carleo, "Quantum Natural Gradient", arXiv:1909.02108v3,
+   https://arxiv.org/abs/1909.02108v3, DOI: https://doi.org/10.22331/q-2020-05-25-269. Public
    domain dedication under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/),
    provided without warranties (see
    https://creativecommons.org/publicdomain/zero/1.0/legalcode). Modifications: formalized in
@@ -26,7 +26,7 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 This module formalizes the layered quantum-circuit ansatz and block-diagonal Quantum Geometric
 Tensor representation of James Stokes, Josh Izaac, Nathan Killoran, and Giuseppe Carleo,
-*Quantum Natural Gradient* (`arXiv:1909.02108v2`), Sections 2.4 and 2.5:
+*Quantum Natural Gradient* (`arXiv:1909.02108v3`), Sections 2.4 and 2.5:
 
 ## Main definitions
 

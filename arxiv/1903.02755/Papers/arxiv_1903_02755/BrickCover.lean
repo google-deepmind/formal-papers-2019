@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bishal Deb, Ankita Sarkar, Nupur Kumari,
    Akash Rupela, Piyush Gupta, Balaji Krishnamurthy, "Multimapper: Data Density Sensitive
-   Topological Visualization", arXiv:1903.02755 (v1), https://arxiv.org/abs/1903.02755v1, DOI:
+   Topological Visualization", arXiv:1903.02755 (v2), https://arxiv.org/abs/1903.02755v2, DOI:
    https://doi.org/10.1109/ICDMW.2018.00153. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -27,7 +27,7 @@ import Mathlib.Topology.MetricSpace.Pseudo.Constructions
 # Section 5: Standard Cuboidal Covers and the Brick Cover
 
 This module formalizes Section 5 of Deb et al., *Multimapper: Data Density Sensitive Topological
-Visualization* (`arXiv:1903.02755v1`), on canonical `Mathlib` and `TauCeti` carriers under
+Visualization* (`arXiv:1903.02755v2`), on canonical `Mathlib` and `TauCeti` carriers under
 standard Lean axioms.
 
 ## Main declarations
@@ -70,7 +70,7 @@ lines 434–470) and Figure 4 (`pix/brick_cover.png`, ).
 
 ## Formalization Notes
 
-At `main.tex` line 442 (`arXiv:1903.02755v1`), the paper writes
+At `main.tex` line 442 (`arXiv:1903.02755v2`), the paper writes
 that when `2 ^ n` bins of the standard `n`-cuboidal cover intersect, simplices in the nerve can
 have dimension up to `2 ^ n`. Since a simplex on `k` vertices has dimension `k - 1`, a maximal
 `2 ^ n`-fold intersection yields a `(2 ^ n - 1)`-simplex, so the nerve dimension is strictly
@@ -275,7 +275,7 @@ theorem dimension_coverNerve_nCuboidBin (n : ℕ) {g : ℝ} (hg₀ : 0 < g) (hg�
   dimension_coverNerve_eq (hasMultiplicityAtMost_nCuboidBin n hg₁)
     (exists_nCuboid_inter_card_eq n hg₀)
 
-/-- Erratum witness for `main.tex` line 442 (`arXiv:1903.02755v1`): the nerve of the standard
+/-- Erratum witness for `main.tex` line 442 (`arXiv:1903.02755v2`): the nerve of the standard
 `n`-cuboidal cover has dimension strictly less than `2 ^ n` (it equals `2 ^ n - 1`). -/
 theorem dimension_coverNerve_nCuboidBin_lt_two_pow (n : ℕ) {g : ℝ} (hg₀ : 0 < g) (hg₁ : g < 1) :
     (coverNerve (nCuboidBin n g) (nCuboidBin_nonempty n hg₀)).dimension <

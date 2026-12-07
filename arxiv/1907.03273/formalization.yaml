@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "arxiv-1907.03273"
-  description: "Lean 4 formalization of \"Direct spectra of Bishop spaces and their limits\" (arXiv:1907.03273v2)."
+  description: "Lean 4 formalization of \"Direct spectra of Bishop spaces and their limits\" (arXiv:1907.03273v4)."
   authors:
     - "Google DeepMind"
   license: "Apache-2.0"
@@ -12,17 +12,17 @@ sources:
   - title: "Direct spectra of Bishop spaces and their limits"
     authors:
       - "Iosif Petrakis"
-    id: "https://arxiv.org/abs/1907.03273v2"
+    id: "https://arxiv.org/abs/1907.03273v4"
     type: "article"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     license_url: "https://creativecommons.org/licenses/by/4.0/"
     author_endorsement: "not-contacted"
     year: 2021
-    url: "https://arxiv.org/abs/1907.03273v2"
+    url: "https://arxiv.org/abs/1907.03273v4"
     source_category: "arxiv"
     arxiv: "1907.03273"
-    arxiv_version: "v2"
+    arxiv_version: "v4"
     submitted_date: "2019-07-07"
     updated_date: "2021-04-12"
     doi: "10.23638/LMCS-17(2:4)2021"

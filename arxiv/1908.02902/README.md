@@ -1,5 +1,7 @@
 # `arxiv-1908.02902`: Proof of the Caccetta–Häggkvist Conjecture for Digraphs with Small Independence Number
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Patrick Hompe, *Proof of the Caccetta–Häggkvist conjecture for digraphs
 with small independence number* (`arXiv:1908.02902v4`, submitted 2019-08-07, revised 2022-02-22;
 *Discrete Mathematics*, Volume 343, Issue 12, 2020, 112125).

@@ -1,5 +1,7 @@
 # P-Optimal Proof Systems for Each NP-Set but no Complete Disjoint NP-Pairs Relative to an Oracle
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.MFCS.2019.47`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Titus Dose's MFCS 2019 oracle separation proving **Theorem 6** and all
 supporting definitions, propositions, corollaries, lemmas, and claims under **standard Lean axioms**
 (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`, `admit`, `native_decide`, or

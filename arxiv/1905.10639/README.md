@@ -1,5 +1,7 @@
 # Covariant Differential Calculus Over Monoidal Hom-Hopf Algebras
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *Covariant Differential Calculus Over Monoidal Hom-Hopf Algebras*
@@ -56,7 +58,7 @@ The notes below record modeling choices and minor factual discrepancies identifi
 - **Literal statement**: With `γ'(ω_i) = ∑_j γ^i_j ω_j` (`main.tex:573`, formalized as `twistMat bC i j`), equation (4.17) (the second dual coproduct display at `main.tex:620`) writes
   $$\Delta(X_l) = X_j \otimes \gamma^k_l \bar{f}^j_k + \varepsilon \otimes \gamma^l_i X_i,$$
   transposing the upper and lower indices on `γ` in the second term (`γ^l_i` instead of `γ^i_l`, even though Proposition 4.7 eq. (4.15) at `main.tex:577` and the proof derivation at `main.tex:592` have `γ^i_l`).
-- **Counterexample**: `Papers.arxiv_1905_10639.counterexample_comul_tangentFD_literal` (in `Papers/arxiv-1905.10639/Counterexamples.lean`) disproves the literal formula on `H = TwistedGroupDual ℚ (Equiv.Perm (Fin 3)) permAut3` (where `permAut3` is conjugation by the 3-cycle `(0 1 2)`, giving a non-symmetric twist matrix `γ`), `Γ = UniversalHopfFODC ℚ H`, and `l = s12`: the true coefficient `γ^i_{s12}` selects `X_{s01}`, whereas the transposed `γ^{s12}_i` selects `X_{s02}`.
+- **Counterexample**: `Papers.arxiv_1905_10639.counterexample_comul_tangentFD_literal` (in `Papers/arxiv_1905_10639/Counterexamples.lean`) disproves the literal formula on `H = TwistedGroupDual ℚ (Equiv.Perm (Fin 3)) permAut3` (where `permAut3` is conjugation by the 3-cycle `(0 1 2)`, giving a non-symmetric twist matrix `γ`), `Γ = UniversalHopfFODC ℚ H`, and `l = s12`: the true coefficient `γ^i_{s12}` selects `X_{s01}`, whereas the transposed `γ^{s12}_i` selects `X_{s02}`.
 - **Repaired theorem**: `Papers.arxiv_1905_10639.comul_tangentFD` proves
   $$\Delta(X_l) = \sum_j X_j \otimes \left(\sum_k \gamma^k_l \bar{f}^j_k\right) + \varepsilon \otimes \left(\sum_i \gamma^i_l X_i\right),$$
   matching Proposition 4.7 (`Papers.arxiv_1905_10639.tangent_hmul`).
@@ -76,7 +78,7 @@ The notes below record modeling choices and minor factual discrepancies identifi
 - **Literal statement**: Theorem 5.8(3) writes, for `X, Y, Z ∈ 𝒯_Γ` and `B^t(Y ⊗ Z) = ∑_i Z_i ⊗ Y_i`,
   $$[\tau(X), [Y, \tau^{-1}(Z)]] = [[X, Y], Z] - \sum_i [[X, \tau^{-1}(Z_i)], \tau(Y_i)].$$
   In line 804 of the proof, the identity `YZ = [Y, Z] + m_{H^∘}(B^t(Y ⊗ Z))` from Theorem 5.8(1) is applied to `Y τ^{-1}(Z)` as if `B^t(Y ⊗ τ^{-1}(Z))` were `(τ^{-1} ⊗ id)(B^t(Y ⊗ Z))`. Because `B^t` is Hom-linear (`B^t ∘ (τ ⊗ τ) = (τ ⊗ τ) ∘ B^t`) rather than commuting with `id ⊗ τ^{-1}`, the two expressions differ when `B^t` is nontrivial and `τ ≠ id`.
-- **Counterexample**: `Papers.arxiv_1905_10639.counterexample_theorem58_part3_literal` (in `Papers/arxiv-1905.10639/Counterexamples.lean`) disproves the literal formula on `H = TwistedGroupDual ℚ (Equiv.Perm (Fin 3)) permAut3` and `Γ = UniversalHopfFODC ℚ H` at `X = Y = Z = X_{s01}`, where `B^t(X_{s01} ⊗ X_{s01}) = X_{s01} ⊗ X_{s01}` is a pure tensor (`Z_1 = Y_1 = X_{s01}`) yet `[τ(X), [Y, τ^{-1}(Z)]] ≠ [[X, Y], Z] - [[X, τ^{-1}(Z_1)], τ(Y_1)]`.
+- **Counterexample**: `Papers.arxiv_1905_10639.counterexample_theorem58_part3_literal` (in `Papers/arxiv_1905_10639/Counterexamples.lean`) disproves the literal formula on `H = TwistedGroupDual ℚ (Equiv.Perm (Fin 3)) permAut3` and `Γ = UniversalHopfFODC ℚ H` at `X = Y = Z = X_{s01}`, where `B^t(X_{s01} ⊗ X_{s01}) = X_{s01} ⊗ X_{s01}` is a pure tensor (`Z_1 = Y_1 = X_{s01}`) yet `[τ(X), [Y, τ^{-1}(Z)]] ≠ [[X, Y], Z] - [[X, τ^{-1}(Z_1)], τ(Y_1)]`.
 - **Repaired theorems**: `Papers.arxiv_1905_10639.homLieBracket_jacobi_repaired` and `Papers.arxiv_1905_10639.homLieBracket_jacobi_sum_repaired` prove the sharp quantum Hom-Jacobi identity for `B^t(Y ⊗ Z) = ∑_i Z_i ⊗ Y_i`:
   $$[\tau(X), [Y, Z]] = [[X, Y], \tau(Z)] - \sum_i [[X, Z_i], \tau(Y_i)],$$
   and `Papers.arxiv_1905_10639.homLieBracket_jacobi_twistInv` proves the equivalent `τ^{-1}(Z)` form using `B^t(Y ⊗ τ^{-1}(Z)) = ∑_i U_i ⊗ V_i`:

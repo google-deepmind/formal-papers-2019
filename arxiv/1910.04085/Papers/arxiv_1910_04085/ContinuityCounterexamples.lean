@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillaume Staerman, Pavlo Mozharovskyi, and Stephan Clémençon, "The Area of the Convex Hull of
 Sampled Curves: a Robust Functional Statistical Depth Measure", arXiv:1910.04085 (v1, 2019),
-https://arxiv.org/abs/1910.04085v1. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
+https://arxiv.org/abs/1910.04085v2. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
 Mozharovskyi, and Stephan Clémençon, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -20,37 +20,42 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 # Monotonicity, Degeneracy, and Measure-Continuity Counterexamples for ACH Depth
 
 This module establishes the remaining negative results in Proposition 3.1 of
-Staerman, Mozharovskyi, and Clémençon (`arXiv:1910.04085v1`) together with the boundary
+Staerman, Mozharovskyi, and Clémençon (`arXiv:1910.04085v2`) together with the boundary
 counterexamples documenting why `J = 1` fails non-degeneracy and why atomic distributions fail
 Lévy-Prokhorov continuity in `P`:
 
-- **Failure of monotonic decrease from the deepest curve (Proposition 3.1, Appendix A.5.2,
-  )**: `Papers.arxiv_1910_04085.not_isDecreasingFromDeepestDepth_achDepth_two` and
+- **Failure of monotonic decrease from the deepest curve (Proposition 3.1,
+  Appendix A.5.2, `Robust_FSD_arxiv.tex:227,556-573`)**:
+  `Papers.arxiv_1910_04085.not_isDecreasingFromDeepestDepth_achDepth`,
+  `Papers.arxiv_1910_04085.not_isDecreasingFromDeepestDepth_avgAchDepth`,
+  `Papers.arxiv_1910_04085.not_isDecreasingFromDeepestDepth_achDepth_two`, and
   `Papers.arxiv_1910_04085.not_isDecreasingFromDeepestDepth_avgAchDepth_two`.
-- **Degeneracy at degree `J = 1` (Proposition 3.1 boundary note, )**:
+- **Degeneracy at degree `J = 1` (Proposition 3.1, Section 2.2,
+  `Robust_FSD_arxiv.tex:151,227`)**:
   `Papers.arxiv_1910_04085.not_isNonDegenerateDepth_achDepth_one` and
   `Papers.arxiv_1910_04085.not_isNonDegenerateDepth_avgAchDepth_one`.
-- **Discontinuity in `P` at atomic distributions (Proposition 3.1 boundary note, )**:
+- **Discontinuity in `P` at atomic distributions (Proposition 3.1, Section 2.2,
+  Appendix A.2, `Robust_FSD_arxiv.tex:162-163,227,475-490`)**:
   `Papers.arxiv_1910_04085.not_isContinuousAtMeasureDepth_achDepth_dirac_zero` and
   `Papers.arxiv_1910_04085.not_isContinuousAtMeasureDepth_avgAchDepth_dirac_zero`.
 - **Failure of uniform continuity in `P` across non-atomic measures (Proposition 3.1,
-  )**:
+  Section 2.2, Appendix A.2, `Robust_FSD_arxiv.tex:162-163,227,475-490`)**:
   `Papers.arxiv_1910_04085.not_isUniformlyContinuousOnMeasuresDepth_achDepth_nonatomic` and
   `Papers.arxiv_1910_04085.not_isUniformlyContinuousOnMeasuresDepth_avgAchDepth_nonatomic`.
 
 ## Source correspondence
 
-Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
+Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v2`).
 
-- Proposition 3.1, Section 2.2, and Appendix A.5.2
-  (`Decreasing w.r.t. the deepest point`).
+- Proposition 3.1, Section 2.2, Appendix A.2, and Appendix A.5.2
+  (`Decreasing w.r.t. the deepest point`, `Robust_FSD_arxiv.tex:151,162-163,227,475-490,556-573`).
 
 ## Formalization Notes
 
 See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Metric Set Topology
 open scoped ENNReal NNReal Pointwise Topology
@@ -204,204 +209,484 @@ private lemma volumeReal_decPair_12 :
     (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [decBaseCurves]))
   linarith
 
-private lemma achDepth_decSampleProb_zero_two :
-    achDepth 2 0 decSampleProb = 2 / 3 := by
+private lemma achKernel_decPair_zero_01 :
+    achKernel 2 0 ![decBaseCurves 0, decBaseCurves 1] = 1 := by
+  rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_01]
+  have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
+    (appendCurve ![decBaseCurves 0, decBaseCurves 1] 0) 0 1 zero_le_one
+    (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
+    (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
+    (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+  rw [hden]
+  norm_num
+
+private lemma achKernel_decPair_zero_02 :
+    achKernel 2 0 ![decBaseCurves 0, decBaseCurves 2] = 1 := by
+  rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_02]
+  have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
+    (appendCurve ![decBaseCurves 0, decBaseCurves 2] 0) (-1) 0 (by norm_num)
+    (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
+    (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
+    (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+  rw [hden]
+  norm_num
+
+private lemma achKernel_decPair_zero_12 :
+    achKernel 2 0 ![decBaseCurves 1, decBaseCurves 2] = 1 := by
+  rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_12]
+  have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
+    (appendCurve ![decBaseCurves 1, decBaseCurves 2] 0) (-1) 1 (by norm_num)
+    (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
+    (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
+    (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+  rw [hden]
+  norm_num
+
+private lemma achDepth_decSampleProb_eq (w : Curve) :
+    achDepth 2 w decSampleProb =
+      (2 * (achKernel 2 w ![decBaseCurves 0, decBaseCurves 1] +
+        achKernel 2 w ![decBaseCurves 0, decBaseCurves 2] +
+        achKernel 2 w ![decBaseCurves 1, decBaseCurves 2])) / 9 := by
   rw [decSampleProb, achDepth_uniformFinProb_two]
   simp only [Fin.sum_univ_three, achKernel_two_diag, achKernel_decBase_single]
-  have h01 : achKernel 2 0 ![decBaseCurves 0, decBaseCurves 1] = 1 := by
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_01]
-    have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
-      (appendCurve ![decBaseCurves 0, decBaseCurves 1] 0) 0 1 zero_le_one
-      (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
-      (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
-      (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-    rw [hden]
-    norm_num
-  have h02 : achKernel 2 0 ![decBaseCurves 0, decBaseCurves 2] = 1 := by
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_02]
-    have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
-      (appendCurve ![decBaseCurves 0, decBaseCurves 2] 0) (-1) 0 (by norm_num)
-      (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
-      (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
-      (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-    rw [hden]
-    norm_num
-  have h12 : achKernel 2 0 ![decBaseCurves 1, decBaseCurves 2] = 1 := by
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_12]
-    have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
-      (appendCurve ![decBaseCurves 1, decBaseCurves 2] 0) (-1) 1 (by norm_num)
-      (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
-      (fun k _ ↦ by fin_cases k <;> simp [appendCurve_def, decBaseCurves])
-      (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-    rw [hden]
-    norm_num
   rw [achKernel_two_swap _ (decBaseCurves 0) (decBaseCurves 1),
     achKernel_two_swap _ (decBaseCurves 0) (decBaseCurves 2),
-    achKernel_two_swap _ (decBaseCurves 1) (decBaseCurves 2), h01, h02, h12]
+    achKernel_two_swap _ (decBaseCurves 1) (decBaseCurves 2)]
+  ring
+
+private lemma achDepth_decSampleProb_zero_two :
+    achDepth 2 0 decSampleProb = 2 / 3 := by
+  rw [achDepth_decSampleProb_eq, achKernel_decPair_zero_01, achKernel_decPair_zero_02,
+    achKernel_decPair_zero_12]
+  norm_num
+
+private lemma achKernel_decPair_mid_01 :
+    achKernel 2 decMidCurve ![decBaseCurves 0, decBaseCurves 1] = 2 / 3 := by
+  rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_01]
+  have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
+    (appendCurve ![decBaseCurves 0, decBaseCurves 1] decMidCurve) 0 (3 / 2) (by norm_num)
+    (fun k _ ↦ by
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]
+      · simp [appendCurve_def, decBaseCurves]
+      · simp [appendCurve_def, decMidCurve]; norm_num)
+    (fun k _ ↦ by
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]; norm_num
+      · simp [appendCurve_def, decBaseCurves]; norm_num
+      · simp [appendCurve_def, decMidCurve])
+    (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 2 0 rfl (by simp [appendCurve_def, decMidCurve]))
+    (planePt_mem_convexHull_hullGraphSet _ 2 1 rfl (by simp [appendCurve_def, decMidCurve]))
+  rw [hden]
+  norm_num
+
+private lemma achKernel_decPair_mid_02 :
+    achKernel 2 decMidCurve ![decBaseCurves 0, decBaseCurves 2] = 2 / 5 := by
+  rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_02]
+  have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
+    (appendCurve ![decBaseCurves 0, decBaseCurves 2] decMidCurve) (-1) (3 / 2) (by norm_num)
+    (fun k _ ↦ by
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]
+      · simp [appendCurve_def, decBaseCurves]
+      · simp [appendCurve_def, decMidCurve]; norm_num)
+    (fun k _ ↦ by
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]; norm_num
+      · simp [appendCurve_def, decBaseCurves]; norm_num
+      · simp [appendCurve_def, decMidCurve])
+    (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 2 0 rfl (by simp [appendCurve_def, decMidCurve]))
+    (planePt_mem_convexHull_hullGraphSet _ 2 1 rfl (by simp [appendCurve_def, decMidCurve]))
+  rw [hden]
+  norm_num
+
+private lemma achKernel_decPair_mid_12 :
+    achKernel 2 decMidCurve ![decBaseCurves 1, decBaseCurves 2] = 4 / 5 := by
+  rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_12]
+  have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
+    (appendCurve ![decBaseCurves 1, decBaseCurves 2] decMidCurve) (-1) (3 / 2) (by norm_num)
+    (fun k _ ↦ by
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]
+      · simp [appendCurve_def, decBaseCurves]
+      · simp [appendCurve_def, decMidCurve]; norm_num)
+    (fun k _ ↦ by
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]; norm_num
+      · simp [appendCurve_def, decBaseCurves]; norm_num
+      · simp [appendCurve_def, decMidCurve])
+    (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 2 0 rfl (by simp [appendCurve_def, decMidCurve]))
+    (planePt_mem_convexHull_hullGraphSet _ 2 1 rfl (by simp [appendCurve_def, decMidCurve]))
+  rw [hden]
   norm_num
 
 private lemma achDepth_decSampleProb_mid_two :
     achDepth 2 decMidCurve decSampleProb = 56 / 135 := by
-  rw [decSampleProb, achDepth_uniformFinProb_two]
-  simp only [Fin.sum_univ_three, achKernel_two_diag, achKernel_decBase_single]
-  have h01 : achKernel 2 decMidCurve ![decBaseCurves 0, decBaseCurves 1] = 2 / 3 := by
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_01]
-    have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
-      (appendCurve ![decBaseCurves 0, decBaseCurves 1] decMidCurve) 0 (3 / 2) (by norm_num)
-      (fun k _ ↦ by
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]
-        · simp [appendCurve_def, decBaseCurves]
-        · simp [appendCurve_def, decMidCurve]; norm_num)
-      (fun k _ ↦ by
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]; norm_num
-        · simp [appendCurve_def, decBaseCurves]; norm_num
-        · simp [appendCurve_def, decMidCurve])
-      (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 2 0 rfl (by simp [appendCurve_def, decMidCurve]))
-      (planePt_mem_convexHull_hullGraphSet _ 2 1 rfl (by simp [appendCurve_def, decMidCurve]))
-    rw [hden]
-    norm_num
-  have h02 : achKernel 2 decMidCurve ![decBaseCurves 0, decBaseCurves 2] = 2 / 5 := by
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_02]
-    have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
-      (appendCurve ![decBaseCurves 0, decBaseCurves 2] decMidCurve) (-1) (3 / 2) (by norm_num)
-      (fun k _ ↦ by
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]
-        · simp [appendCurve_def, decBaseCurves]
-        · simp [appendCurve_def, decMidCurve]; norm_num)
-      (fun k _ ↦ by
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]; norm_num
-        · simp [appendCurve_def, decBaseCurves]; norm_num
-        · simp [appendCurve_def, decMidCurve])
-      (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 2 0 rfl (by simp [appendCurve_def, decMidCurve]))
-      (planePt_mem_convexHull_hullGraphSet _ 2 1 rfl (by simp [appendCurve_def, decMidCurve]))
-    rw [hden]
-    norm_num
-  have h12 : achKernel 2 decMidCurve ![decBaseCurves 1, decBaseCurves 2] = 4 / 5 := by
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_12]
-    have hden := volumeReal_hullGraphBody_rect_eq (by decide : 1 ≤ 3)
-      (appendCurve ![decBaseCurves 1, decBaseCurves 2] decMidCurve) (-1) (3 / 2) (by norm_num)
-      (fun k _ ↦ by
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]
-        · simp [appendCurve_def, decBaseCurves]
-        · simp [appendCurve_def, decMidCurve]; norm_num)
-      (fun k _ ↦ by
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]; norm_num
-        · simp [appendCurve_def, decBaseCurves]; norm_num
-        · simp [appendCurve_def, decMidCurve])
-      (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 2 0 rfl (by simp [appendCurve_def, decMidCurve]))
-      (planePt_mem_convexHull_hullGraphSet _ 2 1 rfl (by simp [appendCurve_def, decMidCurve]))
-    rw [hden]
-    norm_num
-  rw [achKernel_two_swap _ (decBaseCurves 0) (decBaseCurves 1),
-    achKernel_two_swap _ (decBaseCurves 0) (decBaseCurves 2),
-    achKernel_two_swap _ (decBaseCurves 1) (decBaseCurves 2), h01, h02, h12]
+  rw [achDepth_decSampleProb_eq, achKernel_decPair_mid_01, achKernel_decPair_mid_02,
+    achKernel_decPair_mid_12]
+  norm_num
+
+private lemma achKernel_decPair_far_01 :
+    achKernel 2 decFarCurve ![decBaseCurves 0, decBaseCurves 1] = 2 / 3 := by
+  rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_01]
+  have hden := volumeReal_hullGraphBody_tent_band_eq (by decide : 1 ≤ 3)
+    (appendCurve ![decBaseCurves 0, decBaseCurves 1] decFarCurve) 0 1 2 zero_le_one one_le_two
+    (fun k t ↦ by
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]
+      · simp [appendCurve_def, decBaseCurves]
+      · exact (decFarCurve_mem_Icc t).1)
+    (fun k t ↦ by
+      have habs : |2 * (t : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]; linarith
+      · simp [appendCurve_def, decBaseCurves]; linarith
+      · exact decFarCurve_le_tent 1 zero_le_one t)
+    (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 2 ⟨1 / 2, by norm_num⟩ rfl
+      (by simp [appendCurve_def, decFarCurve]; norm_num))
+    (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+  rw [hden]
+  norm_num
+
+private lemma achKernel_decPair_far_02 :
+    achKernel 2 decFarCurve ![decBaseCurves 0, decBaseCurves 2] = 1 / 2 := by
+  rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_02]
+  have hden := volumeReal_hullGraphBody_tent_band_eq (by decide : 1 ≤ 3)
+    (appendCurve ![decBaseCurves 0, decBaseCurves 2] decFarCurve)
+    (-1) 0 2 (by norm_num) (by norm_num)
+    (fun k t ↦ by
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]
+      · simp [appendCurve_def, decBaseCurves]
+      · change -1 ≤ decFarCurve t
+        linarith [(decFarCurve_mem_Icc t).1])
+    (fun k t ↦ by
+      have habs : |2 * (t : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]; linarith
+      · simp [appendCurve_def, decBaseCurves]; linarith
+      · exact decFarCurve_le_tent 0 le_rfl t)
+    (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 2 ⟨1 / 2, by norm_num⟩ rfl
+      (by simp [appendCurve_def, decFarCurve]; norm_num))
+    (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+  rw [hden]
+  norm_num
+
+private lemma achKernel_decPair_far_12 :
+    achKernel 2 decFarCurve ![decBaseCurves 1, decBaseCurves 2] = 4 / 5 := by
+  rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_12]
+  have hden := volumeReal_hullGraphBody_tent_band_eq (by decide : 1 ≤ 3)
+    (appendCurve ![decBaseCurves 1, decBaseCurves 2] decFarCurve)
+    (-1) 1 2 (by norm_num) one_le_two
+    (fun k t ↦ by
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]
+      · simp [appendCurve_def, decBaseCurves]
+      · change -1 ≤ decFarCurve t
+        linarith [(decFarCurve_mem_Icc t).1])
+    (fun k t ↦ by
+      have habs : |2 * (t : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
+      fin_cases k
+      · simp [appendCurve_def, decBaseCurves]; linarith
+      · simp [appendCurve_def, decBaseCurves]; linarith
+      · exact decFarCurve_le_tent 1 zero_le_one t)
+    (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
+    (planePt_mem_convexHull_hullGraphSet _ 2 ⟨1 / 2, by norm_num⟩ rfl
+      (by simp [appendCurve_def, decFarCurve]; norm_num))
+    (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
+  rw [hden]
   norm_num
 
 private lemma achDepth_decSampleProb_far_two :
     achDepth 2 decFarCurve decSampleProb = 59 / 135 := by
-  rw [decSampleProb, achDepth_uniformFinProb_two]
-  simp only [Fin.sum_univ_three, achKernel_two_diag, achKernel_decBase_single]
-  have h01 : achKernel 2 decFarCurve ![decBaseCurves 0, decBaseCurves 1] = 2 / 3 := by
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_01]
-    have hden := volumeReal_hullGraphBody_tent_band_eq (by decide : 1 ≤ 3)
-      (appendCurve ![decBaseCurves 0, decBaseCurves 1] decFarCurve) 0 1 2 zero_le_one one_le_two
-      (fun k t ↦ by
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]
-        · simp [appendCurve_def, decBaseCurves]
-        · exact (decFarCurve_mem_Icc t).1)
-      (fun k t ↦ by
-        have habs : |2 * (t : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]; linarith
-        · simp [appendCurve_def, decBaseCurves]; linarith
-        · exact decFarCurve_le_tent 1 zero_le_one t)
-      (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 2 ⟨1 / 2, by norm_num⟩ rfl
-        (by simp [appendCurve_def, decFarCurve]; norm_num))
-      (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-    rw [hden]
-    norm_num
-  have h02 : achKernel 2 decFarCurve ![decBaseCurves 0, decBaseCurves 2] = 1 / 2 := by
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_02]
-    have hden := volumeReal_hullGraphBody_tent_band_eq (by decide : 1 ≤ 3)
-      (appendCurve ![decBaseCurves 0, decBaseCurves 2] decFarCurve)
-      (-1) 0 2 (by norm_num) (by norm_num)
-      (fun k t ↦ by
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]
-        · simp [appendCurve_def, decBaseCurves]
-        · change -1 ≤ decFarCurve t
-          linarith [(decFarCurve_mem_Icc t).1])
-      (fun k t ↦ by
-        have habs : |2 * (t : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]; linarith
-        · simp [appendCurve_def, decBaseCurves]; linarith
-        · exact decFarCurve_le_tent 0 le_rfl t)
-      (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 2 ⟨1 / 2, by norm_num⟩ rfl
-        (by simp [appendCurve_def, decFarCurve]; norm_num))
-      (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-    rw [hden]
-    norm_num
-  have h12 : achKernel 2 decFarCurve ![decBaseCurves 1, decBaseCurves 2] = 4 / 5 := by
-    rw [achKernel_def, dite_eq_left (by decide : 1 ≤ 2), volumeReal_decPair_12]
-    have hden := volumeReal_hullGraphBody_tent_band_eq (by decide : 1 ≤ 3)
-      (appendCurve ![decBaseCurves 1, decBaseCurves 2] decFarCurve)
-      (-1) 1 2 (by norm_num) one_le_two
-      (fun k t ↦ by
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]
-        · simp [appendCurve_def, decBaseCurves]
-        · change -1 ≤ decFarCurve t
-          linarith [(decFarCurve_mem_Icc t).1])
-      (fun k t ↦ by
-        have habs : |2 * (t : ℝ) - 1| ≤ 1 := abs_le.mpr ⟨by linarith [t.2.1], by linarith [t.2.2]⟩
-        fin_cases k
-        · simp [appendCurve_def, decBaseCurves]; linarith
-        · simp [appendCurve_def, decBaseCurves]; linarith
-        · exact decFarCurve_le_tent 1 zero_le_one t)
-      (planePt_mem_convexHull_hullGraphSet _ 1 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 1 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 0 0 rfl (by simp [appendCurve_def, decBaseCurves]))
-      (planePt_mem_convexHull_hullGraphSet _ 2 ⟨1 / 2, by norm_num⟩ rfl
-        (by simp [appendCurve_def, decFarCurve]; norm_num))
-      (planePt_mem_convexHull_hullGraphSet _ 0 1 rfl (by simp [appendCurve_def, decBaseCurves]))
-    rw [hden]
-    norm_num
-  rw [achKernel_two_swap _ (decBaseCurves 0) (decBaseCurves 1),
-    achKernel_two_swap _ (decBaseCurves 0) (decBaseCurves 2),
-    achKernel_two_swap _ (decBaseCurves 1) (decBaseCurves 2), h01, h02, h12]
+  rw [achDepth_decSampleProb_eq, achKernel_decPair_far_01, achKernel_decPair_far_02,
+    achKernel_decPair_far_12]
   norm_num
 
+private lemma convexHull_union_eq_of_convexHull_eq {E : Type*} [AddCommMonoid E] [Module ℝ E]
+    {A B C : Set E} (h : convexHull ℝ A = convexHull ℝ B) :
+    convexHull ℝ (A ∪ C) = convexHull ℝ (B ∪ C) := by
+  refine le_antisymm (convexHull_min ?_ (convex_convexHull ℝ _))
+    (convexHull_min ?_ (convex_convexHull ℝ _))
+  · rintro p (hp | hp)
+    · exact convexHull_mono Set.subset_union_left (h ▸ subset_convexHull ℝ A hp)
+    · exact subset_convexHull ℝ (B ∪ C) (Or.inr hp)
+  · rintro p (hp | hp)
+    · exact convexHull_mono Set.subset_union_left (h.symm ▸ subset_convexHull ℝ B hp)
+    · exact subset_convexHull ℝ (A ∪ C) (Or.inr hp)
+
+private lemma achKernel_eq_of_convexHull_eq {j₁ j₂ : ℕ} (hj₁ : 1 ≤ j₁) (hj₂ : 1 ≤ j₂)
+    {xs₁ : Fin j₁ → Curve} {xs₂ : Fin j₂ → Curve} (w : Curve)
+    (h : convexHull ℝ (hullGraphSet xs₁) = convexHull ℝ (hullGraphSet xs₂)) :
+    achKernel j₁ w xs₁ = achKernel j₂ w xs₂ := by
+  rw [achKernel_def, dite_eq_left hj₁, achKernel_def, dite_eq_left hj₂]
+  have hnum : volume.real (hullGraphBody hj₁ xs₁ : Set (EuclideanSpace ℝ (Fin 2))) =
+      volume.real (hullGraphBody hj₂ xs₂ : Set (EuclideanSpace ℝ (Fin 2))) := by
+    rw [coe_hullGraphBody, coe_hullGraphBody, h]
+  have hden : volume.real (hullGraphBody (Nat.succ_pos j₁) (appendCurve xs₁ w) :
+        Set (EuclideanSpace ℝ (Fin 2))) =
+      volume.real (hullGraphBody (Nat.succ_pos j₂) (appendCurve xs₂ w) :
+        Set (EuclideanSpace ℝ (Fin 2))) := by
+    rw [coe_hullGraphBody, coe_hullGraphBody, hullGraphSet_appendCurve, hullGraphSet_appendCurve,
+      convexHull_union_eq_of_convexHull_eq h]
+  rw [hnum, hden]
+
+private lemma curveGraph_decBase0_subset_convexHull_12 :
+    curveGraph (decBaseCurves 0) ⊆
+      convexHull ℝ (hullGraphSet ![decBaseCurves 1, decBaseCurves 2]) := by
+  rw [curveGraph_eq_range]
+  rintro _ ⟨t, rfl⟩
+  have h1 : planePt (t : ℝ) 1 ∈ convexHull ℝ (hullGraphSet ![decBaseCurves 1, decBaseCurves 2]) :=
+    planePt_mem_convexHull_hullGraphSet _ 0 t rfl (by simp [decBaseCurves])
+  have h2 : planePt (t : ℝ) (-1) ∈
+      convexHull ℝ (hullGraphSet ![decBaseCurves 1, decBaseCurves 2]) :=
+    planePt_mem_convexHull_hullGraphSet _ 1 t rfl (by simp [decBaseCurves])
+  simpa [decBaseCurves] using planePt_vert_mem_convexHull (by norm_num) (by norm_num) h2 h1
+
+private lemma hullGraphSet_eq_pair_of_two {j : ℕ} (ωs : Fin j → Fin 3) {a b : Fin 3}
+    (hab : ∀ k : Fin j, ωs k = a ∨ ωs k = b)
+    (ha : ∃ k : Fin j, ωs k = a) (hb : ∃ k : Fin j, ωs k = b) :
+    hullGraphSet (fun k ↦ decBaseCurves (ωs k)) =
+      hullGraphSet ![decBaseCurves a, decBaseCurves b] := by
+  apply Set.Subset.antisymm
+  · refine Set.iUnion_subset fun k ↦ ?_
+    rcases hab k with hka | hkb
+    · exact Set.subset_iUnion_of_subset (0 : Fin 2) (by simp [hka])
+    · exact Set.subset_iUnion_of_subset (1 : Fin 2) (by simp [hkb])
+  · refine Set.iUnion_subset fun i ↦ ?_
+    fin_cases i
+    · obtain ⟨k, hk⟩ := ha
+      exact Set.subset_iUnion_of_subset k (by simp [hk])
+    · obtain ⟨k, hk⟩ := hb
+      exact Set.subset_iUnion_of_subset k (by simp [hk])
+
+private lemma dec_convexHull_cases {j : ℕ} (hj : 1 ≤ j) (ωs : Fin j → Fin 3) :
+    (∃ a : Fin 3, ∀ k : Fin j, ωs k = a) ∨
+      convexHull ℝ (hullGraphSet (fun k ↦ decBaseCurves (ωs k))) =
+        convexHull ℝ (hullGraphSet ![decBaseCurves 0, decBaseCurves 1]) ∨
+      convexHull ℝ (hullGraphSet (fun k ↦ decBaseCurves (ωs k))) =
+        convexHull ℝ (hullGraphSet ![decBaseCurves 0, decBaseCurves 2]) ∨
+      convexHull ℝ (hullGraphSet (fun k ↦ decBaseCurves (ωs k))) =
+        convexHull ℝ (hullGraphSet ![decBaseCurves 1, decBaseCurves 2]) := by
+  have htri : ∀ k : Fin j, ωs k = 0 ∨ ωs k = 1 ∨ ωs k = 2 := fun k ↦ by
+    generalize ωs k = c
+    fin_cases c <;> simp
+  by_cases h0 : ∃ k : Fin j, ωs k = 0 <;>
+    by_cases h1 : ∃ k : Fin j, ωs k = 1 <;>
+    by_cases h2 : ∃ k : Fin j, ωs k = 2
+  · right; right; right
+    refine le_antisymm (convexHull_min ?_ (convex_convexHull ℝ _)) (convexHull_mono ?_)
+    · refine Set.iUnion_subset fun k ↦ ?_
+      rcases htri k with hk | hk | hk
+      · simpa [hk] using curveGraph_decBase0_subset_convexHull_12
+      · dsimp only; rw [hk]
+        exact (Set.subset_iUnion_of_subset (0 : Fin 2) (by simp)).trans (subset_convexHull ℝ _)
+      · dsimp only; rw [hk]
+        exact (Set.subset_iUnion_of_subset (1 : Fin 2) (by simp)).trans (subset_convexHull ℝ _)
+    · refine Set.iUnion_subset fun i ↦ ?_
+      fin_cases i
+      · obtain ⟨k, hk⟩ := h1; exact Set.subset_iUnion_of_subset k (by simp [hk])
+      · obtain ⟨k, hk⟩ := h2; exact Set.subset_iUnion_of_subset k (by simp [hk])
+  · right; left
+    rw [hullGraphSet_eq_pair_of_two ωs (fun k ↦ by
+      rcases htri k with hk | hk | hk
+      · exact Or.inl hk
+      · exact Or.inr hk
+      · exact absurd ⟨k, hk⟩ h2) h0 h1]
+  · right; right; left
+    rw [hullGraphSet_eq_pair_of_two ωs (fun k ↦ by
+      rcases htri k with hk | hk | hk
+      · exact Or.inl hk
+      · exact absurd ⟨k, hk⟩ h1
+      · exact Or.inr hk) h0 h2]
+  · left
+    refine ⟨0, fun k ↦ ?_⟩
+    rcases htri k with hk | hk | hk
+    · exact hk
+    · exact absurd ⟨k, hk⟩ h1
+    · exact absurd ⟨k, hk⟩ h2
+  · right; right; right
+    rw [hullGraphSet_eq_pair_of_two ωs (fun k ↦ by
+      rcases htri k with hk | hk | hk
+      · exact absurd ⟨k, hk⟩ h0
+      · exact Or.inl hk
+      · exact Or.inr hk) h1 h2]
+  · left
+    refine ⟨1, fun k ↦ ?_⟩
+    rcases htri k with hk | hk | hk
+    · exact absurd ⟨k, hk⟩ h0
+    · exact hk
+    · exact absurd ⟨k, hk⟩ h2
+  · left
+    refine ⟨2, fun k ↦ ?_⟩
+    rcases htri k with hk | hk | hk
+    · exact absurd ⟨k, hk⟩ h0
+    · exact absurd ⟨k, hk⟩ h1
+    · exact hk
+  · exfalso
+    let k₀ : Fin j := ⟨0, hj⟩
+    rcases htri k₀ with hk | hk | hk
+    · exact h0 ⟨k₀, hk⟩
+    · exact h1 ⟨k₀, hk⟩
+    · exact h2 ⟨k₀, hk⟩
+
+private lemma achKernel_dec_const_eq_zero {j : ℕ} (hj : 1 ≤ j) (w : Curve) {a : Fin 3}
+    {ωs : Fin j → Fin 3} (ha : ∀ k : Fin j, ωs k = a) :
+    achKernel j w (fun k ↦ decBaseCurves (ωs k)) = 0 := by
+  rw [achKernel_def, dite_eq_left hj]
+  have hconst : ∃ c : ℝ, ∀ k : Fin j, ∀ t : Set.Icc (0 : ℝ) 1, decBaseCurves (ωs k) t = c := by
+    fin_cases a
+    · exact ⟨0, fun k _ ↦ by simp [ha k, decBaseCurves]⟩
+    · exact ⟨1, fun k _ ↦ by simp [ha k, decBaseCurves]⟩
+    · exact ⟨-1, fun k _ ↦ by simp [ha k, decBaseCurves]⟩
+  obtain ⟨c, hc⟩ := hconst
+  rw [volumeReal_hullGraphBody_const_eq hj _ c hc, zero_div]
+
+private lemma achDepth_decSampleProb_le_zero {j : ℕ} (hj : 1 ≤ j) (w : Curve) :
+    achDepth j w decSampleProb ≤ achDepth j 0 decSampleProb := by
+  rw [decSampleProb, achDepth_uniformFinProb, achDepth_uniformFinProb]
+  refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun ωs _ ↦ ?_) (by positivity)
+  rcases dec_convexHull_cases hj ωs with ⟨a, ha⟩ | h01 | h02 | h12
+  · rw [achKernel_dec_const_eq_zero hj w ha, achKernel_dec_const_eq_zero hj 0 ha]
+  · rw [achKernel_eq_of_convexHull_eq hj (by decide : 1 ≤ 2) 0 h01, achKernel_decPair_zero_01]
+    exact achKernel_le_one j w _
+  · rw [achKernel_eq_of_convexHull_eq hj (by decide : 1 ≤ 2) 0 h02, achKernel_decPair_zero_02]
+    exact achKernel_le_one j w _
+  · rw [achKernel_eq_of_convexHull_eq hj (by decide : 1 ≤ 2) 0 h12, achKernel_decPair_zero_12]
+    exact achKernel_le_one j w _
+
+private lemma achDepth_decSampleProb_mid_lt_far {j : ℕ} (hj : 2 ≤ j) :
+    achDepth j decMidCurve decSampleProb < achDepth j decFarCurve decSampleProb := by
+  have hj1 : 1 ≤ j := by omega
+  rw [decSampleProb, achDepth_uniformFinProb, achDepth_uniformFinProb]
+  have hle : ∀ ωs : Fin j → Fin 3,
+      achKernel j decMidCurve (fun k ↦ decBaseCurves (ωs k)) ≤
+        achKernel j decFarCurve (fun k ↦ decBaseCurves (ωs k)) := fun ωs ↦ by
+    rcases dec_convexHull_cases hj1 ωs with ⟨a, ha⟩ | h01 | h02 | h12
+    · rw [achKernel_dec_const_eq_zero hj1 decMidCurve ha,
+        achKernel_dec_const_eq_zero hj1 decFarCurve ha]
+    · rw [achKernel_eq_of_convexHull_eq hj1 (by decide : 1 ≤ 2) decMidCurve h01,
+        achKernel_eq_of_convexHull_eq hj1 (by decide : 1 ≤ 2) decFarCurve h01,
+        achKernel_decPair_mid_01, achKernel_decPair_far_01]
+    · rw [achKernel_eq_of_convexHull_eq hj1 (by decide : 1 ≤ 2) decMidCurve h02,
+        achKernel_eq_of_convexHull_eq hj1 (by decide : 1 ≤ 2) decFarCurve h02,
+        achKernel_decPair_mid_02, achKernel_decPair_far_02]
+      norm_num
+    · rw [achKernel_eq_of_convexHull_eq hj1 (by decide : 1 ≤ 2) decMidCurve h12,
+        achKernel_eq_of_convexHull_eq hj1 (by decide : 1 ≤ 2) decFarCurve h12,
+        achKernel_decPair_mid_12, achKernel_decPair_far_12]
+  let ω₀ : Fin j → Fin 3 := fun k ↦ if k.1 = 0 then 0 else 2
+  have h02_eq : hullGraphSet (fun k ↦ decBaseCurves (ω₀ k)) =
+      hullGraphSet ![decBaseCurves 0, decBaseCurves 2] :=
+    hullGraphSet_eq_pair_of_two ω₀ (fun k ↦ by
+      dsimp [ω₀]; split_ifs <;> [exact Or.inl rfl; exact Or.inr rfl])
+      ⟨⟨0, hj1⟩, by simp [ω₀]⟩ ⟨⟨1, hj⟩, by simp [ω₀]⟩
+  have h02 : convexHull ℝ (hullGraphSet (fun k ↦ decBaseCurves (ω₀ k))) =
+      convexHull ℝ (hullGraphSet ![decBaseCurves 0, decBaseCurves 2]) :=
+    congrArg (convexHull ℝ) h02_eq
+  have hlt : achKernel j decMidCurve (fun k ↦ decBaseCurves (ω₀ k)) <
+      achKernel j decFarCurve (fun k ↦ decBaseCurves (ω₀ k)) := by
+    rw [achKernel_eq_of_convexHull_eq hj1 (by decide : 1 ≤ 2) decMidCurve h02,
+      achKernel_eq_of_convexHull_eq hj1 (by decide : 1 ≤ 2) decFarCurve h02,
+      achKernel_decPair_mid_02, achKernel_decPair_far_02]
+    norm_num
+  have hsum : ∑ ωs : Fin j → Fin 3, achKernel j decMidCurve (fun k ↦ decBaseCurves (ωs k)) <
+      ∑ ωs : Fin j → Fin 3, achKernel j decFarCurve (fun k ↦ decBaseCurves (ωs k)) :=
+    Finset.sum_lt_sum (fun ωs _ ↦ hle ωs) ⟨ω₀, Finset.mem_univ ω₀, hlt⟩
+  exact mul_lt_mul_of_pos_left hsum (by positivity)
+
+private lemma dec_dist_min :
+    0 < min (dist decMidCurve 0) (dist decMidCurve decFarCurve) := by
+  rw [dist_decMid_zero, dist_decMid_decFar]
+  norm_num
+
+private lemma dec_dist_max :
+    max (dist decMidCurve 0) (dist decMidCurve decFarCurve) < dist decFarCurve 0 := by
+  rw [dist_decMid_zero, dist_decMid_decFar, dist_decFar_zero]
+  norm_num
+
+/-- For every `1 ≤ J`, degree-`J` population ACH depth `achDepth J` does not satisfy
+`IsDecreasingFromDeepestDepth` (Proposition 3.1, Appendix A.5.2,
+`Robust_FSD_arxiv.tex:227,556-573`): for `decSampleProb`, `0` maximizes
+`achDepth J · decSampleProb`, yet `decFarCurve` is strictly further from `0` than `decMidCurve`
+without having strictly smaller depth. -/
+theorem not_isDecreasingFromDeepestDepth_achDepth {J : ℕ} (hJ : 1 ≤ J) :
+    ¬ IsDecreasingFromDeepestDepth (achDepth J) := by
+  intro hdec
+  rw [isDecreasingFromDeepestDepth_def] at hdec
+  have hbdd : BddAbove (Set.range fun w : Curve ↦ achDepth J w decSampleProb) :=
+    ⟨1, by rintro _ ⟨w, rfl⟩; exact achDepth_le_one J w decSampleProb⟩
+  have hsup : achDepth J 0 decSampleProb =
+      sSup (Set.range fun w : Curve ↦ achDepth J w decSampleProb) :=
+    le_antisymm (le_csSup hbdd (Set.mem_range_self 0))
+      (csSup_le (Set.range_nonempty _) fun y ⟨w, hw⟩ ↦ by
+        rw [← hw]
+        exact achDepth_decSampleProb_le_zero hJ w)
+  have hlt := (hdec decSampleProb 0 decFarCurve decMidCurve hsup dec_dist_min dec_dist_max).1
+  rcases eq_or_lt_of_le hJ with rfl | hJ2
+  · rw [achDepth_decSampleProb_one, achDepth_decSampleProb_one] at hlt
+    exact lt_irrefl 0 hlt
+  · exact absurd hlt (not_lt_of_ge (achDepth_decSampleProb_mid_lt_far hJ2).le)
+
+/-- For every `1 ≤ J`, average population ACH depth `avgAchDepth J` does not satisfy
+`IsDecreasingFromDeepestDepth` (Proposition 3.1, Appendix A.5.2,
+`Robust_FSD_arxiv.tex:227,556-573`). -/
+theorem not_isDecreasingFromDeepestDepth_avgAchDepth {J : ℕ} (hJ : 1 ≤ J) :
+    ¬ IsDecreasingFromDeepestDepth (avgAchDepth J) := by
+  intro hdec
+  rw [isDecreasingFromDeepestDepth_def] at hdec
+  have hbdd : BddAbove (Set.range fun w : Curve ↦ avgAchDepth J w decSampleProb) :=
+    ⟨1, by rintro _ ⟨w, rfl⟩; exact avgAchDepth_le_one J w decSampleProb⟩
+  have hsup : avgAchDepth J 0 decSampleProb =
+      sSup (Set.range fun w : Curve ↦ avgAchDepth J w decSampleProb) := by
+    refine le_antisymm (le_csSup hbdd (Set.mem_range_self 0))
+      (csSup_le (Set.range_nonempty _) fun y ⟨w, hw⟩ ↦ ?_)
+    dsimp only at hw
+    rw [← hw, avgAchDepth_def, avgAchDepth_def]
+    exact mul_le_mul_of_nonneg_left
+      (Finset.sum_le_sum fun j hj ↦ achDepth_decSampleProb_le_zero (Finset.mem_Icc.mp hj).1 w)
+      (by positivity)
+  have hlt := (hdec decSampleProb 0 decFarCurve decMidCurve hsup dec_dist_min dec_dist_max).1
+  rcases eq_or_lt_of_le hJ with rfl | hJ2
+  · simp only [avgAchDepth_def, Finset.Icc_self, Finset.sum_singleton,
+      achDepth_decSampleProb_one, mul_zero] at hlt
+    exact lt_irrefl 0 hlt
+  · have hle :
+        avgAchDepth J decMidCurve decSampleProb ≤ avgAchDepth J decFarCurve decSampleProb := by
+      rw [avgAchDepth_def, avgAchDepth_def]
+      refine mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun j hj ↦ ?_) (by positivity)
+      have hj1 : 1 ≤ j := (Finset.mem_Icc.mp hj).1
+      rcases eq_or_lt_of_le hj1 with rfl | hj2
+      · rw [achDepth_decSampleProb_one, achDepth_decSampleProb_one]
+      · exact (achDepth_decSampleProb_mid_lt_far hj2).le
+    exact absurd hlt (not_lt_of_ge hle)
+
 /-- Degree-`2` population ACH depth `achDepth 2` does not satisfy
-`IsDecreasingFromDeepestDepth` (Proposition 3.1, Appendix A.5.2, ). -/
+`IsDecreasingFromDeepestDepth` (Proposition 3.1, Appendix A.5.2,
+`Robust_FSD_arxiv.tex:227,556-573`). -/
 theorem not_isDecreasingFromDeepestDepth_achDepth_two :
     ¬ IsDecreasingFromDeepestDepth (achDepth 2) := by
   intro hdec
@@ -414,18 +699,13 @@ theorem not_isDecreasingFromDeepestDepth_achDepth_two :
       (csSup_le (Set.range_nonempty _) fun y ⟨w, hw⟩ ↦ by
         rw [← hw]
         exact (achDepth_decSampleProb_two_le w).trans_eq achDepth_decSampleProb_zero_two.symm)
-  have hmin : 0 < min (dist decMidCurve 0) (dist decMidCurve decFarCurve) := by
-    rw [dist_decMid_zero, dist_decMid_decFar]
-    norm_num
-  have hmax : max (dist decMidCurve 0) (dist decMidCurve decFarCurve) < dist decFarCurve 0 := by
-    rw [dist_decMid_zero, dist_decMid_decFar, dist_decFar_zero]
-    norm_num
-  have hlt := (hdec decSampleProb 0 decFarCurve decMidCurve hsup hmin hmax).1
+  have hlt := (hdec decSampleProb 0 decFarCurve decMidCurve hsup dec_dist_min dec_dist_max).1
   rw [achDepth_decSampleProb_far_two, achDepth_decSampleProb_mid_two] at hlt
   norm_num at hlt
 
 /-- Average population ACH depth `avgAchDepth 2` does not satisfy
-`IsDecreasingFromDeepestDepth` (Proposition 3.1, Appendix A.5.2, ). -/
+`IsDecreasingFromDeepestDepth` (Proposition 3.1, Appendix A.5.2,
+`Robust_FSD_arxiv.tex:227,556-573`). -/
 theorem not_isDecreasingFromDeepestDepth_avgAchDepth_two :
     ¬ IsDecreasingFromDeepestDepth (avgAchDepth 2) := by
   intro hdec
@@ -452,13 +732,7 @@ theorem not_isDecreasingFromDeepestDepth_avgAchDepth_two :
         dsimp only at hw
         rw [← hw, h0, havg_eq w]
         linarith [achDepth_decSampleProb_two_le w])
-  have hmin : 0 < min (dist decMidCurve 0) (dist decMidCurve decFarCurve) := by
-    rw [dist_decMid_zero, dist_decMid_decFar]
-    norm_num
-  have hmax : max (dist decMidCurve 0) (dist decMidCurve decFarCurve) < dist decFarCurve 0 := by
-    rw [dist_decMid_zero, dist_decMid_decFar, dist_decFar_zero]
-    norm_num
-  have hlt := (hdec decSampleProb 0 decFarCurve decMidCurve hsup hmin hmax).1
+  have hlt := (hdec decSampleProb 0 decFarCurve decMidCurve hsup dec_dist_min dec_dist_max).1
   rw [havg_eq decFarCurve, havg_eq decMidCurve, achDepth_decSampleProb_far_two,
     achDepth_decSampleProb_mid_two] at hlt
   norm_num at hlt
@@ -522,9 +796,10 @@ private lemma achDepth_lineRayProb_one (x : Curve) :
   simp_rw [hzero]
   simp
 
-/-- Degree-`1` population ACH depth `achDepth 1` fails `IsNonDegenerateDepth`: for the non-atomic
-distribution `lineRayProb` supported on linear functions `t ↦ u * t`, `achDepth 1 x lineRayProb = 0`
-for every `x : Curve`. -/
+/-- Degree-`1` population ACH depth `achDepth 1` fails `IsNonDegenerateDepth`
+(Proposition 3.1, Section 2.2, `Robust_FSD_arxiv.tex:151,227`): for the
+non-atomic distribution `lineRayProb` supported on linear functions `t ↦ u * t`,
+`achDepth 1 x lineRayProb = 0` for every `x : Curve`. -/
 theorem not_isNonDegenerateDepth_achDepth_one :
     ¬ IsNonDegenerateDepth (achDepth 1) := by
   intro hnd
@@ -538,7 +813,8 @@ theorem not_isNonDegenerateDepth_achDepth_one :
   exact lt_irrefl 0 hlt
 
 /-- Average population ACH depth `avgAchDepth 1` fails `IsNonDegenerateDepth` since
-`avgAchDepth 1 = achDepth 1`. -/
+`avgAchDepth 1 = achDepth 1`
+(Proposition 3.1, Section 2.2, `Robust_FSD_arxiv.tex:151,227`). -/
 theorem not_isNonDegenerateDepth_avgAchDepth_one :
     ¬ IsNonDegenerateDepth (avgAchDepth 1) := by
   intro hnd
@@ -731,7 +1007,8 @@ private lemma tendsto_diracProb_scaledTent :
   exact (levyProkhorovDist_dirac_le _ _).trans_lt hcurve
 
 /-- For every `1 ≤ J`, `achDepth J 0` fails continuity with respect to the Lévy-Prokhorov distance
-at the Dirac mass at `0` (Proposition 3.1 boundary note, ). -/
+at the Dirac mass at `0` (Proposition 3.1, Section 2.2, Appendix A.2,
+`Robust_FSD_arxiv.tex:162-163,227,475-490`). -/
 theorem not_isContinuousAtMeasureDepth_achDepth_dirac_zero {J : ℕ} (hJ : 1 ≤ J) :
     ¬ IsContinuousAtMeasureDepth (achDepth J)
       (⟨Measure.dirac 0, Measure.dirac.isProbabilityMeasure⟩ : ProbabilityMeasure Curve) := by
@@ -750,7 +1027,8 @@ theorem not_isContinuousAtMeasureDepth_achDepth_dirac_zero {J : ℕ} (hJ : 1 ≤
   exact one_ne_zero (tendsto_const_nhds_iff.mp hlimVal)
 
 /-- For every `1 ≤ J`, `avgAchDepth J 0` fails continuity with respect to the Lévy-Prokhorov
-distance at the Dirac mass at `0` (Proposition 3.1 boundary note, ). -/
+distance at the Dirac mass at `0` (Proposition 3.1, Section 2.2, Appendix A.2,
+`Robust_FSD_arxiv.tex:162-163,227,475-490`). -/
 theorem not_isContinuousAtMeasureDepth_avgAchDepth_dirac_zero {J : ℕ} (hJ : 1 ≤ J) :
     ¬ IsContinuousAtMeasureDepth (avgAchDepth J)
       (⟨Measure.dirac 0, Measure.dirac.isProbabilityMeasure⟩ : ProbabilityMeasure Curve) := by
@@ -1008,7 +1286,7 @@ private lemma achDepth_unifTentProb_eq_one {j : ℕ} (hj : 1 ≤ j) {r : ℝ} (h
 
 /-- For every `1 ≤ J`, `achDepth J` fails uniform continuity in `P` with respect to the
 Lévy-Prokhorov distance even when restricted to non-atomic distributions (Proposition 3.1,
-). -/
+Section 2.2, Appendix A.2, `Robust_FSD_arxiv.tex:162-163,227,475-490`). -/
 theorem not_isUniformlyContinuousOnMeasuresDepth_achDepth_nonatomic {J : ℕ} (hJ : 1 ≤ J) :
     ¬ IsUniformlyContinuousOnMeasuresDepth (achDepth J)
       {P : ProbabilityMeasure Curve | NullSingletonClass (P : Measure Curve)} := by
@@ -1037,7 +1315,7 @@ theorem not_isUniformlyContinuousOnMeasuresDepth_achDepth_nonatomic {J : ℕ} (h
 
 /-- For every `1 ≤ J`, `avgAchDepth J` fails uniform continuity in `P` with respect to the
 Lévy-Prokhorov distance even when restricted to non-atomic distributions (Proposition 3.1,
-). -/
+Section 2.2, Appendix A.2, `Robust_FSD_arxiv.tex:162-163,227,475-490`). -/
 theorem not_isUniformlyContinuousOnMeasuresDepth_avgAchDepth_nonatomic {J : ℕ} (hJ : 1 ≤ J) :
     ¬ IsUniformlyContinuousOnMeasuresDepth (avgAchDepth J)
       {P : ProbabilityMeasure Curve | NullSingletonClass (P : Measure Curve)} := by

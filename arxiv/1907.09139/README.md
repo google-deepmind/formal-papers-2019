@@ -1,5 +1,7 @@
 # A Laplacian on the Full Shift Space (`arXiv:1907.09139v5`)
 
+> This formalization is of v5 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`) formalization of Shrihari Sridharan and Sharvari Neetin Tikekar, *A Laplacian on the Full Shift Space* (`arXiv:1907.09139v5`, submitted 2019-07-22, updated 2021-05-25).
 
 ## Formalization Notes

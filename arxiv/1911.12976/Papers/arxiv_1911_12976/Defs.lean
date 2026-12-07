@@ -21,7 +21,7 @@ import TauCeti.Probability.ProbabilityMassFunction.Finite
 # Time-Varying MDPs, Trajectories, Visitation Counters, and CCMLE
 
 Core definitions and foundational API for *Learning and Planning for Time-Varying MDPs Using
-Maximum Likelihood Estimation* (`arXiv:1911.12976v1`), proved under standard Lean axioms.
+Maximum Likelihood Estimation* (`arXiv:1911.12976v2`), proved under standard Lean axioms.
 
 ## Main declarations
 

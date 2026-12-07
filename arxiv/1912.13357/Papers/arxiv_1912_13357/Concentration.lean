@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Achraf Bahamou, Donald Goldfarb, "A Dynamic
-   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v1),
+   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v2),
    https://arxiv.org/abs/1912.13357. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ import PaperLib.Optimization.SelfConcordant.MatrixBounds
 
 Formalizes the probabilistic concentration bounds and Markov tail estimates from Achraf Bahamou
 and Donald Goldfarb, *A Dynamic Sampling Adaptive-SGD Method for Machine Learning*
-(`arXiv:1912.13357v1`):
+(`arXiv:1912.13357v2`):
 
 1. **Hessian sub-sampling concentration** (`hessian_subsampling_concentration`): under uniform
    positive-semidefinite bounds `0 ≼ H_j ≼ M I` on independent sub-sampled Hessians and
@@ -48,7 +48,7 @@ and Donald Goldfarb, *A Dynamic Sampling Adaptive-SGD Method for Machine Learnin
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:1912.13357v1`):
+Read against `main.tex` (`arXiv:1912.13357v2`):
 
 * Section 4.3, Lemma 2 and Equation `(5)` (`main.tex:370-381`, citing Roosta-Khorasani and
   Mahoney 2019, Lemma 2): `hessian_subsampling_concentration`.

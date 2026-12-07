@@ -1,5 +1,7 @@
 # Lean 4 Formalization of *An efficient container lemma* (`arXiv:1910.09208v2`)
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This package contains a complete Lean 4 formalization of József Balogh and Wojciech Samotij,
 *"An efficient container lemma"*, `arXiv:1910.09208v2` (*Discrete Analysis* 2020:17), proved
 under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside

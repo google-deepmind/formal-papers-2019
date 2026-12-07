@@ -1,5 +1,7 @@
 # Integrality over ideal semifiltrations
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Darij Grinberg's preprint *Integrality over ideal semifiltrations* (`arXiv:1907.06125v1`, 2019-07-13).
 
 ## Formalization Notes

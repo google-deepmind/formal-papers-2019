@@ -1,5 +1,7 @@
 # A Double Sylvester Determinant (`arXiv:1901.11109v3`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Darij Grinberg's paper *A double Sylvester determinant* (`arXiv:1901.11109v3`).
 
 ## Source & Attribution

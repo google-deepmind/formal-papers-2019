@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Achraf Bahamou, Donald Goldfarb, "A Dynamic
-   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v1),
+   Sampling Adaptive-SGD Method for Machine Learning", arXiv:1912.13357 (v2),
    https://arxiv.org/abs/1912.13357. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -25,7 +25,7 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 Formalizes the core definitions, standing regularity assumptions, batch-size update tests, and
 adaptive-stepsize update rules from Achraf Bahamou and Donald Goldfarb, *A Dynamic Sampling
-Adaptive-SGD Method for Machine Learning* (`arXiv:1912.13357v1`):
+Adaptive-SGD Method for Machine Learning* (`arXiv:1912.13357v2`):
 
 1. **Finite-sum and sub-sampled objectives, gradients, and Hessians** (`empObj`, `subObj`,
    `subGrad`, `subHessianMat`), together with local curvature norms (`localGradNorm` $\delta_k$,
@@ -61,7 +61,7 @@ Adaptive-SGD Method for Machine Learning* (`arXiv:1912.13357v1`):
 
 ## Source correspondence
 
-Read against `main.tex` (`arXiv:1912.13357v1`):
+Read against `main.tex` (`arXiv:1912.13357v2`):
 
 * Section 1 Equation `(2)` and Section 4.1 Equation `(3)` (`main.tex:242-304`):
   `empObj`, `subObj`, `subGrad`, `subHessianMat`, `searchDir`, `localGradNorm`,

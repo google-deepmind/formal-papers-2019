@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 
 This module formalizes Theorem 8 (lines 1172–1215) of Edyta Bartnicka and Metod Saniga,
 *Affine and Projective Planes Linked with Projective Lines over Certain Rings of Lower Triangular
-Matrices* (`arXiv:1903.04287v1`), extending every order-`3` affine plane associated with `ℙ(T_3(q))`
+Matrices* (`arXiv:1903.04287v2`), extending every order-`3` affine plane associated with `ℙ(T_3(q))`
 to a combinatorial projective plane of order `q` under standard Lean axioms by adjoining the
 `q + 1` points at infinity `orderThreeInfinityPoint x₁₁ y₁₁` and the outlier free cyclic line at
 infinity `orderThreeInfinityLine x₂₂ y₂₂`.

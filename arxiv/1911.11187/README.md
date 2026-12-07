@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1911.11187v1`: Reverse Integral Hardy Inequality on Metric Measure Spaces
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 This directory contains a Lean 4 formalization of Aidyn Kassymov, Michael Ruzhansky, and Durvudkhan
 Suragan, *Reverse integral Hardy inequality on metric measure spaces* (`arXiv:1911.11187v1`), proved
 from standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
@@ -274,13 +276,3 @@ satisfying every hypothesis simultaneously.
   `TauCeti.UpperHalfSpace ℝ` (`upperHalfSpaceHyperbolic2`) and `EuclideanSpace ℝ (Fin 2)`
   (`euclideanCartanHadamard2`), and joint non-vacuity + disproof theorems for Corollaries 3.3, 3.4,
   and 3.5(i)–(iv).
-
-## Refuted Key Results
-
-- **Theorem 2.4 (`main.tex:354-367`, arXiv:1911.11187v1)**: Refuted by `Papers.arxiv_1911_11187.not_reverse_hardy_iff_d1_pos`, `Papers.arxiv_1911_11187.not_reverse_hardy_constant_bounds`, and `Papers.arxiv_1911_11187.not_reverse_hardy_even_for_strictly_positive_functions` (with general obstruction `Papers.arxiv_1911_11187.not_reverseHardyInequalityWith_of_ball_compl_pos` and joint non-vacuity witness `Papers.arxiv_1911_11187.euclidean_d1_d2_nonvacuous` on $(\mathbb{R}^2, \mathrm{volume})$); see `## Formalization Notes`.
-- **Theorem 2.5 (`main.tex:504-518`, arXiv:1911.11187v1)**: Refuted by `Papers.arxiv_1911_11187.not_conjugate_reverse_hardy_iff_d2_pos` and `Papers.arxiv_1911_11187.not_conjugate_reverse_hardy_constant_bounds` (with general obstruction `Papers.arxiv_1911_11187.not_conjugateReverseHardyInequalityWith_of_ball_compl_pos` and joint non-vacuity witness `Papers.arxiv_1911_11187.euclidean_d1_d2_nonvacuous` on $(\mathbb{R}^2, \mathrm{volume})$); see `## Formalization Notes`.
-- **Corollary 3.1 (`main.tex:665-682`, arXiv:1911.11187v1)**: Refuted by `Papers.arxiv_1911_11187.not_corollary_3_1_iff` and `Papers.arxiv_1911_11187.not_corollary_3_1_constant_bounds` (with joint non-vacuity witness `Papers.arxiv_1911_11187.corollary_3_1_hypotheses_nonvacuous` on the non-abelian 3D Heisenberg Lie group `TauCeti.Nil` of homogeneous dimension $Q = 4$); see `## Formalization Notes`.
-- **Corollary 3.2 (`main.tex:720-737`, arXiv:1911.11187v1)**: Refuted by `Papers.arxiv_1911_11187.not_corollary_3_2_iff` and `Papers.arxiv_1911_11187.not_corollary_3_2_constant_bounds` (with joint non-vacuity witness `Papers.arxiv_1911_11187.corollary_3_2_hypotheses_nonvacuous` on the non-abelian 3D Heisenberg Lie group `TauCeti.Nil` of homogeneous dimension $Q = 4$); see `## Formalization Notes`.
-- **Corollary 3.3 (`main.tex:747-756`, arXiv:1911.11187v1)**: Refuted by `Papers.arxiv_1911_11187.not_corollary_3_3` (with joint non-vacuity witness `Papers.arxiv_1911_11187.corollary_3_3_hypotheses_nonvacuous` on the 2D hyperbolic upper half-plane `TauCeti.UpperHalfSpace ℝ`); see `## Formalization Notes`.
-- **Corollary 3.4 (`main.tex:803-810`, arXiv:1911.11187v1)**: Refuted by `Papers.arxiv_1911_11187.not_corollary_3_4` (with joint non-vacuity witness `Papers.arxiv_1911_11187.corollary_3_4_hypotheses_nonvacuous` on the 2D hyperbolic upper half-plane `TauCeti.UpperHalfSpace ℝ`); see `## Formalization Notes`.
-- **Corollary 3.5 (`main.tex:864-894`, arXiv:1911.11187v1)**: Refuted across all four curvature/operator cases by `Papers.arxiv_1911_11187.not_corollary_3_5_i`, `Papers.arxiv_1911_11187.not_corollary_3_5_ii`, `Papers.arxiv_1911_11187.not_corollary_3_5_iii`, and `Papers.arxiv_1911_11187.not_corollary_3_5_iv` (with joint non-vacuity witnesses `Papers.arxiv_1911_11187.corollary_3_5_i_hypotheses_nonvacuous`, `Papers.arxiv_1911_11187.corollary_3_5_ii_hypotheses_nonvacuous`, `Papers.arxiv_1911_11187.corollary_3_5_iii_hypotheses_nonvacuous`, and `Papers.arxiv_1911_11187.corollary_3_5_iv_hypotheses_nonvacuous`); see `## Formalization Notes`.

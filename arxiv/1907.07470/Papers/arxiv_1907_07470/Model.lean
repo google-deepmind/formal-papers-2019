@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lars Siemer, Ivan Ovsyannikov, Jens D. M.
    Rademacher, "Inhomogeneous domain walls in spintronic nanowires", arXiv:1907.07470,
-   https://arxiv.org/abs/1907.07470v1, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
+   https://arxiv.org/abs/1907.07470v2, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -30,7 +30,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 This module defines the canonical 3D magnetization carrier, the Landau-Lifschitz-Gilbert-Slonczewski
 (LLGS) and Landau-Lifschitz-Gilbert (LLG) PDEs, spatially homogeneous equilibria, spherical
 magnetization coordinates, and the singular and desingularized blow-up coherent-structure ODEs for
-`arXiv:1907.07470v1` (*Inhomogeneous domain walls in spintronic nanowires*, L. Siemer,
+`arXiv:1907.07470v2` (*Inhomogeneous domain walls in spintronic nanowires*, L. Siemer,
 I. Ovsyannikov, and J. D. M. Rademacher), proved under standard Lean axioms.
 
 ## Main declarations

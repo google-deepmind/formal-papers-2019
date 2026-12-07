@@ -57,10 +57,10 @@ positive-definite tempered distributions, Lemma 2.1, and Lemma 2.2) of Nir Lev a
 
 ## Source correspondence
 Compiled `main.tex` (`arXiv:1904.12262v4`): Section 2.2 (lines
-567–654, `\label{lemB1}`, `\label{lemC2}`) and Section 3.1 (lines 909–928).
+567–654, Lemmas 2.1–2.2) and Section 3.1 (lines 909–928).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -426,7 +426,7 @@ variable {d : ℕ}
 
 /-- A tempered distribution `α` on `ℝ^d` is *positive* if `α φ` is a nonnegative real number for
 every nonnegative real-valued Schwartz function `φ`. -/
-def IsPositiveTempered (α : 𝓢'(EuclideanSpace ℝ (Fin d), ℂ)) : Prop :=
+@[expose] def IsPositiveTempered (α : 𝓢'(EuclideanSpace ℝ (Fin d), ℂ)) : Prop :=
   ∀ φ : 𝓢(EuclideanSpace ℝ (Fin d), ℂ),
     (∀ x, (φ x).im = 0 ∧ 0 ≤ (φ x).re) → (α φ).im = 0 ∧ 0 ≤ (α φ).re
 
@@ -452,7 +452,7 @@ theorem isPositiveTempered_toTemperedDistribution
 
 /-- A tempered distribution `α` on `ℝ^d` is *positive-definite* if its Fourier transform `𝓕 α` is
 a positive tempered distribution. -/
-def IsPositiveDefiniteTempered (α : 𝓢'(EuclideanSpace ℝ (Fin d), ℂ)) : Prop :=
+@[expose] def IsPositiveDefiniteTempered (α : 𝓢'(EuclideanSpace ℝ (Fin d), ℂ)) : Prop :=
   IsPositiveTempered (𝓕 α)
 
 theorem isPositiveDefiniteTempered_def (α : 𝓢'(EuclideanSpace ℝ (Fin d), ℂ)) :
@@ -635,7 +635,7 @@ theorem isTranslationBounded_of_fourier_eq_measure
   rw [← ENNReal.ofReal_toReal (measure_ball_lt_top (μ := σ)).ne]
   exact (ENNReal.ofReal_le_ofReal hle_real).trans_eq (ENNReal.ofReal_eq_coe_nnreal hB0)
 
-/-- **Lemma 2.1 (`lemB1`)**: if `ν` is a finite Borel measure on `ℝ^d` and `μ` is a
+/-- **Lemma 2.1**: if `ν` is a finite Borel measure on `ℝ^d` and `μ` is a
 translation-bounded Borel measure whose distributional Fourier transform is represented by a
 locally finite positive Borel measure `σ` (`∫ 𝓕 φ ∂μ = ∫ φ ∂σ` for all `φ ∈ 𝓢(ℝ^d, ℂ)`), then `σ`
 is translation-bounded and `∫ 𝓕 φ ∂(μ ∗ ν) = ∫ t, φ t * fourierMeasure ν t ∂σ` for all
@@ -889,7 +889,7 @@ private lemma integral_mul_conv_eq_swap
   exact integral_congr_ae (.of_forall fun u ↦ by
     dsimp only; simp_rw [add_comm _ u]; rw [integral_smul_const])
 
-/-- **Lemma 2.2 (`lemC2`)**: if `f ∈ L¹(ℝ^d)` (`Integrable f volume`), `{μs}` is a uniformly
+/-- **Lemma 2.2**: if `f ∈ L¹(ℝ^d)` (`Integrable f volume`), `{μs}` is a uniformly
 translation-bounded sequence of positive Borel measures converging vaguely to `μ`, and
 `(f ∗ μs n)(x) = 1` a.e. for every `n`, then `(f ∗ μ)(x) = 1` a.e. -/
 theorem conv_ae_eq_one_of_tendsto_vague

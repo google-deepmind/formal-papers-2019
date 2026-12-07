@@ -1,5 +1,7 @@
 # Stochastic Galerkin Finite Volume Shallow Flow Model: Well-Balanced Treatment Over Uncertain Topography (`arXiv:1907.06421v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 - **Authors**: James Shaw, Georges Kesserwani
 - **Title**: *Stochastic Galerkin finite volume shallow flow model: well-balanced treatment over uncertain topography*
 - **Formalized Version**: `arXiv:1907.06421v1` (staged preprint dated `2019-07-15`, compiled from `main.tex`)

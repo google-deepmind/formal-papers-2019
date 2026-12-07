@@ -1,5 +1,7 @@
 # Lifting Theorems for Equality (`lipics-stacs-2019-50`)
 
+> This formalization is of the published version of the paper (DOI `10.4230/LIPIcs.STACS.2019.50`) — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then, e.g. in a subsequent revision or extended publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of *Lifting Theorems for Equality* (LIPIcs STACS 2019, article 50), proving deterministic query-to-communication lifting theorems for the Equality, Disjointness, and NOR gadgets, together with the total-function Fourier-rank lifting argument, the refutation of Conjecture 4, the relations among $0$-query, AND-query, and leaf-count decision-tree complexities, and tight bounds for Bob's tea-break puzzle.
 
 ## Source & Attribution

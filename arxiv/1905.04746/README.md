@@ -1,13 +1,15 @@
-# Generalized Lyndon Factorizations of Infinite Words (`arXiv:1905.04746v1`)
+# Generalized Lyndon Factorizations of Infinite Words (`arXiv:1905.04746v2`)
 
-Lean 4 formalization of Amanda Burcroff and Eric Winsor, *Generalized Lyndon Factorizations of Infinite Words* (`arXiv:1905.04746v1`, 2019), establishing existence and uniqueness of nonincreasing factorizations of arbitrary right-infinite words into finite and infinite generalized Lyndon words over arbitrary position-dependent linearly ordered alphabets.
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Amanda Burcroff and Eric Winsor, *Generalized Lyndon Factorizations of Infinite Words* (`arXiv:1905.04746v2`, 2019), establishing existence and uniqueness of nonincreasing factorizations of arbitrary right-infinite words into finite and infinite generalized Lyndon words over arbitrary position-dependent linearly ordered alphabets.
 
 ## Source & Attribution
 
 - **Title**: *Generalized Lyndon Factorizations of Infinite Words*
 - **Author(s)**: Amanda Burcroff, Eric Winsor
 - **Copyright**: Copyright © 2019 Amanda Burcroff, Eric Winsor (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1905.04746 (`arXiv:1905.04746v1`); arXiv math.CO (2019)
+- **Source**: https://arxiv.org/abs/1905.04746 (`arXiv:1905.04746v2`); arXiv math.CO (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` (`## Formalization Notes`) files are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -25,25 +27,25 @@ Lean 4 formalization of Amanda Burcroff and Eric Winsor, *Generalized Lyndon Fac
 
 ## Formalization Notes
 
-Three minor statement discrepancies and several typographical slips in `main.tex` (`arXiv:1905.04746v1`) were resolved during formalization (each discrepancy is proved false as literally stated by explicit counterexamples under standard Lean axioms, and repaired so every downstream theorem holds unconditionally):
+Three minor statement discrepancies and several typographical slips in `main.tex` (`arXiv:1905.04746v2`) were resolved during formalization (each discrepancy is proved false as literally stated by explicit counterexamples under standard Lean axioms, and repaired so every downstream theorem holds unconditionally):
 
-1. **Lemma 6 (, `main.tex:199–200`, `arXiv:1905.04746v1`)**:
+1. **Lemma 6 (, `main.tex:199–200`, `arXiv:1905.04746v2`)**:
    - *Compiled statement*: "If $\ell$ is a finite word that is not generalized Lyndon, then $\ell^\omega$ has finitely many generalized Lyndon prefixes."
    - *Formalization note*: The proof (`main.tex:203`) decomposes $\ell = uv$ with $vu < uv$. When $\ell$ is a proper power of a generalized Lyndon word, $\ell$ itself is not generalized Lyndon, yet $\ell^\omega$ equals the $\omega$-power of that shorter generalized Lyndon root and can have infinitely many generalized Lyndon prefixes.
    - *Disproof & counterexample*: Under `List.altLexOrder` on `Fin 2`, `l = [0, 1, 0, 1] = [0, 1]^2` is not generalized Lyndon (`Papers.arxiv_1905_04746.lemma6_counterexample_not_isGenLyndon`), yet every odd-length prefix `(01)^k 0` of `List.periodicWord [0, 1, 0, 1]` is generalized Lyndon (`Papers.arxiv_1905_04746.lemma6_counterexample_isGenLyndon_prefix`), giving infinitely many generalized Lyndon prefixes (`Papers.arxiv_1905_04746.lemma6_counterexample_infinite_prefixes`). This refutes the literal statement in `Papers.arxiv_1905_04746.lemma6_literal_false`.
    - *Sharp repair*: Assuming $\ell$ is primitive (`Papers.arxiv_1905_04746.finite_genLyndon_prefixes_periodicWord_of_isPrimitive`), or under the exact sharp hypothesis that $\ell$ is not a power of any generalized Lyndon word (`Papers.arxiv_1905_04746.finite_genLyndon_prefixes_periodicWord_of_not_power_of_isGenLyndon`), all downstream applications (Theorem  and Theorem ) hold in full.
 
-2. **Lemma 9 (, `main.tex:272–274`, `arXiv:1905.04746v1`)**:
+2. **Lemma 9 (, `main.tex:272–274`, `arXiv:1905.04746v2`)**:
    - *Compiled statement*: "If $w$ satisfies the hypotheses of Lemma \ref{U}, then $\ell_1 = \cdots = \ell_n = v$."
    - *Formalization note*: The statement omits the length condition $|u| \ge |v|$ from Lemma 8 (, `main.tex:251`), although its own proof (`main.tex:276`) explicitly invokes "by Lemma \ref{U} and our assumption $|u| \ge |v|$". Without $|u| \ge |v|$, interior factors $\ell_i$ need not equal $v$.
    - *Disproof & counterexample*: `Papers.arxiv_1905_04746.factorOverlap_all_eq_counterexample` constructs over `Fin 2` under `List.altLexOrder` the words `l₀ = [0, 1, 0, 1, 0, 0]`, `v = [0, 1, 0, 0]`, `ls = [[0, 1]]`, `l_last = [0, 1]`, and `u = [0]` (with $|u| = 1 < 4 = |v|$). All hypotheses of Lemma 7 hold, yet `[0, 1] ∈ ls` and `[0, 1] ≠ [0, 1, 0, 0]`. This refutes the literal statement in `Papers.arxiv_1905_04746.lemma9_literal_false`.
    - *Sharp repair*: Restoring `v.length ≤ u.length` yields `Papers.arxiv_1905_04746.factorOverlap_all_eq_of_length_le` and `Papers.arxiv_1905_04746.factorOverlap_flatten_eq_wordPow_of_length_le`, supplying the exact hypothesis required in Corollary 2 and Theorem 6.
 
-3. **Section 6 Sharpness Remark (`main.tex:347`, `arXiv:1905.04746v1`)**:
+3. **Section 6 Sharpness Remark (`main.tex:347`, `arXiv:1905.04746v2`)**:
    - *Compiled statement*: "For example, consider $(01)^\omega$ under the alternating order. It has infinitely many Galois prefixes, namely the prefixes of the form $(01)^k 0$ for any $k \in \N$, but $01$ is not Galois."
    - *Formalization note*: Under `List.altLexOrder` on `Fin 2`, `[0, 1]` *is* a finite Galois word (`Papers.arxiv_1905_04746.isGenLyndon_altLexOrder_zero_one`), since `[0, 1] < [1, 0]` at index `0` (ordered standardly). The intended observation is that the periodic infinite word $(01)^\omega$ is not an *infinite* generalized Lyndon word (`Papers.arxiv_1905_04746.periodicWord_zero_one_not_isInfGenLyndon_and_infinite_prefixes`), showing why primitivity cannot be omitted from the Section 6 prefix characterization.
 
-4. **Minor notation & cross-reference slips (`main.tex`, `arXiv:1905.04746v1`)**:
+4. **Minor notation & cross-reference slips (`main.tex`, `arXiv:1905.04746v2`)**:
    - `main.tex:269` (proof of Lemma 8 ): writes `$|\ell_q| < n$` twice in place of `$|\ell_q| < |v|$`.
    - `main.tex:302` (proof of Theorem 6 ): writes `u_k w_{j_k + 1} \cdots w_{j_{k+1} - 1} v_{k+1}` and `w_{j_{k+1}}` with `j` instead of `i` (`i_k`, `i_{k+1}`, matching Figure 1 `ly.pdf` and `main.tex:306–307`).
    - `main.tex:312–319` (proof of Theorem 6 ): `w_k` (`main.tex:312`) and `w_1` (`main.tex:318`) stand for `w_{i_k}`; `\ell_{j_k}` (`main.tex:313`) stands for `\ell_{j_{k+1}}`; and the final expression of `main.tex:319` writes `v_k^\alpha v_k` in place of `v_k v_k^\alpha`.

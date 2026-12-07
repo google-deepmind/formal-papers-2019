@@ -2,7 +2,7 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Murray Tannock, Michael Albert, "Prolific
-   Compositions", arXiv:1904.05533 (v2), https://arxiv.org/abs/1904.05533v2, DOI:
+   Compositions", arXiv:1904.05533 (v4), https://arxiv.org/abs/1904.05533v4, DOI:
    https://doi.org/10.23638/DMTCS-21-2-10. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -17,7 +17,7 @@ public import Papers.arxiv_1904_05533.UniqueMinimalProlific
 # Section 4 (Part 2): Automaton Minimal Prolificity and the Pruned DAG `A`
 
 Formalization under standard Lean axioms of Section 4 (`minimalprolific.tex:9-41, 157-259`) of
-Michael Albert and Murray Tannock, *Prolific Compositions* (`arXiv:1904.05533v2`,
+Michael Albert and Murray Tannock, *Prolific Compositions* (`arXiv:1904.05533v4`,
 `DMTCS 21(2):10, 2019`). The family `M_k` (`0 ≤ k ≤ 8`) and Conjecture 1 are formalized in
 `Papers.arxiv_1904_05533.FamilyM`.
 

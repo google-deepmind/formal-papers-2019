@@ -1,5 +1,7 @@
 # Formalization of `arXiv:1902.07416v1` — *On AKKT optimality conditions for cone-constrained vector optimization problems*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization of Nguyen Van Tuyen, Yi-Bin Xiao, and Ta Quang Son, *On AKKT optimality conditions for cone-constrained vector optimization problems* (`arXiv:1902.07416v1`, `main.tex`).
 
 ## Formalization Notes
@@ -15,11 +17,11 @@ Only compiled text before `\end{document}` is covered. One minor typographical d
 1. **Source location**: `main.tex` (`arXiv:1902.07416v1`), Section 3, Example 3.16, line 523:
    $$K(x, r) = \left\{(\mu_1 + 2x_1\mu_2, 0) : \mu_1 \in \mathbb{R},\ \mu_2 \in \mathbb{R}_+,\ |\mu_1 x_1 + \mu_2 x_1^3| \leq r\right\}.$$
 2. **Note**: Line 509 defines the constraint mapping by $g(x_1, x_2) = (x_1, x_1^2)$, so for $\mu = (\mu_1, \mu_2) \in \Theta_+ = \mathbb{R} \times \mathbb{R}_+$, the pairing evaluates to $\langle \mu, g(x)\rangle = \mu_1 x_1 + \mu_2 x_1^2$ rather than $\mu_1 x_1 + \mu_2 x_1^3$. Since the second component of $\nabla g(x)^*\mu = (\mu_1 + 2x_1 \mu_2, 0)$ is zero identically, the subsequent inclusion $K(x, r) \subseteq K((0, 0), 0) = \mathbb{R} \times \{0\}$ and the conclusion that AKKT-regularity holds at $\bar{x} = (0, 0)$ remain true under both expressions.
-3. **Counterexample** (`Papers/arxiv-1902.07416/Regularity.lean`):
+3. **Counterexample** (`Papers/arxiv_1902_07416/Regularity.lean`):
    At $x = (3, 0)$ and $r = 1$, the vector $w = (-1, 0)$ satisfies the printed cubic condition with $\mu_1 = -3$ and $\mu_2 = 1/3 \ge 0$ (giving $\mu_1 + 6\mu_2 = -1$ and $|\mu_1 \cdot 3 + \mu_2 \cdot 3^3| = |-9 + 9| = 0 \le 1$), whereas in the actual set $K((3, 0), 1)$ any $(\mu_1, \mu_2)$ with $\mu_1 + 6\mu_2 = -1$ and $\mu_2 \ge 0$ yields $\mu_1 \cdot 3 + \mu_2 \cdot 3^2 = 3(-1 - 6\mu_2) + 9\mu_2 = -3 - 9\mu_2 \le -3$, violating $|3\mu_1 + 9\mu_2| \le 1$:
    - `Optimization.example316_line523_cubic_counterexample`
    - `Optimization.example316_line523_cubic_display_ne`
-4. **Amended statement** (`Papers/arxiv-1902.07416/Regularity.lean`):
+4. **Amended statement** (`Papers/arxiv_1902_07416/Regularity.lean`):
    - `Optimization.example316_akktPerturbSet_eq`: proves the exact formula
      $$K(x, r) = \left\{(\mu_1 + 2x_1\mu_2, 0) : \mu_1 \in \mathbb{R},\ \mu_2 \in \mathbb{R}_+,\ |\mu_1 x_1 + \mu_2 x_1^2| \leq r\right\}$$
      for all $x \in \mathbb{R}^2$ and $r \in \mathbb{R}$.
@@ -85,10 +87,10 @@ Only compiled text before `\end{document}` is covered. One minor typographical d
 
 | Module | Lines |
 |:--- | ---: |
-| `Papers/arxiv-1902.07416/Preliminaries.lean` | 973 |
-| `Papers/arxiv-1902.07416/Defs.lean` | 753 |
-| `Papers/arxiv-1902.07416/Optimality.lean` | 1,252 |
-| `Papers/arxiv-1902.07416/RobinsonCQ.lean` | 1,439 |
-| `Papers/arxiv-1902.07416/Regularity.lean` | 784 |
+| `Papers/arxiv_1902_07416/Preliminaries.lean` | 973 |
+| `Papers/arxiv_1902_07416/Defs.lean` | 753 |
+| `Papers/arxiv_1902_07416/Optimality.lean` | 1,252 |
+| `Papers/arxiv_1902_07416/RobinsonCQ.lean` | 1,439 |
+| `Papers/arxiv_1902_07416/Regularity.lean` | 784 |
 | `Papers/arxiv-1902.07416.lean` | 138 |
 | **Total (`Papers/arxiv-1902.07416*`)** | **5,339** |

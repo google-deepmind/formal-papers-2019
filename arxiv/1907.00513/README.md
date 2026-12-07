@@ -1,13 +1,15 @@
 # Elementary Proof of a Theorem of Hawkes, Isaacs and Özaydın (`arXiv:1907.00513`)
 
-Complete formalization in Lean 4 (`v4.36.0`, `module` system) of Matthé van der Lee's article *Elementary Proof of a Theorem of Hawkes, Isaacs and Özaydın* (`arXiv:1907.00513v3`, file version `3.2` dated `30 August 2019` in `main.tex`, updated `2019-09-11` on arXiv). All theorems are proved unconditionally in Lean under standard Lean axioms (`[propext, Classical.choice, Quot.sound]`).
+> This formalization is of v10 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Complete formalization in Lean 4 (`v4.36.0`, `module` system) of Matthé van der Lee's article *Elementary Proof of a Theorem of Hawkes, Isaacs and Özaydın* (`arXiv:1907.00513v10`, file version `3.2` dated `30 August 2019` in `main.tex`, updated `2019-09-11` on arXiv). All theorems are proved unconditionally in Lean under standard Lean axioms (`[propext, Classical.choice, Quot.sound]`).
 
 ## Source & Attribution
 
 - **Title**: *Elementary Proof of a Theorem of Hawkes, Isaacs and Özaydın*
 - **Author**: Matthé van der Lee
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: [https://arxiv.org/abs/1907.00513v3](https://arxiv.org/abs/1907.00513v3) (`arXiv:1907.00513v3`; source file `main.tex` file version `3.2`, `30 August 2019`; `math.GR`, submitted `2019-06-30`, updated `2019-09-11`)
+- **Source**: [https://arxiv.org/abs/1907.00513v10](https://arxiv.org/abs/1907.00513v10) (`arXiv:1907.00513v10`; source file `main.tex` file version `3.2`, `30 August 2019`; `math.GR`, submitted `2019-06-30`, updated `2019-09-11`)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication ([https://creativecommons.org/publicdomain/zero/1.0/](https://creativecommons.org/publicdomain/zero/1.0/), legalcode: [https://creativecommons.org/publicdomain/zero/1.0/legalcode](https://creativecommons.org/publicdomain/zero/1.0/legalcode)). The original author has dedicated the source preprint to the public domain under CC0 1.0.
 - **Disclaimer of Warranties**: Per Section 4(b) of CC0 1.0 ([legalcode](https://creativecommons.org/publicdomain/zero/1.0/legalcode)), the work is offered as-is without warranties of any kind.
 - **Modifications / Adaptation Notice**: The Lean 4 formalization modules (`Papers/arxiv_1907_00513.lean` and `Papers/arxiv_1907_00513/*.lean`) and `README.md` are an AI-generated Lean 4 formalization adapted from the source preprint. No endorsement by or affiliation with the original author is implied.

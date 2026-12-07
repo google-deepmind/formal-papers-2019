@@ -1,20 +1,22 @@
-# Formalization of `arXiv:1909.11422v1`: Contact and Nearest-Neighbor Distance Distributions for the $n$-Dimensional Matérn Cluster Process
+# Formalization of `arXiv:1909.11422v3`: Contact and Nearest-Neighbor Distance Distributions for the $n$-Dimensional Matérn Cluster Process
 
-Lean 4 formalization of Kaushlendra Pandey, Harpreet S. Dhillon, and Abhishek K. Gupta, *"On the Contact and Nearest-Neighbor Distance Distributions for the $n$-Dimensional Matérn Cluster Process"* (`arXiv:1909.11422v1`), proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) strictly inside `namespace Papers.arxiv_1909_11422`.
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of Kaushlendra Pandey, Harpreet S. Dhillon, and Abhishek K. Gupta, *"On the Contact and Nearest-Neighbor Distance Distributions for the $n$-Dimensional Matérn Cluster Process"* (`arXiv:1909.11422v3`), proved under **standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) strictly inside `namespace Papers.arxiv_1909_11422`.
 
 ## Source & Attribution
 
 - **Title**: *On the Contact and Nearest-Neighbor Distance Distributions for the n-Dimensional Matern Cluster Process*
 - **Author(s)**: Kaushlendra Pandey, Harpreet S. Dhillon, Abhishek K. Gupta
 - **Copyright**: Dedicated to the public domain under CC0 1.0 Universal (CC0 1.0) Public Domain Dedication.
-- **Source**: https://arxiv.org/abs/1909.11422 (`arXiv:1909.11422v1`); arXiv cs.IT (2019)
+- **Source**: https://arxiv.org/abs/1909.11422 (`arXiv:1909.11422v3`); arXiv cs.IT (2019)
 - **Source Paper License**: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication (https://creativecommons.org/publicdomain/zero/1.0/, legal code: https://creativecommons.org/publicdomain/zero/1.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 4(b) of CC0 1.0; see https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and documentation are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope and Statement Notes
 
-Every mathematical definition, theorem, corollary, bound, asymptotic limit, probability density derivation, parameter scaling law, and goodness-of-bounds metric in the compiled source (`Arxiv_version_1.tex`, `arXiv:1909.11422v1`) is formalized and verified under standard Lean axioms, subject to the following notes documented in [Formalization Notes](#formalization-notes):
+Every mathematical definition, theorem, corollary, bound, asymptotic limit, probability density derivation, parameter scaling law, and goodness-of-bounds metric in the compiled source (`Arxiv_version_1.tex`, `arXiv:1909.11422v3`) is formalized and verified under standard Lean axioms, subject to the following notes documented in [Formalization Notes](#formalization-notes):
 
 1. **Mean daughter count (Section II, `Arxiv_version_1.tex:205`)**: the text states $m = \lambda_{\mathrm{d}} \pi r_{\mathrm{d}}^2$ (the 2-D value); the formalization proves a counterexample in dimension $3$ (`Papers.arxiv_1909_11422.erratum_meanDaughterCount_two_dim_formula_false`) and uses the $n$-dimensional mean `Papers.arxiv_1909_11422.meanDaughterCount` ($\lambda_{\mathrm{d}} v_n r_{\mathrm{d}}^n$) throughout.
 2. **Second nearest-neighbor upper bound (Section IV, `Arxiv_version_1.tex:405-408`)**: the printed expression $1 - (1 - \overline{F_{R_{\mathrm{C}}}}(r))(1 - e^{-\lambda_{\mathrm{d}} v_n \beta^n(r)})$ drops strictly below the repaired upper bound `nndUpperBound2` whenever $\lambda_{\mathrm{d}} v_n \beta^n(r) > \ln 2$, and drops strictly below $F_{R_{\mathrm{N}}}(r)$ whenever $(1 - F_{R_{\mathrm{C}}}(r)) \frac{n}{r_{\mathrm{d}}^n}\int_0^{r_{\mathrm{d}}} e^{-\lambda_{\mathrm{d}} \mathcal{A}(r, r_{\mathrm{d}}, x)} x^{n-1}\,\mathrm{d}x < (1 - \overline{F_{R_{\mathrm{C}}}}(r))(1 - e^{-\lambda_{\mathrm{d}} v_n \beta^n(r)})$ (in particular, for $n = 1$ and $r \ge 2 r_{\mathrm{d}}$, whenever $m = 2 \lambda_{\mathrm{d}} r_{\mathrm{d}} > \ln 2$); the formalization disproves universal validity of the printed inequality (`Papers.arxiv_1909_11422.erratum_secondNndUpperBound_formula_false`) and proves the repaired upper bound `Papers.arxiv_1909_11422.nndUpperBound2` ($1 - (1 - \overline{F_{R_{\mathrm{C}}}}(r))e^{-\lambda_{\mathrm{d}} v_n \beta^n(r)}$) via `nndCDF_le_nndUpperBound2`.
@@ -48,11 +50,11 @@ Section V (`Conclusions`, `Arxiv_version_1.tex:417-421`), the numerical evaluati
 
 ## Formalization Notes
 
-This section records statement discrepancies and proof-prose typos observed while formalizing Kaushlendra Pandey, Harpreet S. Dhillon, and Abhishek K. Gupta, *"On the Contact and Nearest-Neighbor Distance Distributions for the $n$-Dimensional Matérn Cluster Process"* (`Arxiv_version_1.tex`, `arXiv:1909.11422v1`). All counterexample theorems and repairs below are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+This section records statement discrepancies and proof-prose typos observed while formalizing Kaushlendra Pandey, Harpreet S. Dhillon, and Abhishek K. Gupta, *"On the Contact and Nearest-Neighbor Distance Distributions for the $n$-Dimensional Matérn Cluster Process"* (`Arxiv_version_1.tex`, `arXiv:1909.11422v3`). All counterexample theorems and repairs below are formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ### 1. Mean Number of Daughter Points (`Arxiv_version_1.tex:205`, Section II)
 
-- **Compiled source statement (`Arxiv_version_1.tex:205`, `arXiv:1909.11422v1`)**:
+- **Compiled source statement (`Arxiv_version_1.tex:205`, `arXiv:1909.11422v3`)**:
   > *"Note that the average number of points in each daughter PP $\Phi_{(i),\mathrm{d}}$ is $m = \lambda_{\mathrm{d}} \pi r_{\mathrm{d}}^2$."*
 - **Discrepancy**: For an $n$-dimensional Matérn cluster process ($n \ge 1$) whose daughter process is a Poisson point process of intensity $\lambda_{\mathrm{d}}$ on the $n$-dimensional ball $\mathcal{B}(\mathbf{o}, r_{\mathrm{d}}) \subset \mathbb{R}^n$, the mean number of daughter points is $m = \lambda_{\mathrm{d}} v_n r_{\mathrm{d}}^n$, where $v_n$ is the unit $n$-ball volume (`Metric.unitBallVolume n`). The printed expression $\lambda_{\mathrm{d}} \pi r_{\mathrm{d}}^2$ specializes to $n = 2$.
 - **Formal counterexample and non-vacuity witness (`Papers/arxiv_1909_11422/MaternCluster.lean`)**:
@@ -62,7 +64,7 @@ This section records statement discrepancies and proof-prose typos observed whil
 
 ### 2. Second Nearest-Neighbor CDF Upper Bound (`Arxiv_version_1.tex:405-408`, Section IV)
 
-- **Compiled source statement (`Arxiv_version_1.tex:405-408`, `arXiv:1909.11422v1`)**:
+- **Compiled source statement (`Arxiv_version_1.tex:405-408`, `arXiv:1909.11422v3`)**:
   > *"Another upper bound over $F_{R_{\mathrm{N}}}(r)$ can be obtained as $\overline{\overline{F_{R_{\mathrm{N}}}}}(r) = 1 - (1 - \overline{F_{R_{\mathrm{C}}}}(r))\bigl(1 - e^{-\lambda_{\mathrm{d}} v_n \beta^n(r)}\bigr)$."*
 - **Discrepancy**: Because $\mathcal{A}(r, r_{\mathrm{d}}, x) \le v_n \beta^n(r)$ on $[0, r_{\mathrm{d}}]$, the integrand satisfies $e^{-\lambda_{\mathrm{d}} \mathcal{A}(r, r_{\mathrm{d}}, x)} \ge e^{-\lambda_{\mathrm{d}} v_n \beta^n(r)}$, so $\frac{n}{r_{\mathrm{d}}^n} \int_0^{r_{\mathrm{d}}} e^{-\lambda_{\mathrm{d}} \mathcal{A}(r, r_{\mathrm{d}}, x)} x^{n-1}\,\mathrm{d}x \ge e^{-\lambda_{\mathrm{d}} v_n \beta^n(r)}$. Multiplying by $1 - F_{R_{\mathrm{C}}}(r) \ge 1 - \overline{F_{R_{\mathrm{C}}}}(r)$ yields a valid upper bound when the second factor is $e^{-\lambda_{\mathrm{d}} v_n \beta^n(r)}$. Replacing that factor by $1 - e^{-\lambda_{\mathrm{d}} v_n \beta^n(r)}$ drops the expression strictly below the repaired upper bound `nndUpperBound2` whenever $\lambda_{\mathrm{d}} v_n \beta^n(r) > \ln 2$, and drops strictly below $F_{R_{\mathrm{N}}}(r)$ precisely when $(1 - F_{R_{\mathrm{C}}}(r)) \frac{n}{r_{\mathrm{d}}^n} \int_0^{r_{\mathrm{d}}} e^{-\lambda_{\mathrm{d}} \mathcal{A}(r, r_{\mathrm{d}}, x)} x^{n-1}\,\mathrm{d}x < (1 - \overline{F_{R_{\mathrm{C}}}}(r))(1 - e^{-\lambda_{\mathrm{d}} v_n \beta^n(r)})$. In particular, in dimension $n = 1$ with $r \ge 2 r_{\mathrm{d}}$ (where $\overline{F_{R_{\mathrm{C}}}}(r) = F_{R_{\mathrm{C}}}(r)$ and the integral factor simplifies to $e^{-m}$ with $m = 2 \lambda_{\mathrm{d}} r_{\mathrm{d}}$), the printed formula falls strictly below $F_{R_{\mathrm{N}}}(r)$ whenever $m > \ln 2$.
 - **Formal counterexample (`Papers/arxiv_1909_11422/NearestNeighbor.lean`)**:

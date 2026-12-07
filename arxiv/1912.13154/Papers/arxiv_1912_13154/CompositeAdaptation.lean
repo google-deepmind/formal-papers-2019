@@ -11,11 +11,13 @@ M. Boffi and Jean-Jacques E. Slotine, licensed under CC BY 4.0
 statements and proofs translated and formalized in Lean 4; no endorsement by the original authors
 is implied. See README.md. -/
 
+public import Papers.arxiv_1912_13154.BregmanAdaptation
 public import Papers.arxiv_1912_13154.SlidingBootstrap
 
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Composite Adaptation, Alphatron–Tyukin Equivalence, and Nonlinear Momentum Laws
@@ -80,7 +82,7 @@ All references are to `arXiv:1912.13154v7`:
 - Section 6.3 & Appendix F.12 (Proposition 6.5): `momentum_tyukin_convergence`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -205,7 +207,8 @@ section CompositeAdaptation
 
 variable {m p : ℕ}
 
-/-- **First-order non-filtered composite adaptation law**:
+/-- **First-order non-filtered composite adaptation law** (Proposition 6.3,
+label: `prop:comp_adapt`):
 for an `(m + 1)`-st order sliding system `(x, x_d, s)` with bounded desired trajectory `x_d`,
 locally bounded regressor `Y`, sliding dynamics `s' = -η s + ⟪Y(x, t), a_hat - a⟫`, and composite
 adaptation law `a_hat' = -(γ s + κ ⟪Y(x, t), a_hat - a⟫) • P Y(x, t)` (`η, γ, κ > 0`, `P` symmetric
@@ -315,7 +318,7 @@ theorem composite_firstOrder_convergence
       hB_nn (fun t ht ↦ (hbd t ht).2) hs_deriv hs_L2
   exact ⟨⟨B, hB_nn, hbd⟩, hx_bd, hf_bd, hs_L2, hf_L2, hs_lim, hx_lim⟩
 
-/-- **Higher-order composite adaptation law**:
+/-- **Higher-order composite adaptation law** (Proposition 6.4, label: `prop:ho_comp`):
 for an `(m + 1)`-st order sliding system `(x, x_d, s)` with bounded desired trajectory `x_d`,
 locally bounded regressor `Y`, sliding dynamics `s' = -η s + ⟪Y(x, t), a_hat - a⟫`, and momentum
 composite law `v_hat' = -(γ s + κ ⟪Y(x, t), a_hat - a⟫) • Y(x, t)`,
@@ -479,6 +482,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 /-- **Closed-loop Alphatron weight sequence**: initialized at `0`, updated across a batch of `m`
 labeled RKHS feature vectors `(φ i, y i)` with link function `u : ℝ → ℝ` and learning rate `lam` by
 `w_i^{t+1} = w_i^t - (lam / m) * (u (∑_j w_j^t ⟪φ j, φ i⟫) - y i)`. -/
+@[expose]
 noncomputable def alphatronWeight {m : ℕ} (lam : ℝ) (y : Fin m → ℝ) (u : ℝ → ℝ)
     (φ : Fin m → H) : ℕ → Fin m → ℝ
   | 0, _ => 0
@@ -514,6 +518,7 @@ theorem alphatronWeight_succ {m : ℕ} (lam : ℝ) (y : Fin m → ℝ) (u : ℝ 
   rfl
 
 /-- **Alphatron RKHS feature vector** `v_hat^t = ∑_{i=1}^m w_i^t φ(x_i)`. -/
+@[expose]
 noncomputable def alphatronFeatureVec {m : ℕ} (lam : ℝ) (y : Fin m → ℝ) (u : ℝ → ℝ)
     (φ : Fin m → H) (t : ℕ) : H :=
   ∑ i : Fin m, alphatronWeight lam y u φ t i • φ i
@@ -530,7 +535,7 @@ theorem alphatronFeatureVec_zero {m : ℕ} (lam : ℝ) (y : Fin m → ℝ) (u : 
     alphatronFeatureVec lam y u φ 0 = 0 := by
   simp [alphatronFeatureVec_def]
 
-/-- **Discrete Alphatron kernel representation**:
+/-- **Discrete Alphatron kernel representation** (Lemma D.1, label: `lemma:alpha_tyuk`):
 for any link function `u : ℝ → ℝ` and RKHS feature vector `φ_x : H`,
 `u(⟪v_hat^t, φ_x⟫) = u(∑_i w_i^t ⟪φ(x_i), φ_x⟫)`. -/
 theorem alphatron_kernel_representation {m : ℕ} (lam : ℝ) (y : Fin m → ℝ) (u : ℝ → ℝ)
@@ -576,7 +581,8 @@ theorem alphatronFeatureVec_eq_sum {m : ℕ} (lam : ℝ) (y : Fin m → ℝ) (u 
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [alphatronWeight_eq_sum]
 
-/-- **Continuous Tyukin integral kernel representation with general gain matrix `P`**:
+/-- **Continuous Tyukin integral kernel representation with general gain matrix `P` (Lemma D.1,
+label: `lemma:alpha_tyuk`)**:
 if `a_hat(0) = 0` and `a_hat'(τ) = (-f̃(τ)) • P α(τ)`, then for any link function `u : ℝ → ℝ`,
 `u(⟪α(t), a_hat(t)⟫) = u(∫₀ᵗ (-f̃(τ)) ⟪α(t), P α(τ)⟫ dτ)` (specializing to kernel `lam * ⟪α t, α τ⟫`
 when `P = lam • 1`). -/
@@ -609,7 +615,8 @@ theorem tyukin_integral_kernel_representation {p : ℕ}
   have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv_inner hint
   rw [hftc, hinit, inner_zero_right, sub_zero]
 
-/-- **Forward-Euler discretization of Tyukin's adaptation law coincides with online Alphatron**:
+/-- **Forward-Euler discretization of Tyukin's adaptation law coincides with online Alphatron
+(Lemma D.1, label: `lemma:alpha_tyuk`)**:
 on a single online datum `(φ 0, y₀)` (`m = 1`, `φ : Fin 1 → H`) with link function `u : ℝ → ℝ`,
 scalar gain `P = lam • 1`, and time step `Δt`, the forward-Euler sequence `a_euler : ℕ → H`
 initialized at `a_euler 0 = 0` with step
@@ -638,7 +645,8 @@ section NonlinearMomentum
 
 variable {m p : ℕ}
 
-/-- **Momentum algorithm for nonlinearly parameterized adaptive control**:
+/-- **Momentum algorithm for nonlinearly parameterized adaptive control (Proposition 6.5,
+label: `prop:ho_tyukin`)**:
 under Tyukin monotonicity (`IsTyukinMonotone f α a D₁`) and uniform-in-time local boundedness
 (`IsLocallyBoundedUniformlyInTime f`), consider an `(m + 1)`-st order sliding system `(x, x_d, s)`
 with bounded desired trajectory `x_d`, sliding dynamics `s' = -η s + f̃` (`η > 0`), and momentum

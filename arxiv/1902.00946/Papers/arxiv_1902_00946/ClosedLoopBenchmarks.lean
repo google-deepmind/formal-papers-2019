@@ -14,15 +14,15 @@ public import Papers.arxiv_1902_00946.Benchmarks
 public import Papers.arxiv_1902_00946.MultiscaleStability
 
 /-!
-# End-to-End Closed-Loop Benchmarks: Braess Section 5, Cyclic `Ex1Q`, and `Parallel2Q` Shift
+# End-to-End Closed-Loop Benchmarks: Braess Section VI, Cyclic `Ex1Q`, and `Parallel2Q` Shift
 
 This module instantiates the global multiscale closed-loop stabilization theorems
 (`Papers.arxiv_1902_00946.MultiscaleStability`) on the three concrete benchmark networks from
 Giacomo Como and Rosario Maggistro, *Distributed Dynamic Pricing of Multiscale Transportation
-Networks* (`arXiv:1902.00946v1`), under standard Lean axioms:
+Networks* (`arXiv:1902.00946v3`), under standard Lean axioms:
 
-1. **Section 5 Braess simulation network (`BraessQ`, `lam = 1`, `η = 0.1`)**:
-   instantiates `braessSimFlowDensity` (`φ_e(x_e) = 2 (1 - exp(-x_e))`), the exact Section 5
+1. **Section VI Braess simulation network (`BraessQ`, `lam = 1`, `η = 0.1`)**:
+   instantiates `braessSimFlowDensity` (`φ_e(x_e) = 2 (1 - exp(-x_e))`), the exact Section VI
    initial condition `(braessSimX0, braessSimZ0)` (`x = (4, 2, 3, 1, 5)`, `z = (1/2, 1/6, 1/3)`),
    and both explicit logit best-response (`logitBR`) and slack-entropy barrier trajectories under
    dynamic and constant marginal cost pricing converging toward `braessOptFlow`.
@@ -59,16 +59,16 @@ Networks* (`arXiv:1902.00946v1`), under standard Lean axioms:
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
 
-* Section 5 (`\label{section5}`, lines 1708–1766):
+* Section VI (lines 1708–1766):
   `braessSimFlowDensity`, `braessSimX0`, `braessSimZ0`,
   `closedLoop_braess_marginalCost_logit`, `closedLoop_braess_marginalCost_logit_eta_pointOne`,
   `closedLoop_braess_constMarginal_logit`, `closedLoop_braess_marginalCost_barrier`.
-* Section 2, Example (`\label{exemplegraph}`, `\eqref{ex:capacities}`, lines 737–786):
+* Section II, Example 1 (Figure 1, Eq. (11), lines 737–786):
   `ex1RealCap`, `ex1FlowDensity`, `ex1SimZ0`, `closedLoop_ex1Q_marginalCost_barrier`,
   `closedLoop_ex1Q_zero_lam`.
-* Section 3, Remark 4 (`\label{rem}`, `\eqref{constolls}`, lines 1194–1204):
+* Section III, Remark 4 (Eq. (30), lines 1194–1204):
   `closedLoop_parallel2Q_asym_dynamic_marginalCost`,
   `closedLoop_parallel2Q_asym_constMarginal_shift_ne`.
 -/
@@ -80,11 +80,11 @@ namespace Papers.arxiv_1902_00946
 open Filter Finset Set
 open scoped ENNReal Topology
 
-/-! ### 1. Section 5 Braess Closed-Loop Simulation (`BraessQ`, `lam = 1`, `η = 0.1`) -/
+/-! ### 1. Section VI Braess Closed-Loop Simulation (`BraessQ`, `lam = 1`, `η = 0.1`) -/
 
 section BraessClosedLoop
 
-/-- Uniform `expFlowDensity 2` flow-density profile for the Section 5 Braess simulation on
+/-- Uniform `expFlowDensity 2` flow-density profile for the Section VI Braess simulation on
 `BraessQ`. -/
 noncomputable def braessSimFlowDensity : Link BraessQ → ℝ → ℝ :=
   fun _ ↦ expFlowDensity 2
@@ -108,7 +108,7 @@ instance instIsFlowDensityBraessSim (e : Link BraessQ) :
     IsFlowDensity (braessSimFlowDensity e) :=
   isFlowDensity_braessSimFlowDensity e
 
-/-- Section 5 initial link-density vector `(4, 2, 3, 1, 5)` on `BraessQ` (`x_{i_1}(0)=4`,
+/-- Section VI initial link-density vector `(4, 2, 3, 1, 5)` on `BraessQ` (`x_{i_1}(0)=4`,
 `x_{i_2}(0)=2`, `x_{i_3}(0)=3`, `x_{i_4}(0)=1`, `x_{i_5}(0)=5`). -/
 noncomputable def braessSimX0 : EuclideanSpace ℝ (Link BraessQ) :=
   WithLp.toLp 2 fun
@@ -145,7 +145,7 @@ theorem braessSimX0_nonneg (e : Link BraessQ) : 0 ≤ braessSimX0 e := by
   rcases e with ⟨u, v, a⟩
   rcases a.down with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> simp
 
-/-- Section 5 initial path-preference vector `(1/2, 1/6, 1/3)` on `BraessQ` (`z_{γ^(1)}(0)=1/2`,
+/-- Section VI initial path-preference vector `(1/2, 1/6, 1/3)` on `BraessQ` (`z_{γ^(1)}(0)=1/2`,
 `z_{γ^(2)}(0)=1/6`, `z_{γ^(3)}(0)=1/3`). -/
 noncomputable def braessSimZ0 : EuclideanSpace ℝ (TauCeti.SimplePath BraessQ 0 3) := by
   classical
@@ -262,8 +262,8 @@ theorem braessSimZ0_mem_barrierIntDom {β : ℝ} (hβ : 0 < β) :
     rw [barrierBound_def, heff]; linarith
   exact (eqFlow_le_lam braessSimZ0_mem_pathSimplex e).trans_lt hbound_gt
 
-/-- **Section 5 Braess closed-loop logit stabilization under dynamic marginal cost pricing**:
-from the exact Section 5 initial state `(braessSimX0, braessSimZ0)`, for all `β > 0` and `η > 0`,
+/-- **Section VI Braess closed-loop logit stabilization under dynamic marginal cost pricing**:
+from the exact Section VI initial state `(braessSimX0, braessSimZ0)`, for all `β > 0` and `η > 0`,
 the closed-loop logit ODE admits a `[0, ∞)`-unique trajectory tracking
 `perturbedEqFlowNegEntropy` within `δbar η → 0`, while `perturbedEqFlowNegEntropy → braessOptFlow`
 as `β → ∞`. -/
@@ -307,7 +307,7 @@ theorem closedLoop_braess_marginalCost_logit :
     htraj hη braessSimX0_nonneg braessSimZ0_mem_openPathPrefs⟩
 
 /-- Explicit `η = 1 / 10` specialization of `closedLoop_braess_marginalCost_logit` matching the
-Section 5 simulation time-scale ratio `η = 0.1`. -/
+Section VI simulation time-scale ratio `η = 0.1`. -/
 theorem closedLoop_braess_marginalCost_logit_eta_pointOne :
     (∀ (β : ℝ) (hβ : 0 < β), ∃ δbar : ℝ → ℝ, (∀ r, 0 ≤ δbar r) ∧ Monotone δbar ∧
         Filter.Tendsto δbar (𝓝 0) (𝓝 0) ∧
@@ -341,7 +341,7 @@ theorem closedLoop_braess_marginalCost_logit_eta_pointOne :
   obtain ⟨δbar, hδ_nn, hδ_mono, hδ_tend, htraj⟩ := hpos β hβ
   exact ⟨δbar, hδ_nn, hδ_mono, hδ_tend, htraj (by norm_num)⟩
 
-/-- **Section 5 Braess closed-loop logit stabilization under constant marginal cost pricing**
+/-- **Section VI Braess closed-loop logit stabilization under constant marginal cost pricing**
 precomputed for `lam = 1`, from `(braessSimX0, braessSimZ0)`. -/
 theorem closedLoop_braess_constMarginal_logit :
     (∀ (β : ℝ) (hβ : 0 < β), ∃ δbar : ℝ → ℝ, (∀ r, 0 ≤ δbar r) ∧ Monotone δbar ∧
@@ -381,8 +381,8 @@ theorem closedLoop_braess_constMarginal_logit :
     ⟨δ, h1, h2, h3, fun {η} hη ↦ h4 hη braessSimX0_nonneg braessSimZ0_mem_openPathPrefs⟩,
     by simpa [braessSimFlowDensity_def, socialOptimum_braessQ_expFlowDensity_two] using htend⟩
 
-/-- **Section 5 Braess closed-loop slack-entropy barrier stabilization** under dynamic marginal cost
-pricing from `(braessSimX0, braessSimZ0)` for all `β > 0` and `η > 0`. -/
+/-- **Section VI Braess closed-loop slack-entropy barrier stabilization** under dynamic marginal
+cost pricing from `(braessSimX0, braessSimZ0)` for all `β > 0` and `η > 0`. -/
 theorem closedLoop_braess_marginalCost_barrier :
     (∀ (β : ℝ) (hβ : 0 < β), ∃ δbar : ℝ → ℝ, (∀ r, 0 ≤ δbar r) ∧ Monotone δbar ∧
         Filter.Tendsto δbar (𝓝 0) (𝓝 0) ∧
@@ -477,8 +477,8 @@ theorem ofReal_ex1RealCap_eq_ex1Cap (e : Link Ex1Q) : ENNReal.ofReal (ex1RealCap
   rcases a.down with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
     simp
 
-/-- Exponential flow-density profile on the cyclic four-node network `Ex1Q` realizing capacities
-`(3, 1, 1, 1, 1, 3)`. -/
+/-- **Example 1 (label: `exemplegraph`, Figure 1)**: exponential flow-density profile on the
+cyclic four-node network `Ex1Q` realizing capacities `(3, 1, 1, 1, 1, 3)`. -/
 noncomputable def ex1FlowDensity : Link Ex1Q → ℝ → ℝ :=
   fun e ↦ expFlowDensity (ex1RealCap e)
 
@@ -629,10 +629,11 @@ theorem ex1SimZ0_mem_barrierIntDom {β : ℝ} (hβ : 1 ≤ β) :
     rw [barrierBound_def, heff]; linarith
   exact (eqFlow_ex1SimZ0_lt_three_quarters_cap e).trans_le hbound_ge
 
-/-- **Cyclic `Ex1Q` bottleneck-exceeding (`min C_e = 1 < lam = 2 < minCut = 3`) closed-loop
-stabilization**: via `barrierEntropyPerturbation`, dynamic marginal cost tolls globally stabilize
-all initial conditions in `openPathPrefs Ex1Q (netCap ex1FlowDensity) 0 3 2` (including
-`(x₀, ex1SimZ0)` for all `β > 0`) around `socialOptimum Ex1Q ex1FlowDensity 0 3 2`. -/
+/-- **Example 1 (label: `exemplegraph`, Figure 1), cyclic bottleneck-exceeding
+(`min C_e = 1 < lam = 2 < minCut = 3`) closed-loop stabilization**: via
+`barrierEntropyPerturbation`, dynamic marginal cost tolls globally stabilize all initial
+conditions in `openPathPrefs Ex1Q (netCap ex1FlowDensity) 0 3 2` (including `(x₀, ex1SimZ0)` for
+all `β > 0`) around `socialOptimum Ex1Q ex1FlowDensity 0 3 2`. -/
 theorem closedLoop_ex1Q_marginalCost_barrier :
     (∀ (β : ℝ) (hβ : 0 < β), ∃ δbar : ℝ → ℝ, (∀ r, 0 ≤ δbar r) ∧ Monotone δbar ∧
         Filter.Tendsto δbar (𝓝 0) (𝓝 0) ∧

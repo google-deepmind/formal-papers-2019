@@ -53,7 +53,7 @@ Section 4) from Sinkala and Otieno (`arXiv:1904.02925v1`).
   $L = \sum_{\beta=1}^3 v^\beta F_\beta$. See `README.md` (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1904_02925
 
@@ -80,6 +80,7 @@ abbrev HIVParameters.delta (p : HIVParameters) : ℝ := p.c
 abbrev HIVParameters.alpha (p : HIVParameters) : ℝ := p.mu + p.beta * p.c
 
 /-- Total active cohort size $S(u) = u^1 + u^2 + u^3$. -/
+@[expose]
 def totalPop (u : Fin 3 → ℝ) : ℝ :=
   u 0 + u 1 + u 2
 
@@ -88,6 +89,7 @@ theorem totalPop_def (u : Fin 3 → ℝ) : totalPop u = u 0 + u 1 + u 2 := rfl
 
 /-- Nonlinear incidence / force-of-infection term $\frac{\beta c u^1 u^2}{u^1 + u^2 + u^3}$
 (Equation (1.1)). -/
+@[expose]
 noncomputable def infectionTerm (p : HIVParameters) (u : Fin 3 → ℝ) : ℝ :=
   p.beta * p.c * u 0 * u 1 / totalPop u
 
@@ -96,6 +98,7 @@ theorem infectionTerm_def (p : HIVParameters) (u : Fin 3 → ℝ) :
     infectionTerm p u = p.beta * p.c * u 0 * u 1 / totalPop u := rfl
 
 /-- Right-hand side vector field $f(t, u)$ of the autonomous HIV ODE system (Equation (1.1)). -/
+@[expose]
 noncomputable def hivRhs (p : HIVParameters) : Fin 3 → ℝ → (Fin 3 → ℝ) → ℝ
   | 0, _, u => -infectionTerm p u - p.mu * u 0
   | 1, _, u => infectionTerm p u - (p.nu + p.mu) * u 1
@@ -103,39 +106,45 @@ noncomputable def hivRhs (p : HIVParameters) : Fin 3 → ℝ → (Fin 3 → ℝ)
 
 /-- First equation residual $F_1(t, u, \dot{u}) = \dot{u}^1 + \frac{\beta c u^1 u^2}{u^1+u^2+u^3}
 + \mu u^1$ (Equation (1.1)). -/
+@[expose]
 noncomputable def hivF1 (p : HIVParameters) (_ : ℝ) (u du : Fin 3 → ℝ) : ℝ :=
   du 0 + infectionTerm p u + p.mu * u 0
 
 /-- Second equation residual $F_2(t, u, \dot{u}) = \dot{u}^2 - \frac{\beta c u^1 u^2}{u^1+u^2+u^3}
 + (\nu + \mu) u^2$ (Equation (1.1)). -/
+@[expose]
 noncomputable def hivF2 (p : HIVParameters) (_ : ℝ) (u du : Fin 3 → ℝ) : ℝ :=
   du 1 - infectionTerm p u + (p.nu + p.mu) * u 1
 
 /-- Third equation residual $F_3(t, u, \dot{u}) = \dot{u}^3 - \nu u^2 + (\mu + \beta c) u^3$
 (Equation (1.1)). -/
+@[expose]
 noncomputable def hivF3 (p : HIVParameters) (_ : ℝ) (u du : Fin 3 → ℝ) : ℝ :=
   du 2 - p.nu * u 1 + (p.mu + p.beta * p.c) * u 2
 
 /-- Anderson's HIV transmission model packaged as a `FirstOrderODE (Fin 3)` (Equation (1.1)). -/
+@[expose]
 noncomputable def hivODE (p : HIVParameters) : FirstOrderODE (Fin 3) where
   residual α t u du := du α - hivRhs p α t u
 
 /-- Component `0` of `hivODE` agrees with `hivF1`. -/
 theorem hivODE_residual_zero (p : HIVParameters) (t : ℝ) (u du : Fin 3 → ℝ) :
     (hivODE p).residual 0 t u du = hivF1 p t u du := by
-  simp only [hivODE, hivRhs, hivF1]
+  change du 0 - (-infectionTerm p u - p.mu * u 0) = du 0 + infectionTerm p u + p.mu * u 0
   ring
 
 /-- Component `1` of `hivODE` agrees with `hivF2`. -/
 theorem hivODE_residual_one (p : HIVParameters) (t : ℝ) (u du : Fin 3 → ℝ) :
     (hivODE p).residual 1 t u du = hivF2 p t u du := by
-  simp only [hivODE, hivRhs, hivF2]
+  change du 1 - (infectionTerm p u - (p.nu + p.mu) * u 1) =
+    du 1 - infectionTerm p u + (p.nu + p.mu) * u 1
   ring
 
 /-- Component `2` of `hivODE` agrees with `hivF3`. -/
 theorem hivODE_residual_two (p : HIVParameters) (t : ℝ) (u du : Fin 3 → ℝ) :
     (hivODE p).residual 2 t u du = hivF3 p t u du := by
-  simp only [hivODE, hivRhs, hivF3]
+  change du 2 - (p.nu * u 1 - (p.mu + p.beta * p.c) * u 2) =
+    du 2 - p.nu * u 1 + (p.mu + p.beta * p.c) * u 2
   ring
 
 /-- Componentwise characterization of solutions to Anderson's HIV model (Equation (1.1)). -/
@@ -418,21 +427,25 @@ theorem partialU_hivRhs_2_2 (p : HIVParameters) (t : ℝ) (u : Fin 3 → ℝ) :
 
 /-- Formal Lagrangian $L = v^1 F_1 + v^2 F_2 + v^3 F_3$ for Anderson's HIV model (Equations (3.8)
 and (4.10)). -/
+@[expose]
 noncomputable def hivLagrangian (p : HIVParameters) (t : ℝ) (u v du : Fin 3 → ℝ) : ℝ :=
   formalLagrangian (hivODE p) t u v du
 
 /-- Explicit right-hand side for $dv^1/dt$ in the adjoint system (Equation (4.3), line 282). -/
+@[expose]
 noncomputable def hivAdjointRhs1 (p : HIVParameters) (u v : Fin 3 → ℝ) : ℝ :=
   v 0 * (u 1 * p.beta * p.delta / totalPop u -
       u 0 * u 1 * p.beta * p.delta / (totalPop u) ^ 2 + p.mu) -
     v 1 * u 1 * (u 1 + u 2) * p.beta * p.delta / (totalPop u) ^ 2
 
 /-- Explicit right-hand side for $dv^2/dt$ in the adjoint system (Equation (4.3), line 283). -/
+@[expose]
 noncomputable def hivAdjointRhs2 (p : HIVParameters) (u v : Fin 3 → ℝ) : ℝ :=
   v 1 * (p.mu + p.nu - u 0 * (u 0 + u 2) * p.beta * p.delta / (totalPop u) ^ 2) +
     v 0 * u 0 * (u 0 + u 2) * p.beta * p.delta / (totalPop u) ^ 2 - v 2 * p.nu
 
 /-- Explicit right-hand side for $dv^3/dt$ in the adjoint system (Equation (4.3), line 284). -/
+@[expose]
 noncomputable def hivAdjointRhs3 (p : HIVParameters) (u v : Fin 3 → ℝ) : ℝ :=
   v 2 * p.alpha - v 0 * u 0 * u 1 * p.beta * p.delta / (totalPop u) ^ 2 +
     v 1 * u 0 * u 1 * p.beta * p.delta / (totalPop u) ^ 2
@@ -468,15 +481,15 @@ theorem partialDU_hivODE_eq (p : HIVParameters) (β α : Fin 3) (t : ℝ) (u du 
     exact absurd h hβα
 
 private lemma adjointResidual_hivODE_simp (p : HIVParameters) (α : Fin 3)
-    (t : ℝ) (u v du dv : Fin 3 → ℝ) :
-    adjointResidual (hivODE p) α t u v du dv =
+    (t : ℝ) (u v du dv ddu : Fin 3 → ℝ) :
+    adjointResidual (hivODE p) α t u v du dv ddu =
       -(v 0 * partialU (hivRhs p 0) α t u + v 1 * partialU (hivRhs p 1) α t u +
         v 2 * partialU (hivRhs p 2) α t u) - dv α := by
   simp only [adjointResidual, partialU1_hivODE_eq, partialDU_hivODE_eq, Fin.sum_univ_three]
   have htd : ∀ β : Fin 3,
-      totalDeriv (fun _ _ ↦ if β = α then (1 : ℝ) else 0) t u du = 0 := by
+      totalDeriv1 (fun _ _ _ ↦ if β = α then (1 : ℝ) else 0) t u du ddu = 0 := by
     intro β
-    simp [totalDeriv_def, partialT_def, partialU_def]
+    simp [totalDeriv1_def, partialT1_def, partialU1_def, partialDU_def]
   simp only [htd, mul_zero, add_zero, sub_zero]
   rcases α with ⟨_ | _ | _ | n, hn⟩
   · simp; ring
@@ -486,9 +499,9 @@ private lemma adjointResidual_hivODE_simp (p : HIVParameters) (α : Fin 3)
 
 /-- Equivalence between the first Euler–Lagrange adjoint equation $F_1^* = 0$ (Equation (4.1)) and
 the explicit ODE for $dv^1/dt$ in Equation (4.3). -/
-theorem hivAdjointResidual_zero_eq (p : HIVParameters) (t : ℝ) (u v du dv : Fin 3 → ℝ)
+theorem hivAdjointResidual_zero_eq (p : HIVParameters) (t : ℝ) (u v du dv ddu : Fin 3 → ℝ)
     (hS : totalPop u ≠ 0) :
-    adjointResidual (hivODE p) 0 t u v du dv = 0 ↔ dv 0 = hivAdjointRhs1 p u v := by
+    adjointResidual (hivODE p) 0 t u v du dv ddu = 0 ↔ dv 0 = hivAdjointRhs1 p u v := by
   rw [adjointResidual_hivODE_simp, partialU_hivRhs_0_0 p t u hS, partialU_hivRhs_1_0 p t u hS,
     partialU_hivRhs_2_0]
   have hid : -(v 0 * -(p.beta * p.c * u 1 * (u 1 + u 2) / (totalPop u) ^ 2 + p.mu) +
@@ -503,9 +516,9 @@ theorem hivAdjointResidual_zero_eq (p : HIVParameters) (t : ℝ) (u v du dv : Fi
 
 /-- Equivalence between the second Euler–Lagrange adjoint equation $F_2^* = 0$ (Equation (4.1)) and
 the explicit ODE for $dv^2/dt$ in Equation (4.3). -/
-theorem hivAdjointResidual_one_eq (p : HIVParameters) (t : ℝ) (u v du dv : Fin 3 → ℝ)
+theorem hivAdjointResidual_one_eq (p : HIVParameters) (t : ℝ) (u v du dv ddu : Fin 3 → ℝ)
     (hS : totalPop u ≠ 0) :
-    adjointResidual (hivODE p) 1 t u v du dv = 0 ↔ dv 1 = hivAdjointRhs2 p u v := by
+    adjointResidual (hivODE p) 1 t u v du dv ddu = 0 ↔ dv 1 = hivAdjointRhs2 p u v := by
   rw [adjointResidual_hivODE_simp, partialU_hivRhs_0_1 p t u hS, partialU_hivRhs_1_1 p t u hS,
     partialU_hivRhs_2_1]
   have hid : -(v 0 * -(p.beta * p.c * u 0 * (u 0 + u 2) / (totalPop u) ^ 2) +
@@ -518,9 +531,9 @@ theorem hivAdjointResidual_one_eq (p : HIVParameters) (t : ℝ) (u v du dv : Fin
 
 /-- Equivalence between the third Euler–Lagrange adjoint equation $F_3^* = 0$ (Equation (4.1)) and
 the explicit ODE for $dv^3/dt$ in Equation (4.3). -/
-theorem hivAdjointResidual_two_eq (p : HIVParameters) (t : ℝ) (u v du dv : Fin 3 → ℝ)
+theorem hivAdjointResidual_two_eq (p : HIVParameters) (t : ℝ) (u v du dv ddu : Fin 3 → ℝ)
     (hS : totalPop u ≠ 0) :
-    adjointResidual (hivODE p) 2 t u v du dv = 0 ↔ dv 2 = hivAdjointRhs3 p u v := by
+    adjointResidual (hivODE p) 2 t u v du dv ddu = 0 ↔ dv 2 = hivAdjointRhs3 p u v := by
   rw [adjointResidual_hivODE_simp, partialU_hivRhs_0_2 p t u hS, partialU_hivRhs_1_2 p t u hS,
     partialU_hivRhs_2_2]
   have hid : -(v 0 * (p.beta * p.c * u 0 * u 1 / (totalPop u) ^ 2) +

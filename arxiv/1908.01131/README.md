@@ -1,8 +1,10 @@
-# Random Tensors and their Normal Distributions (`arXiv:1908.01131v1`)
+# Random Tensors and their Normal Distributions (`arXiv:1908.01131v3`)
+
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 ## Formalization Notes
 
-Formalization notes on compiled `main.tex` (`arXiv:1908.01131v1`, submitted 2019-08-03) by Changqing Xu and Kaijie Xu, *"Random Tensors and their Normal Distributions"*. Each item below affects a compiled mathematical statement under the paper's standing assumptions and is accompanied by both a compiling Lean 4 counterexample on canonical carriers and the corresponding amended theorem inside `namespace Papers.arxiv_1908_01131`.
+Formalization notes on compiled `main.tex` (`arXiv:1908.01131v3`, submitted 2019-08-03) by Changqing Xu and Kaijie Xu, *"Random Tensors and their Normal Distributions"*. Each item below affects a compiled mathematical statement under the paper's standing assumptions and is accompanied by both a compiling Lean 4 counterexample on canonical carriers and the corresponding amended theorem inside `namespace Papers.arxiv_1908_01131`.
 
 ---
 
@@ -77,7 +79,7 @@ Formalization notes on compiled `main.tex` (`arXiv:1908.01131v1`, submitted 2019
 - **Title**: *Random Tensors and their Normal Distributions*
 - **Author(s)**: Changqing Xu, Kaijie Xu
 - **Copyright**: Copyright © 2019 Changqing Xu, Kaijie Xu (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1908.01131 (`arXiv:1908.01131v1`, submitted 2019-08-03); arXiv math.ST (2019)
+- **Source**: https://arxiv.org/abs/1908.01131 (`arXiv:1908.01131v3`, submitted 2019-08-03); arXiv math.ST (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -86,11 +88,11 @@ Formalization notes on compiled `main.tex` (`arXiv:1908.01131v1`, submitted 2019
 
 ## Overview & Mathematical Scope
 
-This directory contains a Lean 4 formalization of `arXiv:1908.01131v1` (*"Random Tensors and their Normal Distributions"*), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). No custom axioms, external pillar axioms, or unproven conjecture hypotheses are used.
+This directory contains a Lean 4 formalization of `arXiv:1908.01131v3` (*"Random Tensors and their Normal Distributions"*), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). No custom axioms, external pillar axioms, or unproven conjecture hypotheses are used.
 
 The paper develops tensor-valued calculus for multivariate and matrix-variate functions and extends the matrix-variate normal distribution $\mathcal{N}_{n_1,n_2}(M, \Sigma_1, \Sigma_2)$ to third-order and general $m$-order random tensors $\mathcal{X} \sim \mathcal{N}_{\mathcal{I}}(\mu, \Sigma_1, \dots, \Sigma_m)$ via Kronecker covariance structures, mode-$k$ matricizations, multi-mode Tucker contractions, probability density functions with respect to Lebesgue measure, high-order characteristic-function derivatives, and Wick/Isserlis moment formulas.
 
-All definitions, lemmas, propositions, theorems, corollaries, and Conjecture 4.6 across Sections 1–4 of the compiled TeX source are formalized inside `namespace Papers.arxiv_1908_01131` on Mathlib's measure-theoretic probability, characteristic-function, matrix, and Fréchet derivative carriers together with `PaperLib.LinearAlgebra.TensorProduct.RealTensor`. Statement discrepancies in `arXiv:1908.01131v1` (such as rank-1 bilinear/trilinear and polynomial projections vs Frobenius-unit testing for normality in dimensions $\ge 2$, row/column and mode-fiber marginals vs joint Kronecker laws, slot-pair restrictions in 4-tensor products, index-pairing / Leibniz terms in higher-order Gaussian matrix moments, and the covariance transpose / mean shift in Section 4) are documented in `## Formalization Notes` alongside both compiling counterexamples and amended statements.
+All definitions, lemmas, propositions, theorems, corollaries, and Conjecture 4.6 across Sections 1–4 of the compiled TeX source are formalized inside `namespace Papers.arxiv_1908_01131` on Mathlib's measure-theoretic probability, characteristic-function, matrix, and Fréchet derivative carriers together with `PaperLib.LinearAlgebra.TensorProduct.RealTensor`. Statement discrepancies in `arXiv:1908.01131v3` (such as rank-1 bilinear/trilinear and polynomial projections vs Frobenius-unit testing for normality in dimensions $\ge 2$, row/column and mode-fiber marginals vs joint Kronecker laws, slot-pair restrictions in 4-tensor products, index-pairing / Leibniz terms in higher-order Gaussian matrix moments, and the covariance transpose / mean shift in Section 4) are documented in `## Formalization Notes` alongside both compiling counterexamples and amended statements.
 
 ---
 

@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Ben Wallis, "Subrearrangement-invariant
-   function spaces", arXiv:1903.04009, https://arxiv.org/abs/1903.04009. Original paper
-   copyright (c) 2019 the author(s), licensed under CC BY 4.0
+   function spaces", arXiv:1903.04009v2, https://arxiv.org/abs/1903.04009v2. Original paper
+   copyright (c) 2019-2021 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -22,7 +22,7 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Integral
 # Monotone-Support Attainment and Unboundedness Counterexample for Garling Spaces
 
 Formalization of `Lemma 3.5` from Section 3 of Ben Wallis, *"Subrearrangement-invariant function
-spaces"* (`arXiv:1903.04009`), together with the finite-norm unboundedness counterexample
+spaces"* (`arXiv:1903.04009v2`), together with the finite-norm unboundedness counterexample
 (Formalization Note 3), proved under standard Lean axioms:
 
 - `garling_monotone_support_attained`: under an upper bound on `(0, r)`, the supremum in

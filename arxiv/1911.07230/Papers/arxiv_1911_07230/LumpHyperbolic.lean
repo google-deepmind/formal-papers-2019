@@ -91,7 +91,7 @@ with constant (`b(t) = 1`, Figs. 6–7) and linear (`b(t) = t`, Fig. 8) variable
   `lumpHyperbolicBenchmark_id_solves_bkp`.
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -104,7 +104,7 @@ open scoped ContDiff Interval
 
 /-- Lump-hyperbolic interaction ansatz
 `ξ = ζ^2 + ς^2 + ϑ₅(t) + α₁₄(t) cosh(ϑ₁₃(t) + ϑ₁₀ x + ϑ₁₁ y + ϑ₁₂ z)` of Eq. (18). -/
-def lumpHyperbolicXi (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ)
+@[expose] def lumpHyperbolicXi (ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₁₀ ϑ₁₁ ϑ₁₂ : ℝ)
     (ϑ₄ ϑ₅ ϑ₉ ϑ₁₃ α₁₄ : ℝ → ℝ) (p : Spacetime) : ℝ :=
   quadraticAnsatzXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ ϑ₇ ϑ₈ ϑ₄ ϑ₅ ϑ₉ p +
     α₁₄ (coordT p) *
@@ -580,28 +580,49 @@ theorem expandedBilinearBkpResidual_lumpHyperbolicXi
 /-! ### 2. Parameter Family (Eq. (19)), Positivity, and PDE Solution Theorems -/
 
 /-- Variable coefficient `a(t)` determined by Eq. (19). -/
-def lumpHypACoeff (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpHypACoeff (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   -(4 * (ϑ₂ ^ 2 + 2 * ϑ₃ * ϑ₂ + 2 * ϑ₃ ^ 2) * ϑ₅ * (ϑ₁ ^ 2 + ϑ₆ ^ 2) * b t) /
     (3 * (ϑ₂ ^ 2 + 2 * ϑ₃ * ϑ₂ + ϑ₃ ^ 2 + ϑ₆ ^ 2) * ϑ₁₀ ^ 3 * ϑ₁₁ * α₁₄ ^ 2)
 
+theorem lumpHypACoeff_def (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ : ℝ) (b : ℝ → ℝ) (t : ℝ) :
+    lumpHypACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ b t =
+      -(4 * (ϑ₂ ^ 2 + 2 * ϑ₃ * ϑ₂ + 2 * ϑ₃ ^ 2) * ϑ₅ * (ϑ₁ ^ 2 + ϑ₆ ^ 2) * b t) /
+        (3 * (ϑ₂ ^ 2 + 2 * ϑ₃ * ϑ₂ + ϑ₃ ^ 2 + ϑ₆ ^ 2) * ϑ₁₀ ^ 3 * ϑ₁₁ * α₁₄ ^ 2) := rfl
+
 /-- Phase integral `ϑ₄(t)` from Eq. (19). -/
-def lumpHypTheta4 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpHypTheta4 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₁₈ + ∫ s in (1 : ℝ)..t,
     ((ϑ₁ - ϑ₂ - ϑ₃) * (ϑ₃ ^ 2 - ϑ₆ ^ 2) * b s) / ((ϑ₂ + ϑ₃) ^ 2 + ϑ₆ ^ 2)
 
+theorem lumpHypTheta4_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ : ℝ) (b : ℝ → ℝ) (t : ℝ) :
+    lumpHypTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ b t =
+      η₁₈ + ∫ s in (1 : ℝ)..t,
+        ((ϑ₁ - ϑ₂ - ϑ₃) * (ϑ₃ ^ 2 - ϑ₆ ^ 2) * b s) / ((ϑ₂ + ϑ₃) ^ 2 + ϑ₆ ^ 2) := rfl
+
 /-- Phase integral `ϑ₉(t)` from Eq. (19). -/
-def lumpHypTheta9 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpHypTheta9 (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ : ℝ) (b : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₁₉ + ∫ s in (1 : ℝ)..t,
     ((ϑ₃ ^ 2 - ϑ₆ ^ 2) * (ϑ₆ ^ 2 + ϑ₁ * (ϑ₂ + ϑ₃)) * b s) /
       (ϑ₆ ^ 3 + (ϑ₂ + ϑ₃) ^ 2 * ϑ₆)
 
+theorem lumpHypTheta9_def (ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ : ℝ) (b : ℝ → ℝ) (t : ℝ) :
+    lumpHypTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ b t =
+      η₁₉ + ∫ s in (1 : ℝ)..t,
+        ((ϑ₃ ^ 2 - ϑ₆ ^ 2) * (ϑ₆ ^ 2 + ϑ₁ * (ϑ₂ + ϑ₃)) * b s) /
+          (ϑ₆ ^ 3 + (ϑ₂ + ϑ₃) ^ 2 * ϑ₆) := rfl
+
 /-- Hyperbolic phase integral `ϑ₁₃(t)` from Eq. (19). -/
-def lumpHypTheta13 (ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ : ℝ) (a b : ℝ → ℝ) (t : ℝ) : ℝ :=
+@[expose] def lumpHypTheta13 (ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ : ℝ) (a b : ℝ → ℝ) (t : ℝ) : ℝ :=
   η₂₀ - ∫ s in (1 : ℝ)..t,
     (ϑ₁₁ * ϑ₁₀ ^ 3 * a s + (ϑ₁₀ ^ 2 + ϑ₁₂ ^ 2) * b s) / (ϑ₁₀ + ϑ₁₁ + ϑ₁₂)
 
+theorem lumpHypTheta13_def (ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ : ℝ) (a b : ℝ → ℝ) (t : ℝ) :
+    lumpHypTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ a b t =
+      η₂₀ - ∫ s in (1 : ℝ)..t,
+        (ϑ₁₁ * ϑ₁₀ ^ 3 * a s + (ϑ₁₀ ^ 2 + ϑ₁₂ ^ 2) * b s) / (ϑ₁₀ + ϑ₁₁ + ϑ₁₂) := rfl
+
 /-- Auxiliary bilinear `τ`-function `ξ(x, y, z, t)` defined by Eq. (18) and Eq. (19). -/
-def lumpHyperbolicTau (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ : ℝ) (b : ℝ → ℝ) :
+@[expose] def lumpHyperbolicTau (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ : ℝ) (b : ℝ → ℝ) :
     Spacetime → ℝ :=
   let ϑ₆ := lumpHypTheta6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂
   let ϑ₁₀ := lumpHypTheta10 ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂
@@ -610,6 +631,18 @@ def lumpHyperbolicTau (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁�
   lumpHyperbolicXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ (-(ϑ₁ * ϑ₂) / ϑ₆) (-(ϑ₁ * ϑ₃) / ϑ₆) ϑ₁₀ ϑ₁₁ ϑ₁₂
     (lumpHypTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ b) (fun _ ↦ ϑ₅)
     (lumpHypTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ b) (lumpHypTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ a b) (fun _ ↦ α₁₄)
+
+theorem lumpHyperbolicTau_def (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ : ℝ) (b : ℝ → ℝ)
+    (p : Spacetime) :
+    lumpHyperbolicTau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b p =
+      (let ϑ₆ := lumpHypTheta6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂
+      let ϑ₁₀ := lumpHypTheta10 ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂
+      let α₁₄ := lumpHypAlpha14 ϑ₁ ϑ₅ ϑ₆ ϑ₁₀
+      let a := lumpHypACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ b
+      lumpHyperbolicXi ϑ₁ ϑ₂ ϑ₃ ϑ₆ (-(ϑ₁ * ϑ₂) / ϑ₆) (-(ϑ₁ * ϑ₃) / ϑ₆) ϑ₁₀ ϑ₁₁ ϑ₁₂
+        (lumpHypTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ b) (fun _ ↦ ϑ₅)
+        (lumpHypTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ b)
+        (lumpHypTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ a b) (fun _ ↦ α₁₄) p) := rfl
 
 /-- Positivity of `lumpHypAlpha14` when `0 < ϑ₅`, `0 < ϑ₆`, and `0 < ϑ₁₀`. -/
 theorem lumpHypAlpha14_pos {ϑ₁ ϑ₅ ϑ₆ ϑ₁₀ : ℝ}
@@ -788,10 +821,10 @@ theorem isExpandedBilinearBkpOn_lumpHyperbolic
     (2 * α₁₄ * (ς * Real.sinh φ)) * hc6
 
 /-- Cole–Hopf lump-hyperbolic solution theorem: `u = (6 / ρ) (ln ξ)_x` solves Eq. (1) on all of
-`ℝ⁴` whenever `ρ ≠ 0`, `b` is `C^4`, and the non-degeneracy conditions of Eq. (19) hold. -/
+`ℝ⁴` whenever `ρ ≠ 0`, `b` is continuous, and the non-degeneracy conditions of Eq. (19) hold. -/
 theorem coleHopfTransform_lumpHyperbolic_solves_bkp
     (ρ : ℝ) (hρ : ρ ≠ 0) (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ : ℝ)
-    (b : ℝ → ℝ) (hb : ContDiff ℝ 4 b)
+    (b : ℝ → ℝ) (hb : Continuous b)
     (h5 : 0 < ϑ₅)
     (hrad6 : 0 < lumpHypRad6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂)
     (hrad10 : 0 < lumpHypRad10 ϑ₂ ϑ₃ (lumpHypTheta6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂) ϑ₁₁ ϑ₁₂)
@@ -804,20 +837,67 @@ theorem coleHopfTransform_lumpHyperbolic_solves_bkp
       (lumpHypACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ b) b
       (coleHopfTransform ρ (lumpHyperbolicTau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b)) Set.univ := by
   intro ϑ₆ ϑ₁₀ α₁₄ p hp
-  have hξ5 : ContDiff ℝ 5 (lumpHyperbolicTau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b) :=
-    contDiff_lumpHyperbolicTau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ hb
-  have ha_cd : ContDiff ℝ 4 (lumpHypACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ b) := by
-    rw [lumpHypACoeff_eq_mul]; exact contDiff_const.mul hb
-  exact coleHopfTransform_solves_bkp_of_expanded ρ hρ _ b isOpen_univ hξ5.contDiffOn
-    (fun q _ ↦ lumpHyperbolicTau_pos ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b h5 hrad6 hrad10 q)
-    (isExpandedBilinearBkpOn_lumpHyperbolic ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b hb.continuous
-      h5 hrad6 hrad10 h11 hsum)
-    hp (ha_cd.differentiable (by decide) _) (hb.differentiable (by decide) _)
+  let a := lumpHypACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ b
+  have hb0 : ContDiff ℝ 0 b := contDiff_zero.mpr hb
+  have ha0 : ContDiff ℝ 0 a := by
+    rw [show a = lumpHypACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ b from rfl, lumpHypACoeff_eq_mul]
+    exact contDiff_const.mul hb0
+  have h4_cd : ContDiff ℝ 1 (lumpHypTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ b) := by
+    have h4eq : lumpHypTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ b = fun t : ℝ ↦
+        η₁₈ + ∫ s in (1 : ℝ)..t,
+          (((ϑ₁ - ϑ₂ - ϑ₃) * (ϑ₃ ^ 2 - ϑ₆ ^ 2)) / ((ϑ₂ + ϑ₃) ^ 2 + ϑ₆ ^ 2)) * b s := by
+      ext t; simp only [lumpHypTheta4]; congr 1
+      exact intervalIntegral.integral_congr fun s _ ↦ by ring
+    rw [h4eq]
+    simpa using contDiff_primitive_const_mul hb0 η₁₈ _
+  have h9_cd : ContDiff ℝ 1 (lumpHypTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ b) := by
+    have h9eq : lumpHypTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ b = fun t : ℝ ↦
+        η₁₉ + ∫ s in (1 : ℝ)..t,
+          (((ϑ₃ ^ 2 - ϑ₆ ^ 2) * (ϑ₆ ^ 2 + ϑ₁ * (ϑ₂ + ϑ₃))) /
+            (ϑ₆ ^ 3 + (ϑ₂ + ϑ₃) ^ 2 * ϑ₆)) * b s := by
+      ext t; simp only [lumpHypTheta9]; congr 1
+      exact intervalIntegral.integral_congr fun s _ ↦ by ring
+    rw [h9eq]
+    simpa using contDiff_primitive_const_mul hb0 η₁₉ _
+  have h13_cd : ContDiff ℝ 1 (lumpHypTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ a b) := by
+    have hg : ContDiff ℝ 0 (fun s : ℝ ↦
+        (ϑ₁₁ * ϑ₁₀ ^ 3 / (ϑ₁₀ + ϑ₁₁ + ϑ₁₂)) * a s +
+          ((ϑ₁₀ ^ 2 + ϑ₁₂ ^ 2) / (ϑ₁₀ + ϑ₁₁ + ϑ₁₂)) * b s) :=
+      (contDiff_const.mul ha0).add (contDiff_const.mul hb0)
+    have h13eq : lumpHypTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ a b = fun t : ℝ ↦
+        η₂₀ - (0 + ∫ s in (1 : ℝ)..t,
+          ((ϑ₁₁ * ϑ₁₀ ^ 3 / (ϑ₁₀ + ϑ₁₁ + ϑ₁₂)) * a s +
+            ((ϑ₁₀ ^ 2 + ϑ₁₂ ^ 2) / (ϑ₁₀ + ϑ₁₁ + ϑ₁₂)) * b s)) := by
+      ext t; simp only [lumpHypTheta13, zero_add]; congr 1
+      exact intervalIntegral.integral_congr fun s _ ↦ by ring
+    rw [h13eq]
+    simpa using contDiff_const.sub (contDiff_primitive hg 0)
+  let F : (ℝ × ℝ × ℝ) × (ℝ × ℝ × ℝ) → ℝ := fun z ↦
+    (z.2.1 + ϑ₁ * z.1.1 + ϑ₂ * z.1.2.1 + ϑ₃ * z.1.2.2) ^ 2 +
+      (z.2.2.1 + ϑ₆ * z.1.1 + (-(ϑ₁ * ϑ₂) / ϑ₆) * z.1.2.1 +
+        (-(ϑ₁ * ϑ₃) / ϑ₆) * z.1.2.2) ^ 2 +
+      ϑ₅ +
+      α₁₄ * Real.cosh (z.2.2.2 + ϑ₁₀ * z.1.1 + ϑ₁₁ * z.1.2.1 + ϑ₁₂ * z.1.2.2)
+  let θ : ℝ → ℝ × ℝ × ℝ := fun t ↦
+    (lumpHypTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ b t,
+      lumpHypTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ b t,
+      lumpHypTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ a b t)
+  have hF : ContDiff ℝ 5 F := by dsimp only [F]; fun_prop
+  have hθ : ContDiff ℝ 1 θ := h4_cd.prodMk (h9_cd.prodMk h13_cd)
+  have hτ_eq : lumpHyperbolicTau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b =
+      fun q ↦ F (spatialProj q, θ (coordT q)) := by
+    ext q; rfl
+  have hexp := isExpandedBilinearBkpOn_lumpHyperbolic ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b hb
+    h5 hrad6 hrad10 h11 hsum
+  have hpos := lumpHyperbolicTau_pos ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b h5 hrad6 hrad10
+  rw [hτ_eq] at hexp hpos ⊢
+  exact coleHopfTransform_solves_bkp_of_expanded_spatial_time ρ hρ a b hF hθ isOpen_univ
+    (fun q _ ↦ hpos q) hexp hp
 
 /-! ### 3. Explicit Solution (Eq. (20)) and Benchmark Specialization (Eq. (21), Figs. 6–8) -/
 
 /-- Explicit lump-hyperbolic wave solution `u(x, y, z, t)` of Eq. (20). -/
-def lumpHyperbolicSol (ρ ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ : ℝ)
+@[expose] def lumpHyperbolicSol (ρ ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ : ℝ)
     (b : ℝ → ℝ) (p : Spacetime) : ℝ :=
   let ϑ₆ := lumpHypTheta6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂
   let ϑ₁₀ := lumpHypTheta10 ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂
@@ -831,6 +911,22 @@ def lumpHyperbolicSol (ρ ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η�
     ϑ₁₀ * coordX p + ϑ₁₁ * coordY p + ϑ₁₂ * coordZ p
   (6 * (ϑ₁₀ * α₁₄ * Real.sinh φ + 2 * ϑ₁ * ζ + 2 * ϑ₆ * ς)) /
     (ρ * (α₁₄ * Real.cosh φ + ζ ^ 2 + ς ^ 2 + ϑ₅))
+
+theorem lumpHyperbolicSol_def (ρ ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ : ℝ)
+    (b : ℝ → ℝ) (p : Spacetime) :
+    lumpHyperbolicSol ρ ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b p =
+      (let ϑ₆ := lumpHypTheta6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂
+      let ϑ₁₀ := lumpHypTheta10 ϑ₂ ϑ₃ ϑ₆ ϑ₁₁ ϑ₁₂
+      let α₁₄ := lumpHypAlpha14 ϑ₁ ϑ₅ ϑ₆ ϑ₁₀
+      let a := lumpHypACoeff ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₆ ϑ₁₀ ϑ₁₁ α₁₄ b
+      let ζ := lumpHypTheta4 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₈ b (coordT p) +
+        ϑ₁ * coordX p + ϑ₂ * coordY p + ϑ₃ * coordZ p
+      let ς := lumpHypTheta9 ϑ₁ ϑ₂ ϑ₃ ϑ₆ η₁₉ b (coordT p) +
+        ϑ₆ * coordX p - (coordY p * ϑ₁ * ϑ₂) / ϑ₆ - (coordZ p * ϑ₁ * ϑ₃) / ϑ₆
+      let φ := lumpHypTheta13 ϑ₁₀ ϑ₁₁ ϑ₁₂ η₂₀ a b (coordT p) +
+        ϑ₁₀ * coordX p + ϑ₁₁ * coordY p + ϑ₁₂ * coordZ p
+      (6 * (ϑ₁₀ * α₁₄ * Real.sinh φ + 2 * ϑ₁ * ζ + 2 * ϑ₆ * ς)) /
+        (ρ * (α₁₄ * Real.cosh φ + ζ ^ 2 + ς ^ 2 + ϑ₅))) := rfl
 
 /-- Equality `coleHopfTransform ρ (lumpHyperbolicTau ...) p = lumpHyperbolicSol ... p`
 representing Eq. (20). -/
@@ -856,7 +952,7 @@ theorem coleHopfTransform_lumpHyperbolic_eq
 everywhere on `ℝ⁴` under the hypotheses of Eq. (19). -/
 theorem lumpHyperbolicSol_solves_bkp
     (ρ : ℝ) (hρ : ρ ≠ 0) (ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ : ℝ)
-    (b : ℝ → ℝ) (hb : ContDiff ℝ 4 b)
+    (b : ℝ → ℝ) (hb : Continuous b)
     (h5 : 0 < ϑ₅)
     (hrad6 : 0 < lumpHypRad6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂)
     (hrad10 : 0 < lumpHypRad10 ϑ₂ ϑ₃ (lumpHypTheta6 ϑ₂ ϑ₃ ϑ₁₁ ϑ₁₂) ϑ₁₁ ϑ₁₂)
@@ -873,7 +969,7 @@ theorem lumpHyperbolicSol_solves_bkp
   have heq : coleHopfTransform ρ (lumpHyperbolicTau ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b) =
       lumpHyperbolicSol ρ ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b :=
     funext (coleHopfTransform_lumpHyperbolic_eq ρ ϑ₁ ϑ₂ ϑ₃ ϑ₅ ϑ₁₁ ϑ₁₂ η₁₈ η₁₉ η₂₀ b
-      hb.continuous h5 hrad6 hrad10)
+      hb h5 hrad6 hrad10)
   dsimp only at hsol ⊢
   rwa [heq] at hsol
 
@@ -930,12 +1026,18 @@ theorem lumpHypAlpha14_benchmark_pos :
 
 /-- Auxiliary bilinear `τ`-function for the benchmark parameters of Eq. (21):
 `ϑ₁ = 3, ϑ₃ = 2, ϑ₁₁ = 2, ρ = 1, ϑ₂ = 1, ϑ₁₂ = 1, ϑ₅ = 1, η₁₈ = η₁₉ = η₂₀ = 0`. -/
-def lumpHyperbolicBenchmarkTau (b : ℝ → ℝ) : Spacetime → ℝ :=
+@[expose] def lumpHyperbolicBenchmarkTau (b : ℝ → ℝ) : Spacetime → ℝ :=
   lumpHyperbolicTau 3 1 2 1 2 1 0 0 0 b
 
+theorem lumpHyperbolicBenchmarkTau_def (b : ℝ → ℝ) :
+    lumpHyperbolicBenchmarkTau b = lumpHyperbolicTau 3 1 2 1 2 1 0 0 0 b := rfl
+
 /-- Explicit benchmark lump-hyperbolic solution `u` for the Eq. (21) parameter choice. -/
-def lumpHyperbolicBenchmarkSol (b : ℝ → ℝ) : Spacetime → ℝ :=
+@[expose] def lumpHyperbolicBenchmarkSol (b : ℝ → ℝ) : Spacetime → ℝ :=
   lumpHyperbolicSol 1 3 1 2 1 2 1 0 0 0 b
+
+theorem lumpHyperbolicBenchmarkSol_def (b : ℝ → ℝ) :
+    lumpHyperbolicBenchmarkSol b = lumpHyperbolicSol 1 3 1 2 1 2 1 0 0 0 b := rfl
 
 private lemma lumpHyp_benchmark_hyps :
     0 < lumpHypRad6 1 2 2 1 ∧ 0 < lumpHypRad10 1 2 (lumpHypTheta6 1 2 2 1) 2 1 := by
@@ -951,9 +1053,9 @@ theorem lumpHyperbolicBenchmarkTau_pos (b : ℝ → ℝ) (p : Spacetime) :
     lumpHyp_benchmark_hyps.1 lumpHyp_benchmark_hyps.2 p
 
 /-- Both `coleHopfTransform 1 (lumpHyperbolicBenchmarkTau b)` and the explicit closed-form
-solution `lumpHyperbolicBenchmarkSol b` solve Eq. (1) everywhere on `ℝ⁴` for every `C^4`
+solution `lumpHyperbolicBenchmarkSol b` solve Eq. (1) everywhere on `ℝ⁴` for every continuous
 variable coefficient `b(t)`. -/
-theorem lumpHyperbolicBenchmark_solves_bkp (b : ℝ → ℝ) (hb : ContDiff ℝ 4 b) :
+theorem lumpHyperbolicBenchmark_solves_bkp (b : ℝ → ℝ) (hb : Continuous b) :
     let ϑ₆ := lumpHypTheta6 1 2 2 1
     let ϑ₁₀ := lumpHypTheta10 1 2 ϑ₆ 2 1
     let α₁₄ := lumpHypAlpha14 3 1 ϑ₆ ϑ₁₀
@@ -1055,7 +1157,7 @@ theorem lumpHyperbolicBenchmark_const_one_solves_bkp :
           (lumpHypACoeff 3 1 2 1 ϑ₆ ϑ₁₀ 2 α₁₄ (fun _ ↦ 1)) (fun _ ↦ 1)
           (lumpHyperbolicBenchmarkSol (fun _ ↦ 1))
           (mkSpacetime x y 0 t) = 0 := by
-  have hsol := (lumpHyperbolicBenchmark_solves_bkp (fun _ ↦ 1) contDiff_const).2
+  have hsol := (lumpHyperbolicBenchmark_solves_bkp (fun _ ↦ 1) continuous_const).2
   exact ⟨hsol, fun x _ y t ↦ hsol (mkSpacetime x y 0 t) (Set.mem_univ _)⟩
 
 /-- Closed-form phase integral `ϑ₉(t)` for Eq. (21) with linear `b(t) = t` (Fig. 8). -/
@@ -1102,7 +1204,7 @@ theorem lumpHyperbolicBenchmark_id_solves_bkp :
           (lumpHypACoeff 3 1 2 1 ϑ₆ ϑ₁₀ 2 α₁₄ id) id
           (lumpHyperbolicBenchmarkSol id)
           (mkSpacetime x y 0 t) = 0 := by
-  have hsol := (lumpHyperbolicBenchmark_solves_bkp id contDiff_id).2
+  have hsol := (lumpHyperbolicBenchmark_solves_bkp id continuous_id).2
   exact ⟨hsol, fun x _ y t ↦ hsol (mkSpacetime x y 0 t) (Set.mem_univ _)⟩
 
 /-- Non-degenerate intended-domain witness with `ϑ₂ = 0`, establishing that Eq. (19)–(20) produce
@@ -1129,7 +1231,7 @@ theorem lumpHyperbolic_theta2_zero_witness :
   have hsum : lumpHypTheta10 0 1 (lumpHypTheta6 0 1 1 1) 1 1 + 1 + 1 ≠ 0 := by linarith
   exact ⟨hrad6, hrad10,
     lumpHyperbolicTau_pos 1 0 1 1 1 1 0 0 0 (fun _ ↦ 1) zero_lt_one hrad6 hrad10,
-    lumpHyperbolicSol_solves_bkp 1 one_ne_zero 1 0 1 1 1 1 0 0 0 (fun _ ↦ 1) contDiff_const
+    lumpHyperbolicSol_solves_bkp 1 one_ne_zero 1 0 1 1 1 1 0 0 0 (fun _ ↦ 1) continuous_const
       zero_lt_one hrad6 hrad10 one_ne_zero hsum⟩
 
 end Papers.arxiv_1911_07230

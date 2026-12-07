@@ -1,12 +1,14 @@
-# The Mueller Matrix Cone and Its Application to Filtering (`arXiv:1910.12653v1`)
+# The Mueller Matrix Cone and Its Application to Filtering (`arXiv:1910.12653v2`)
+
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
 
 Lean 4 formalization of Tim Zander and Jürgen Beyerer, *The Mueller matrix cone and its
-application to filtering* (`arXiv:1910.12653v1`).
+application to filtering* (`arXiv:1910.12653v2`).
 
 ## Formalization Notes
 
 All line references below refer to the compiled LaTeX source
-`pmetemplate03.tex` (`arXiv:1910.12653v1`). Every item has a
+`pmetemplate03.tex` (`arXiv:1910.12653v2`). Every item has a
 compiling genuine-carrier counterexample in
 `Papers/arxiv_1910_12653/ErrataCounterexamples.lean` and a corrected theorem in the main
 formalization modules.
@@ -87,7 +89,7 @@ formalization modules.
 - **Title**: *The Mueller matrix cone and its application to filtering*
 - **Author(s)**: Tim Zander, Jürgen Beyerer
 - **Copyright**: Copyright © 2019 Tim Zander, Jürgen Beyerer (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1910.12653 (`arXiv:1910.12653v1`); arXiv math-ph (2019)
+- **Source**: https://arxiv.org/abs/1910.12653 (`arXiv:1910.12653v2`); arXiv math-ph (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
@@ -95,7 +97,7 @@ formalization modules.
 ## Scope
 
 All mathematical definitions, numbered lemmas, theorems, and corollaries of Sections 2–3 in
-`pmetemplate03.tex` (`arXiv:1910.12653v1`) — Theorem
+`pmetemplate03.tex` (`arXiv:1910.12653v2`) — Theorem
 , Lemma , Lemma ,
 Corollary , Theorem , Corollary
 , the unlabeled Weyl eigenvalue theorem, and the resulting Cloude,
@@ -117,7 +119,7 @@ geometry and numerical linear algebra literature and are not constructed as smoo
 here. Narrative remarks comparing optimization software packages (YALMIP, Manopt, Pymanopt, SeDuMi)
 and concluding future research directions (Section 5) contain no mathematical theorem statements.
 
-Six minor statement discrepancies between the literal LaTeX formulas in `arXiv:1910.12653v1` and
+Six minor statement discrepancies between the literal LaTeX formulas in `arXiv:1910.12653v2` and
 exact mathematics (omitted `I` factors in Equations (2)–(4) and flipped imaginary signs in
 Equation (4), Stokes criterion sufficiency, rank-1 of `M` vs `T(M)`, `d / 2` eigenvalue scaling of
 `T(D)`, nonnegative eigenvalue clipping at negative inputs, and the `8k - k²` / `1/2` scaling

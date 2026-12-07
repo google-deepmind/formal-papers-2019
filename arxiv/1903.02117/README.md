@@ -1,5 +1,7 @@
 # Random Minibatch Subgradient Algorithms for Convex Problems with Functional Constraints
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Formalization in Lean 4 (`v4.36.0`) of Angelia Nedich and Ion Necoara's paper on parallel and sequential random minibatch subgradient algorithms for strongly convex optimization with functional constraints (`arXiv:1903.02117v2`).
 
 ## Formalization Notes

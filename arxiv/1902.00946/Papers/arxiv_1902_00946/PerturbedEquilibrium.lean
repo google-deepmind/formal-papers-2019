@@ -29,7 +29,7 @@ characterizations, strong-convexity quadratic growth, compact sublevel shrinking
 Bregman dissipation, and convergence of perturbed equilibrium flows to the generalized Wardrop
 equilibrium and social optimum as the noise parameter tends to infinity on arbitrary (possibly
 cyclic) multigraph traffic networks for Giacomo Como and Rosario Maggistro, *Distributed Dynamic
-Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v1`), under standard Lean axioms.
+Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v3`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -62,24 +62,23 @@ Pricing of Multiscale Transportation Networks* (`arXiv:1902.00946v1`), under sta
 
 ## Source correspondence
 
-`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v1`):
-* Section 4, `\eqref{minimizer}` and interior stationarity (lines 1530–1542, 1568–1571):
+`tolls_TAC_rev_2_submitted_Arxiv.tex` (`arXiv:1902.00946v3`):
+* Section IV, Eq. (49) and interior stationarity (lines 1530–1542, 1568–1571):
   `perturbedEqPref`, `perturbedEqFlow`, `perturbedEqPref_mem_intDom`, `projGrad_perturbedEqPref`,
   `perturbedBR_perturbedEqFlow`.
-* Section 4, Lemma 9 (`\label{Dim1parteTeorema}`, `\eqref{catenadisug}`, lines 1554–1584),
-  `\eqref{limiteperturbazioni}`, `\eqref{limitealsocial}`, and Remark 4:
+* Section IV, Lemma 9 (Eq. (50), lines 1554–1584), Section III (Eqs. (27), (29)), and Remark 4:
   `tendsto_perturbedEqFlow_wardropEq_of_family`, `tendsto_perturbedEqFlow_barrier_wardropEq`,
   `tendsto_perturbedEqFlow_negEntropy_wardropEq`, and marginal-cost / constant-marginal-cost limits.
-* Section 4, `\eqref{firstaddend}`, `\eqref{derivataGamma2}`, and sublevel shrinking
-  (lines 1626–1655): `bregmanDissip`, `bregmanDissip_nonneg`, `bregmanDissip_eq_zero_iff`,
+* Section IV.1, Eqs. (54)–(55), and sublevel shrinking (lines 1626–1655):
+  `bregmanDissip`, `bregmanDissip_nonneg`, `bregmanDissip_eq_zero_iff`,
   `quadratic_growth_perturbedEqPref`, `sublevelGap`, `tendsto_sublevelGap_nhds_zero`.
 
 ## Formalization Notes
 
-In Lemma 9 (`\label{Dim1parteTeorema}`, lines 1566–1583), passing to the limit along a convergent
+In Lemma 9 (Section IV, lines 1566–1583), passing to the limit along a convergent
 subsequence `A z^{β_k} → ŷ ∈ A \overline{\mathcal{Z}}` requires ruling out accumulation on the
 capacity boundary `ŷ_i = C_i` (where `τ_i(C_i) = +∞`, even when `∫_0^{C_i} τ_i(s) ds < +∞` as in
-`expFlowDensity`). Evaluating `\eqref{catenadisug}` against an exhaustion sequence approximating an
+`expFlowDensity`). Evaluating Eq. (50) against an exhaustion sequence approximating an
 interior feasible preference `z_0 ∈ \mathcal{Z}` rules out `ŷ_i = C_i` unconditionally via
 `tendsto_latencyReal_atTop`, ensuring `ŷ ∈ \mathcal{F}` before taking the variational-inequality
 limit. For `min_e C_e ≤ λ < C^{min cut}_{o, d}`, `barrierEntropyPerturbation` supplies the
@@ -423,7 +422,7 @@ theorem inner_psi_perturbedBR_sub_eq_neg_bregmanDissip (φ ωLink : Link Q → �
 theorem bregmanDissip_ge_norm_sq (φ ωLink : Link Q → ℝ → ℝ) {o d : V} {lam : ℝ}
     (h : AdmissiblePerturbation Q (netCap φ) o d lam)
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)} (hz : z ∈ h.intDom) :
-    h.strongConvex_modulus * ‖perturbedBR h (latencyVec φ (eqFlow Q o d z))
+    h.strongConvexModulus * ‖perturbedBR h (latencyVec φ (eqFlow Q o d z))
         (decentralizedPolicy ωLink (eqFlow Q o d z)) - z‖ ^ 2 ≤ bregmanDissip φ ωLink h z :=
   h.strongMono_projGrad _ (perturbedBR_mem_intDom h _ _) z hz
 
@@ -480,7 +479,7 @@ theorem quadratic_growth_perturbedEqPref [IsTrafficNetwork Q o d]
       (subCapacity (linkCapacity (φ e))))
     (h : AdmissiblePerturbation Q (netCap φ) o d lam)
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)} (hz : z ∈ h.dom) :
-    (h.strongConvex_modulus / 2) * ‖z - perturbedEqPref φ ωLink h‖ ^ 2 ≤
+    (h.strongConvexModulus / 2) * ‖z - perturbedEqPref φ ωLink h‖ ^ 2 ≤
       (pathPotential Q φ ωLink o d z + h.toFun z) -
         (pathPotential Q φ ωLink o d (perturbedEqPref φ ωLink h) +
           h.toFun (perturbedEqPref φ ωLink h)) := by
@@ -499,17 +498,17 @@ theorem quadratic_growth_perturbedEqPref [IsTrafficNetwork Q o d]
     exact heq ▸ h.segment_mem_intDom z hz zStar hzStar_int (1 - s)
       ⟨sub_pos.mpr hs.2, sub_lt_self 1 hs.1⟩
   let f : ℝ → ℝ := fun s ↦ (pathPotential Q φ ωLink o d (w s) + h.toFun (w s)) -
-    (h.strongConvex_modulus / 2) * s ^ 2 * ‖z - zStar‖ ^ 2
+    (h.strongConvexModulus / 2) * s ^ 2 * ‖z - zStar‖ ^ 2
   have hf_cont : ContinuousOn f (Set.Icc 0 1) :=
     ((((continuousOn_pathPotential o d lam hcont).mono h.dom_subset).comp
       hw_cont.continuousOn hw_dom).add (h.continuousOn_toFun.comp hw_cont.continuousOn hw_dom)).sub
       (by fun_prop : Continuous fun s : ℝ ↦
-        (h.strongConvex_modulus / 2) * s ^ 2 * ‖z - zStar‖ ^ 2).continuousOn
+        (h.strongConvexModulus / 2) * s ^ 2 * ‖z - zStar‖ ^ 2).continuousOn
   have hf_deriv : ∀ s ∈ Set.Ioo (0 : ℝ) 1, HasDerivAt f
       ((⟪pathCost Q o d (latencyVec φ (eqFlow Q o d (w s)) +
              decentralizedPolicy ωLink (eqFlow Q o d (w s))), z - zStar⟫ +
            ⟪h.projGrad (w s), z - zStar⟫) -
-         h.strongConvex_modulus * s * ‖z - zStar‖ ^ 2) s := fun s hs ↦ by
+         h.strongConvexModulus * s * ‖z - zStar‖ ^ 2) s := fun s hs ↦ by
     have hw_deriv : HasDerivAt w (z - zStar) s := by
       have hd := (((hasDerivAt_id' s).smul_const (z - zStar)).const_add zStar).congr_deriv
         (one_smul ℝ (z - zStar))
@@ -517,10 +516,10 @@ theorem quadratic_growth_perturbedEqPref [IsTrafficNetwork Q o d]
       ext γ; simp only [w, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
     have hw_nhds : ∀ᶠ q in 𝓝 s, w q ∈ h.dom := by
       filter_upwards [Ioo_mem_nhds hs.1 hs.2] with q hq; exact h.intDom_subset_dom (hw_int q hq)
-    have hdq : HasDerivAt (fun q : ℝ ↦ (h.strongConvex_modulus / 2) * q ^ 2 * ‖z - zStar‖ ^ 2)
-        (h.strongConvex_modulus * s * ‖z - zStar‖ ^ 2) s :=
+    have hdq : HasDerivAt (fun q : ℝ ↦ (h.strongConvexModulus / 2) * q ^ 2 * ‖z - zStar‖ ^ 2)
+        (h.strongConvexModulus * s * ‖z - zStar‖ ^ 2) s :=
       ((((hasDerivAt_pow 2 s).congr_deriv (by ring : (2 : ℝ) * s ^ (2 - 1) = 2 * s)).const_mul
-        (h.strongConvex_modulus / 2)).mul_const (‖z - zStar‖ ^ 2)).congr_deriv (by ring)
+        (h.strongConvexModulus / 2)).mul_const (‖z - zStar‖ ^ 2)).congr_deriv (by ring)
     exact ((hasDerivAt_comp_pathPotential hcont (h.intDom_subset_open (hw_int s hs)) hw_deriv).add
       (h.hasDerivAt_comp (hw_int s hs) hw_nhds hw_deriv)).sub hdq
   obtain ⟨s, hs, hslope⟩ := exists_deriv_eq_slope f zero_lt_one hf_cont
@@ -549,11 +548,11 @@ theorem quadratic_growth_perturbedEqPref [IsTrafficNetwork Q o d]
         (h.dom_subset (h.intDom_subset_dom (hw_int s hs)))).2)
       (perturbedEqFlow_mem_feasibleFlows hcont h)
   have hstrong := h.strongMono_projGrad (w s) (hw_int s hs) zStar hzStar_int
-  have hnorm_ws : h.strongConvex_modulus * ‖w s - zStar‖ ^ 2 =
-      s * (h.strongConvex_modulus * s * ‖z - zStar‖ ^ 2) := by
+  have hnorm_ws : h.strongConvexModulus * ‖w s - zStar‖ ^ 2 =
+      s * (h.strongConvexModulus * s * ‖z - zStar‖ ^ 2) := by
     rw [hw_sub, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]; ring
   rw [hnorm_ws] at hstrong
-  have hmul : s * (h.strongConvex_modulus * s * ‖z - zStar‖ ^ 2) ≤
+  have hmul : s * (h.strongConvexModulus * s * ‖z - zStar‖ ^ 2) ≤
       s * (⟪pathCost Q o d (latencyVec φ (eqFlow Q o d (w s)) +
           decentralizedPolicy ωLink (eqFlow Q o d (w s))), z - zStar⟫ +
         ⟪h.projGrad (w s), z - zStar⟫) := by
@@ -575,7 +574,7 @@ theorem quadratic_growth_perturbedEqPref [IsTrafficNetwork Q o d]
   have hf01 : f 0 ≤ f 1 := by linarith [le_of_mul_le_mul_left hmul hs.1]
   dsimp only [f] at hf01
   rw [show w 0 = zStar by simp [w], show w 1 = z by simp [w]] at hf01
-  change (h.strongConvex_modulus / 2) * ‖z - zStar‖ ^ 2 ≤
+  change (h.strongConvexModulus / 2) * ‖z - zStar‖ ^ 2 ≤
     (pathPotential Q φ ωLink o d z + h.toFun z) -
       (pathPotential Q φ ωLink o d zStar + h.toFun zStar)
   linarith
@@ -587,7 +586,7 @@ theorem quadratic_growth_perturbedEqPref_of_mem_intDom [IsTrafficNetwork Q o d]
       (subCapacity (linkCapacity (φ e))))
     (h : AdmissiblePerturbation Q (netCap φ) o d lam)
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)} (hz : z ∈ h.intDom) :
-    (h.strongConvex_modulus / 2) * ‖z - perturbedEqPref φ ωLink h‖ ^ 2 ≤
+    (h.strongConvexModulus / 2) * ‖z - perturbedEqPref φ ωLink h‖ ^ 2 ≤
       (pathPotential Q φ ωLink o d z + h.toFun z) -
         (pathPotential Q φ ωLink o d (perturbedEqPref φ ωLink h) +
           h.toFun (perturbedEqPref φ ωLink h)) :=
@@ -671,7 +670,7 @@ theorem norm_sub_perturbedEqPref_sq_le_sublevelGap [IsTrafficNetwork Q o d]
     (hK₁ : IsCompact K₁) (hK₁_sub : K₁ ⊆ h.intDom) {r : ℝ}
     {z : EuclideanSpace ℝ (TauCeti.SimplePath Q o d)} (hz : z ∈ K₁)
     (hr : bregmanDissip φ ωLink h z ≤ r) :
-    (h.strongConvex_modulus / 2) * ‖z - perturbedEqPref φ ωLink h‖ ^ 2 ≤
+    (h.strongConvexModulus / 2) * ‖z - perturbedEqPref φ ωLink h‖ ^ 2 ≤
       sublevelGap φ ωLink h K₁ r :=
   (quadratic_growth_perturbedEqPref_of_mem_intDom hcont hmono h (hK₁_sub hz)).trans
     (sub_perturbedEqPref_le_sublevelGap hcont h hK₁ hK₁_sub hz hr)
@@ -850,8 +849,8 @@ section ZeroNoiseMaster
 variable [Fintype V] [DecidableEq V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)]
   [∀ u v, DecidableEq (Q u v)]
 
-/-- **General vanishing-perturbation convergence to the generalized Wardrop equilibrium** on
-arbitrary (possibly cyclic) multigraph traffic networks. -/
+/-- **Lemma 9 (label: `Dim1parteTeorema`, general vanishing-perturbation convergence to the
+generalized Wardrop equilibrium)** on arbitrary (possibly cyclic) multigraph traffic networks. -/
 theorem tendsto_perturbedEqFlow_wardropEq_of_family {φ ωLink : Link Q → ℝ → ℝ}
     [∀ e, IsFlowDensity (φ e)] {o d : V} [IsTrafficNetwork Q o d] {lam : ℝ}
     (hlam : 0 < lam) (hlt : ENNReal.ofReal lam < minCutCapacity Q (netCap φ) o d)
@@ -1106,8 +1105,8 @@ theorem perturbedEqFlowBarrier_zero_lam (φ ωLink : Link Q → ℝ → ℝ) [�
   classical
   simp [perturbedEqFlowBarrier]
 
-/-- Zero-noise Wardrop convergence under `barrierEntropyPerturbation` (`0 < lam < minCutCapacity`).
--/
+/-- **Lemma 9 (label: `Dim1parteTeorema`, barrier-entropy form)**: zero-noise Wardrop convergence
+under `barrierEntropyPerturbation` (`0 < lam < minCutCapacity`). -/
 theorem tendsto_perturbedEqFlow_barrier_wardropEq {φ ωLink : Link Q → ℝ → ℝ}
     [∀ e, IsFlowDensity (φ e)] {o d : V} [IsTrafficNetwork Q o d] {lam : ℝ}
     (hlam : 0 < lam) (hlt : ENNReal.ofReal lam < minCutCapacity Q (netCap φ) o d)
@@ -1128,7 +1127,8 @@ theorem tendsto_perturbedEqFlow_barrier_wardropEq {φ ωLink : Link Q → ℝ �
   · rw [barrierEntropyPerturbation_dom]
     exact barrierApprox_mem_barrierDom hlam (netCap_pos φ) hlt hβ (subset_closure hz)
 
-/-- Uniform `0 ≤ lam < minCutCapacity` Wardrop convergence of `perturbedEqFlowBarrier`. -/
+/-- **Lemma 9 (label: `Dim1parteTeorema`, uniform barrier-entropy form)**: uniform
+`0 ≤ lam < minCutCapacity` Wardrop convergence of `perturbedEqFlowBarrier`. -/
 theorem tendsto_perturbedEqFlowBarrier_wardropEq {φ ωLink : Link Q → ℝ → ℝ}
     [∀ e, IsFlowDensity (φ e)] {o d : V} [IsTrafficNetwork Q o d] {lam : ℝ}
     (hlam : 0 ≤ lam) (hlt : ENNReal.ofReal lam < minCutCapacity Q (netCap φ) o d)
@@ -1152,8 +1152,8 @@ section ZeroNoiseNegEntropy
 
 variable [Fintype V] {Q : V → V → Type*} [∀ u v, Fintype (Q u v)] [∀ u v, DecidableEq (Q u v)]
 
-/-- Zero-noise Wardrop convergence under `negEntropyPerturbation` (`∀ e, ofReal lam < netCap φ e`).
--/
+/-- **Lemma 9 (label: `Dim1parteTeorema`, negative-entropy form)**: zero-noise Wardrop
+convergence under `negEntropyPerturbation` (`∀ e, ofReal lam < netCap φ e`). -/
 theorem tendsto_perturbedEqFlow_negEntropy_wardropEq {φ ωLink : Link Q → ℝ → ℝ}
     [∀ e, IsFlowDensity (φ e)] {o d : V} [IsTrafficNetwork Q o d] {lam : ℝ}
     (hlam : 0 < lam) (hC : ∀ e, ENNReal.ofReal lam < netCap φ e)
@@ -1176,7 +1176,8 @@ theorem tendsto_perturbedEqFlow_negEntropy_wardropEq {φ ωLink : Link Q → ℝ
   · rw [negEntropyPerturbation_dom]
     exact ((mem_feasiblePathPrefs_iff Q (netCap φ) o d lam z).mp hz).1
 
-/-- Uniform `0 ≤ lam` Wardrop convergence of `perturbedEqFlowNegEntropy`. -/
+/-- **Lemma 9 (label: `Dim1parteTeorema`, uniform negative-entropy form)**: uniform `0 ≤ lam`
+Wardrop convergence of `perturbedEqFlowNegEntropy`. -/
 theorem tendsto_perturbedEqFlowNegEntropy_wardropEq {φ ωLink : Link Q → ℝ → ℝ}
     [∀ e, IsFlowDensity (φ e)] {o d : V} [IsTrafficNetwork Q o d] {lam : ℝ}
     (hlam : 0 ≤ lam) (hC : ∀ e, ENNReal.ofReal lam < netCap φ e)

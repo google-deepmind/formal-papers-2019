@@ -1,5 +1,7 @@
 # Rainbow numbers of $[n]$ for $\sum_{i=1}^{k-1} x_i = x_k$ (`arXiv:1901.08613`)
 
+> This formalization is of v3 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Kean Fallon, Colin Giles, Hunter Rehm, Simon Wagner, and Nathan Warnberg,
 *Rainbow numbers of $[n]$ for $\sum_{i=1}^{k-1} x_i = x_k$* (`arXiv:1901.08613`, March 19, 2020
 revision; published in *Australasian Journal of Combinatorics* 77(1) (2020), 1–8).
@@ -102,7 +104,7 @@ for $n \ge 3$, the general lower bound for $k \ge 4$, and $\mathrm{rb}([n], x_1+
 
 - **Title**: Rainbow numbers of $[n]$ for $\sum_{i=1}^{k-1} x_i = x_k$
 - **Authors**: Kean Fallon, Colin Giles, Hunter Rehm, Simon Wagner, Nathan Warnberg
-- **Source**: [https://arxiv.org/abs/1901.08613](https://arxiv.org/abs/1901.08613) (`arXiv:1901.08613`,
+- **Source**: [https://arxiv.org/abs/1901.08613](https://arxiv.org/abs/1901.08613) (`arXiv:1901.08613v3`,
   source file `main.tex` dated March 19, 2020; *Australasian Journal of Combinatorics* 77(1)
   (2020), 1–8)
 - **Copyright**: Copyright © 2019–2020 Kean Fallon, Colin Giles, Hunter Rehm, Simon Wagner, and

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Chula J. Jayawardene, "Star-critical Ramsey
    numbers for cycles versus the complete graph on 5 vertices", arXiv:1901.04802,
-   https://arxiv.org/abs/1901.04802v1. Original paper copyright (c) 2019 the author(s), licensed
+   https://arxiv.org/abs/1901.04802v2. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -43,7 +43,7 @@ evaluations used in the study of $r_*(C_n, K_5)$ in Jayawardene (`arXiv:1901.048
 
 ## Source correspondence
 
-Compiled source (`New_Star_critical_Ramsey_numbers_cycles_vs_K5_new.tex`, `arXiv:1901.04802v1`):
+Compiled source (`New_Star_critical_Ramsey_numbers_cycles_vs_K5_new.tex`, `arXiv:1901.04802v2`):
 
 - : `minDegree_ge_sub_edgeRamseyNumber₂`, `lemma1`.
 -  (parts (a)–(c)): `lemma5a`, `lemma5b`, `lemma5c`.

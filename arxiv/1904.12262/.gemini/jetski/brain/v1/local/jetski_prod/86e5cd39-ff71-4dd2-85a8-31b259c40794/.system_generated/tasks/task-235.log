@@ -1,6 +1,0 @@
-✔ [2/5] Built Axioms (3.3s)
-✔ [4/5] Built Axioms:c.o (2.0s)
-✔ [5/5] Built axioms:exe (1.6s)
-duplicate-declarations: checked 17 local modules and 8712 dependency modules; no duplicate declarations.
-axioms: audited 1283 declaration(s) in [Papers]; all within foundational axioms [propext, Classical.choice, Quot.sound] + 1 valid PaperLib megatheorem(s).
-axioms-used: ["propext","Classical.choice","Quot.sound","PaperLib.Convex.venkov_mcmullen_parallelohedron"]

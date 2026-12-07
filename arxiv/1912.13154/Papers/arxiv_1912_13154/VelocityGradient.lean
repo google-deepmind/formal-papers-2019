@@ -12,6 +12,7 @@ statements and proofs translated and formalized in Lean 4; no endorsement by the
 is implied. See README.md. -/
 
 
+public import Papers.arxiv_1912_13154.BregmanAdaptation
 public import Papers.arxiv_1912_13154.SlidingBootstrap
 
 import Mathlib.Analysis.Calculus.Deriv.Add
@@ -21,6 +22,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Papers.arxiv_1912_13154.SlidingFilter
 
 /-!
 # Velocity Gradient Algorithms and Momentum Slotine–Li Adaptation
@@ -67,7 +69,7 @@ All references are to `arXiv:1912.13154v7`:
   `momentum_slotineLi_secondOrder_convergence`.
 -/
 
-@[expose] public section
+public section
 
 open Filter MeasureTheory Set Topology
 open scoped RealInnerProductSpace Matrix
@@ -373,7 +375,8 @@ section FirstOrderVelocityGradient
 
 variable {n p : ℕ}
 
-/-- **Local velocity gradient algorithm**:
+/-- **Local velocity gradient algorithm** (Proposition 2.1, label: `prop:sg_local`, under
+Assumptions 2.3–2.5 label: `assmp:sg1`, label: `assmp:sg2`, label: `assmp:sg3`):
 for a plant trajectory `x` with locally bounded `x'`, nonnegative radially unbounded
 ball-uniformly continuous goal `Q(x, t)` with convex time derivative `Qdot(x, ·, t)`, ideal
 dissipation `Qdot(x, a, t) ≤ -ρ(Q(x, t))`, and adaptation law `a_hat' = -P ∇_{a_hat} Qdot` (SPD
@@ -457,9 +460,11 @@ theorem local_velocityGradient_convergence
     local_Q_tendsto_zero_of_lyapunov hB_x_nn hM_x_nn hQ_nn hQ_uc hQ_bd hx_bd hx_deriv hx'_bd
       hρ_cont hρ_pos hρQ_int⟩
 
-/-- **Maximal-interval integral bound for the first-order integral velocity gradient algorithm**:
-on `[0, T_x)` (without assuming `x` is bounded), for convex nonnegative `R(x, ·, t)` obeying
-`R(x(t), a, t) ≤ μ(t)` with `∫₀ᵗ μ ≤ M_μ` and adaptation law `a_hat' = -P ∇_{a_hat} R`:
+/-- **Maximal-interval integral bound for the first-order integral velocity gradient algorithm**
+(Proposition 2.2, label: `prop:sg_nonloc`, under Assumptions 2.5–2.7 label: `assmp:sg3`,
+label: `assmp:sg4`, label: `assmp:sg5`): on `[0, T_x)` (without assuming `x` is bounded), for
+convex nonnegative `R(x, ·, t)` obeying `R(x(t), a, t) ≤ μ(t)` with `∫₀ᵗ μ ≤ M_μ` and adaptation
+law `a_hat' = -P ∇_{a_hat} R`:
 `(1/2) ã(t)ᵀ P⁻¹ ã(t) + ∫₀ᵗ R ≤ (1/2) ã(0)ᵀ P⁻¹ ã(0) + ∫₀ᵗ μ`, `∫₀ᵗ R ≤ W(0) + M_μ`, and
 `a_hat` remains uniformly bounded on `[0, T_x)`. -/
 theorem integral_velocityGradient_bound
@@ -530,12 +535,12 @@ theorem integral_velocityGradient_bound
       ∫ τ in (0 : ℝ)..t, R (x τ) (a_hat τ) τ ≤ W 0 + ∫ τ in (0 : ℝ)..t, μ τ at hb
     linarith [hμ_int t ht]
 
-/-- **Global convergence for the first-order integral velocity gradient algorithm**:
-on `[0, ∞)`, for nonnegative ball-uniformly continuous `R(x, θ, t)` convex in `θ` with locally
-bounded gradient `g = ∇_θ R`, ideal loss `R(x(t), a, t) ≤ μ(t)` (`∫₀ᵗ μ ≤ M_μ`), adaptation law
-`a_hat' = -P g(x, a_hat, t)`, and bounded state `x` with locally bounded derivative `x'`:
-`a_hat` remains bounded, `∫₀ᵗ R ≤ (1/2) ã(0)ᵀ P⁻¹ ã(0) + ∫₀ᵗ μ`, `R(x, a_hat, t) ∈ L¹`, and
-`R(x(t), a_hat(t), t) → 0`. -/
+/-- **Global convergence for the first-order integral velocity gradient algorithm**
+(Proposition 2.2, label: `prop:sg_nonloc`): on `[0, ∞)`, for nonnegative ball-uniformly continuous
+`R(x, θ, t)` convex in `θ` with locally bounded gradient `g = ∇_θ R`, ideal loss
+`R(x(t), a, t) ≤ μ(t)` (`∫₀ᵗ μ ≤ M_μ`), adaptation law `a_hat' = -P g(x, a_hat, t)`, and bounded
+state `x` with locally bounded derivative `x'`: `a_hat` remains bounded,
+`∫₀ᵗ R ≤ (1/2) ã(0)ᵀ P⁻¹ ã(0) + ∫₀ᵗ μ`, `R(x, a_hat, t) ∈ L¹`, and `R(x(t), a_hat(t), t) → 0`. -/
 theorem integral_velocityGradient_convergence
     {R : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → ℝ}
     {g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin p) → ℝ → EuclideanSpace ℝ (Fin p)}
@@ -639,7 +644,8 @@ private lemma momentum_slotineLi_cross_le {η γ β μ ε s_t w : ℝ}
       (c₁ * (β * μ / γ)) * (c₁ * s_t ^ 2) + (β * μ / γ) * w ^ 2 := by ring
   rw [hL, hR, hprod, one_mul, one_mul] at hmul; exact hmul
 
-/-- **Momentum Slotine–Li adaptive controller (first-order representation)**:
+/-- **Momentum Slotine–Li adaptive controller (first-order representation; Proposition 5.1,
+label: `prop:anna`)**:
 coupled to `IsSlidingSystem lam x x_d s` with bounded `x_d`, locally bounded regressor
 `IsRegressorLocallyBounded Y`, sliding dynamics `s' = -η s + ⟪Y(x, t), a_hat - a⟫`, and momentum
 adaptation `v_hat' = -γ s • Y(x, t)`, `a_hat' = β (1 + μ ‖Y(x, t)‖^2) • (v_hat - a_hat)` with
@@ -758,7 +764,8 @@ theorem momentum_slotineLi_convergence
      (hx_bd t ht).trans ((le_max_right _ _).trans (le_max_left _ _)),
      (ha'_bd t ht).trans (le_max_right _ _)⟩⟩, hs_L2, hdiff_L2, hs_lim, hx_lim⟩
 
-/-- **Momentum Slotine–Li adaptive controller (second-order Euler–Lagrange ODE)**:
+/-- **Momentum Slotine–Li adaptive controller (second-order Euler–Lagrange ODE; Proposition 5.1,
+label: `prop:anna`)**:
 for a solution `(x, a_hat, a_hat')` of the second-order momentum ODE
 `a_hat'' + (β N - N' / N) • a_hat' = -(γ β N) • (s • Y(x, t))` with
 `N(t) = 1 + μ ‖Y(x(t), t)‖^2`, `μ > γ / (η * β)`, coupled to `IsSlidingSystem lam x x_d s` with

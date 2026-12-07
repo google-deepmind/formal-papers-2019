@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Zhaohui Yang, Cunhua Pan, Kezhi Wang,
    Mohammad Shikh-Bahaei, "Energy Efficient Resource Allocation in UAV-Enabled Mobile Edge
-   Computing Networks", arXiv:1902.03158 (v1), https://arxiv.org/abs/1902.03158. Original paper
+   Computing Networks", arXiv:1902.03158 (v2), https://arxiv.org/abs/1902.03158. Original paper
    copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -23,7 +23,7 @@ Problem (53), Algorithm 4), the greedy UAV assignment invariant and feasibility-
 guarantees, the off-by-one user-quota guard counterexample, and comparative statics (Section IV,
 Figures 3–6) from Zhaohui Yang, Cunhua Pan, Kezhi Wang, and Mohammad Shikh-Bahaei, *"Energy
 Efficient Resource Allocation in UAV-Enabled Mobile Edge Computing Networks"*
-(`arXiv:1902.03158v1`), under standard Lean axioms.
+(`arXiv:1902.03158v2`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -53,7 +53,7 @@ Efficient Resource Allocation in UAV-Enabled Mobile Edge Computing Networks"*
 
 ## Formalization notes
 
-- Section III-F, Algorithm 4, Step 10 (line 1034 of `arXiv:1902.03158v1`): Step 10 tests $n_j \le
+- Section III-F, Algorithm 4, Step 10 (line 1034 of `arXiv:1902.03158v2`): Step 10 tests $n_j \le
   N_j$ ($U_j$) before setting $n_j = n_j + 1$ in Step 11 (line 1037); at $n_j = U_j$ this yields
   $\sum_i a'_{ij} = U_j + 1 > U_j$, violating constraint (24i) of Problem (24)
   (`IsProblem22Feasible`; witnessed in `alg4_step10_quota_off_by_one_counterexample`), whereas

@@ -26,9 +26,10 @@ counterexamples for the three typographical discrepancies in `arXiv:1904.02925v1
 
 ## Main declarations
 
-* `witnessParams`, `witnessU`, `witnessDU`, `witnessV`, `witnessDV`,
-  `witness_isJointSolutionOn`: explicit exponential joint solution on $\mathbb{R}$ with strictly
-  positive compartment populations $u^1(t), u^2(t), u^3(t) > 0$ and non-degenerate parameters
+* `witnessParams`, `witnessU`, `witnessDU`, `witnessDDU`, `witnessV`, `witnessDV`,
+  `hasDerivAt_witnessDU`, `witness_isJointSolutionOn`, `witness_isFirstOrderJointSolutionOn`:
+  explicit exponential joint solution on $\mathbb{R}$ with strictly positive compartment
+  populations $u^1(t), u^2(t), u^3(t) > 0$ and non-degenerate parameters
   $(\beta, c, \mu, \nu) = (4, 1, 2, 3)$, establishing joint non-vacuity of all conservation law
   theorems (`conservedC1_const`, `conservedC2_const`, `conservedC3_const`).
 * `paperPrintedC3`, `paperPrintedC3_not_conserved`: counterexample on `(witnessU, witnessV)`
@@ -50,7 +51,7 @@ counterexamples for the three typographical discrepancies in `arXiv:1904.02925v1
 * Formalizes the three counterexamples documented in `README.md` (`## Formalization Notes`).
 -/
 
-@[expose] public section
+public section
 
 namespace Papers.arxiv_1904_02925
 
@@ -58,6 +59,7 @@ section JointSolutionWitness
 
 /-- Non-degenerate epidemiological parameters $(\beta, c, \mu, \nu) = (4, 1, 2, 3)$ with
 $\delta = 1$ and $\alpha = \mu + \beta c = 6$. -/
+@[expose]
 def witnessParams : HIVParameters where
   beta := 4
   c := 1
@@ -66,12 +68,14 @@ def witnessParams : HIVParameters where
 
 /-- Explicit primal trajectory $u(t) = (2e^{-3t}, e^{-3t}, e^{-3t})$ solving `hivODE witnessParams`
 on all of $\mathbb{R}$. -/
+@[expose]
 noncomputable def witnessU (t : ℝ) : Fin 3 → ℝ
   | 0 => 2 * Real.exp (-3 * t)
   | 1 => Real.exp (-3 * t)
   | 2 => Real.exp (-3 * t)
 
 /-- Time derivative $\dot{u}(t) = (-6e^{-3t}, -3e^{-3t}, -3e^{-3t})$ of `witnessU`. -/
+@[expose]
 noncomputable def witnessDU (t : ℝ) : Fin 3 → ℝ
   | 0 => -6 * Real.exp (-3 * t)
   | 1 => -3 * Real.exp (-3 * t)
@@ -79,12 +83,14 @@ noncomputable def witnessDU (t : ℝ) : Fin 3 → ℝ
 
 /-- Explicit adjoint trajectory $v(t) = (3e^{3t}, -3e^{3t}, e^{3t})$ solving the adjoint system
 (Equation (4.3)) along `witnessU`. -/
+@[expose]
 noncomputable def witnessV (t : ℝ) : Fin 3 → ℝ
   | 0 => 3 * Real.exp (3 * t)
   | 1 => -3 * Real.exp (3 * t)
   | 2 => Real.exp (3 * t)
 
 /-- Time derivative $\dot{v}(t) = (9e^{3t}, -9e^{3t}, 3e^{3t})$ of `witnessV`. -/
+@[expose]
 noncomputable def witnessDV (t : ℝ) : Fin 3 → ℝ
   | 0 => 9 * Real.exp (3 * t)
   | 1 => -9 * Real.exp (3 * t)
@@ -126,6 +132,30 @@ theorem hasDerivAt_witnessU (t : ℝ) (α : Fin 3) :
     ring
   · omega
 
+/-- Second time derivative $\ddot{u}(t) = (18e^{-3t}, 9e^{-3t}, 9e^{-3t})$ of `witnessU`. -/
+@[expose]
+noncomputable def witnessDDU (t : ℝ) : Fin 3 → ℝ
+  | 0 => 18 * Real.exp (-3 * t)
+  | 1 => 9 * Real.exp (-3 * t)
+  | 2 => 9 * Real.exp (-3 * t)
+
+/-- Componentwise derivatives of `witnessDU` equal `witnessDDU`. -/
+theorem hasDerivAt_witnessDU (t : ℝ) (α : Fin 3) :
+    HasDerivAt (fun s ↦ witnessDU s α) (witnessDDU t α) t := by
+  have hexp : HasDerivAt (fun s : ℝ ↦ Real.exp (-3 * s)) (Real.exp (-3 * t) * (-3 * 1)) t :=
+    ((hasDerivAt_id t).const_mul (-3)).exp
+  rcases α with ⟨_ | _ | _ | n, hn⟩
+  · change HasDerivAt (fun s ↦ -6 * Real.exp (-3 * s)) (18 * Real.exp (-3 * t)) t
+    convert hexp.const_mul (-6) using 1
+    ring
+  · change HasDerivAt (fun s ↦ -3 * Real.exp (-3 * s)) (9 * Real.exp (-3 * t)) t
+    convert hexp.const_mul (-3) using 1
+    ring
+  · change HasDerivAt (fun s ↦ -3 * Real.exp (-3 * s)) (9 * Real.exp (-3 * t)) t
+    convert hexp.const_mul (-3) using 1
+    ring
+  · omega
+
 /-- Componentwise derivatives of `witnessV` equal `witnessDV`. -/
 theorem hasDerivAt_witnessV (t : ℝ) (α : Fin 3) :
     HasDerivAt (fun s ↦ witnessV s α) (witnessDV t α) t := by
@@ -146,7 +176,8 @@ theorem hasDerivAt_witnessV (t : ℝ) (α : Fin 3) :
 /-- `(witnessU, witnessV)` is a global joint solution on $\mathbb{R}$ of Anderson's HIV model
 (Equation (1.1)) and its linear adjoint system (Equation (4.3)). -/
 theorem witness_isJointSolutionOn :
-    IsJointSolutionOn (hivODE witnessParams) witnessU witnessDU witnessV witnessDV Set.univ := by
+    IsJointSolutionOn (hivODE witnessParams) witnessU witnessDU witnessDDU
+      witnessV witnessDV Set.univ := by
   refine ⟨fun t _ ↦ ?_, fun t _ ↦ ?_⟩
   · rw [hivODE_isSolutionAt_iff]
     refine ⟨hasDerivAt_witnessU t, ?_, ?_, ?_⟩
@@ -160,32 +191,40 @@ theorem witness_isJointSolutionOn :
       ring
     · simp only [witnessDU, witnessU, witnessParams]
       ring
-  · refine ⟨hasDerivAt_witnessV t, fun α ↦ ?_⟩
+  · refine ⟨hasDerivAt_witnessDU t, hasDerivAt_witnessV t, fun α ↦ ?_⟩
     have hS : totalPop (witnessU t) ≠ 0 := totalPop_witnessU_ne_zero t
     have hexp : Real.exp (-3 * t) ≠ 0 := Real.exp_ne_zero _
     rcases α with ⟨_ | _ | _ | n, hn⟩
     · change adjointResidual (hivODE witnessParams) 0 t (witnessU t) (witnessV t)
-        (witnessDU t) (witnessDV t) = 0
+        (witnessDU t) (witnessDV t) (witnessDDU t) = 0
       rw [hivAdjointResidual_zero_eq witnessParams t (witnessU t) (witnessV t)
-        (witnessDU t) (witnessDV t) hS]
+        (witnessDU t) (witnessDV t) (witnessDDU t) hS]
       simp only [hivAdjointRhs1, witnessParams, witnessU, witnessV, witnessDV, totalPop_witnessU]
       field_simp
       ring
     · change adjointResidual (hivODE witnessParams) 1 t (witnessU t) (witnessV t)
-        (witnessDU t) (witnessDV t) = 0
+        (witnessDU t) (witnessDV t) (witnessDDU t) = 0
       rw [hivAdjointResidual_one_eq witnessParams t (witnessU t) (witnessV t)
-        (witnessDU t) (witnessDV t) hS]
+        (witnessDU t) (witnessDV t) (witnessDDU t) hS]
       simp only [hivAdjointRhs2, witnessParams, witnessU, witnessV, witnessDV, totalPop_witnessU]
       field_simp
       ring
     · change adjointResidual (hivODE witnessParams) 2 t (witnessU t) (witnessV t)
-        (witnessDU t) (witnessDV t) = 0
+        (witnessDU t) (witnessDV t) (witnessDDU t) = 0
       rw [hivAdjointResidual_two_eq witnessParams t (witnessU t) (witnessV t)
-        (witnessDU t) (witnessDV t) hS]
+        (witnessDU t) (witnessDV t) (witnessDDU t) hS]
       simp only [hivAdjointRhs3, witnessParams, witnessU, witnessV, witnessDV, totalPop_witnessU]
       field_simp
       ring
     · omega
+
+/-- `(witnessU, witnessV)` is a global $C^1$ first-order joint solution on $\mathbb{R}$ of
+Anderson's HIV model and its linear adjoint system, establishing non-vacuity of `conservedC1_const`,
+`conservedC2_const`, and `conservedC3_const`. -/
+theorem witness_isFirstOrderJointSolutionOn :
+    IsFirstOrderJointSolutionOn (hivODE witnessParams) witnessU witnessDU
+      witnessV witnessDV Set.univ :=
+  witness_isJointSolutionOn.toFirstOrderJointSolutionOn (fun _ _ _ _ ↦ rfl)
 
 /-- Evaluation of the three conserved quantities $C_1, C_2, C_3$ along `(witnessU t, witnessV t)`,
 illustrating constancy on $\mathbb{R}$ with non-trivial values $C_1 = 12$ and $C_2 = 4$. -/
@@ -226,6 +265,7 @@ section SourceErrataCounterexamples
 
 /-- Formula printed in Equation (4.22) (line 383 of `arXiv:1904.02925v1`) for the third conserved
 quantity, printing denominator $(u^1)^2$ (`(u 0) ^ 2`) in place of $u^2$ (`u 1`). -/
+@[expose]
 noncomputable def paperPrintedC3 (p : HIVParameters) (t : ℝ) (u v : Fin 3 → ℝ) : ℝ :=
   Real.exp (-(p.mu + p.nu) * t) * (v 1 + v 2 * (u 0 + u 2) / (u 0) ^ 2)
 
@@ -283,6 +323,7 @@ theorem paperPrintedC3_not_conserved :
 
 /-- Extended generator $Y_3$ as printed in Equation (4.19) (line 364 of `arXiv:1904.02925v1`),
 containing parameter $c$ in place of $v^3$ in the adjoint prolongation coefficients. -/
+@[expose]
 noncomputable def paperPrintedY3 (p : HIVParameters) : AdjointGenerator (Fin 3) where
   toPointGenerator := genX3 p
   etaStar
@@ -321,6 +362,7 @@ theorem paperPrintedY3_not_variational_invariant :
 
 /-- Formal Lagrangian as printed in Equation (4.10) (lines 335–337 of `arXiv:1904.02925v1`),
 exhibiting the two sign misprints relative to $v^\beta F_\beta$. -/
+@[expose]
 noncomputable def paperPrintedLagrangian (p : HIVParameters) (_ : ℝ)
     (u v du : Fin 3 → ℝ) : ℝ :=
   v 0 * (du 0 - infectionTerm p u + p.mu * u 0) -

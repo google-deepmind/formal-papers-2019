@@ -1,5 +1,7 @@
 # Approximations for Pareto and Proper Pareto Solutions and their KKT Conditions (`arXiv:1909.00714v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 A complete Lean 4 formalization of Poonam Kesarwani, Pradyuman K. Shukla, Joydeep Dutta, and Kalyanmoy Deb, *"Approximations for Pareto and Proper Pareto solutions and their KKT conditions"* (`arXiv:1909.00714v1`), proved entirely under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 
 ## Source & Attribution

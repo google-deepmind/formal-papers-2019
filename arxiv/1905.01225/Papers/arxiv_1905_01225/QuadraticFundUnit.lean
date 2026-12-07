@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -39,7 +39,7 @@ import TauCeti.RingTheory.RootsOfUnity.FourthAndSixth
 
 Formalizes the foundational subfield inclusions, unit-torsion identifications, coset-index
 combinatorics, and real quadratic fundamental unit square-class characterizations needed for
-Lemmas 5.11–5.12 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`), under standard Lean axioms.
+Lemmas 5.11–5.12 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v4`), under standard Lean axioms.
 
 ## Main declarations
 
@@ -61,7 +61,7 @@ Lemmas 5.11–5.12 of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`), und
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`):
+- `main.tex` (`arXiv:1905.01225v4`):
   - Section 5.3, square-class unit computation in the proof of Lemma 5.11
     (, lines 800–814) and Lemma 5.12 (lines 823–825).
 -/

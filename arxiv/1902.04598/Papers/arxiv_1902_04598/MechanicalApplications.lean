@@ -12,7 +12,9 @@ module
 
 public import Papers.arxiv_1902_04598.BipotentialPrinciple
 
+import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Prod
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
@@ -73,7 +75,7 @@ evolution* (`arXiv:1902.04598v1`):
 Read against `main.tex`, Section 2 (lines 278–438).
 -/
 
-@[expose] public section
+public section
 
 noncomputable section
 
@@ -98,7 +100,7 @@ omit [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y] in
 /-- Evaluation of `rayleighPotential`. -/
 @[simp, grind =]
 theorem rayleighPotential_apply (φ : X → EReal) (q' : X) (p' : Y) :
-    rayleighPotential φ (q', p') = φ q' :=
+    rayleighPotential φ (q', p') = φ q' := by
   rfl
 
 /-- Conjugate formula `Φ*(q'', p'') = χ_{0}(q'') + φ*(p'')` (`main.tex`, line 288) when
@@ -109,7 +111,8 @@ theorem fenchelConjugate_rayleighPotential {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
     (q'' : X) (p'' : Y) :
     TauCeti.fenchelConjugate (phasePairing B) (rayleighPotential φ) (q'', p'') =
       indicatorEReal ({0} : Set X) q'' + TauCeti.fenchelConjugate B φ p'' := by
-  obtain ⟨q₀, _, hq₀⟩ := hdom
+  obtain ⟨q₀, hq₀_mem⟩ := hdom
+  obtain ⟨_, hq₀⟩ := mem_effectiveDomain_iff.1 hq₀_mem
   have hφstar_ne_bot : TauCeti.fenchelConjugate B φ p'' ≠ ⊥ :=
     TauCeti.fenchelConjugate_ne_bot B hq₀ p''
   by_cases hq : q'' = 0
@@ -160,7 +163,8 @@ theorem rayleighInfoContent_eq {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
   by_cases hq : q'' = 0
   · subst hq
     simp
-  · obtain ⟨q₀, _, hq₀⟩ := hdom
+  · obtain ⟨q₀, hq₀_mem⟩ := hdom
+    obtain ⟨_, hq₀⟩ := mem_effectiveDomain_iff.1 hq₀_mem
     have hφstar_ne_bot : TauCeti.fenchelConjugate B φ p'' ≠ ⊥ :=
       TauCeti.fenchelConjugate_ne_bot B hq₀ p''
     rw [rayleighPotential_apply, indicatorEReal_of_notMem (mem_singleton_iff.not.mpr hq),
@@ -196,8 +200,8 @@ theorem mem_subdifferential_rayleighPotential_iff {B : X →ₗ[ℝ] Y →ₗ[�
     rw [hr, ← EReal.coe_add, EReal.coe_le_coe_iff] at h1 h2
     exact hp' (by linarith)
 
-/-- Rayleigh dissipation evolution equations (`main.tex`, Eq. (11)):
-`q̇ = ∂_p H`, `-ṗ = ∂_q H + η_p`, `η_p ∈ ∂φ(q̇)`. -/
+/-- Rayleigh dissipation evolution equations (`main.tex:292-300`, Eq. (11),
+label: `hamiltongapvis`): `q̇ = ∂_p H`, `-ṗ = ∂_q H + η_p`, `η_p ∈ ∂φ(q̇)`. -/
 theorem rayleigh_evolution_system {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
     (hsep : SeparatesPointsLeft B) (φ : X → EReal)
     {dq dpH : X} {dp dqH η_p : Y} {η_qX : X}
@@ -233,7 +237,7 @@ def prodDualPairing (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (B_I : X_I →ₗ[ℝ]
 @[simp, grind =]
 theorem prodDualPairing_apply (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (B_I : X_I →ₗ[ℝ] Y_I →ₗ[ℝ] ℝ)
     (q : X × X_I) (p : Y × Y_I) :
-    prodDualPairing B B_I q p = B q.1 p.1 + B_I q.2 p.2 :=
+    prodDualPairing B B_I q p = B q.1 p.1 + B_I q.2 p.2 := by
   rfl
 
 /-- Expanded self-duality pairing on `(X × X_I) × (Y × Y_I)` (`main.tex`, line 311). -/
@@ -258,7 +262,7 @@ omit [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
 @[simp, grind =]
 theorem elastoplasticPotential_apply (φ : Y_I → EReal)
     (q' : X) (q'_I : X_I) (p' : Y) (p'_I : Y_I) :
-    elastoplasticPotential (X := X) (Y := Y) (X_I := X_I) φ ((q', q'_I), (p', p'_I)) = φ p'_I :=
+    elastoplasticPotential (X := X) (Y := Y) (X_I := X_I) φ ((q', q'_I), (p', p'_I)) = φ p'_I := by
   rfl
 
 /-- Conjugate formula `Φ*((q'', q''_I), (p'', p''_I)) = φ*(q''_I) + χ_{0}(p'') + χ_{0}(p''_I) +
@@ -275,7 +279,8 @@ theorem fenchelConjugate_elastoplasticPotential {B : X →ₗ[ℝ] Y →ₗ[ℝ]
         indicatorEReal ({0} : Set Y) p'' +
         indicatorEReal ({0} : Set Y_I) p''_I +
         indicatorEReal ({0} : Set X) q'' := by
-  obtain ⟨p₀, _, hp₀⟩ := hdom
+  obtain ⟨p₀, hp₀_mem⟩ := hdom
+  obtain ⟨_, hp₀⟩ := mem_effectiveDomain_iff.1 hp₀_mem
   have hφstar_ne_bot : TauCeti.fenchelConjugate B_I.flip φ q''_I ≠ ⊥ :=
     TauCeti.fenchelConjugate_ne_bot B_I.flip hp₀ q''_I
   have hp0_fin : φ p₀ = ((φ p₀).toReal : EReal) :=
@@ -377,8 +382,9 @@ theorem fenchelConjugate_elastoplasticPotential {B : X →ₗ[ℝ] Y →ₗ[ℝ]
       rw [hp0_fin, ← EReal.coe_sub] at hsub
       exact lt_of_lt_of_le (EReal.coe_lt_coe_iff.mpr ht) hsub
 
-/-- Subdifferential characterization for the elasto-plastic potential (`main.tex`, lines
-323–332): `((η_q, η_qI), (η_p, η_pI)) ∈ ∂Φ((dq, dq_I), (dp, dp_I))` iff
+/-- Subdifferential characterization for the elasto-plastic potential (`main.tex:323-332`,
+Eq. (12), label: `hamiltongapplas`):
+`((η_q, η_qI), (η_p, η_pI)) ∈ ∂Φ((dq, dq_I), (dp, dp_I))` iff
 `η_q = 0 ∧ η_p = 0 ∧ η_pI = 0 ∧ η_qI ∈ ∂φ(dp_I)`. -/
 theorem mem_subdifferential_elastoplasticPotential_iff {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
     {B_I : X_I →ₗ[ℝ] Y_I →ₗ[ℝ] ℝ}
@@ -445,40 +451,193 @@ theorem mem_subdifferential_elastoplasticPotential_iff {B : X →ₗ[ℝ] Y →�
     simpa [elastoplasticPotential_apply, phasePairing_prodDualPairing_apply,
       LinearMap.flip_apply] using hsub.2.2 p'_I
 
-/-- Hilbert-space elasto-plastic reduction (`main.tex`, Eqs. (12)–(13)): for
-`H(q, p, q_I, p_I, t) = K(p) + E(q - q_I) - ⟪q, f⟫` with `σ = ∂_q E(q - q_I)`, the system
-reduces to `q̇ = ∂_p K(p)`, `ṗ = f - σ`, `q̇_I ∈ ∂φ(σ)`. -/
+private lemma separatesPointsLeft_prodDualPairing
+    {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ} {B_I : X_I →ₗ[ℝ] Y_I →ₗ[ℝ] ℝ}
+    (hsep : SeparatesPointsLeft B) (hsepI : SeparatesPointsLeft B_I) :
+    SeparatesPointsLeft (prodDualPairing B B_I) := by
+  rintro ⟨x, x_I⟩ hne
+  by_cases hx : x = 0
+  · have hxI : x_I ≠ 0 := fun h ↦ hne (Prod.ext hx h)
+    obtain ⟨y_I, hy_I⟩ := hsepI x_I hxI
+    exact ⟨(0, y_I), by simpa [hx] using hy_I⟩
+  · obtain ⟨y, hy⟩ := hsep x hx
+    exact ⟨(y, 0), by simpa using hy⟩
+
+private lemma separatesPointsRight_prodDualPairing
+    {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ} {B_I : X_I →ₗ[ℝ] Y_I →ₗ[ℝ] ℝ}
+    (hsep : SeparatesPointsRight B) (hsepI : SeparatesPointsRight B_I) :
+    SeparatesPointsRight (prodDualPairing B B_I) := by
+  rintro ⟨y, y_I⟩ hne
+  by_cases hy : y = 0
+  · have hyI : y_I ≠ 0 := fun h ↦ hne (Prod.ext hy h)
+    obtain ⟨x_I, hx_I⟩ := hsepI y_I hyI
+    exact ⟨(0, x_I), by simpa [hy] using hx_I⟩
+  · obtain ⟨x, hx⟩ := hsep y hy
+    exact ⟨(x, 0), by simpa using hx⟩
+
+private lemma representsDualLeft_inner {H_sp : Type*} [NormedAddCommGroup H_sp]
+    [InnerProductSpace ℝ H_sp] [CompleteSpace H_sp] :
+    RepresentsDualLeft (innerₗ H_sp) := fun L ↦
+  ⟨(InnerProductSpace.toDual ℝ H_sp).symm L, fun q ↦ by
+    rw [innerₗ_apply_apply, real_inner_comm, InnerProductSpace.toDual_symm_apply]⟩
+
+private lemma representsDualRight_inner {H_sp : Type*} [NormedAddCommGroup H_sp]
+    [InnerProductSpace ℝ H_sp] [CompleteSpace H_sp] :
+    RepresentsDualRight (innerₗ H_sp) := fun G ↦
+  ⟨(InnerProductSpace.toDual ℝ H_sp).symm G, fun p ↦ by
+    rw [innerₗ_apply_apply, InnerProductSpace.toDual_symm_apply]⟩
+
+private lemma representsDualLeft_prodDualPairing
+    [TopologicalSpace X] [TopologicalSpace X_I]
+    {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ} {B_I : X_I →ₗ[ℝ] Y_I →ₗ[ℝ] ℝ}
+    (hL : RepresentsDualLeft B) (hLI : RepresentsDualLeft B_I) :
+    RepresentsDualLeft (prodDualPairing B B_I) := by
+  intro L
+  obtain ⟨p, hp⟩ := hL (L.comp (ContinuousLinearMap.inl ℝ X X_I))
+  obtain ⟨p_I, hp_I⟩ := hLI (L.comp (ContinuousLinearMap.inr ℝ X X_I))
+  refine ⟨(p, p_I), fun ⟨q, q_I⟩ ↦ ?_⟩
+  have hsplit : (q, q_I) =
+      ContinuousLinearMap.inl ℝ X X_I q + ContinuousLinearMap.inr ℝ X X_I q_I := by
+    ext <;> simp
+  have h1 := hp q
+  have h2 := hp_I q_I
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply,
+    ContinuousLinearMap.inr_apply] at h1 h2
+  calc
+    L (q, q_I) = L (ContinuousLinearMap.inl ℝ X X_I q + ContinuousLinearMap.inr ℝ X X_I q_I) := by
+      rw [← hsplit]
+    _ = L (q, 0) + L (0, q_I) := by
+      simp only [map_add, ContinuousLinearMap.inl_apply, ContinuousLinearMap.inr_apply]
+    _ = B q p + B_I q_I p_I := by rw [h1, h2]
+    _ = prodDualPairing B B_I (q, q_I) (p, p_I) := rfl
+
+private lemma representsDualRight_prodDualPairing
+    [TopologicalSpace Y] [TopologicalSpace Y_I]
+    {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ} {B_I : X_I →ₗ[ℝ] Y_I →ₗ[ℝ] ℝ}
+    (hR : RepresentsDualRight B) (hRI : RepresentsDualRight B_I) :
+    RepresentsDualRight (prodDualPairing B B_I) := by
+  intro G
+  obtain ⟨q, hq⟩ := hR (G.comp (ContinuousLinearMap.inl ℝ Y Y_I))
+  obtain ⟨q_I, hq_I⟩ := hRI (G.comp (ContinuousLinearMap.inr ℝ Y Y_I))
+  refine ⟨(q, q_I), fun ⟨p, p_I⟩ ↦ ?_⟩
+  have hsplit : (p, p_I) =
+      ContinuousLinearMap.inl ℝ Y Y_I p + ContinuousLinearMap.inr ℝ Y Y_I p_I := by
+    ext <;> simp
+  have h1 := hq p
+  have h2 := hq_I p_I
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inl_apply,
+    ContinuousLinearMap.inr_apply] at h1 h2
+  calc
+    G (p, p_I) = G (ContinuousLinearMap.inl ℝ Y Y_I p + ContinuousLinearMap.inr ℝ Y Y_I p_I) := by
+      rw [← hsplit]
+    _ = G (p, 0) + G (0, p_I) := by
+      simp only [map_add, ContinuousLinearMap.inl_apply, ContinuousLinearMap.inr_apply]
+    _ = B q p + B_I q_I p_I := by rw [h1, h2]
+    _ = prodDualPairing B B_I (q, q_I) (p, p_I) := rfl
+
+/-- Hilbert-space elasto-plastic reduction (`main.tex:323-350`, Eqs. (12)–(13),
+label: `hamiltongapplas`, label: `hamiltongapst`): for the concrete Hamiltonian
+`H(q, p, q_I, p_I, t) = K(p) + E(q - q_I) - ⟪q, f(t)⟫` with `σ = ∂_q E(q - q_I)`,
+differentiating `H` and applying Corollary 1.4 (`maximizesLikelihood_separable_iff`) reduces
+`IsDissipativeEvolution` (for `φ ∈ Γ₀` with `dp_I ∈ effectiveDomain φ`) to
+`q̇ = ∂_p K(p)`, `ṗ = f(t) - σ`, `q̇_I ∈ ∂φ(σ)`. -/
 theorem elastoplastic_hilbert_reduction {H_sp : Type*} [NormedAddCommGroup H_sp]
-    [InnerProductSpace ℝ H_sp]
-    (φ : H_sp → EReal)
-    {dq dpK f dq_I dp dp_I σ η_q η_qI η_p η_pI : H_sp}
-    (heq_q : dq = dpK + η_q)
-    (heq_qI : dq_I = 0 + η_qI)
-    (heq_p : -dp = (σ - f) + η_p)
-    (heq_pI : -dp_I = (-σ) + η_pI)
-    (hsub : ((η_q, η_qI), (η_p, η_pI)) ∈
-      TauCeti.subdifferential
-        (phasePairing (prodDualPairing (innerₗ H_sp) (innerₗ H_sp)))
-        (elastoplasticPotential φ) ((dq, dq_I), (dp, dp_I))) :
-    dq = dpK ∧ dp = f - σ ∧ dq_I ∈ TauCeti.subdifferential (innerₗ H_sp).flip φ σ := by
+    [InnerProductSpace ℝ H_sp] [CompleteSpace H_sp]
+    {φ : H_sp → EReal} (hφ : IsGammaZero φ)
+    {K E : H_sp → ℝ} {f : ℝ → H_sp}
+    {q q_I p p_I : ℝ → H_sp} {dq dq_I dp dp_I : H_sp} {t : ℝ}
+    {k' e' : H_sp →L[ℝ] ℝ} {dpK σ : H_sp} {η : (H_sp × H_sp) × (H_sp × H_sp)}
+    (hK : HasFDerivAt K k' (p t)) (hKp : ∀ v : H_sp, k' v = ⟪dpK, v⟫_ℝ)
+    (hE : HasFDerivAt E e' (q t - q_I t)) (hEq : ∀ v : H_sp, e' v = ⟪v, σ⟫_ℝ)
+    (hdpI : dp_I ∈ effectiveDomain φ)
+    (hevol : IsDissipativeEvolution (prodDualPairing (innerₗ H_sp) (innerₗ H_sp))
+      (fun z s ↦ K z.2.1 + E (z.1.1 - z.1.2) - ⟪z.1.1, f s⟫_ℝ)
+      (separableLikelihood (prodDualPairing (innerₗ H_sp) (innerₗ H_sp))
+        (elastoplasticPotential φ))
+      (fun s ↦ (q s, q_I s)) (fun s ↦ (p s, p_I s)) (dq, dq_I) (dp, dp_I) t η) :
+    dq = dpK ∧ dp = f t - σ ∧ dq_I ∈ TauCeti.subdifferential (innerₗ H_sp).flip φ σ := by
+  let B_prod := prodDualPairing (innerₗ H_sp) (innerₗ H_sp)
   have hsep : SeparatesPointsLeft (innerₗ H_sp) := fun x hx ↦
     ⟨x, by simp [innerₗ_apply_apply, hx]⟩
   have hsepR : SeparatesPointsRight (innerₗ H_sp) := fun y hy ↦
     ⟨y, by simp [innerₗ_apply_apply, hy]⟩
-  obtain ⟨rfl, rfl, rfl, hηqI⟩ :=
+  have hsepProdL := separatesPointsLeft_prodDualPairing hsep hsep
+  have hsepProdR := separatesPointsRight_prodDualPairing hsepR hsepR
+  let projQ : ((H_sp × H_sp) × (H_sp × H_sp)) →L[ℝ] H_sp :=
+    (ContinuousLinearMap.fst ℝ H_sp H_sp).comp
+      (ContinuousLinearMap.fst ℝ (H_sp × H_sp) (H_sp × H_sp))
+  let projQI : ((H_sp × H_sp) × (H_sp × H_sp)) →L[ℝ] H_sp :=
+    (ContinuousLinearMap.snd ℝ H_sp H_sp).comp
+      (ContinuousLinearMap.fst ℝ (H_sp × H_sp) (H_sp × H_sp))
+  let projP : ((H_sp × H_sp) × (H_sp × H_sp)) →L[ℝ] H_sp :=
+    (ContinuousLinearMap.fst ℝ H_sp H_sp).comp
+      (ContinuousLinearMap.snd ℝ (H_sp × H_sp) (H_sp × H_sp))
+  let Lf : H_sp →L[ℝ] ℝ := innerSL ℝ (f t)
+  have hK' : HasFDerivAt (fun z : (H_sp × H_sp) × (H_sp × H_sp) ↦ K z.2.1)
+      (k'.comp projP) ((q t, q_I t), (p t, p_I t)) :=
+    hK.comp ((q t, q_I t), (p t, p_I t)) projP.hasFDerivAt
+  have hE' : HasFDerivAt (fun z : (H_sp × H_sp) × (H_sp × H_sp) ↦ E (z.1.1 - z.1.2))
+      (e'.comp (projQ - projQI)) ((q t, q_I t), (p t, p_I t)) :=
+    hE.comp ((q t, q_I t), (p t, p_I t)) (projQ.hasFDerivAt.sub projQI.hasFDerivAt)
+  have hF' : HasFDerivAt (fun z : (H_sp × H_sp) × (H_sp × H_sp) ↦ ⟪z.1.1, f t⟫_ℝ)
+      (Lf.comp projQ) ((q t, q_I t), (p t, p_I t)) := by
+    have h1 := Lf.hasFDerivAt.comp ((q t, q_I t), (p t, p_I t)) projQ.hasFDerivAt
+    convert h1 using 1
+    ext z
+    simp [Lf, projQ, real_inner_comm]
+  have hH := (hK'.add hE').sub hF'
+  have ⟨heq_q_prod, heq_p_prod⟩ := partial_eq_of_isDissipativeEvolution hsepProdL hsepProdR
+    hevol hH (dpH := (dpK, 0)) (dqH := (σ - f t, -σ))
+    (fun p' ↦ by
+      simp [projQ, projQI, projP, hKp p'.1, innerₗ_apply_apply])
+    (fun q' ↦ by
+      simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, projQ, projQI, projP,
+        ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd', map_zero, zero_add, hEq, Lf,
+        innerSL_apply_apply, prodDualPairing_apply, innerₗ_apply_apply]
+      rw [inner_sub_left, inner_sub_right, inner_neg_right, real_inner_comm (f t) q'.1]
+      ring)
+  have heq_q : dq = dpK + η.1.1 := congrArg Prod.fst heq_q_prod
+  have heq_qI : dq_I = 0 + η.1.2 := congrArg Prod.snd heq_q_prod
+  have heq_p : -dp = (σ - f t) + η.2.1 := congrArg Prod.fst heq_p_prod
+  have heq_pI : -dp_I = -σ + η.2.2 := congrArg Prod.snd heq_p_prod
+  have hL_prod : RepresentsDualLeft B_prod :=
+    representsDualLeft_prodDualPairing representsDualLeft_inner representsDualLeft_inner
+  have hR_prod : RepresentsDualRight B_prod :=
+    representsDualRight_prodDualPairing representsDualRight_inner representsDualRight_inner
+  have hΦ : IsGammaZero (elastoplasticPotential (X := H_sp) (Y := H_sp) (X_I := H_sp) φ) := by
+    obtain ⟨p₀, hp₀⟩ := hφ.nonempty_dom
+    let projPI : ((H_sp × H_sp) × (H_sp × H_sp)) →ₗ[ℝ] H_sp :=
+      (LinearMap.snd ℝ H_sp H_sp).comp (LinearMap.snd ℝ (H_sp × H_sp) (H_sp × H_sp))
+    exact
+      { ne_bot := fun w ↦ hφ.ne_bot w.2.2
+        nonempty_dom := ⟨((0, 0), (0, p₀)), by simpa [elastoplasticPotential] using hp₀⟩
+        convex_epigraph := by
+          simpa [elastoplasticPotential, projPI] using
+            hφ.convex_epigraph.linear_preimage (projPI.prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ))
+        lowerSemicontinuous :=
+          hφ.lowerSemicontinuous.comp (continuous_snd.comp continuous_snd) }
+  have hdz : ((dq, dq_I), (dp, dp_I)) ∈
+      effectiveDomain (elastoplasticPotential (X := H_sp) (Y := H_sp) (X_I := H_sp) φ) := by
+    simpa [elastoplasticPotential] using hdpI
+  have hmax : MaximizesLikelihood (separableLikelihood B_prod (elastoplasticPotential φ))
+      ((q t, q_I t), (p t, p_I t)) ((dq, dq_I), (dp, dp_I)) η :=
+    ((isDissipativeEvolution_def _ _ _ _ _ _ _ _ _).mp hevol).2.2.2
+  have hsub := (maximizesLikelihood_separable_iff B_prod hL_prod hR_prod hΦ hdz).mp hmax
+  obtain ⟨hηq, hηp, hηpI, hηqI⟩ :=
     (mem_subdifferential_elastoplasticPotential_iff hsep hsepR hsepR φ
-      dq dq_I dp dp_I η_q η_qI η_p η_pI).mp hsub
-  have hdqI : η_qI = dq_I := by simpa using heq_qI.symm
-  have hdpI : dp_I = σ := by
-    have : -dp_I = -σ := by simpa using heq_pI
+      dq dq_I dp dp_I η.1.1 η.1.2 η.2.1 η.2.2).mp hsub
+  have hdq : dq = dpK := by simpa [hηq] using heq_q
+  have hdqI : η.1.2 = dq_I := by simpa using heq_qI.symm
+  have hdpI_eq : dp_I = σ := by
+    have : -dp_I = -σ := by simpa [hηpI] using heq_pI
     exact neg_injective this
-  have hdp : dp = f - σ := by
-    have : -dp = σ - f := by simpa using heq_p
+  have hdp : dp = f t - σ := by
+    have : -dp = σ - f t := by simpa [hηp] using heq_p
     calc dp = -(-dp) := (neg_neg dp).symm
-      _ = -(σ - f) := by rw [this]
-      _ = f - σ := by abel
-  rw [hdqI, hdpI] at hηqI
-  exact ⟨by simpa using heq_q, hdp, hηqI⟩
+      _ = -(σ - f t) := by rw [this]
+      _ = f t - σ := by abel
+  rw [hdqI, hdpI_eq] at hηqI
+  exact ⟨hdq, hdp, hηqI⟩
 
 end ElastoPlasticity
 
@@ -492,6 +651,12 @@ variable {X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module 
 (`main.tex`, line 377). -/
 def damageDissipationPotential (Y₀ : ℝ) (dd : ℝ) : EReal :=
   indicatorEReal (Ici (0 : ℝ)) dd + ((Y₀ * dd : ℝ) : EReal)
+
+/-- Definitional unfolding of `damageDissipationPotential`. -/
+theorem damageDissipationPotential_def (Y₀ dd : ℝ) :
+    damageDissipationPotential Y₀ dd =
+      indicatorEReal (Ici (0 : ℝ)) dd + ((Y₀ * dd : ℝ) : EReal) := by
+  rfl
 
 /-- Evaluation of `damageDissipationPotential` for `0 ≤ dd`. -/
 theorem damageDissipationPotential_of_nonneg {Y₀ dd : ℝ} (hdd : 0 ≤ dd) :
@@ -547,7 +712,8 @@ theorem fenchelConjugate_damageDissipationPotential (Y₀ η_r : ℝ) :
       exact lt_of_lt_of_le (EReal.coe_lt_coe_iff.mpr ht1) hsub
 
 /-- Subdifferential complementarity for `damageDissipationPotential`:
-`η_r ∈ ∂φ(ḋ) ↔ 0 ≤ ḋ ∧ η_r ≤ Y₀ ∧ (η_r - Y₀) * ḋ = 0` (`main.tex`, Eq. (15)). -/
+`η_r ∈ ∂φ(ḋ) ↔ 0 ≤ ḋ ∧ η_r ≤ Y₀ ∧ (η_r - Y₀) * ḋ = 0` (`main.tex:391-399`, Eq. (15),
+label: `hamiltongapdamineq`). -/
 theorem mem_subdifferential_damageDissipationPotential_iff (Y₀ dd η_r : ℝ) :
     η_r ∈ TauCeti.subdifferential (LinearMap.mul ℝ ℝ) (damageDissipationPotential Y₀) dd ↔
       0 ≤ dd ∧ η_r ≤ Y₀ ∧ (η_r - Y₀) * dd = 0 := by
@@ -594,8 +760,28 @@ def damageInfoContent (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Y₀ : ℝ)
     indicatorEReal ({0} : Set ℝ) η.1.2 -
     (phasePairing (prodDualPairing B (LinearMap.mul ℝ ℝ)) dz η : EReal)
 
+/-- Definitional unfolding of `damageInfoContent`. -/
+theorem damageInfoContent_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Y₀ : ℝ)
+    (z dz η : (X × ℝ) × (Y × ℝ)) :
+    damageInfoContent B Y₀ z dz η =
+      indicatorEReal (Icc (0 : ℝ) 1) z.1.2 +
+        damageDissipationPotential Y₀ dz.1.2 +
+        indicatorEReal (Iic Y₀) η.2.2 +
+        indicatorEReal ({0} : Set Y) η.2.1 +
+        indicatorEReal ({0} : Set X) η.1.1 +
+        indicatorEReal ({0} : Set ℝ) η.1.2 -
+        (phasePairing (prodDualPairing B (LinearMap.mul ℝ ℝ)) dz η : EReal) := by
+  rfl
+
+private lemma ereal_add6_sub_eq_top {a₁ a₂ a₃ a₄ a₅ a₆ : EReal} {c : ℝ}
+    (h₁ : a₁ ≠ ⊥) (h₂ : a₂ ≠ ⊥) (h₃ : a₃ ≠ ⊥) (h₄ : a₄ ≠ ⊥) (h₅ : a₅ ≠ ⊥) (h₆ : a₆ ≠ ⊥)
+    (htop : a₁ = ⊤ ∨ a₂ = ⊤ ∨ a₃ = ⊤ ∨ a₄ = ⊤ ∨ a₅ = ⊤ ∨ a₆ = ⊤) :
+    a₁ + a₂ + a₃ + a₄ + a₅ + a₆ - (c : EReal) = ⊤ := by
+  rcases htop with rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp [EReal.add_top_of_ne_bot, EReal.top_add_of_ne_bot, *]
+
 /-- Nonnegativity and zero-level characterization of `damageInfoContent`
-(`main.tex`, Eq. (15)). -/
+(`main.tex:391-399`, Eq. (15), label: `hamiltongapdamineq`). -/
 theorem damageInfoContent_nonneg_and_eq_zero_iff (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Y₀ : ℝ)
     (z dz η : (X × ℝ) × (Y × ℝ)) :
     0 ≤ damageInfoContent B Y₀ z dz η ∧
@@ -604,6 +790,16 @@ theorem damageInfoContent_nonneg_and_eq_zero_iff (B : X →ₗ[ℝ] Y →ₗ[ℝ
           η.1.1 = 0 ∧ η.1.2 = 0 ∧ η.2.1 = 0 ∧
           η.2.2 ∈ TauCeti.subdifferential (LinearMap.mul ℝ ℝ)
             (damageDissipationPotential Y₀) dz.1.2) := by
+  have hmk : indicatorEReal (Icc (0 : ℝ) 1) z.1.2 = ⊤ ∨
+      damageDissipationPotential Y₀ dz.1.2 = ⊤ ∨
+      indicatorEReal (Iic Y₀) η.2.2 = ⊤ ∨ indicatorEReal ({0} : Set Y) η.2.1 = ⊤ ∨
+      indicatorEReal ({0} : Set X) η.1.1 = ⊤ ∨ indicatorEReal ({0} : Set ℝ) η.1.2 = ⊤ →
+      damageInfoContent B Y₀ z dz η = ⊤ := fun h ↦ by
+    unfold damageInfoContent
+    exact ereal_add6_sub_eq_top (indicatorEReal_ne_bot _ _)
+      (EReal.add_ne_bot_iff.mpr ⟨indicatorEReal_ne_bot _ _, EReal.coe_ne_bot _⟩)
+      (indicatorEReal_ne_bot _ _) (indicatorEReal_ne_bot _ _)
+      (indicatorEReal_ne_bot _ _) (indicatorEReal_ne_bot _ _) h
   by_cases hd : z.1.2 ∈ Icc (0 : ℝ) 1
   · by_cases hdd : 0 ≤ dz.1.2
     · by_cases hηr : η.2.2 ≤ Y₀
@@ -622,101 +818,135 @@ theorem damageInfoContent_nonneg_and_eq_zero_iff (B : X →ₗ[ℝ] Y →ₗ[ℝ
                   LinearMap.mul_apply', ← EReal.coe_sub]
                 congr 1; ring
               rw [hI]
-              have hnonneg : 0 ≤ (Y₀ - η.2.2) * dz.1.2 :=
-                mul_nonneg (sub_nonneg.mpr hηr) hdd
-              refine ⟨EReal.coe_nonneg.mpr hnonneg, ?_⟩
+              refine ⟨EReal.coe_nonneg.mpr (mul_nonneg (sub_nonneg.mpr hηr) hdd), ?_⟩
               rw [EReal.coe_eq_zero,
                 mem_subdifferential_damageDissipationPotential_iff Y₀ dz.1.2 η.2.2]
               simp only [hd, hdd, hηr, hηp, hηq, hηd, true_and]
-              constructor
-              · intro h0; linarith
-              · intro h0; linarith
-            · have hI : damageInfoContent B Y₀ z dz η = ⊤ := by
-                unfold damageInfoContent
-                rw [indicatorEReal_of_mem hd, damageDissipationPotential_of_nonneg hdd,
-                  indicatorEReal_of_mem hηr, indicatorEReal_of_mem (mem_singleton_iff.mpr hηp),
-                  indicatorEReal_of_mem (mem_singleton_iff.mpr hηq),
-                  indicatorEReal_of_notMem hηd, zero_add, add_zero, add_zero, add_zero,
-                  EReal.add_top_of_ne_bot (EReal.coe_ne_bot _), EReal.top_sub_coe]
-              rw [hI]
+              exact ⟨fun h0 ↦ by linarith, fun h0 ↦ by linarith⟩
+            · rw [hmk (.inr <| .inr <| .inr <| .inr <| .inr <|
+                indicatorEReal_of_notMem (mem_singleton_iff.not.mpr hηd))]
               exact ⟨le_top, by simp [hηd]⟩
-          · have hI : damageInfoContent B Y₀ z dz η = ⊤ := by
-              unfold damageInfoContent
-              rw [indicatorEReal_of_mem hd, damageDissipationPotential_of_nonneg hdd,
-                indicatorEReal_of_mem hηr, indicatorEReal_of_mem (mem_singleton_iff.mpr hηp),
-                indicatorEReal_of_notMem hηq, zero_add, add_zero, add_zero,
-                EReal.add_top_of_ne_bot (EReal.coe_ne_bot _),
-                EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _), EReal.top_sub_coe]
-            rw [hI]
+          · rw [hmk (.inr <| .inr <| .inr <| .inr <| .inl <|
+              indicatorEReal_of_notMem (mem_singleton_iff.not.mpr hηq))]
             exact ⟨le_top, by simp [hηq]⟩
-        · have hI : damageInfoContent B Y₀ z dz η = ⊤ := by
-            unfold damageInfoContent
-            rw [indicatorEReal_of_mem hd, damageDissipationPotential_of_nonneg hdd,
-              indicatorEReal_of_mem hηr, indicatorEReal_of_notMem hηp, zero_add, add_zero,
-              EReal.add_top_of_ne_bot (EReal.coe_ne_bot _),
-              EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-              EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _), EReal.top_sub_coe]
-          rw [hI]
+        · rw [hmk (.inr <| .inr <| .inr <| .inl <|
+            indicatorEReal_of_notMem (mem_singleton_iff.not.mpr hηp))]
           exact ⟨le_top, by simp [hηp]⟩
-      · have hnot : η.2.2 ∉ Iic Y₀ := hηr
-        have hI : damageInfoContent B Y₀ z dz η = ⊤ := by
-          unfold damageInfoContent
-          rw [indicatorEReal_of_mem hd, damageDissipationPotential_of_nonneg hdd,
-            indicatorEReal_of_notMem hnot, zero_add,
-            EReal.add_top_of_ne_bot (EReal.coe_ne_bot _),
-            EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-            EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-            EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _), EReal.top_sub_coe]
-        rw [hI]
+      · rw [hmk (.inr <| .inr <| .inl <| indicatorEReal_of_notMem (show η.2.2 ∉ Iic Y₀ from hηr))]
         refine ⟨le_top, ?_⟩
-        simp only [EReal.top_ne_zero, false_iff, not_and]
-        intro _ _ _ _ _ hsub
+        simp only [EReal.top_ne_zero, false_iff, not_and]; intro _ _ _ _ _ hsub
         exact hηr ((mem_subdifferential_damageDissipationPotential_iff Y₀ dz.1.2 η.2.2).mp hsub).2.1
-    · push Not at hdd
-      have hI : damageInfoContent B Y₀ z dz η = ⊤ := by
-        unfold damageInfoContent
-        rw [indicatorEReal_of_mem hd, damageDissipationPotential_of_neg hdd, zero_add,
-          EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-          EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-          EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-          EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _), EReal.top_sub_coe]
-      rw [hI]
-      exact ⟨le_top, by simp [hdd.not_ge]⟩
-  · have hI : damageInfoContent B Y₀ z dz η = ⊤ := by
-      unfold damageInfoContent
-      rw [indicatorEReal_of_notMem hd]
-      have hne1 : damageDissipationPotential Y₀ dz.1.2 ≠ ⊥ :=
-        EReal.add_ne_bot_iff.mpr ⟨indicatorEReal_ne_bot _ _, EReal.coe_ne_bot _⟩
-      rw [EReal.top_add_of_ne_bot hne1,
-        EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-        EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-        EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-        EReal.top_add_of_ne_bot (indicatorEReal_ne_bot _ _),
-        EReal.top_sub_coe]
-    rw [hI]
-    exact ⟨le_top, by simp [hd]⟩
-
-/-- Coupled damage evolution equations and complementarity inequations (`main.tex`, Eqs. (14)–(15)):
-combining the gap equations for `H(q, p, d, r, t) = K(p) + k(r) + (1 - d) E(q) - ⟪q, f(t)⟫` with
-`damageInfoContent = 0` yields `q̇ = ∂_p K`, `ḋ = ∂_r k`, `-ṗ = (1 - d) ∂_q E - f(t)`,
-`-ṙ = -E(q) + η_r`, `d ∈ [0, 1]`, `ḋ ≥ 0`, and `η_r ∈ ∂φ(ḋ)`. -/
-theorem damage_evolution_system (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (Y₀ : ℝ)
-    {q dq dpK η_q : X} {d dd drk r dr Eq η_d η_r : ℝ} {p dp dqE f η_p : Y}
-    (heq_q : dq = dpK + η_q)
-    (heq_d : dd = drk + η_d)
-    (heq_p : -dp = ((1 - d) • dqE - f) + η_p)
-    (heq_r : -dr = (-Eq) + η_r)
-    (hzero : damageInfoContent B Y₀ ((q, d), (p, r)) ((dq, dd), (dp, dr))
-      ((η_q, η_d), (η_p, η_r)) = 0) :
-    dq = dpK ∧ dd = drk ∧ -dp = (1 - d) • dqE - f ∧ -dr = -Eq + η_r ∧
-      d ∈ Icc (0 : ℝ) 1 ∧ 0 ≤ dd ∧
-      η_r ∈ TauCeti.subdifferential (LinearMap.mul ℝ ℝ) (damageDissipationPotential Y₀) dd := by
-  obtain ⟨hd, hdd, rfl, rfl, rfl, hsub⟩ :=
-    (damageInfoContent_nonneg_and_eq_zero_iff B Y₀ ((q, d), (p, r)) ((dq, dd), (dp, dr))
-      ((η_q, η_d), (η_p, η_r))).2.mp hzero
-  exact ⟨by simpa using heq_q, by simpa using heq_d, by simpa using heq_p, heq_r, hd, hdd, hsub⟩
+    · rw [hmk (.inr <| .inl <| damageDissipationPotential_of_neg (lt_of_not_ge hdd))]
+      exact ⟨le_top, by simp [hdd]⟩
+  · rw [hmk (.inl <| indicatorEReal_of_notMem hd)]; exact ⟨le_top, by simp [hd]⟩
 
 end DamageModel
+
+/-- Coupled damage evolution equations and complementarity inequations (`main.tex:364-399`,
+Eqs. (14)–(15), label: `hamiltongapdam`, label: `hamiltongapdamineq`): for the concrete
+Hamiltonian `H(q, p, d, r, t) = K(p) + k(r) + (1 - d) E(q) - ⟨q, f(t)⟩`, differentiating `H`
+and combining `IsDissipativeEvolution` for `likelihoodOfInfoContent (damageInfoContent B Y₀)`
+with `d(t) ∈ [0, 1]` and `ḋ ≥ 0` yields `q̇ = ∂_p K(p)`, `ḋ = ∂_r k(r)`,
+`-ṗ = (1 - d) ∂_q E(q) - f(t)`, `-ṙ = -E(q) + η_r`, `d(t) ∈ [0, 1]`, `ḋ ≥ 0`, and
+`η_r ∈ ∂φ(ḋ)`. -/
+theorem damage_evolution_system
+    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ}
+    (hB : ContinuousPairing B) (hsepL : SeparatesPointsLeft B) (hsepR : SeparatesPointsRight B)
+    (Y₀ : ℝ) {K : Y → ℝ} {k : ℝ → ℝ} {E : X → ℝ} {f : ℝ → Y}
+    {q : ℝ → X} {d : ℝ → ℝ} {p : ℝ → Y} {r : ℝ → ℝ}
+    {dq dpK : X} {dd drk dr : ℝ} {dp dqE : Y} {t : ℝ}
+    {k' : Y →L[ℝ] ℝ} {e' : X →L[ℝ] ℝ} {η : (X × ℝ) × (Y × ℝ)}
+    (hK : HasFDerivAt K k' (p t)) (hKp : ∀ p' : Y, k' p' = B dpK p')
+    (hk : HasDerivAt k drk (r t))
+    (hE : HasFDerivAt E e' (q t)) (hEq : ∀ q' : X, e' q' = B q' dqE)
+    (hd : d t ∈ Icc (0 : ℝ) 1) (hdd : 0 ≤ dd)
+    (hevol : IsDissipativeEvolution (prodDualPairing B (LinearMap.mul ℝ ℝ))
+      (fun z s ↦ K z.2.1 + k z.2.2 + (1 - z.1.2) * E z.1.1 - B z.1.1 (f s))
+      (likelihoodOfInfoContent (damageInfoContent B Y₀))
+      (fun s ↦ (q s, d s)) (fun s ↦ (p s, r s)) (dq, dd) (dp, dr) t η) :
+    dq = dpK ∧ dd = drk ∧ -dp = (1 - d t) • dqE - f t ∧ -dr = -E (q t) + η.2.2 ∧
+      d t ∈ Icc (0 : ℝ) 1 ∧ 0 ≤ dd ∧
+      η.2.2 ∈ TauCeti.subdifferential (LinearMap.mul ℝ ℝ) (damageDissipationPotential Y₀) dd := by
+  let B_prod := prodDualPairing B (LinearMap.mul ℝ ℝ)
+  have hsepMulL : SeparatesPointsLeft (LinearMap.mul ℝ ℝ) := fun x hx ↦ ⟨1, by simp [hx]⟩
+  have hsepMulR : SeparatesPointsRight (LinearMap.mul ℝ ℝ) := fun y hy ↦ ⟨1, by simp [hy]⟩
+  have hsepProdL := separatesPointsLeft_prodDualPairing hsepL hsepMulL
+  have hsepProdR := separatesPointsRight_prodDualPairing hsepR hsepMulR
+  let projQ : ((X × ℝ) × (Y × ℝ)) →L[ℝ] X :=
+    (ContinuousLinearMap.fst ℝ X ℝ).comp (ContinuousLinearMap.fst ℝ (X × ℝ) (Y × ℝ))
+  let projD : ((X × ℝ) × (Y × ℝ)) →L[ℝ] ℝ :=
+    (ContinuousLinearMap.snd ℝ X ℝ).comp (ContinuousLinearMap.fst ℝ (X × ℝ) (Y × ℝ))
+  let projP : ((X × ℝ) × (Y × ℝ)) →L[ℝ] Y :=
+    (ContinuousLinearMap.fst ℝ Y ℝ).comp (ContinuousLinearMap.snd ℝ (X × ℝ) (Y × ℝ))
+  let projR : ((X × ℝ) × (Y × ℝ)) →L[ℝ] ℝ :=
+    (ContinuousLinearMap.snd ℝ Y ℝ).comp (ContinuousLinearMap.snd ℝ (X × ℝ) (Y × ℝ))
+  let Lf : X →L[ℝ] ℝ :=
+    { toLinearMap := B.flip (f t)
+      cont := hB.continuous_left (f t) }
+  have hK' : HasFDerivAt (fun z : (X × ℝ) × (Y × ℝ) ↦ K z.2.1)
+      (k'.comp projP) ((q t, d t), (p t, r t)) :=
+    hK.comp ((q t, d t), (p t, r t)) projP.hasFDerivAt
+  have hk' : HasFDerivAt (fun z : (X × ℝ) × (Y × ℝ) ↦ k z.2.2)
+      ((ContinuousLinearMap.toSpanSingleton ℝ drk).comp projR) ((q t, d t), (p t, r t)) :=
+    hk.hasFDerivAt.comp ((q t, d t), (p t, r t)) projR.hasFDerivAt
+  have h1d : HasFDerivAt (fun z : (X × ℝ) × (Y × ℝ) ↦ (1 : ℝ) - z.1.2)
+      (-projD) ((q t, d t), (p t, r t)) :=
+    projD.hasFDerivAt.const_sub 1
+  have hE' : HasFDerivAt (fun z : (X × ℝ) × (Y × ℝ) ↦ E z.1.1)
+      (e'.comp projQ) ((q t, d t), (p t, r t)) :=
+    hE.comp ((q t, d t), (p t, r t)) projQ.hasFDerivAt
+  have h_prod : HasFDerivAt (fun z : (X × ℝ) × (Y × ℝ) ↦ (1 - z.1.2) * E z.1.1)
+      ((1 - d t) • (e'.comp projQ) + E (q t) • (-projD)) ((q t, d t), (p t, r t)) :=
+    h1d.mul hE'
+  have hF' : HasFDerivAt (fun z : (X × ℝ) × (Y × ℝ) ↦ B z.1.1 (f t))
+      (Lf.comp projQ) ((q t, d t), (p t, r t)) :=
+    Lf.hasFDerivAt.comp ((q t, d t), (p t, r t)) projQ.hasFDerivAt
+  have hH := ((hK'.add hk').add h_prod).sub hF'
+  have ⟨heq_qd, heq_pr⟩ := partial_eq_of_isDissipativeEvolution hsepProdL hsepProdR
+    hevol hH (dpH := (dpK, drk)) (dqH := ((1 - d t) • dqE - f t, -E (q t)))
+    (fun p' ↦ by
+      simp [projQ, projD, projP, projR, hKp p'.1, mul_comm])
+    (fun q' ↦ by
+      simp only [sub_apply, add_apply, smul_apply, neg_apply, ContinuousLinearMap.comp_apply,
+        projQ, projD, projP, projR, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
+        map_zero, zero_add, hEq, Lf, ContinuousLinearMap.coe_mk', LinearMap.flip_apply,
+        smul_eq_mul, prodDualPairing_apply, LinearMap.mul_apply', map_sub, map_smul]
+      ring)
+  have heq_q : dq = dpK + η.1.1 := congrArg Prod.fst heq_qd
+  have heq_d : dd = drk + η.1.2 := congrArg Prod.snd heq_qd
+  have heq_p : -dp = ((1 - d t) • dqE - f t) + η.2.1 := congrArg Prod.fst heq_pr
+  have heq_r : -dr = -E (q t) + η.2.2 := congrArg Prod.snd heq_pr
+  have hη₀_zero : damageInfoContent B Y₀ ((q t, d t), (p t, r t)) ((dq, dd), (dp, dr))
+      ((0, 0), (0, Y₀)) = 0 := by
+    rw [(damageInfoContent_nonneg_and_eq_zero_iff B Y₀ _ _ _).2]
+    refine ⟨hd, hdd, rfl, rfl, rfl, ?_⟩
+    rw [mem_subdifferential_damageDissipationPotential_iff]
+    exact ⟨hdd, le_rfl, by ring⟩
+  have hmax : MaximizesLikelihood (likelihoodOfInfoContent (damageInfoContent B Y₀))
+      ((q t, d t), (p t, r t)) ((dq, dd), (dp, dr)) η :=
+    ((isDissipativeEvolution_def _ _ _ _ _ _ _ _ _).mp hevol).2.2.2
+  rw [maximizesLikelihood_def] at hmax
+  have hmax0 := hmax ((0, 0), (0, Y₀))
+  rw [likelihoodOfInfoContent_apply, likelihoodOfInfoContent_apply, hη₀_zero,
+    probOfInfoContent_zero] at hmax0
+  have hI_nonneg : 0 ≤ damageInfoContent B Y₀ ((q t, d t), (p t, r t)) ((dq, dd), (dp, dr)) η :=
+    (damageInfoContent_nonneg_and_eq_zero_iff B Y₀ _ _ _).1
+  have hle1 : probOfInfoContent
+      (damageInfoContent B Y₀ ((q t, d t), (p t, r t)) ((dq, dd), (dp, dr)) η) ≤ 1 :=
+    (probOfInfoContent_mem_Icc hI_nonneg).2
+  have hprob_eq1 : probOfInfoContent
+      (damageInfoContent B Y₀ ((q t, d t), (p t, r t)) ((dq, dd), (dp, dr)) η) = 1 :=
+    le_antisymm hle1 hmax0
+  have hzero : damageInfoContent B Y₀ ((q t, d t), (p t, r t)) ((dq, dd), (dp, dr)) η = 0 :=
+    (probOfInfoContent_eq_one_iff (ne_of_gt (lt_of_lt_of_le (EReal.bot_lt_coe 0) hI_nonneg))).mp
+      hprob_eq1
+  obtain ⟨hd', hdd', hηq, hηd, hηp, hsub⟩ :=
+    (damageInfoContent_nonneg_and_eq_zero_iff B Y₀ ((q t, d t), (p t, r t)) ((dq, dd), (dp, dr))
+      η).2.mp hzero
+  exact ⟨by simpa [hηq] using heq_q, by simpa [hηd] using heq_d,
+    by simpa [hηp] using heq_p, heq_r, hd', hdd', hsub⟩
 
 /-! ### Example 2.4: Unilateral Contact (`main.tex`, lines 406–437) -/
 
@@ -728,13 +958,28 @@ variable {X Y : Type*} [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module 
 def polarCone (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (K : Set X) : Set Y :=
   {u : Y | ∀ v ∈ K, B v u ≤ 0}
 
+/-- Definitional unfolding of `polarCone`. -/
+theorem polarCone_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (K : Set X) :
+    polarCone B K = {u : Y | ∀ v ∈ K, B v u ≤ 0} := by
+  rfl
+
 /-- Transposed polar cone `N^∘ = {v ∈ X | ∀ u ∈ N, B v u ≤ 0}` of a subset `N ⊆ Y`. -/
 def polarConeFlip (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (N : Set Y) : Set X :=
   {v : X | ∀ u ∈ N, B v u ≤ 0}
 
+/-- Definitional unfolding of `polarConeFlip`. -/
+theorem polarConeFlip_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (N : Set Y) :
+    polarConeFlip B N = {v : X | ∀ u ∈ N, B v u ≤ 0} := by
+  rfl
+
 /-- Positive cone property (`0 ∈ K` and `t • v ∈ K` for `t > 0`, `v ∈ K`). -/
 def IsConeSet {E : Type*} [AddCommMonoid E] [Module ℝ E] (K : Set E) : Prop :=
   (0 : E) ∈ K ∧ ∀ ⦃t : ℝ⦄, 0 < t → ∀ ⦃v : E⦄, v ∈ K → t • v ∈ K
+
+/-- Definitional unfolding of `IsConeSet`. -/
+theorem isConeSet_def {E : Type*} [AddCommMonoid E] [Module ℝ E] (K : Set E) :
+    IsConeSet K ↔ (0 : E) ∈ K ∧ ∀ ⦃t : ℝ⦄, 0 < t → ∀ ⦃v : E⦄, v ∈ K → t • v ∈ K := by
+  exact Iff.rfl
 
 /-- The conjugate of the indicator `χ_K` of a cone `K ⊆ X` is the indicator `χ_{K^∘}` of its
 polar cone (`main.tex`, lines 409–412). -/
@@ -793,10 +1038,24 @@ def unilateralContactInfoContent (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (M : Set 
       (phasePairing B dz η : EReal)
   else ⊤
 
-/-- Under the smoothness/regularity condition `N(q | M)^∘ = T(q | M)` (`main.tex`, line 411),
+/-- Defining formula for `unilateralContactInfoContent`. -/
+theorem unilateralContactInfoContent_def (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ) (M : Set X) (N : X → Set Y)
+    (z dz η : X × Y) :
+    unilateralContactInfoContent B M N z dz η = by
+      classical
+      exact if z.1 ∈ M then
+        indicatorEReal (N z.1) η.2 +
+          indicatorEReal ({0} : Set X) η.1 +
+          TauCeti.fenchelConjugate B.flip (indicatorEReal (N z.1)) dz.1 -
+          (phasePairing B dz η : EReal)
+      else ⊤ := by
+  rfl
+
+/-- Under the smoothness/regularity condition `N(q | M)^∘ = T(q | M)` (`main.tex:411`),
 `unilateralContactInfoContent` is nonnegative and vanishes if and only if the unilateral
-contact complementarity conditions hold (`main.tex`, Eq. (17)):
-`q ∈ M`, `q̇ ∈ T(q | M)`, `η_p ∈ N(q | M)`, `η_q = 0`, and `⟨q̇, η_p⟩ = 0`. -/
+contact complementarity conditions hold (`main.tex:427-436`, Eq. (17),
+label: `hamiltongapcontineq`): `q ∈ M`, `q̇ ∈ T(q | M)`, `η_p ∈ N(q | M)`, `η_q = 0`, and
+`⟨q̇, η_p⟩ = 0`. -/
 theorem unilateralContactInfoContent_nonneg_and_eq_zero_iff (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
     (M : Set X) (N : X → Set Y) (T : X → Set X)
     (hcone : ∀ q ∈ M, IsConeSet (N q))
@@ -844,7 +1103,8 @@ theorem frechetNormalCone_subset_polarCone_posTangentConeAt
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (M : Set E) (q : E) :
     frechetNormalCone M q ⊆ polarCone (evalPairing E) (posTangentConeAt M q) := by
   intro ξ hξ v hv
-  exact apply_nonpos_of_mem_frechetNormalCone_of_mem_tangentConeAt hξ hv
+  simpa [evalPairing_apply] using
+    apply_nonpos_of_mem_frechetNormalCone_of_mem_tangentConeAt hξ hv
 
 /-- When `M` is convex in a real normed space `E` and `q ∈ M`, the polar of the normal cone
 equals the tangent cone: `N(q | M)^∘ = T(q | M)` (`main.tex`, line 411). -/
@@ -909,15 +1169,17 @@ theorem polarConeFlip_frechetNormalCone_eq_posTangentConeAt_of_convex
       have hgt := hcone (t • (x - q)) ht_mem
       rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hpos.ne'] at hgt
       linarith
-    have hle0 : ξ v ≤ 0 := hv ξ hξ_norm
+    have hle0 : ξ v ≤ 0 := by simpa [evalPairing_apply] using hv ξ hξ_norm
     linarith
   · intro v hv ξ hξ
-    exact apply_nonpos_of_mem_frechetNormalCone_of_mem_tangentConeAt hξ hv
+    simpa [evalPairing_apply] using
+      apply_nonpos_of_mem_frechetNormalCone_of_mem_tangentConeAt hξ hv
 
 /-- Unilateral contact evolution equations and complementarity conditions
-(`main.tex`, Eqs. (16)–(17)): combining `q̇ = ∂_p H + η_q`, `-ṗ = ∂_q H + η_p` with
-`unilateralContactInfoContent = 0` under `N(q | M)^∘ = T(q | M)` yields `q̇ = ∂_p H`,
-`-ṗ = ∂_q H + η_p`, `q ∈ M`, `q̇ ∈ T(q | M)`, `η_p ∈ N(q | M)`, and `⟨q̇, η_p⟩ = 0`. -/
+(`main.tex:418-436`, Eqs. (16)–(17), label: `hamiltongapcont`, label: `hamiltongapcontineq`):
+combining `q̇ = ∂_p H + η_q`, `-ṗ = ∂_q H + η_p` with `unilateralContactInfoContent = 0` under
+`N(q | M)^∘ = T(q | M)` yields `q̇ = ∂_p H`, `-ṗ = ∂_q H + η_p`, `q ∈ M`, `q̇ ∈ T(q | M)`,
+`η_p ∈ N(q | M)`, and `⟨q̇, η_p⟩ = 0`. -/
 theorem unilateralContact_evolution_system (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
     (M : Set X) (N : X → Set Y) (T : X → Set X)
     (hcone : ∀ q ∈ M, IsConeSet (N q))
@@ -936,7 +1198,8 @@ theorem unilateralContact_evolution_system (B : X →ₗ[ℝ] Y →ₗ[ℝ] ℝ)
 /-- Convex normed-space specialization of `unilateralContact_evolution_system`: when `M` is
 convex in a real normed space `E`, `N(q | M)^∘ = T(q | M)` holds automatically at every `q ∈ M`
 and zero unilateral contact information content yields the coupled evolution and complementarity
-system (`main.tex`, Eqs. (16)–(17)). -/
+system (`main.tex:418-436`, Eqs. (16)–(17), label: `hamiltongapcont`,
+label: `hamiltongapcontineq`). -/
 theorem unilateralContact_evolution_system_convex
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Set E} (hconv : Convex ℝ M)
     {q dq dpH η_q : E} {p dp dqH η_p : E →L[ℝ] ℝ}
@@ -957,9 +1220,10 @@ theorem unilateralContact_evolution_system_convex
   have hreg : ∀ x ∈ M,
       polarConeFlip (evalPairing E) (frechetNormalCone M x) = posTangentConeAt M x :=
     fun _ hxM ↦ polarConeFlip_frechetNormalCone_eq_posTangentConeAt_of_convex hconv hxM
-  exact unilateralContact_evolution_system (evalPairing E) M
-    (frechetNormalCone M) (posTangentConeAt M)
-    hcone hreg heq_q heq_p hzero
+  simpa [evalPairing_apply] using
+    unilateralContact_evolution_system (evalPairing E) M
+      (frechetNormalCone M) (posTangentConeAt M)
+      hcone hreg heq_q heq_p hzero
 
 end UnilateralContact
 
@@ -971,11 +1235,17 @@ section OscillatorWitness
 def quadraticRayleigh (γ : ℝ) (v : ℝ) : EReal :=
   (((γ / 2) * v ^ 2 : ℝ) : EReal)
 
+/-- Defining formula for `quadraticRayleigh`. -/
+theorem quadraticRayleigh_def (γ v : ℝ) :
+    quadraticRayleigh γ v = (((γ / 2) * v ^ 2 : ℝ) : EReal) := by
+  rfl
+
 /-- For `γ > 0`, `quadraticRayleigh γ` belongs to `Γ₀(ℝ)`. -/
 theorem isGammaZero_quadraticRayleigh {γ : ℝ} (hγ : 0 < γ) :
     IsGammaZero (quadraticRayleigh γ) where
   ne_bot _ := EReal.coe_ne_bot _
-  nonempty_dom := ⟨0, by simp [quadraticRayleigh]⟩
+  nonempty_dom := ⟨0, mem_effectiveDomain_iff.2 ⟨by simp [quadraticRayleigh],
+    by simp [quadraticRayleigh]⟩⟩
   convex_epigraph := by
     have hconv : ConvexOn ℝ univ (fun v : ℝ ↦ (γ / 2) * v ^ 2) :=
       (Even.convexOn_pow (by decide : Even 2)).smul (by positivity)
@@ -1024,16 +1294,29 @@ theorem dampedOscillator_witness {γ : ℝ} (hγ : 0 < γ) {q p : ℝ → ℝ} {
       q p dq dp t (dq - p t, -dp - q t) ∧
       dq = p t ∧ dp = -q t - γ * p t := by
   have hsep : SeparatesPointsLeft (LinearMap.mul ℝ ℝ) := fun x hx ↦ ⟨1, by simp [hx]⟩
-  have hbot : ∀ w : ℝ × ℝ, rayleighPotential (quadraticRayleigh γ) w ≠ ⊥ := fun _ ↦
-    EReal.coe_ne_bot _
-  have hdom : (effectiveDomain (rayleighPotential (quadraticRayleigh γ))).Nonempty :=
-    ⟨((0 : ℝ), (0 : ℝ)), by simp [quadraticRayleigh]⟩
-  have hsub_ne : (TauCeti.subdifferential (phasePairing (LinearMap.mul ℝ ℝ))
-      (rayleighPotential (quadraticRayleigh γ)) (dq, dp)).Nonempty := by
-    refine ⟨(0, γ * dq), ?_⟩
-    rw [mem_subdifferential_rayleighPotential_iff hsep, subdifferential_quadraticRayleigh hγ]
-    exact ⟨rfl, rfl⟩
-  have hmem := (maximizesLikelihood_separable_iff (LinearMap.mul ℝ ℝ) hbot hdom hsub_ne).mp hmax
+  have hL : RepresentsDualLeft (LinearMap.mul ℝ ℝ) := fun L ↦
+    ⟨L 1, fun q ↦ by
+      have hsm := L.map_smul q (1 : ℝ)
+      simp only [smul_eq_mul, mul_one] at hsm
+      simpa using hsm⟩
+  have hR : RepresentsDualRight (LinearMap.mul ℝ ℝ) := fun G ↦
+    ⟨G 1, fun p ↦ by
+      have hsm := G.map_smul p (1 : ℝ)
+      simp only [smul_eq_mul, mul_one] at hsm
+      simpa [mul_comm] using hsm⟩
+  have hγ_gz := isGammaZero_quadraticRayleigh hγ
+  have hΦ : IsGammaZero (rayleighPotential (quadraticRayleigh γ) : ℝ × ℝ → EReal) :=
+    { ne_bot := fun w ↦ hγ_gz.ne_bot w.1
+      nonempty_dom := ⟨(0, 0), mem_effectiveDomain_iff.2 ⟨by simp [quadraticRayleigh],
+        by simp [quadraticRayleigh]⟩⟩
+      convex_epigraph := by
+        simpa [rayleighPotential] using
+          hγ_gz.convex_epigraph.linear_preimage
+            ((LinearMap.fst ℝ ℝ ℝ).prodMap (LinearMap.id : ℝ →ₗ[ℝ] ℝ))
+      lowerSemicontinuous := hγ_gz.lowerSemicontinuous.comp continuous_fst }
+  have hdz : (dq, dp) ∈ effectiveDomain (rayleighPotential (quadraticRayleigh γ)) :=
+    mem_effectiveDomain_iff.2 ⟨EReal.coe_ne_bot _, EReal.coe_ne_top _⟩
+  have hmem := (maximizesLikelihood_separable_iff (LinearMap.mul ℝ ℝ) hL hR hΦ hdz).mp hmax
   rw [mem_subdifferential_rayleighPotential_iff hsep, subdifferential_quadraticRayleigh hγ,
     mem_singleton_iff] at hmem
   obtain ⟨hdq, hdp⟩ := hmem
@@ -1058,6 +1341,150 @@ theorem dampedOscillator_witness {γ : ℝ} (hγ : 0 < γ) {q p : ℝ → ℝ} {
   refine ⟨isDissipativeEvolution_of_partial_hasFDerivAt (LinearMap.mul ℝ ℝ) hq hp hH
     (fun p' ↦ by simp; ring) (fun q' ↦ by simp; ring)
     (by linarith) (by linarith) hmax, hdq', hdp'⟩
+
+private lemma hasFDerivAt_halfSq (x : ℝ) :
+    HasFDerivAt (fun t : ℝ ↦ t ^ 2 / 2) (x • ContinuousLinearMap.id ℝ ℝ) x := by
+  convert ((hasFDerivAt_id x).mul (hasFDerivAt_id x)).mul_const (1 / 2 : ℝ) using 1
+  · funext t; simp only [Pi.mul_apply, id_eq]; ring
+  · exact ContinuousLinearMap.ext fun v ↦ by simp; ring
+
+/-- Non-degenerate witness instantiating `elastoplastic_hilbert_reduction` on `ℝ` with
+`K(p) = p^2 / 2`, `E(q) = q^2 / 2`, `f(t) = 1`, `φ(v) = v^2 / 2`, `σ = 1`, and `q̇_I = 1`. -/
+example :
+    ∃ η : (ℝ × ℝ) × (ℝ × ℝ),
+      IsDissipativeEvolution (prodDualPairing (innerₗ ℝ) (innerₗ ℝ))
+        (fun z (_ : ℝ) ↦ z.2.1 ^ 2 / 2 + (z.1.1 - z.1.2) ^ 2 / 2 - ⟪z.1.1, (1 : ℝ)⟫_ℝ)
+        (separableLikelihood (prodDualPairing (innerₗ ℝ) (innerₗ ℝ))
+          (elastoplasticPotential (quadraticRayleigh 1)))
+        (fun s ↦ (1 + s, s)) (fun s ↦ (1, s)) (1, 1) (0, 1) 0 η ∧
+      (1 : ℝ) ∈ TauCeti.subdifferential (innerₗ ℝ).flip (quadraticRayleigh 1) 1 := by
+  have hq : HasDerivAt (fun s : ℝ ↦ (1 + s, s)) (1, 1) 0 := by
+    simpa using (((hasDerivAt_id (0 : ℝ)).const_add 1).hasFDerivAt.prodMk
+      (hasDerivAt_id (0 : ℝ)).hasFDerivAt).hasDerivAt
+  have hp : HasDerivAt (fun s : ℝ ↦ ((1 : ℝ), s)) (0, 1) 0 := by
+    simpa using ((hasDerivAt_const (0 : ℝ) (1 : ℝ)).hasFDerivAt.prodMk
+      (hasDerivAt_id (0 : ℝ)).hasFDerivAt).hasDerivAt
+  let pQ := ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) (ℝ × ℝ)
+  let pQI := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) (ℝ × ℝ)
+  let pP := ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ContinuousLinearMap.snd ℝ (ℝ × ℝ) (ℝ × ℝ)
+  let z0 : (ℝ × ℝ) × (ℝ × ℝ) := ((1 + 0, (0 : ℝ)), ((1 : ℝ), (0 : ℝ)))
+  have hH : HasFDerivAt
+      (fun z : (ℝ × ℝ) × (ℝ × ℝ) ↦ z.2.1 ^ 2 / 2 + (z.1.1 - z.1.2) ^ 2 / 2 - ⟪z.1.1, 1⟫_ℝ)
+      (((1 : ℝ) • ContinuousLinearMap.id ℝ ℝ) ∘SL pP +
+        ((1 + 0 - (0 : ℝ)) • ContinuousLinearMap.id ℝ ℝ) ∘SL (pQ - pQI) - pQ) z0 := by
+    have hK := (hasFDerivAt_halfSq 1).comp z0 pP.hasFDerivAt
+    have hE := (hasFDerivAt_halfSq (1 + 0 - 0)).comp z0 (pQ.hasFDerivAt.sub pQI.hasFDerivAt)
+    convert (hK.add hE).sub pQ.hasFDerivAt using 1
+    funext z; simp [pQ, pQI, pP]
+  have hdom0 : (((0 : ℝ), (0 : ℝ)), ((0 : ℝ), (0 : ℝ))) ∈
+      effectiveDomain (elastoplasticPotential (X := ℝ) (Y := ℝ) (X_I := ℝ)
+        (quadraticRayleigh 1)) :=
+    mem_effectiveDomain_iff.2 ⟨EReal.coe_ne_bot _, EReal.coe_ne_top _⟩
+  have hI0 : separableInfoContent (prodDualPairing (innerₗ ℝ) (innerₗ ℝ))
+      (elastoplasticPotential (quadraticRayleigh 1)) z0 ((1, 1), (0, 1)) ((0, 1), (0, 0)) = 0 := by
+    rw [separableInfoContent_eq_zero_iff _ ⟨_, hdom0⟩,
+      mem_subdifferential_elastoplasticPotential_iff
+        (fun x hx ↦ ⟨1, by simp [innerₗ_apply_apply, hx]⟩)
+        (fun y hy ↦ ⟨1, by simp [innerₗ_apply_apply, hy]⟩)
+        (fun y hy ↦ ⟨1, by simp [innerₗ_apply_apply, hy]⟩)]
+    refine ⟨rfl, rfl, rfl, ?_⟩
+    have h1 : (1 : ℝ) ∈ TauCeti.subdifferential (LinearMap.mul ℝ ℝ) (quadraticRayleigh 1) 1 :=
+      (subdifferential_quadraticRayleigh one_pos 1).symm ▸ by simp
+    simpa [TauCeti.mem_subdifferential_iff, innerₗ_apply_apply, LinearMap.flip_apply] using h1
+  have hmax : MaximizesLikelihood
+      (separableLikelihood (prodDualPairing (innerₗ ℝ) (innerₗ ℝ))
+        (elastoplasticPotential (quadraticRayleigh 1))) z0 ((1, 1), (0, 1)) ((0, 1), (0, 0)) := by
+    rw [maximizesLikelihood_def]; intro w''
+    rw [separableLikelihood_apply, separableLikelihood_apply, hI0, probOfInfoContent_zero]
+    exact (probOfInfoContent_mem_Icc (separableInfoContent_nonneg _
+      (fun _ ↦ EReal.coe_ne_bot _) ⟨_, hdom0⟩ _ _ w'')).2
+  have hevol : IsDissipativeEvolution (prodDualPairing (innerₗ ℝ) (innerₗ ℝ))
+      (fun z (_ : ℝ) ↦ z.2.1 ^ 2 / 2 + (z.1.1 - z.1.2) ^ 2 / 2 - ⟪z.1.1, (1 : ℝ)⟫_ℝ)
+      (separableLikelihood (prodDualPairing (innerₗ ℝ) (innerₗ ℝ))
+        (elastoplasticPotential (quadraticRayleigh 1)))
+      (fun s ↦ (1 + s, s)) (fun s ↦ (1, s)) (1, 1) (0, 1) 0 ((0, 1), (0, 0)) :=
+    isDissipativeEvolution_of_partial_hasFDerivAt
+      (prodDualPairing (innerₗ ℝ) (innerₗ ℝ)) hq hp hH (dpH := (1, 0)) (dqH := (0, -1))
+      (fun p' ↦ by simp [pQ, pQI, pP, innerₗ_apply_apply])
+      (fun q' ↦ by simp [pQ, pQI, pP, innerₗ_apply_apply]) (by simp) (by simp) hmax
+  have hev := elastoplastic_hilbert_reduction (isGammaZero_quadraticRayleigh one_pos)
+    (K := fun x : ℝ ↦ x ^ 2 / 2) (E := fun x : ℝ ↦ x ^ 2 / 2) (f := fun _ ↦ (1 : ℝ))
+    (q := fun s ↦ 1 + s) (q_I := fun s ↦ s) (p := fun _ ↦ 1) (p_I := fun s ↦ s)
+    (dq := 1) (dq_I := 1) (dp := 0) (dp_I := 1) (t := 0) (dpK := 1) (σ := 1)
+    (by simpa using hasFDerivAt_halfSq 1) (fun v ↦ by simp)
+    (by simpa using hasFDerivAt_halfSq (1 + 0 - 0)) (fun v ↦ by simp)
+    (mem_effectiveDomain_iff.2 ⟨EReal.coe_ne_bot _, EReal.coe_ne_top _⟩) hevol
+  exact ⟨((0, 1), (0, 0)), hevol, hev.2.2⟩
+
+/-- Non-degenerate witness instantiating `damage_evolution_system` on `ℝ` with `Y₀ = 1`,
+`K(p) = p^2 / 2`, `k(r) = r^2 / 2`, `E(q) = q^2 / 2`, `f(t) = 1`, `d(0) = 1 / 2`, and `ḋ = 1`. -/
+example :
+    ∃ η : (ℝ × ℝ) × (ℝ × ℝ),
+      IsDissipativeEvolution (prodDualPairing (LinearMap.mul ℝ ℝ) (LinearMap.mul ℝ ℝ))
+        (fun z (_ : ℝ) ↦
+          z.2.1 ^ 2 / 2 + z.2.2 ^ 2 / 2 + (1 - z.1.2) * (z.1.1 ^ 2 / 2) - z.1.1 * 1)
+        (likelihoodOfInfoContent (damageInfoContent (LinearMap.mul ℝ ℝ) 1))
+        (fun s ↦ (1 + s, 1 / 2 + s)) (fun s ↦ (1 + (1 / 2) * s, 1 - (1 / 2) * s))
+        (1, 1) (1 / 2, -(1 / 2)) 0 η ∧
+      η.2.2 ∈ TauCeti.subdifferential (LinearMap.mul ℝ ℝ) (damageDissipationPotential 1) 1 := by
+  have hqd : HasDerivAt (fun s : ℝ ↦ (1 + s, 1 / 2 + s)) (1, 1) 0 := by
+    simpa using (((hasDerivAt_id (0 : ℝ)).const_add 1).hasFDerivAt.prodMk
+      ((hasDerivAt_id (0 : ℝ)).const_add (1 / 2 : ℝ)).hasFDerivAt).hasDerivAt
+  have hpr : HasDerivAt (fun s : ℝ ↦ (1 + (1 / 2) * s, 1 - (1 / 2) * s)) (1 / 2, -(1 / 2)) 0 := by
+    simpa using ((((hasDerivAt_id (0 : ℝ)).const_mul (1 / 2 : ℝ)).const_add 1).hasFDerivAt.prodMk
+      (((hasDerivAt_id (0 : ℝ)).const_mul (1 / 2 : ℝ)).const_sub 1).hasFDerivAt).hasDerivAt
+  let pQ := ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) (ℝ × ℝ)
+  let pD := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ContinuousLinearMap.fst ℝ (ℝ × ℝ) (ℝ × ℝ)
+  let pP := ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ContinuousLinearMap.snd ℝ (ℝ × ℝ) (ℝ × ℝ)
+  let pR := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ContinuousLinearMap.snd ℝ (ℝ × ℝ) (ℝ × ℝ)
+  let z0 : (ℝ × ℝ) × (ℝ × ℝ) := ((1 + 0, 1 / 2 + 0), (1 + (1 / 2) * 0, 1 - (1 / 2) * 0))
+  have hH : HasFDerivAt
+      (fun z : (ℝ × ℝ) × (ℝ × ℝ) ↦
+        z.2.1 ^ 2 / 2 + z.2.2 ^ 2 / 2 + (1 - z.1.2) * (z.1.1 ^ 2 / 2) - z.1.1 * 1)
+      (((1 + (1 / 2) * 0 : ℝ) • ContinuousLinearMap.id ℝ ℝ) ∘SL pP +
+        ((1 - (1 / 2) * 0 : ℝ) • ContinuousLinearMap.id ℝ ℝ) ∘SL pR +
+        ((1 - pD z0) • (((1 + 0 : ℝ) • ContinuousLinearMap.id ℝ ℝ) ∘SL pQ) +
+          ((fun x : ℝ ↦ x ^ 2 / 2) ∘ pQ) z0 • (-pD)) - pQ) z0 := by
+    have hK := (hasFDerivAt_halfSq (1 + (1 / 2) * 0)).comp z0 pP.hasFDerivAt
+    have hk := (hasFDerivAt_halfSq (1 - (1 / 2) * 0)).comp z0 pR.hasFDerivAt
+    have hE := (hasFDerivAt_halfSq (1 + 0)).comp z0 pQ.hasFDerivAt
+    convert ((hK.add hk).add ((pD.hasFDerivAt.const_sub (1 : ℝ)).mul hE)).sub pQ.hasFDerivAt
+      using 1
+    funext z; simp [pQ, pD, pP, pR]
+  have hI0 : damageInfoContent (LinearMap.mul ℝ ℝ) 1 z0 ((1, 1), (1 / 2, -(1 / 2)))
+      ((0, 0), (0, 1)) = 0 := by
+    rw [(damageInfoContent_nonneg_and_eq_zero_iff (LinearMap.mul ℝ ℝ) 1 _ _ _).2]
+    refine ⟨by norm_num [z0], by norm_num, rfl, rfl, rfl, ?_⟩
+    rw [mem_subdifferential_damageDissipationPotential_iff]; norm_num
+  have hmax : MaximizesLikelihood
+      (likelihoodOfInfoContent (damageInfoContent (LinearMap.mul ℝ ℝ) 1))
+      z0 ((1, 1), (1 / 2, -(1 / 2))) ((0, 0), (0, 1)) := by
+    rw [maximizesLikelihood_def]; intro w''
+    rw [likelihoodOfInfoContent_apply, likelihoodOfInfoContent_apply, hI0, probOfInfoContent_zero]
+    exact (probOfInfoContent_mem_Icc (damageInfoContent_nonneg_and_eq_zero_iff _ _ _ _ _).1).2
+  have hevol : IsDissipativeEvolution (prodDualPairing (LinearMap.mul ℝ ℝ) (LinearMap.mul ℝ ℝ))
+      (fun z (_ : ℝ) ↦
+        z.2.1 ^ 2 / 2 + z.2.2 ^ 2 / 2 + (1 - z.1.2) * (z.1.1 ^ 2 / 2) - z.1.1 * 1)
+      (likelihoodOfInfoContent (damageInfoContent (LinearMap.mul ℝ ℝ) 1))
+      (fun s ↦ (1 + s, 1 / 2 + s)) (fun s ↦ (1 + (1 / 2) * s, 1 - (1 / 2) * s))
+      (1, 1) (1 / 2, -(1 / 2)) 0 ((0, 0), (0, 1)) :=
+    isDissipativeEvolution_of_partial_hasFDerivAt
+      (prodDualPairing (LinearMap.mul ℝ ℝ) (LinearMap.mul ℝ ℝ)) hqd hpr hH
+      (dpH := (1, 1)) (dqH := (-(1 / 2), -(1 / 2)))
+      (fun p' ↦ by simp [pQ, pD, pP, pR]) (fun q' ↦ by simp [pQ, pD, pP, pR, z0]; ring)
+      (by ext <;> norm_num) (by ext <;> norm_num) hmax
+  have hdam := damage_evolution_system
+    ⟨fun _ ↦ continuous_const.mul continuous_id', fun _ ↦ continuous_id'.mul continuous_const⟩
+    (fun x hx ↦ ⟨1, by simp [hx]⟩) (fun y hy ↦ ⟨1, by simp [hy]⟩) 1
+    (K := fun x : ℝ ↦ x ^ 2 / 2) (k := fun x : ℝ ↦ x ^ 2 / 2) (E := fun x : ℝ ↦ x ^ 2 / 2)
+    (f := fun _ ↦ (1 : ℝ)) (q := fun s ↦ 1 + s) (d := fun s ↦ 1 / 2 + s)
+    (p := fun s ↦ 1 + (1 / 2) * s) (r := fun s ↦ 1 - (1 / 2) * s)
+    (dq := 1) (dpK := 1) (dd := 1) (drk := 1) (dr := -(1 / 2)) (dp := 1 / 2) (dqE := 1)
+    (by simpa using hasFDerivAt_halfSq (1 + (1 / 2) * 0)) (fun p' ↦ by simp)
+    (by simpa using (hasFDerivAt_halfSq (1 - (1 / 2) * 0)).hasDerivAt)
+    (by simpa using hasFDerivAt_halfSq (1 + 0)) (fun q' ↦ by simp)
+    (by norm_num) (by norm_num) hevol
+  exact ⟨((0, 0), (0, 1)), hevol, hdam.2.2.2.2.2.2⟩
 
 end OscillatorWitness
 

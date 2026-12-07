@@ -51,16 +51,16 @@ and prove the paper-specific results in `namespace Papers.arxiv_1911_06379`:
 3. Continuity and `C¹` smoothness of `EuclideanSpace.compMap ρ` (`continuous_compMap`,
    `contDiff_compMap`).
 4. Inductive feedforward multilayer networks `MultilayerNetwork ρ d₁ d₂`, **Property 1**
-   (, `MultilayerNetwork.exists_norm_eval_le`,
+   (`lipschitz-nn`, `MultilayerNetwork.exists_norm_eval_le`,
    `MultilayerNetwork.exists_norm_eval_le_eluOne`, `MultilayerNetwork.exists_norm_eval_le_relu`),
-   together with the Case-1 counterexample `property1_counterexample_without_map_zero` showing
-   that the tacit hypothesis `ρ 0 = 0` is strictly necessary in Property 1.
+   together with the counterexample `property1_counterexample_without_map_zero` showing that the
+   tacit hypothesis `ρ 0 = 0` is strictly necessary in Property 1.
 5. The Section 3.1 MNIST 4-layer-width encoder and decoder architectures (`784 → 500 → 500 → 24`,
    `784 → 500 → 500 → 12`, and `12 → 500 → 500 → 784`, `body.tex` lines 277–286).
 
 ## Source correspondence
 
-* Appendix A (`newdemo.tex` lines 40–50), Property 1 ↔
+* Appendix A (`newdemo.tex` lines 40–50), Property 1 (`lipschitz-nn`) ↔
   `Papers.arxiv_1911_06379.MultilayerNetwork`,
   `Papers.arxiv_1911_06379.MultilayerNetwork.norm_eval_sub_le`,
   `Papers.arxiv_1911_06379.MultilayerNetwork.norm_eval_le`,
@@ -80,7 +80,7 @@ and prove the paper-specific results in `namespace Papers.arxiv_1911_06379`:
 
 ## Formalization Notes
 
-* Property 1 (, `newdemo.tex:46–50`) omits the hypothesis `ρ(0) = 0`
+* Property 1 (`lipschitz-nn`, `newdemo.tex:46–50`) omits the hypothesis `ρ(0) = 0`
   (which holds for both ELU and ReLU); see
   `Papers.arxiv_1911_06379.property1_counterexample_without_map_zero` and
   `README.md#formalization-notes`.
@@ -345,7 +345,7 @@ theorem eval_zero {ρ : ℝ → ℝ} {d₁ d₂ : ℕ} (hρ0 : ρ 0 = 0)
   | layer W rest ih =>
     simp [map_zero, EuclideanSpace.compMap_zero_of_map_zero hρ0, ih]
 
-/-- Quantitative form of Property 1 (, `newdemo.tex` lines 46–50): for any
+/-- Quantitative form of Property 1 (`lipschitz-nn`, `newdemo.tex` lines 46–50): for any
 multilayer neural network `net` whose activation `ρ` is `L`-Lipschitz and satisfies `ρ 0 = 0`,
 `‖net.eval u‖ ≤ net.lipBound L * ‖u‖` for all `u`. -/
 theorem norm_eval_le {ρ : ℝ → ℝ} {d₁ d₂ : ℕ} {L : ℝ≥0} (hLip : LipschitzWith L ρ)
@@ -354,7 +354,7 @@ theorem norm_eval_le {ρ : ℝ → ℝ} {d₁ d₂ : ℕ} {L : ℝ≥0} (hLip : 
   have h := net.norm_eval_sub_le hLip u 0
   simpa [net.eval_zero hρ0] using h
 
-/-- **Property 1** (, `newdemo.tex` lines 46–50): for any multilayer neural
+/-- **Property 1** (`lipschitz-nn`, `newdemo.tex` lines 46–50): for any multilayer neural
 network `net` composed of linear operators and a componentwise `L`-Lipschitz activation function
 `ρ` with `ρ 0 = 0`, there exists a constant `C ≥ 0` such that `‖net.eval u‖ ≤ C * ‖u‖` for all
 `u`. -/
@@ -412,7 +412,7 @@ theorem contDiff_eval_eluOne {d₁ d₂ : ℕ} (net : MultilayerNetwork eluOne d
 
 end MultilayerNetwork
 
-/-- **Case-1 Counterexample for Property 1 without `ρ(0) = 0`** (,
+/-- **Counterexample for Property 1 without `ρ(0) = 0`** (`lipschitz-nn`,
 `newdemo.tex` lines 46–50): dropping the tacit assumption `ρ(0) = 0`, the `1`-Lipschitz activation
 `ρ t = t + 1` (`0 < L = 1 < ∞`) gives a `1`-layer network on `EuclideanSpace ℝ (Fin 1)` for which
 no constant `C : ℝ` satisfies `∀ u, ‖net.eval u‖ ≤ C * ‖u‖`. -/

@@ -26,6 +26,7 @@ sources:
     url: "https://arxiv.org/abs/1911.03401"
     source_category: "arxiv"
     arxiv: "1911.03401"
+    arxiv_version: "v2"
     submitted_date: "2019-11-08"
     updated_date: "2020-05-06"
     doi: "10.1093/imrn/rnaa130"

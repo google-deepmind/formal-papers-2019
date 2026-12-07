@@ -19,6 +19,7 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Linear
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Tactic.Ring
 
 /-!
@@ -39,24 +40,25 @@ the advection-reaction PDE (Eq. (14)), and the repaired mass-conservation law fo
 * `rowVec_mul_fluxMatrix_eq_neg_fluxJump`: Lemma 3.1 (Eq. (22)) for both `c_i > 0` and `c_i < 0`
   (including the boundary cases `k = 0` for `c_i > 0` and `k = K - 2` for `c_i < 0` with zero
   exterior upwind inflow).
-* `dgWeakForm_to_ode_system`, `dgWeakForm_integral_to_ode_system`: Theorem 3.2 (Eq. (26))
-  deriving the ODE weak formulation `d/dt α_i(t) = ∑_j α_j(t) T_{ji} + c_i α_i(t) (G + F_i) M⁻¹`
-  from PDE test projections and integration by parts.
-* `dg_totalMass_deriv_eq_zero_of_weight_annihilated`, `dg_scalar_totalMass_conserved`: repaired
-  conservation law for Remark 3.3 showing conservation of total probability mass
-  `∫_0^ℐ u_i(x, t) dx` under generator annihilation of basis-integral weights and row-sum-zero
-  `T`.
+* `dgWeakForm_to_ode_system`, `dgWeakForm_integral_to_ode_system`,
+  `dgWeakForm_pde_to_ode_system`: Theorem 3.2 (Eq. (26)) deriving the ODE weak formulation
+  `d/dt α_i(t) = ∑_j α_j(t) T_{ji} + c_i α_i(t) (G + F_i) M⁻¹` from PDE test projections and
+  integration by parts.
+* `dg_totalMass_deriv_eq_zero_of_weight_annihilated`, `dg_scalar_totalMass_conserved`,
+  `dg_totalMass_conserved`: repaired conservation law for Remark 3.3 showing conservation of
+  total probability mass `∑_i ∫_0^ℐ u_i(x, t) dx` under generator annihilation of basis-integral
+  weights and row-sum-zero `T`.
 
 ## Source correspondence
 
 * `BNOS-030718.tex` (Section 3.1, lines 617--961):
-  - Eqs. (18)--(20): `etaRatio`, `upwindFluxLeft`, `upwindFluxRight`.
+  - Eqs. (18)--(20) (lines 627--678): `etaRatio`, `upwindFluxLeft`, `upwindFluxRight`.
   - Block-tridiagonal matrix `F_i` (lines 717--797): `fluxBlock`, `fluxMatrix`.
-  - Lemma 3.1 (Eq. (22), lines 799--848): `rowVec_mul_fluxMatrix_eq_neg_fluxJump`.
-  - Theorem 3.2 (Eq. (26), lines 850--936): `dgWeakForm_to_ode_system`,
-    `dgWeakForm_integral_to_ode_system`.
-  - Remark 3.3 (lines 938--960): `dg_totalMass_deriv_eq_zero_of_weight_annihilated`,
-    `dg_scalar_totalMass_conserved`.
+  - Lemma 3.1 (Eq. (22), `eqn:lemma`, lines 799--848): `rowVec_mul_fluxMatrix_eq_neg_fluxJump`.
+  - Theorem 3.2 (Eq. (26), `eqn:wf`, lines 850--936): `dgWeakForm_to_ode_system`,
+    `dgWeakForm_integral_to_ode_system`, `dgWeakForm_pde_to_ode_system`.
+  - Remark 3.3 (`rem:conserv`, lines 938--960): `dg_totalMass_deriv_eq_zero_of_weight_annihilated`,
+    `dg_scalar_totalMass_conserved`, `dg_totalMass_conserved`.
 
 ## Formalization notes
 
@@ -79,14 +81,15 @@ noncomputable def basisIntegral (k : Fin (K - 1)) (n : Fin (B.numBasis k)) : ℝ
   ∫ x in S.leftNode k..S.rightNode k, B.basis k n x
 
 /-- Mesh-to-mesh adjustment ratio `η_{ℓ, k} = (∫_{𝒟_k} φ_m^k(x) dx) / (∫_{𝒟_ℓ} φ_n^ℓ(x) dx)`
-for canonical index `0` on each mesh (Section 3.1, Eq. (19); assumes independence of choice of
-local basis index when multiple basis functions exist). -/
+for canonical index `0` on each mesh (Section 3.1, Eq. (19), `BNOS-030718.tex:650-655`; assumes
+independence of choice of local basis index when multiple basis functions exist). -/
 noncomputable def etaRatio (ℓ k : Fin (K - 1)) : ℝ :=
   let m0 : Fin (B.numBasis k) := ⟨0, B.numBasis_pos k⟩
   let n0 : Fin (B.numBasis ℓ) := ⟨0, B.numBasis_pos ℓ⟩
   basisIntegral B k m0 / basisIntegral B ℓ n0
 
-/-- Upwind numerical flux `f_i^*(x_k^L, t)` at the left endpoint of mesh `𝒟_k` (Eq. (20)).
+/-- Upwind numerical flux `f_i^*(x_k^L, t)` at the left endpoint of mesh `𝒟_k` (Eqs. (18), (20),
+`BNOS-030718.tex:627-678`).
 For `c_i > 0` and `k ≥ 1`, `f_i^*(x_k^L, t) = η_{k-1, k} u_i(x_k^{L-}, t)`; for `c_i > 0` and
 `k = 0` (`x_0 = 0`), the exterior upwind limit `u_i(0^-, t)` vanishes, giving `0`. For `c_i < 0`,
 `f_i^*(x_k^L, t) = u_i(x_k^{L+}, t)`. -/
@@ -104,7 +107,8 @@ noncomputable def upwindFluxLeft (c : ℝ) (α : ℝ → BasisIdx B.numBasis →
   else
     0
 
-/-- Upwind numerical flux `f_i^*(x_k^R, t)` at the right endpoint of mesh `𝒟_k` (Eq. (20)).
+/-- Upwind numerical flux `f_i^*(x_k^R, t)` at the right endpoint of mesh `𝒟_k` (Eqs. (18), (20),
+`BNOS-030718.tex:627-678`).
 For `c_i > 0`, `f_i^*(x_k^R, t) = u_i(x_k^{R-}, t)`. For `c_i < 0` and
 `k + 1 < K - 1`, `f_i^*(x_k^R, t) = η_{k+1, k} u_i(x_k^{R+}, t)`; at the upper boundary
 `k = K - 2` (`x_{K-1} = ℐ`), the exterior upwind limit `u_i(ℐ^+, t)` vanishes, giving `0`. -/
@@ -209,11 +213,11 @@ theorem fluxBlock_neg_of_ne {c : ℝ} (hc : c < 0) {j k : Fin (K - 1)}
     fluxBlock B c j k = 0 := by
   simp [fluxBlock, not_lt.mpr (le_of_lt hc), hc, h1, h2]
 
-/-- **Lemma 3.1 (Eq. (22))**: For every drift `c ≠ 0`, mesh `k`, and local basis
-index `m`, the `(k, m)` entry of `α(t) F_i` equals
-`-[f_i^*(x, t) φ_m^k(x)]_{x_k^L}^{x_k^R}`. This holds on every mesh `k = 0, …, K - 2`, with the
-boundary flux `f_i^*(0^L, t) = 0` for `c > 0` and `f_i^*(ℐ^R, t) = 0` for `c < 0` determined by
-the exterior support vanishing of `φ_n^j`. -/
+/-- **Lemma 3.1 (Eq. (22), `eqn:lemma`, `BNOS-030718.tex:799-848`)**:
+For every drift `c ≠ 0`, mesh `k`, and local basis index `m`, the `(k, m)` entry of `α(t) F_i`
+equals `-[f_i^*(x, t) φ_m^k(x)]_{x_k^L}^{x_k^R}`. This holds on every mesh `k = 0, …, K - 2`,
+with the boundary flux `f_i^*(0^L, t) = 0` for `c > 0` and `f_i^*(ℐ^R, t) = 0` for `c < 0`
+determined by the exterior support vanishing of `φ_n^j`. -/
 theorem rowVec_mul_fluxMatrix_eq_neg_fluxJump {c : ℝ} (hc : c ≠ 0)
     (α : ℝ → BasisIdx B.numBasis → ℝ) (k : Fin (K - 1)) (m : Fin (B.numBasis k)) (t : ℝ) :
     (∑ j : Fin (K - 1), ∑ n : Fin (B.numBasis j), α t ⟨j, n⟩ * fluxBlock B c j k n m) =
@@ -369,6 +373,119 @@ theorem rowVec_mul_fluxMatrix_eq_neg_fluxJump {c : ℝ} (hc : c ≠ 0)
       rw [Finset.sum_mul, ← Finset.sum_neg_distrib]
       refine Finset.sum_congr rfl fun n _ ↦ by ring
 
+/-- Every basis function `φ_n^k` is globally integrable on `ℝ` because it is continuous on the
+compact mesh `𝒟_k = [x_k, x_{k+1}]` and vanishes outside `𝒟_k`. -/
+theorem integrable_basis (k : Fin (K - 1)) (n : Fin (B.numBasis k)) :
+    Integrable (B.basis k n) volume := by
+  have hind : B.basis k n = Set.indicator (S.meshInterval k) (B.basis k n) := by
+    ext x
+    by_cases hx : x ∈ S.meshInterval k
+    · simp [hx]
+    · simp [hx, B.support_subset k n x hx]
+  rw [hind, S.meshInterval_eq_Icc k, integrable_indicator_iff measurableSet_Icc]
+  exact (S.meshInterval_eq_Icc k ▸ B.continuousOn_basis k n).integrableOn_Icc
+
+/-- Every basis function `φ_n^k` is interval-integrable on `[a, b]` for any `a, b : ℝ`. -/
+theorem intervalIntegrable_basis (k : Fin (K - 1)) (n : Fin (B.numBasis k)) (a b : ℝ) :
+    IntervalIntegrable (B.basis k n) volume a b :=
+  (integrable_basis B k n).intervalIntegrable
+
+/-- The integral of `φ_n^k` over the full domain `[0, ℐ]` equals `basisIntegral B k n`. -/
+theorem integral_zero_domainUpper_eq_basisIntegral (k : Fin (K - 1)) (n : Fin (B.numBasis k)) :
+    (∫ x in (0 : ℝ)..S.domainUpper, B.basis k n x) = basisIntegral B k n := by
+  have h0D : (0 : ℝ) ≤ S.domainUpper :=
+    le_trans (S.leftNode_nonneg k) ((le_of_lt (S.leftNode_lt_rightNode k)).trans
+      (S.rightNode_le_domainUpper k))
+  have hlt : S.leftNode k < S.rightNode k := S.leftNode_lt_rightNode k
+  rw [basisIntegral, intervalIntegral.integral_of_le h0D, intervalIntegral.integral_of_le hlt.le]
+  have hind : B.basis k n = Set.indicator (S.meshInterval k) (B.basis k n) := by
+    ext x
+    by_cases hx : x ∈ S.meshInterval k
+    · simp [hx]
+    · simp [hx, B.support_subset k n x hx]
+  conv_lhs => rw [hind, S.meshInterval_eq_Icc k]
+  rw [setIntegral_indicator measurableSet_Icc]
+  have hsub1 : Set.Ioc (S.leftNode k) (S.rightNode k) ⊆
+      Set.Ioc (0 : ℝ) S.domainUpper ∩ Set.Icc (S.leftNode k) (S.rightNode k) := by
+    intro x hx
+    exact ⟨⟨lt_of_le_of_lt (S.leftNode_nonneg k) hx.1,
+      hx.2.trans (S.rightNode_le_domainUpper k)⟩, ⟨le_of_lt hx.1, hx.2⟩⟩
+  have hsub2 : Set.Ioc (0 : ℝ) S.domainUpper ∩ Set.Icc (S.leftNode k) (S.rightNode k) ⊆
+      Set.Icc (S.leftNode k) (S.rightNode k) :=
+    Set.inter_subset_right
+  have hae : (Set.Ioc (0 : ℝ) S.domainUpper ∩ Set.Icc (S.leftNode k) (S.rightNode k) :
+      Set ℝ) =ᵐ[volume] Set.Ioc (S.leftNode k) (S.rightNode k) := by
+    filter_upwards [Ioc_ae_eq_Icc (a := S.leftNode k) (b := S.rightNode k)] with x hx
+    exact ⟨fun h ↦ hx.mpr (hsub2 h), fun h ↦ hsub1 h⟩
+  exact setIntegral_congr_set hae
+
+/-- On mesh `𝒟_k`, integrating `u_i^k(x, t) φ_m^k(x)` yields `∑_n α_{i,n}^k(t) [M^k]_{nm}`. -/
+theorem integral_dgApproxMesh_mul_basis (α : ℝ → BasisIdx B.numBasis → ℝ)
+    (k : Fin (K - 1)) (m : Fin (B.numBasis k)) (t : ℝ) :
+    (∫ x in S.leftNode k..S.rightNode k, dgApproxMesh B α k t x * B.basis k m x) =
+      ∑ n : Fin (B.numBasis k), α t ⟨k, n⟩ * massBlock B k n m := by
+  have hint : ∀ n : Fin (B.numBasis k),
+      IntervalIntegrable (fun x ↦ α t ⟨k, n⟩ * (B.basis k n x * B.basis k m x))
+        volume (S.leftNode k) (S.rightNode k) := by
+    intro n
+    have hcont : ContinuousOn (fun x ↦ α t ⟨k, n⟩ * (B.basis k n x * B.basis k m x))
+        (Set.uIcc (S.leftNode k) (S.rightNode k)) := by
+      rw [Set.uIcc_of_le (le_of_lt (S.leftNode_lt_rightNode k)), ← S.meshInterval_eq_Icc k]
+      intro x hx
+      exact continuousWithinAt_const.mul
+        ((B.continuousOn_basis k n x hx).mul (B.continuousOn_basis k m x hx))
+    exact hcont.intervalIntegrable
+  have heq : (fun x ↦ dgApproxMesh B α k t x * B.basis k m x) =
+      fun x ↦ ∑ n : Fin (B.numBasis k), α t ⟨k, n⟩ * (B.basis k n x * B.basis k m x) := by
+    ext x
+    rw [dgApproxMesh_def, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun n _ ↦ by ring
+  rw [heq, intervalIntegral.integral_finsetSum fun n _ ↦ hint n]
+  refine Finset.sum_congr rfl fun n _ ↦ ?_
+  rw [intervalIntegral.integral_const_mul, massBlock_apply]
+
+/-- **Integration by parts on `𝒟_k`**: For `∂_x u_i^k(x, t) := ∑_n α_{i,n}^k(t) ∂_x φ_n^k(x)`,
+`∫_{x_k}^{x_{k+1}} (∂_x u_i^k(x, t)) φ_m^k(x) dx =`
+`[u_i^k(x, t) φ_m^k(x)]_{x_k}^{x_{k+1}} - ∫_{x_k}^{x_{k+1}} u_i^k(x, t) ∂_x φ_m^k(x) dx`
+(`BNOS-030718.tex:888-893`). -/
+theorem integral_dgApproxMeshDeriv_mul_basis (α : ℝ → BasisIdx B.numBasis → ℝ)
+    (k : Fin (K - 1)) (m : Fin (B.numBasis k)) (t : ℝ) :
+    (∫ x in S.leftNode k..S.rightNode k,
+        (∑ n : Fin (B.numBasis k), α t ⟨k, n⟩ * B.basisDeriv k n x) * B.basis k m x) =
+      (dgApproxMesh B α k t (S.rightNode k) * B.basis k m (S.rightNode k) -
+        dgApproxMesh B α k t (S.leftNode k) * B.basis k m (S.leftNode k)) -
+      (∫ x in S.leftNode k..S.rightNode k, dgApproxMesh B α k t x * B.basisDeriv k m x) := by
+  let u : ℝ → ℝ := fun x ↦ dgApproxMesh B α k t x
+  let u' : ℝ → ℝ := fun x ↦ ∑ n : Fin (B.numBasis k), α t ⟨k, n⟩ * B.basisDeriv k n x
+  have hle : S.leftNode k ≤ S.rightNode k := le_of_lt (S.leftNode_lt_rightNode k)
+  have hu : ∀ x ∈ Set.uIcc (S.leftNode k) (S.rightNode k),
+      HasDerivWithinAt u (u' x) (Set.uIcc (S.leftNode k) (S.rightNode k)) x := by
+    intro x hx
+    rw [Set.uIcc_of_le hle, ← S.meshInterval_eq_Icc k] at hx ⊢
+    have hu_eq : u = fun y ↦ ∑ n : Fin (B.numBasis k), α t ⟨k, n⟩ * B.basis k n y :=
+      funext fun y ↦ dgApproxMesh_def B α k t y
+    rw [hu_eq]
+    exact HasDerivWithinAt.fun_sum fun n _ ↦ (B.hasDerivAt_within k n x hx).const_mul (α t ⟨k, n⟩)
+  have hv : ∀ x ∈ Set.uIcc (S.leftNode k) (S.rightNode k),
+      HasDerivWithinAt (B.basis k m) (B.basisDeriv k m x)
+        (Set.uIcc (S.leftNode k) (S.rightNode k)) x := by
+    intro x hx
+    rw [Set.uIcc_of_le hle, ← S.meshInterval_eq_Icc k] at hx ⊢
+    exact B.hasDerivAt_within k m x hx
+  have hu' : IntervalIntegrable u' volume (S.leftNode k) (S.rightNode k) := by
+    have hcont : ContinuousOn u' (Set.uIcc (S.leftNode k) (S.rightNode k)) := by
+      rw [Set.uIcc_of_le hle, ← S.meshInterval_eq_Icc k]
+      exact continuousOn_finsetSum Finset.univ fun n _ ↦
+        fun x hx ↦ continuousWithinAt_const.mul (B.continuousOn_basisDeriv k n x hx)
+    exact hcont.intervalIntegrable
+  have hv' : IntervalIntegrable (B.basisDeriv k m) volume (S.leftNode k) (S.rightNode k) := by
+    have hcont : ContinuousOn (B.basisDeriv k m) (Set.uIcc (S.leftNode k) (S.rightNode k)) := by
+      rw [Set.uIcc_of_le hle, ← S.meshInterval_eq_Icc k]
+      exact B.continuousOn_basisDeriv k m
+    exact hcont.intervalIntegrable
+  have hibp := intervalIntegral.integral_mul_deriv_eq_deriv_mul_of_hasDerivWithinAt hu hv hu' hv'
+  linarith
+
 /-- **Matrix-vector weak-form integration by parts**: On mesh `𝒟_k`, integrating
 `u_i^k(x, t) ∂_x φ_m^k(x)` yields `∑_n α_{i,n}^k(t) [G^k]_{nm}` (row-vector convention
 `(α_i(t) G)_{k,m} = ∑_n α_{i,n}^k(t) [G^k]_{nm} = ∑_n α_{i,n}^k(t) ∫ φ_n^k ∂_x φ_m^k`,
@@ -389,8 +506,8 @@ theorem integral_dgApproxMesh_mul_deriv (α : ℝ → BasisIdx B.numBasis → �
   refine Finset.sum_congr rfl fun n _ ↦ ?_
   rw [intervalIntegral.integral_const_mul, stiffBlock_apply]
 
-/-- **Theorem 3.2 (Eq. (26))**: From the projected weak formulation on every mesh `𝒟_k`
-and local test function `φ_m^k`, namely
+/-- **Theorem 3.2 (Eq. (26), `eqn:wf`, `BNOS-030718.tex:850-936`)**:
+From the projected weak formulation on every mesh `𝒟_k` and local test function `φ_m^k`, namely
 `∑_n (α'_i)_{k,n}(t) [M^k]_{nm} - ∑_j ∑_n α_j(t)_{k,n} T_{ji} [M^k]_{nm} - c_i (α_i(t) F_i)_{km}
   - c_i ∑_n α_i(t)_{k,n} [G^k]_{nm} = 0`,
 and invertibility of `M` (via `M * M_inv = 1`), the coefficient vectors satisfy the global matrix
@@ -482,11 +599,12 @@ theorem dgWeakForm_to_ode_system {ι : Type*} [Fintype ι]
       Matrix.vecMul_vecMul]
   rwa [hL, hR] at hmul
 
-/-- **Theorem 3.2 (Eq. (26)) from integral weak form (Eq. (29))**:
-Starting directly from the spatial integral weak formulation on every mesh `𝒟_k` after
-integration by parts (Eqs. (29)--(30)), substituting `integral_dgApproxMesh_mul_deriv` and the
-upwind flux identity `rowVec_mul_fluxMatrix_eq_neg_fluxJump` (Lemma 3.1, Eq. (22)) yields the
-global matrix ODE `α'_i(t) = ∑_j T_{ji} • α_j(t) + c_i • vecMul (α_i(t)) ((G + F_i) * M_inv)`. -/
+/-- **Theorem 3.2 (Eq. (26), `eqn:wf`, `BNOS-030718.tex:850-936`)**
+from integral weak form (Eq. (29)): starting directly from the spatial
+integral weak formulation on every mesh `𝒟_k` after integration by parts (Eqs. (29)--(30)),
+substituting `integral_dgApproxMesh_mul_deriv` and `rowVec_mul_fluxMatrix_eq_neg_fluxJump`
+(Lemma 3.1, Eq. (22)) yields the global matrix ODE
+`α'_i(t) = ∑_j T_{ji} • α_j(t) + c_i • vecMul (α_i(t)) ((G + F_i) * M_inv)`. -/
 theorem dgWeakForm_integral_to_ode_system {ι : Type*} [Fintype ι]
     (T : Matrix ι ι ℝ) (c : ι → ℝ) (hc : ∀ i : ι, c i ≠ 0)
     (α α' : ι → ℝ → BasisIdx B.numBasis → ℝ)
@@ -513,6 +631,106 @@ theorem dgWeakForm_integral_to_ode_system {ι : Type*} [Fintype ι]
   rw [hflux]
   linarith [h1]
 
+/-- **Theorem 3.2 (Eq. (26), `eqn:wf`, `BNOS-030718.tex:850-936`)**
+from the unexpanded spatial-integral weak form (Eqs. (29)--(30))
+with genuine time derivatives `deriv (fun s ↦ α i s idx) t`:
+integrating `dgApproxMesh B α'` and `dgApproxMesh B (α j)` against `B.basis k m` on `𝒟_k`
+(without pre-expanding `massBlock`, without extra `hint_deriv` hypotheses, and for arbitrary
+`c : ι → ℝ`) yields the global matrix ODE (Eq. (26)). -/
+theorem dgWeakForm_pde_to_ode_system {ι : Type*} [Fintype ι]
+    (T : Matrix ι ι ℝ) (c : ι → ℝ)
+    (α : ι → ℝ → BasisIdx B.numBasis → ℝ)
+    (M_inv : Matrix (BasisIdx B.numBasis) (BasisIdx B.numBasis) ℝ)
+    (hM_inv : massMatrix B * M_inv = 1)
+    (hweak_pde : ∀ (i : ι) (t : ℝ) (k : Fin (K - 1)) (m : Fin (B.numBasis k)),
+      (∫ x in S.leftNode k..S.rightNode k,
+        (dgApproxMesh B (fun s idx ↦ deriv (fun u ↦ α i u idx) s) k t x -
+          ∑ j : ι, T j i * dgApproxMesh B (α j) k t x) * B.basis k m x) +
+        c i * fluxJump B (c i) (α i) k m t -
+        c i * (∫ x in S.leftNode k..S.rightNode k,
+          dgApproxMesh B (α i) k t x * B.basisDeriv k m x) = 0) :
+    ∀ (i : ι) (t : ℝ),
+      (fun idx ↦ deriv (fun u ↦ α i u idx) t) =
+        (fun idx ↦ ∑ j : ι, T j i * α j t idx) +
+          c i • Matrix.vecMul (α i t) ((stiffMatrix B + fluxMatrix B (c i)) * M_inv) := by
+  let α' : ι → ℝ → BasisIdx B.numBasis → ℝ := fun i s idx ↦ deriv (fun u ↦ α i u idx) s
+  refine dgWeakForm_to_ode_system B T c α α' M_inv hM_inv fun i t k m ↦ ?_
+  have hle : S.leftNode k ≤ S.rightNode k := le_of_lt (S.leftNode_lt_rightNode k)
+  have hint_deriv : ∀ n : Fin (B.numBasis k),
+      IntervalIntegrable (fun x ↦ α i t ⟨k, n⟩ * (B.basis k n x * B.basisDeriv k m x))
+        volume (S.leftNode k) (S.rightNode k) := by
+    intro n
+    have hcont : ContinuousOn (fun x ↦ α i t ⟨k, n⟩ * (B.basis k n x * B.basisDeriv k m x))
+        (Set.uIcc (S.leftNode k) (S.rightNode k)) := by
+      rw [Set.uIcc_of_le hle, ← S.meshInterval_eq_Icc k]
+      intro x hx
+      exact continuousWithinAt_const.mul
+        ((B.continuousOn_basis k n x hx).mul (B.continuousOn_basisDeriv k m x hx))
+    exact hcont.intervalIntegrable
+  have hint_mesh : ∀ (β : ℝ → BasisIdx B.numBasis → ℝ),
+      IntervalIntegrable (fun x ↦ dgApproxMesh B β k t x * B.basis k m x)
+        volume (S.leftNode k) (S.rightNode k) := by
+    intro β
+    have hcont : ContinuousOn (fun x ↦ dgApproxMesh B β k t x * B.basis k m x)
+        (Set.uIcc (S.leftNode k) (S.rightNode k)) := by
+      rw [Set.uIcc_of_le hle, ← S.meshInterval_eq_Icc k]
+      have h_eq : (fun x ↦ dgApproxMesh B β k t x * B.basis k m x) =
+          fun x ↦ (∑ n : Fin (B.numBasis k), β t ⟨k, n⟩ * B.basis k n x) * B.basis k m x := by
+        ext x
+        rw [dgApproxMesh_def]
+      rw [h_eq]
+      intro x hx
+      refine ContinuousWithinAt.mul ?_ (B.continuousOn_basis k m x hx)
+      exact (continuousOn_finsetSum Finset.univ
+        (fun n _ y hy ↦ continuousWithinAt_const.mul (B.continuousOn_basis k n y hy))) x hx
+    exact hcont.intervalIntegrable
+  have hint_a' := hint_mesh (α' i)
+  have hint_aj : ∀ j : ι,
+      IntervalIntegrable (fun x ↦ T j i * (dgApproxMesh B (α j) k t x * B.basis k m x))
+        volume (S.leftNode k) (S.rightNode k) :=
+    fun j ↦ (hint_mesh (α j)).const_mul (T j i)
+  have hint_sum :
+      IntervalIntegrable (fun x ↦ ∑ j : ι, T j i * (dgApproxMesh B (α j) k t x * B.basis k m x))
+        volume (S.leftNode k) (S.rightNode k) := by
+    rw [show (fun x ↦ ∑ j : ι, T j i * (dgApproxMesh B (α j) k t x * B.basis k m x)) =
+        ∑ j : ι, fun x ↦ T j i * (dgApproxMesh B (α j) k t x * B.basis k m x) by
+      ext x; simp only [Finset.sum_apply]]
+    exact IntervalIntegrable.sum Finset.univ fun j _ ↦ hint_aj j
+  have hsub_int : (∫ x in S.leftNode k..S.rightNode k,
+        (dgApproxMesh B (α' i) k t x - ∑ j : ι, T j i * dgApproxMesh B (α j) k t x) *
+          B.basis k m x) =
+      (∑ n : Fin (B.numBasis k), α' i t ⟨k, n⟩ * massBlock B k n m) -
+        ∑ j : ι, T j i * ∑ n : Fin (B.numBasis k), α j t ⟨k, n⟩ * massBlock B k n m := by
+    have hrew : (fun x ↦ (dgApproxMesh B (α' i) k t x -
+          ∑ j : ι, T j i * dgApproxMesh B (α j) k t x) * B.basis k m x) =
+        fun x ↦ dgApproxMesh B (α' i) k t x * B.basis k m x -
+          ∑ j : ι, T j i * (dgApproxMesh B (α j) k t x * B.basis k m x) := by
+      ext x
+      rw [sub_mul, Finset.sum_mul]
+      refine congrArg (_ - ·) (Finset.sum_congr rfl fun j _ ↦ by ring)
+    rw [hrew, intervalIntegral.integral_sub hint_a' hint_sum,
+      intervalIntegral.integral_finsetSum fun j _ ↦ hint_aj j,
+      integral_dgApproxMesh_mul_basis B (α' i) k m t]
+    refine congrArg (_ - ·) (Finset.sum_congr rfl fun j _ ↦ ?_)
+    rw [intervalIntegral.integral_const_mul, integral_dgApproxMesh_mul_basis B (α j) k m t]
+  have hpde := hweak_pde i t k m
+  change (∫ x in S.leftNode k..S.rightNode k,
+        (dgApproxMesh B (α' i) k t x - ∑ j : ι, T j i * dgApproxMesh B (α j) k t x) *
+          B.basis k m x) +
+      c i * fluxJump B (c i) (α i) k m t -
+      c i * (∫ x in S.leftNode k..S.rightNode k,
+        dgApproxMesh B (α i) k t x * B.basisDeriv k m x) = 0 at hpde
+  rw [hsub_int, integral_dgApproxMesh_mul_deriv B (α i) k m t hint_deriv] at hpde
+  have hc_term : c i * fluxJump B (c i) (α i) k m t =
+      -c i * (∑ j : Fin (K - 1), ∑ n : Fin (B.numBasis j),
+        α i t ⟨j, n⟩ * fluxBlock B (c i) j k n m) := by
+    by_cases hci : c i = 0
+    · simp [hci]
+    · rw [rowVec_mul_fluxMatrix_eq_neg_fluxJump B hci (α i) k m t]
+      ring
+  rw [hc_term] at hpde
+  linarith [hpde]
+
 /-- Total integral `∫_0^ℐ u_i(x, t) dx` equals `∑_{k, n} α_{i,n}^k(t) ∫_{𝒟_k} φ_n^k(x) dx`. -/
 theorem integral_dgApprox_eq_sum (α : ℝ → BasisIdx B.numBasis → ℝ) (t : ℝ)
     (hint : ∀ k : Fin (K - 1), ∀ n : Fin (B.numBasis k),
@@ -529,14 +747,14 @@ theorem integral_dgApprox_eq_sum (α : ℝ → BasisIdx B.numBasis → ℝ) (t :
   refine Finset.sum_congr rfl fun idx _ ↦ ?_
   rw [intervalIntegral.integral_const_mul, hsupp idx.1 idx.2]
 
-/-- **Repaired conservation law (Remark 3.3)**: When the phase generator satisfies
-`∑_i T_{ji} = 0` and each spatial operator `𝒬^i = c_i (G + F_i) M⁻¹` annihilates the weight
-vector `w_{k,n} = ∫_{𝒟_k} φ_n^k(x) dx` (i.e. `((G + F_i) M⁻¹) *ᵥ w = 0`, equivalently for a
-partition-of-unity basis with `M *ᵥ 1 = w`, `(G + F_i) *ᵥ 1 = 0`), the time derivative of the
-total probability mass `∑_{i, k, n} α_{i,n}^k(t) ∫_{𝒟_k} φ_n^k(x) dx` is zero, and hence total
-mass is conserved in time (`BandwidthSharing.lean` gives the explicit counterexample showing why
-the original per-phase formulation and eigenvalue-only hypothesis in Remark 3.3 fail without
-these conditions). -/
+/-- **Repaired conservation law (Remark 3.3, `rem:conserv`, `BNOS-030718.tex:938-960`)**:
+When the phase generator satisfies `∑_i T_{ji} = 0` and each spatial operator
+`𝒬^i = c_i (G + F_i) M⁻¹` annihilates the weight vector `w_{k,n} = ∫_{𝒟_k} φ_n^k(x) dx`
+(i.e. `((G + F_i) M⁻¹) *ᵥ w = 0`, equivalently for a partition-of-unity basis with `M *ᵥ 1 = w`,
+`(G + F_i) *ᵥ 1 = 0`), the time derivative of the total probability mass
+`∑_{i, k, n} α_{i,n}^k(t) ∫_{𝒟_k} φ_n^k(x) dx` is zero, and hence total mass is conserved in time
+(`BandwidthSharing.lean` gives the explicit counterexample showing why the original per-phase
+formulation and eigenvalue-only hypothesis in Remark 3.3 fail without these conditions). -/
 theorem dg_totalMass_deriv_eq_zero_of_weight_annihilated {ι : Type*} [Fintype ι]
     (T : Matrix ι ι ℝ) (hT : ∀ j : ι, ∑ i : ι, T j i = 0)
     (c : ι → ℝ)
@@ -617,9 +835,10 @@ theorem dg_totalMass_deriv_eq_zero_of_weight_annihilated {ι : Type*} [Fintype �
           refine Finset.sum_eq_zero fun idx _ ↦ Finset.sum_eq_zero fun j _ ↦ ?_
           rw [hT j, zero_mul]
 
-/-- Scalar-phase conservation corollary (`T = 0`, `w idx = basisIntegral B idx.1 idx.2`):
-when `((G + F) M⁻¹) *ᵥ w = 0` and each `α idx` is differentiable with derivative `α'`, the total
-integral `t ↦ ∫_0^ℐ u(x, t) dx` is constant in time. -/
+/-- Scalar-phase conservation corollary (`T = 0`, `w idx = basisIntegral B idx.1 idx.2`,
+Remark 3.3, `rem:conserv`, `BNOS-030718.tex:938-960`): when `((G + F) M⁻¹) *ᵥ w = 0` and each
+`α idx` is differentiable with derivative `α'`, the total integral `t ↦ ∫_0^ℐ u(x, t) dx` is
+constant in time. -/
 theorem dg_scalar_totalMass_conserved (c : ℝ)
     (α α' : ℝ → BasisIdx B.numBasis → ℝ)
     (M_inv : Matrix (BasisIdx B.numBasis) (BasisIdx B.numBasis) ℝ)
@@ -660,6 +879,53 @@ theorem dg_scalar_totalMass_conserved (c : ℝ)
   intro t
   rw [integral_dgApprox_eq_sum B α t (hint t) hsupp,
     integral_dgApprox_eq_sum B α 0 (hint 0) hsupp]
+  exact hconst t 0
+
+/-- **Multi-phase total probability conservation (repaired Remark 3.3, `rem:conserv`,
+`BNOS-030718.tex:938-960`)**: when `∑_i T_{ji} = 0`, `((G + F_i) M⁻¹) *ᵥ w = 0` for
+`w_{k,n} = ∫_{𝒟_k} φ_n^k(x) dx`, and `α` solves Eq. (26) (`hdiff`, `hode`), the total
+probability mass summed over all phases `∑_i ∫_0^ℐ u_i(x, t) dx` is constant in time. -/
+theorem dg_totalMass_conserved {ι : Type*} [Fintype ι]
+    (T : Matrix ι ι ℝ) (hT : ∀ j : ι, ∑ i : ι, T j i = 0)
+    (c : ι → ℝ) (α : ι → ℝ → BasisIdx B.numBasis → ℝ)
+    (M_inv : Matrix (BasisIdx B.numBasis) (BasisIdx B.numBasis) ℝ)
+    (hQ : ∀ i : ι, ∀ a : BasisIdx B.numBasis,
+      ∑ b : BasisIdx B.numBasis,
+        ((stiffMatrix B + fluxMatrix B (c i)) * M_inv) a b * basisIntegral B b.1 b.2 = 0)
+    (hdiff : ∀ i : ι, ∀ idx : BasisIdx B.numBasis, Differentiable ℝ (fun s ↦ α i s idx))
+    (hode : ∀ (i : ι) (t : ℝ),
+      (fun idx ↦ deriv (fun s ↦ α i s idx) t) =
+        (fun idx ↦ ∑ j : ι, T j i * α j t idx) +
+          c i • Matrix.vecMul (α i t) ((stiffMatrix B + fluxMatrix B (c i)) * M_inv)) :
+    ∀ t : ℝ,
+      (∑ i : ι, ∫ x in (0 : ℝ)..S.domainUpper, dgApprox B (α i) t x) =
+        ∑ i : ι, ∫ x in (0 : ℝ)..S.domainUpper, dgApprox B (α i) 0 x := by
+  let α' : ι → ℝ → BasisIdx B.numBasis → ℝ := fun i s idx ↦ deriv (fun u ↦ α i u idx) s
+  have hzero : ∀ t : ℝ,
+      ∑ i : ι, ∑ idx : BasisIdx B.numBasis, α' i t idx * basisIntegral B idx.1 idx.2 = 0 :=
+    dg_totalMass_deriv_eq_zero_of_weight_annihilated B T hT c α α' M_inv
+      (fun idx ↦ basisIntegral B idx.1 idx.2) hQ hode
+  have hsum_deriv : ∀ t : ℝ,
+      HasDerivAt
+        (fun s ↦ ∑ i : ι, ∑ idx : BasisIdx B.numBasis, α i s idx * basisIntegral B idx.1 idx.2)
+        0 t := by
+    intro t
+    have hd : HasDerivAt
+        (fun s ↦ ∑ i : ι, ∑ idx : BasisIdx B.numBasis, α i s idx * basisIntegral B idx.1 idx.2)
+        (∑ i : ι, ∑ idx : BasisIdx B.numBasis, α' i t idx * basisIntegral B idx.1 idx.2) t :=
+      HasDerivAt.fun_sum fun i _ ↦ HasDerivAt.fun_sum fun idx _ ↦
+        ((hdiff i idx t).hasDerivAt).mul_const (basisIntegral B idx.1 idx.2)
+    simpa [hzero t] using hd
+  have hconst := _root_.is_const_of_deriv_eq_zero (fun t ↦ (hsum_deriv t).differentiableAt)
+    fun t ↦ (hsum_deriv t).deriv
+  intro t
+  have hint : ∀ k : Fin (K - 1), ∀ n : Fin (B.numBasis k),
+      IntervalIntegrable (B.basis k n) volume 0 S.domainUpper :=
+    fun k n ↦ intervalIntegrable_basis B k n 0 S.domainUpper
+  have hsupp : ∀ k : Fin (K - 1), ∀ n : Fin (B.numBasis k),
+      (∫ x in (0 : ℝ)..S.domainUpper, B.basis k n x) = basisIntegral B k n :=
+    integral_zero_domainUpper_eq_basisIntegral B
+  simp_rw [integral_dgApprox_eq_sum B _ _ hint hsupp]
   exact hconst t 0
 
 end FluxAndWeakForm

@@ -10,7 +10,14 @@ module
    authors is implied. See README.md.
 -/
 
-public import Papers.arxiv_1902_05501.TriangleDecomposition
+public import PaperLib.Geometry.Polygon.SignedArea
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Basic.Real.Sign
+public import Mathlib.Geometry.Euclidean.Volume.Measure
+public import Mathlib.Geometry.Euclidean.Volume.Triangle
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
+import Papers.arxiv_1902_05501.TriangleDecomposition
 
 /-!
 # Signed Origin-Anchored Triangle Decomposition and Extremal Radial Distances in `ℝ²`
@@ -44,14 +51,16 @@ Element Method* (`arXiv:1902.05501`):
 ## Source correspondence
 
 * `Manuscript.tex` (`arXiv:1902.05501v1`):
-  - Section 2 (lines 411–417) & Section 3.4 (lines 862–864): `triangleMinDist`,
-    `triangleMaxDist`, `triangleMinDist_eq_zero_iff`, `triangleMaxDist_eq_sup'`.
-  - Section 3 intro (lines 445–467) & Section 3.4 (lines 856–880):
-    `originSubtriangle`, `signedIndicator_ae_eq_sum_originSubtriangle`,
+  - Section 2 (`sec:analysis:switch`, lines 411–417) & Section 3.4 (`sec:analysis:summary`,
+    lines 862–864): `triangleMinDist`, `triangleMaxDist`, `triangleMinDist_eq_zero_iff`,
+    `triangleMaxDist_eq_sup'`.
+  - Section 3 (`sec:analysis`, `fig:analysis:basic`, lines 445–467) & Section 3.4
+    (`sec:analysis:summary`, lines 856–880): `originSubtriangle`,
+    `signedIndicator_ae_eq_sum_originSubtriangle`,
     `signed_setIntegral_convexHull_eq_sum_originSubtriangle`.
 -/
 
-@[expose] public section
+public section
 
 open EuclideanGeometry MeasureTheory Module Set
 open scoped Matrix Real RealInnerProductSpace
@@ -67,19 +76,19 @@ def originSubtriangle (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) (i : Fin 3) :
 
 /-- Definitional unfolding of `originSubtriangle`. -/
 theorem originSubtriangle_def (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) (i : Fin 3) :
-    originSubtriangle T i = ![0, T i, T (finRotate 3 i)] := rfl
+    originSubtriangle T i = ![0, T i, T (finRotate 3 i)] := by rfl
 
 /-- Vertex `0` of `originSubtriangle T i` is `0`. -/
 @[simp, grind =] theorem originSubtriangle_zero (T : Fin 3 → EuclideanSpace ℝ (Fin 2))
-    (i : Fin 3) : originSubtriangle T i 0 = 0 := rfl
+    (i : Fin 3) : originSubtriangle T i 0 = 0 := by rfl
 
 /-- Vertex `1` of `originSubtriangle T i` is `T i`. -/
 @[simp, grind =] theorem originSubtriangle_one (T : Fin 3 → EuclideanSpace ℝ (Fin 2))
-    (i : Fin 3) : originSubtriangle T i 1 = T i := rfl
+    (i : Fin 3) : originSubtriangle T i 1 = T i := by rfl
 
 /-- Vertex `2` of `originSubtriangle T i` is `T (finRotate 3 i)`. -/
 @[simp, grind =] theorem originSubtriangle_two (T : Fin 3 → EuclideanSpace ℝ (Fin 2))
-    (i : Fin 3) : originSubtriangle T i 2 = T (finRotate 3 i) := rfl
+    (i : Fin 3) : originSubtriangle T i 2 = T (finRotate 3 i) := by rfl
 
 /-- The 3-gon associated with the `i`-th origin-anchored subtriangle. -/
 def originSubtrianglePolygon (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) (i : Fin 3) :
@@ -88,7 +97,7 @@ def originSubtrianglePolygon (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) (i : Fin
 
 /-- Definitional unfolding of `originSubtrianglePolygon`. -/
 theorem originSubtrianglePolygon_def (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) (i : Fin 3) :
-    originSubtrianglePolygon T i = ⟨originSubtriangle T i⟩ := rfl
+    originSubtrianglePolygon T i = ⟨originSubtriangle T i⟩ := by rfl
 
 /-- Orientation sign `Real.sign (areaForm (T 1 - T 0) (T 2 - T 0))` in `{-1, 0, 1}`. -/
 noncomputable def triangleOrientSign (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) : ℝ :=
@@ -96,7 +105,8 @@ noncomputable def triangleOrientSign (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) 
 
 /-- Definitional unfolding of `triangleOrientSign`. -/
 theorem triangleOrientSign_def (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) :
-    triangleOrientSign T = Real.sign (stdPlaneOrientation.areaForm (T 1 - T 0) (T 2 - T 0)) := rfl
+    triangleOrientSign T = Real.sign (stdPlaneOrientation.areaForm (T 1 - T 0) (T 2 - T 0)) := by
+      rfl
 
 /-- Orientation sign of `originSubtriangle T i` equals
 `Real.sign (areaForm (T i) (T (finRotate 3 i)))`. -/
@@ -809,7 +819,7 @@ noncomputable def triangleMinDist (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) : �
 
 /-- Definitional unfolding of `triangleMinDist`. -/
 theorem triangleMinDist_def (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) :
-    triangleMinDist T = sInf ((fun y ↦ ‖y‖) '' convexHull ℝ (Set.range T)) := rfl
+    triangleMinDist T = sInf ((fun y ↦ ‖y‖) '' convexHull ℝ (Set.range T)) := by rfl
 
 /-- Maximum Euclidean distance `r_max` from the origin to a planar triangle `T`. -/
 noncomputable def triangleMaxDist (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) : ℝ :=
@@ -817,7 +827,7 @@ noncomputable def triangleMaxDist (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) : �
 
 /-- Definitional unfolding of `triangleMaxDist`. -/
 theorem triangleMaxDist_def (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) :
-    triangleMaxDist T = sSup ((fun y ↦ ‖y‖) '' convexHull ℝ (Set.range T)) := rfl
+    triangleMaxDist T = sSup ((fun y ↦ ‖y‖) '' convexHull ℝ (Set.range T)) := by rfl
 
 private lemma isCompact_norm_image_convexHull (T : Fin 3 → EuclideanSpace ℝ (Fin 2)) :
     IsCompact ((fun y ↦ ‖y‖) '' convexHull ℝ (Set.range T)) ∧

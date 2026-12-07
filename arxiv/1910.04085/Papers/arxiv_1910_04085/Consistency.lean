@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work): Adapted (AI-generated Lean 4 formalization) from:
 Guillaume Staerman, Pavlo Mozharovskyi, and Stephan Clémençon, "The Area of the Convex Hull of
 Sampled Curves: a Robust Functional Statistical Depth Measure", arXiv:1910.04085 (v1, 2019),
-https://arxiv.org/abs/1910.04085v1. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
+https://arxiv.org/abs/1910.04085v2. Original paper copyright (c) 2019 Guillaume Staerman, Pavlo
 Mozharovskyi, and Stephan Clémençon, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
 (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical statements
@@ -24,21 +24,23 @@ This module establishes the almost-sure strong consistency theorems for the empi
 estimators `empAchDepth` (`D_{J, n}`), `avgEmpAchDepth` (`\bar{D}_{J, n}`), and their
 piecewise-linear discrete-sampling counterparts `sampledAchDepth` (`D'_{J, n}`) and
 `avgSampledAchDepth` (`\bar{D}'_{J, n}`) from Staerman, Mozharovskyi, and Clémençon
-(`arXiv:1910.04085v1`):
+(`arXiv:1910.04085v2`):
 
-- **Strong consistency of empirical ACH depths (Theorem 3.1, )**:
-  `empAchDepth_tendsto_ae` and `avgEmpAchDepth_tendsto_ae`, proved via Hoeffding's strong law of
-  large numbers for bounded $U$-statistics (`ProbabilityTheory.tendsto_empiricalUStat_ae`).
-- **Strong consistency of piecewise-linear sampled ACH depths (Theorem 3.2, )**:
-  `sampledAchDepth_tendsto_ae`, `avgSampledAchDepth_tendsto_ae`, `sampledAchDepthArray_tendsto_ae`,
-  and `avgSampledAchDepthArray_tendsto_ae` for every probability measure `P` on `Curve`, proved via
+- **Strong consistency of empirical ACH depths (Theorem 3.1,
+  `Robust_FSD_arxiv.tex:234-239`)**: `empAchDepth_tendsto_ae` and `avgEmpAchDepth_tendsto_ae`,
+  proved via Hoeffding's strong law of large numbers for bounded $U$-statistics
+  (`ProbabilityTheory.tendsto_empiricalUStat_ae`).
+- **Strong consistency of piecewise-linear sampled ACH depths (Theorem 3.2,
+  `Robust_FSD_arxiv.tex:249-254`)**: `sampledAchDepth_tendsto_ae`,
+  `avgSampledAchDepth_tendsto_ae`, `sampledAchDepthArray_tendsto_ae`, and
+  `avgSampledAchDepthArray_tendsto_ae` for every probability measure `P` on `Curve`, proved via
   Prokhorov tightness on the Polish space `Curve`, exact affine reproduction on degenerate query
   curves, uniform continuity of truncated ACH kernels on compact product sets, and $U$-statistic
   consistency.
 
 ## Source correspondence
 
-Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
+Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v2`).
 
 - Section 3.1, Theorem 3.1, Appendix A.3:
   `empAchDepth_tendsto_ae`, `avgEmpAchDepth_tendsto_ae`.
@@ -51,7 +53,7 @@ Source: `Robust_FSD_arxiv.tex` (`arXiv:1910.04085v1`).
 See `README.md#formalization-notes`.
 -/
 
-@[expose] public section
+public section
 
 open Filter Finset MeasureTheory Metric ProbabilityTheory Set Topology
 open scoped ENNReal NNReal Topology
@@ -60,9 +62,9 @@ namespace Papers.arxiv_1910_04085
 
 /-! ### Strong Consistency of Empirical ACH Depths (Theorem 3.1) -/
 
-/-- **Strong Consistency of Empirical Degree-`J` ACH Depth (Theorem 3.1, )**:
-for i.i.d. random curves `X : ℕ → Ω → Curve` with law `P` and `1 ≤ J`,
-`empAchDepth J n x (fun i ↦ X i ω) → achDepth J x P` almost surely as `n → ∞`. -/
+/-- **Strong Consistency of Empirical Degree-`J` ACH Depth (Theorem 3.1,
+`Robust_FSD_arxiv.tex:234-239`)**: for i.i.d. random curves `X : ℕ → Ω → Curve` with law `P`
+and `1 ≤ J`, `empAchDepth J n x (fun i ↦ X i ω) → achDepth J x P` almost surely as `n → ∞`. -/
 theorem empAchDepth_tendsto_ae {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {P : ProbabilityMeasure Curve}
     {J : ℕ} (hJ : 1 ≤ J) (x : Curve) {X : ℕ → Ω → Curve}
@@ -86,9 +88,10 @@ private lemma sum_Icc_top_eq {J : ℕ} (hJ : 1 ≤ J) (f : ℕ → ℝ) :
     omega
   rw [← hins, Finset.sum_insert hnmem]
 
-/-- **Strong Consistency of Empirical Average ACH Depth (Theorem 3.1, )**:
-for i.i.d. random curves `X : ℕ → Ω → Curve` with law `P` and `1 ≤ J`,
-`avgEmpAchDepth J n x (fun i ↦ X i ω) → avgAchDepth J x P` almost surely as `n → ∞`. -/
+/-- **Strong Consistency of Empirical Average ACH Depth (Theorem 3.1,
+`Robust_FSD_arxiv.tex:234-239`)**: for i.i.d. random curves `X : ℕ → Ω → Curve` with law `P`
+and `1 ≤ J`, `avgEmpAchDepth J n x (fun i ↦ X i ω) → avgAchDepth J x P` almost surely as
+`n → ∞`. -/
 theorem avgEmpAchDepth_tendsto_ae {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {P : ProbabilityMeasure Curve}
     {J : ℕ} (hJ : 1 ≤ J) (x : Curve) {X : ℕ → Ω → Curve}
@@ -722,9 +725,9 @@ private lemma sampledAchDepth_tendsto_ae_of_single_j {Ω : Type*} [MeasurableSpa
     ring
 
 /-- **Strong Consistency of Piecewise-Linear Sampled Degree-`J` ACH Depth (Theorem 3.2,
-)**: for i.i.d. random curves `X : ℕ → Ω → Curve` with law `P`, `1 ≤ J`, and a
-sequence of sampling grids `g : ℕ → TimeGrid` whose mesh tends to `0`,
-`sampledAchDepth J n x g (fun i ↦ X i ω) → achDepth J x P` almost surely as `n → ∞`. -/
+`Robust_FSD_arxiv.tex:249-254`)**: for i.i.d. random curves `X : ℕ → Ω → Curve`
+with law `P`, `1 ≤ J`, and a sequence of sampling grids `g : ℕ → TimeGrid` whose mesh tends to
+`0`, `sampledAchDepth J n x g (fun i ↦ X i ω) → achDepth J x P` almost surely as `n → ∞`. -/
 theorem sampledAchDepth_tendsto_ae {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {P : ProbabilityMeasure Curve}
     {J : ℕ} (hJ : 1 ≤ J) (x : Curve) {X : ℕ → Ω → Curve}
@@ -737,9 +740,9 @@ theorem sampledAchDepth_tendsto_ae {Ω : Type*} [MeasurableSpace Ω]
     fun _ hω ↦ hω.2.1 g hg
 
 /-- **Strong Consistency of Piecewise-Linear Sampled Average ACH Depth (Theorem 3.2,
-)**: for i.i.d. random curves `X : ℕ → Ω → Curve` with law `P`, `1 ≤ J`, and a
-sequence of sampling grids `g : ℕ → TimeGrid` whose mesh tends to `0`,
-`avgSampledAchDepth J n x g (fun i ↦ X i ω) → avgAchDepth J x P` almost surely as `n → ∞`. -/
+`Robust_FSD_arxiv.tex:249-254`)**: for i.i.d. random curves `X : ℕ → Ω → Curve`
+with law `P`, `1 ≤ J`, and a sequence of sampling grids `g : ℕ → TimeGrid` whose mesh tends to
+`0`, `avgSampledAchDepth J n x g (fun i ↦ X i ω) → avgAchDepth J x P` almost surely as `n → ∞`. -/
 theorem avgSampledAchDepth_tendsto_ae {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {P : ProbabilityMeasure Curve}
     {J : ℕ} (hJ : 1 ≤ J) (x : Curve) {X : ℕ → Ω → Curve}
@@ -768,8 +771,8 @@ theorem avgSampledAchDepth_tendsto_ae {Ω : Type*} [MeasurableSpace Ω]
   exact tendsto_const_nhds.mul (hJω.add hsum)
 
 /-- **Strong Consistency of Triangular-Array Sampled Degree-`J` ACH Depth (Theorem 3.2,
-)**: for i.i.d. random curves `X : ℕ → Ω → Curve` with law `P`, `1 ≤ J`, and a
-triangular array of sampling grids `g : ℕ → ℕ → TimeGrid` with
+`Robust_FSD_arxiv.tex:249-254`)**: for i.i.d. random curves `X : ℕ → Ω → Curve`
+with law `P`, `1 ≤ J`, and a triangular array of sampling grids `g : ℕ → ℕ → TimeGrid` with
 `\max_{0 ≤ i < n} (g n i).mesh → 0` as `n → ∞`,
 `sampledAchDepth J n x (g n) (fun i ↦ X i ω) → achDepth J x P` almost surely as `n → ∞`. -/
 theorem sampledAchDepthArray_tendsto_ae {Ω : Type*} [MeasurableSpace Ω]
@@ -785,8 +788,8 @@ theorem sampledAchDepthArray_tendsto_ae {Ω : Type*} [MeasurableSpace Ω]
     fun _ hω ↦ hω.2.2 g hg
 
 /-- **Strong Consistency of Triangular-Array Sampled Average ACH Depth (Theorem 3.2,
-)**: for i.i.d. random curves `X : ℕ → Ω → Curve` with law `P`, `1 ≤ J`, and a
-triangular array of sampling grids `g : ℕ → ℕ → TimeGrid` with
+`Robust_FSD_arxiv.tex:249-254`)**: for i.i.d. random curves `X : ℕ → Ω → Curve`
+with law `P`, `1 ≤ J`, and a triangular array of sampling grids `g : ℕ → ℕ → TimeGrid` with
 `\max_{0 ≤ i < n} (g n i).mesh → 0` as `n → ∞`,
 `avgSampledAchDepth J n x (g n) (fun i ↦ X i ω) → avgAchDepth J x P` almost surely as
 `n → ∞`. -/

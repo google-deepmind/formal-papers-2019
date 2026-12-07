@@ -1,5 +1,7 @@
 # Characterization of the Equality of Weak Efficiency and Efficiency on Convex Free Disposal Hulls
 
+> This formalization is of v2 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Naoki Hamada and Shunsuke Ichiki's paper characterizing when weak Pareto efficiency coincides with Pareto efficiency under convex free disposal hulls, together with illustrative two-dimensional examples, convex and strongly convex applications, and a multi-objective LASSO formulation.
 
 ## Formalization Notes
@@ -13,7 +15,7 @@ None.
 - **Title**: *Characterization of the equality of weak efficiency and efficiency on convex free disposal hulls*
 - **Author(s)**: Naoki Hamada, Shunsuke Ichiki
 - **Copyright**: Copyright © 2019 Naoki Hamada and Shunsuke Ichiki (retained by the authors under the CC BY 4.0 license; no separate copyright notice is printed in `main.tex`).
-- **Source**: [https://arxiv.org/abs/1910.02867](https://arxiv.org/abs/1910.02867) (`arXiv:1910.02867`, `arXiv math.OC`, submitted 2019-10-07, updated 2021-03-05; staged LaTeX source `main.tex`).
+- **Source**: [https://arxiv.org/abs/1910.02867](https://arxiv.org/abs/1910.02867) (`arXiv:1910.02867v2`, `arXiv math.OC`, submitted 2019-10-07, updated 2021-03-05; staged LaTeX source `main.tex`).
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`), [https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) (legal code: [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see [https://creativecommons.org/licenses/by/4.0/legalcode](https://creativecommons.org/licenses/by/4.0/legalcode)).
 - **Modifications / Adaptation Notice**: These Lean 4 modules (`Papers/arxiv_1910_02867/*.lean`) and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

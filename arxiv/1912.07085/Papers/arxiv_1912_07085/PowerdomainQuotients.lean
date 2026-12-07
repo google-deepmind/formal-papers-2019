@@ -114,10 +114,11 @@ namespace Papers.arxiv_1912_07085
 section AppendixA
 
 /-- **Repaired first isomorphism theorem for preordered sets (kernel-quotient form)**
-(Theorem 69, Eqs. (143)–(144)): for any
-order-preserving and order-reflecting map `φ : α →o β`, the quotient `φ.KernelQuotient` equipped
-with the domain-induced partial order `[a₁] ≤ [a₂] ↔ a₁ ≤ a₂` (`φ.kernelQuotientPartialOrder hφ`)
-is canonically order-isomorphic to `Antisymmetrization (Set.range φ) (· ≤ ·)`. -/
+(Theorem 69, Eqs. (143)–(144)):
+for any order-preserving and order-reflecting map `φ : α →o β`, the quotient `φ.KernelQuotient`
+equipped with the domain-induced partial order `[a₁] ≤ [a₂] ↔ a₁ ≤ a₂`
+(`φ.kernelQuotientPartialOrder hφ`) is canonically order-isomorphic to
+`Antisymmetrization (Set.range φ) (· ≤ ·)`. -/
 noncomputable def preorderFirstIsomorphism {α β : Type*} [Preorder α] [Preorder β] (φ : α →o β)
     (hφ : ∀ ⦃a a' : α⦄, φ a ≤ φ a' → a ≤ a') :
     let _ := φ.kernelQuotientPartialOrder hφ
@@ -125,9 +126,9 @@ noncomputable def preorderFirstIsomorphism {α β : Type*} [Preorder α] [Preord
   φ.kernelAntisymmetrizationIsoRange hφ
 
 /-- **Repaired first isomorphism theorem for preordered sets (antisymmetrization form)**
-(Theorem 69): when `φ : α →o β` is both
-order-preserving and order-reflecting, `φ.kernelRel` coincides with `AntisymmRel (· ≤ ·)` on `α`,
-and `Antisymmetrization α (· ≤ ·)` is canonically order-isomorphic to
+(Theorem 69): when `φ : α →o β` is
+both order-preserving and order-reflecting, `φ.kernelRel` coincides with `AntisymmRel (· ≤ ·)` on
+`α`, and `Antisymmetrization α (· ≤ ·)` is canonically order-isomorphic to
 `Antisymmetrization (Set.range φ) (· ≤ ·)`. -/
 noncomputable def preorderFirstIsomorphismAntisymmetrization {α β : Type*} [Preorder α] [Preorder β]
     (φ : α →o β) (hφ : ∀ ⦃a a' : α⦄, φ a ≤ φ a' → a ≤ a') :
@@ -160,8 +161,8 @@ theorem freePreimageHom_reflecting ⦃x y : RT.Res⦄
   (RT.mem_freePreimage_iff x.val y).mp
     (h ((RT.mem_freePreimage_iff y.val y).mpr (RT.convGe_refl y.val)))
 
-/-- **Lemma 70**: the kernel of `↓ : RT.Res →o LowerSet RT.Res`
-coincides with resource equivalence `AntisymmRel (· ≤ ·)` (`RT.convEquiv`). -/
+/-- **Lemma 70**: the kernel of `↓ : RT.Res →o LowerSet RT.Res` coincides with resource
+equivalence `AntisymmRel (· ≤ ·)` (`RT.convEquiv`). -/
 theorem freeImageHom_kernelRel_iff (x y : RT.Res) :
     RT.freeImageHom.kernelRel x y ↔ AntisymmRel (· ≤ ·) x y :=
   RT.freeImageHom.kernelRel_iff_antisymmRel RT.freeImageHom_reflecting x y
@@ -172,8 +173,8 @@ theorem freeImageHom_kernelRel_toRes_iff (r s : R) :
   (RT.freeImageHom_kernelRel_iff (RT.toRes r) (RT.toRes s)).trans
     (RT.convEquiv_iff_antisymmRel r s).symm
 
-/-- **Lemma 72**: the kernel of
-`↑ : RT.Res →o UpperSet RT.Res` coincides with resource equivalence `AntisymmRel (· ≤ ·)`. -/
+/-- **Lemma 72**: the kernel of `↑ : RT.Res →o UpperSet RT.Res` coincides with resource
+equivalence `AntisymmRel (· ≤ ·)`. -/
 theorem freePreimageHom_kernelRel_iff (x y : RT.Res) :
     RT.freePreimageHom.kernelRel x y ↔ AntisymmRel (· ≤ ·) x y :=
   RT.freePreimageHom.kernelRel_iff_antisymmRel RT.freePreimageHom_reflecting x y
@@ -228,8 +229,8 @@ theorem degSet_upperClosureHom_kernelRel_iff (S T : DegSet RT.Res) :
   DegSet.kernelRel_upperClosureHom_iff S T
 
 /-- **Corollary 73** (Eq. (141)): the quotient poset
-`Antisymmetrization (DegSet RT.Res) (· ≤ ·)` is order-isomorphic to `UpperSet RT.Res` (obtained via
-the surjective order-reflecting homomorphism `DegSet.upperClosureHom`). -/
+`Antisymmetrization (DegSet RT.Res) (· ≤ ·)` is order-isomorphic to `UpperSet RT.Res`
+(obtained via the surjective order-reflecting homomorphism `DegSet.upperClosureHom`). -/
 noncomputable def degSetQuotientIsoUpperSet :
     Antisymmetrization (DegSet RT.Res) (· ≤ ·) ≃o UpperSet RT.Res :=
   have hSurj : Set.range (DegSet.upperClosureHom (α := RT.Res)) = Set.univ :=
@@ -876,9 +877,8 @@ theorem counterexample_moreInformative_yield_strict_subset :
     rw [mem_interestingPairs_iff, hf0, hf3] at hMemF
     exact not_lt_of_ge (EReal.coe_le_coe_iff.mpr (by norm_num)) hMemF
 
-/-- Carrier for the Corollary `\label{eq:Informativeness on domain is equivalent to informativeness
-on R}` finiteness counterexample: neutral `e0`, free generators `a n` (`n : ℕ`), a resource `x0`
-above all `w n` (`a n * x0 = w n`), and an incomparable resource `y0`. -/
+/-- Carrier for the Corollary 66 finiteness counterexample: neutral `e0`, free generators `a n`
+(`n : ℕ`), a resource `x0` above all `w n` (`a n * x0 = w n`), and an incomparable resource `y0`. -/
 inductive UnionInfCarrier : Type
   | e0 : UnionInfCarrier
   | a : ℕ → UnionInfCarrier
@@ -951,8 +951,8 @@ def unionInfRT : UniversallyCombinableResourceTheory UnionInfCarrier where
   comb_eq_biUnion S T := by
     ext t; simp only [mem_iUnion, mem_singleton_iff, exists_prop, exists_eq_left]
 
-/-- **Counterexample E to Corollary `\label{eq:Informativeness on domain is equivalent to
-informativeness on R}` (finiteness `hFin` needed even when `yieldOn f W u ≠ ⊥` on `W ∪ W'`)**:
+/-- **Counterexample E to Corollary 66 (finiteness `hFin` needed even when `yieldOn f W u ≠ ⊥` on
+`W ∪ W'`)**:
 on `unionInfRT` with `W = W' = {y0} ∪ range w`, `g (w n) = 0, g y0 = 1`, and
 `f (w n) = 1 - 1/(n+1), f y0 = 1`:
 1. `∀ u ∈ W ∪ W', yieldOn f W u ≠ ⊥` (`yieldOn f W (w n) = 1 - 1/(n+1)` and `yieldOn f W y0 = 1`),
@@ -1297,10 +1297,12 @@ theorem counterexample_uncountable_chain_no_most_informative_monotone :
       (¬ ∃ f : Option (Set EReal) → EReal, ∀ g : Option (Set EReal) → EReal,
         MoreInformativeMonotone (RT.yieldOn f W) (RT.yieldOn g W)) ∧
       (¬ ∃ f : Option (Set EReal) → EReal, ∀ g : Option (Set EReal) → EReal,
-        MoreInformativeMonotone (RT.costOn f W) (RT.costOn g W)) :=
-  @linearChain_no_dominating_of_cantor (Set EReal)
-    (@linearOrderOfSTO (Set EReal) WellOrderingRel inferInstance (Classical.decRel _))
-    Function.cantor_injective
+        MoreInformativeMonotone (RT.costOn f W) (RT.costOn g W)) := by
+  obtain ⟨RT, W, hChain, hPart, hYield, hCost⟩ :=
+    @linearChain_no_dominating_of_cantor (Set EReal)
+      (@linearOrderOfSTO (Set EReal) WellOrderingRel inferInstance (Classical.decRel _))
+      Function.cantor_injective
+  exact ⟨RT, W, hChain, hPart, hYield, hCost⟩
 
 /-- Discrete two-element partial order (`x ≤ y ↔ x = y`) for the First Isomorphism Theorem
 counterexample. -/

@@ -3,7 +3,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Alberto Del Pia, Dion Gijswijt, Jeff Linderoth,
-and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v2),
+and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v3),
 https://arxiv.org/abs/1911.12841. Original paper copyright (c) 2019 Alberto Del Pia, Dion Gijswijt,
 Jeff Linderoth, and Haoran Zhu, licensed under Creative Commons Attribution 4.0 International
 (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -19,7 +19,7 @@ public import PaperLib.Optimization.IntegerProgramming.Basic
 
 This module formalizes the foundational definitions, polyhedral and order-theoretic interfaces,
 separation counterexamples, and duality reduction from Section 1 of Del Pia, Gijswijt, Linderoth,
-and Zhu, *Integer packing sets form a well-quasi-ordering* (`arXiv:1911.12841v2`):
+and Zhu, *Integer packing sets form a well-quasi-ordering* (`arXiv:1911.12841v3`):
 
 - Nonnegative integer lattice points `Papers.arxiv_1911_12841.nonnegIntPoints`, integer packing
   sets `Papers.arxiv_1911_12841.IsIntegerPackingSet`, and the canonical inclusion order
@@ -94,7 +94,7 @@ All declarations in this module live in `namespace Papers.arxiv_1911_12841`:
 
 ## Source correspondence
 
-`IPS_WQO.tex` (`arXiv:1911.12841v2`), Section 1:
+`IPS_WQO.tex` (`arXiv:1911.12841v3`), Section 1:
 
 - Lines 162, 172 (integer packing sets in $\mathbb{R}^n$): `nonnegIntPoints`,
   `IsIntegerPackingSet`, `lowerSetNatOrderIsoIntegerPackingSet`,

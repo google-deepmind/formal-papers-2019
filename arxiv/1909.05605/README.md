@@ -1,5 +1,7 @@
 # Dynamic Structures of Monomials on $p$-adic Integers for Small Primes $p$
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of the definitions, cycle-lift theory, minimal decompositions, conjecture, and
 examples in Myunghyun Jung and Donggyun Kim, *Dynamic Structures of Monomials on $p$-adic Integers
 for Small Primes $p$* (`arXiv:1909.05605`).
@@ -151,7 +153,7 @@ decompositions unconditionally under the sharpened hypothesis $m \equiv 17 \pmod
 - **Title**: *Dynamic Structures of Monomials on $p$-adic Integers for Small Primes $p$*
 - **Author(s)**: Myunghyun Jung, Donggyun Kim
 - **Copyright**: Copyright © 2019 Myunghyun Jung, Donggyun Kim (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1909.05605 (`arXiv:1909.05605`); arXiv math.NT (2019)
+- **Source**: https://arxiv.org/abs/1909.05605 (`arXiv:1909.05605v1`); arXiv math.NT (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` is an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.

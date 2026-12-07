@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Lars Siemer, Ivan Ovsyannikov, Jens D. M.
    Rademacher, "Inhomogeneous domain walls in spintronic nanowires", arXiv:1907.07470,
-   https://arxiv.org/abs/1907.07470v1, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
+   https://arxiv.org/abs/1907.07470v2, DOI: https://doi.org/10.1088/1361-6544/ab6f4e. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -39,7 +39,7 @@ This module constructs the Banach spaces `RightBCF` and `RightBCF3` on `[0, ∞)
 bounded linear Perron integral operator `rightPerronOp` inverting `w' - A_R(ξ) w = g` subject to
 `w₁(0) = 0` along `homDWProfile μ₀ 1` in the codimension-2 regime `0 ≤ s₀ < 2 √(-μ₀) / α₀`, and
 proves its norm/tail bounds, differentiation formulas, left-inverse uniqueness, and constant-shift
-FTC identity for `arXiv:1907.07470v1`, under standard Lean axioms.
+FTC identity for `arXiv:1907.07470v2`, under standard Lean axioms.
 
 ## Main declarations
 

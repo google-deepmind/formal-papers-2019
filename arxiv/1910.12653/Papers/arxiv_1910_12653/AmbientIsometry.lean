@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Tim Zander, Jürgen Beyerer, "The Mueller
-   matrix cone and its application to filtering", arXiv:1910.12653 (v1),
-   https://arxiv.org/abs/1910.12653v1. Original paper copyright (c) 2019 the author(s), licensed
+   matrix cone and its application to filtering", arXiv:1910.12653 (v2),
+   https://arxiv.org/abs/1910.12653v2. Original paper copyright (c) 2019 the author(s), licensed
    under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
@@ -21,7 +21,7 @@ import TauCeti.Analysis.Matrix.Spectrum
 # Ambient Isometry and Mueller–PSD Characterization (Zander–Beyerer, Section 2)
 
 Formalizes Section 2 of *The Mueller matrix cone and its application to filtering*
-(`arXiv:1910.12653v1`):
+(`arXiv:1910.12653v2`):
 
 - **Lemma **: `cloudeTransformC` is a Hermitian unitary involution on
   `Matrix (Fin 4) (Fin 4) ℂ` with eigenvalues `1` (multiplicity `12`) and `-1` (multiplicity `4`)

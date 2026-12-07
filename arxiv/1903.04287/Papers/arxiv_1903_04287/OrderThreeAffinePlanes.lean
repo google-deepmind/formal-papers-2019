@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 Completion of Theorem 7 (, 1113–1118) and Corollary 5
 (, 1122–1170) of Edyta Bartnicka and Metod Saniga,
 *Affine and Projective Planes Linked with Projective Lines over Certain Rings of Lower Triangular
-Matrices* (`arXiv:1903.04287v1`), under standard Lean axioms, with `ZMod 2` and `ZMod 3` witnesses.
+Matrices* (`arXiv:1903.04287v2`), under standard Lean axioms, with `ZMod 2` and `ZMod 3` witnesses.
 
 ## Main declarations & errata
 * **Theorem 7**: `card_points_on_orderThreeAffineLine` (`_of_subset`),

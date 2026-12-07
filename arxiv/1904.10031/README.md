@@ -1,16 +1,18 @@
 # A Tiling Property for Actions of Amenable Groups Along Tempelman Følner Sequences
 
-Lean 4 formalization of **Jonathan Boretsky and Jenna Zomback**, *"A tiling property for actions of amenable groups along Tempelman Følner sequences"*, `arXiv:1904.10031v1` (2019).
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
+Lean 4 formalization of **Jonathan Boretsky and Jenna Zomback**, *"A tiling property for actions of amenable groups along Tempelman Følner sequences"*, `arXiv:1904.10031v4` (2019).
 
 ## Formalization Notes
 
-The notes below record two statement-level discrepancies identified while formalizing **Jonathan Boretsky and Jenna Zomback**, *"A tiling property for actions of amenable groups along Tempelman Følner sequences"* (`arXiv:1904.10031v1`, submitted 2019-04-22). Neither item affects the paper's main tiling result (Lemma 5) or main pointwise ergodic theorem (Theorem 2), both of which hold unconditionally as stated.
+The notes below record two statement-level discrepancies identified while formalizing **Jonathan Boretsky and Jenna Zomback**, *"A tiling property for actions of amenable groups along Tempelman Følner sequences"* (`arXiv:1904.10031v4`, submitted 2019-04-22). Neither item affects the paper's main tiling result (Lemma 5) or main pointwise ergodic theorem (Theorem 2), both of which hold unconditionally as stated.
 
 ---
 
 ### 1. Asymptotic Invariance Hypothesis in Tserunyan's Reduction (Section 3, Theorem 4)
 
-- **Source location**: `main.tex`, lines 262–271 (`arXiv:1904.10031v1`), Theorem 4 (Tserunyan).
+- **Source location**: `main.tex`, lines 262–271 (`arXiv:1904.10031v4`), Theorem 4 (Tserunyan).
 - **Note**: Theorem 4 states that if $\Gamma$ has the tiling property along an arbitrary sequence $(F_n)$ of finite subsets of $\Gamma$, then any probability-measure-preserving action of $\Gamma$ on a standard probability space $(X, \mu)$ is ergodic if and only if $\lim_{n \to \infty} A_f[F_n \cdot x] = \int_X f(x)\,d\mu(x)$ almost everywhere for every $f \in L^1(X, \mu)$. Line 271 of the proof uses that $f^*(x) := \limsup_{n \to \infty} A_f[F_n \cdot x]$ is $\Gamma$-invariant so that ergodicity forces $f^*$ to be constant almost everywhere. However, the tiling property alone does not imply $\Gamma$-invariance of $f^*$ when $(F_n)$ is not Følner (for instance, when $\bigcup_n F_n$ is a proper subgroup of $\Gamma$). Notice that in the cited source (`arXiv:1805.07365`, Tserunyan 2017), the reduction is applied specifically to $\Gamma = \mathbb{Z}$ along $F_n = [0, n)$, where shift invariance of $f^*$ holds.
 - **Lean counterexamples** (`namespace Papers.arxiv_1904_10031`):
   1. `exists_counterexample_tserunyan_without_folner` (`Papers/arxiv_1904_10031/Tserunyan.lean`): For $\Gamma = \mathrm{Multiplicative}\,\mathbb{Z}$ acting freely, measurably, measure-preservingly, and ergodically by irrational rotation ($\sqrt{2} \bmod 1$) on the Polish standard Borel probability space $\mathbb{R}/\mathbb{Z}$, the constant sequence $F_n = \{1\}$ satisfies `HasTilingProperty ν F` for *every* action on a probability space $(Y, \nu)$ (`hasTilingProperty_const_singleton_one`), yet for the indicator $f \in L^\infty(\mu) \subseteq L^1(\mu)$ of an open arc of measure $1/2$, $A_f[F_n \cdot x] = f(x) \in \{0, 1\}$ fails to converge to $\int f\,d\mu = 1/2$ at every point (and hence fails almost everywhere).
@@ -23,7 +25,7 @@ The notes below record two statement-level discrepancies identified while formal
 
 ### 2. Identity Containment and Freeness in the Set-Level Vitali Covering Lemma (Section 4, Lemma 6)
 
-- **Source location**: `main.tex`, lines 326–338 (`arXiv:1904.10031v1`), Lemma 6 (Vitali covering).
+- **Source location**: `main.tex`, lines 326–338 (`arXiv:1904.10031v4`), Lemma 6 (Vitali covering).
 - **Note**: Under Section 4's standing setup (an amenable group $\Gamma$, an increasing Tempelman Følner sequence $(F_i)$ with Tempelman constant $C$, and a standard probability space $(X, \mu)$ with a probability-measure-preserving action of $\Gamma$), Lemma 6 states that for any $l : X \to \mathbb{N}$ and finite $S \subseteq X$, there is a disjoint union $K$ of orbit sets $F_{l(x)} \cdot x$ ($x \in S$) satisfying $|K| \ge \frac{1}{C} |S \cup K|$. Line 337 of the proof uses two properties not assumed in the statement:
   1. $S \cup K \subseteq D$ (specifically $x_j \in F_t^{-1} F_t \cdot x_j$ and $F_t \cdot x_j \subseteq F_t^{-1} F_t \cdot x_j$ for $t = l(x_j)$), which requires $1 \in F_{l(x)}$ for $x \in S$ (true for large scales along an increasing Følner sequence, though not necessarily at $l(x) = 0$).
   2. $|F_t \cdot x_j| = |F_t|$ at each greedy step, which holds on $X$ when the action is free, or when working with right translates $F_t \cdot \{\gamma\}$ in $\Gamma$, whereas stabilizer collisions under non-free actions can collapse $|F_t \cdot x_j|$ below $|F_t|$.
@@ -39,14 +41,14 @@ The notes below record two statement-level discrepancies identified while formal
 - **Title**: *A tiling property for actions of amenable groups along Tempelman Følner sequences*
 - **Author(s)**: Jonathan Boretsky, Jenna Zomback
 - **Copyright**: Copyright © 2019 Jonathan Boretsky, Jenna Zomback (retained under CC BY 4.0).
-- **Source**: https://arxiv.org/abs/1904.10031 (`arXiv:1904.10031`, formalized version `arXiv:1904.10031v1`); arXiv math.DS (2019)
+- **Source**: https://arxiv.org/abs/1904.10031 (`arXiv:1904.10031`, formalized version `arXiv:1904.10031v4`); arXiv math.DS (2019)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/, legal code: https://creativecommons.org/licenses/by/4.0/legalcode)
 - **Disclaimer of Warranties**: Provided as-is without warranties of any kind (Section 5 of CC BY 4.0; see https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: These Lean 4 modules and companion `README.md` are an AI-generated mathematical formalization adapted from the source preprint. No endorsement by or affiliation with the original authors or copyright holders is implied.
 
 ## Scope
 
-Every definition, lemma, and theorem in the compiled paper (`arXiv:1904.10031v1`, Sections 1–4) is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, zero external axiom extensions, and zero open-conjecture hypotheses. All paper-specific declarations reside in `namespace Papers.arxiv_1904_10031`.
+Every definition, lemma, and theorem in the compiled paper (`arXiv:1904.10031v4`, Sections 1–4) is formalized under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`s, zero external axiom extensions, and zero open-conjecture hypotheses. All paper-specific declarations reside in `namespace Papers.arxiv_1904_10031`.
 
 In particular:
 - Both the main multi-scale tiling result (Lemma 5) and the main pointwise ergodic equivalence (Theorem 2) are proved in full generality for arbitrary (free or non-free) probability-measure-preserving actions of groups admitting an increasing Tempelman Følner sequence, without restricting to standard Borel spaces or abelian groups.
@@ -55,7 +57,7 @@ In particular:
 
 ## Section-to-Module Mapping
 
-| Paper section (`arXiv:1904.10031v1`) | Lean module | Key declarations (`namespace Papers.arxiv_1904_10031`) |
+| Paper section (`arXiv:1904.10031v4`) | Lean module | Key declarations (`namespace Papers.arxiv_1904_10031`) |
 |:--- |:--- |:--- |
 | Section 1 (Definition 1) & Section 2 | `Papers/arxiv_1904_10031/Defs.lean` | `finsetAvg`, `relAvg`, `multisetAvg`, `orbitMultiset`, `orbitAvg`, `integral_orbitAvg`, `setBoundary`, `IsFolnerSeq`, `IsIncreasingFolnerSeq`, `IsDiscreteAmenable`, `isDiscreteAmenable_iff_hasFoelnerSets`, `isDiscreteAmenable_iff_amenable`, `IsTemperedBound`, `IsTemperedFolnerSeq`, `IsTempelmanBound`, `IsTempelmanFolnerSeq`, `IsIncreasingTempelmanFolnerSeq`, `tempelmanConstant`, `IsIncreasingFolnerSeq.exists_strictMono_tempered`, `IsTiledUpTo`, `isTiledUpTo_of_group_tiles`, `isTiledUpTo_iff_disjoint_sets_of_free`, `HasTilingProperty` |
 | Section 2 (Theorem 3, `[Hochman 2007]`) | `Papers/arxiv_1904_10031/Hochman.lean` | `freeAbelianRank`, `freeAbelianRank_multiplicative_fin_int`, `freeAbelianRank_multiplicative_nat_int`, `isDiscreteAmenable_of_commGroup`, `exists_isIncreasingTempelmanFolnerSeq_of_freeAbelianRank_lt_top`, `exists_isTempelmanFolnerSeq_of_freeAbelianRank_lt_top` |

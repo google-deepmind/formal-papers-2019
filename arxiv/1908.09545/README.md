@@ -1,5 +1,7 @@
 # Formalization of arXiv:1908.09545 — *On the Nonlinear Impulsive Volterra-Fredholm Integrodifferential Equations*
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 (`v4.36.0`, `module` system) formalization under standard Lean axioms (`propext`,
 `Classical.choice`, `Quot.sound`) of Pallavi U. Shikhare, Kishor D. Kucche, and J. Vanterler da C.
 Sousa, *On the Nonlinear Impulsive Volterra-Fredholm Integrodifferential Equations*
@@ -225,7 +227,7 @@ choices or proof repairs are applied:
 - **Title**: *On the Nonlinear Impulsive Volterra-Fredholm Integrodifferential Equations*
 - **Authors**: Pallavi U. Shikhare, Kishor D. Kucche, and J. Vanterler da C. Sousa
 - **Copyright**: Copyright © 2019 Pallavi U. Shikhare, Kishor D. Kucche, and J. Vanterler da C. Sousa (retained under CC BY 4.0)
-- **Source**: https://arxiv.org/abs/1908.09545 (`arXiv:1908.09545`, staged `2019-08-26` preprint source in `main.tex`)
+- **Source**: https://arxiv.org/abs/1908.09545 (`arXiv:1908.09545v1`, staged `2019-08-26` preprint source in `main.tex`)
 - **Source Paper License**: Creative Commons Attribution 4.0 International (`CC BY 4.0`) — canonical deed https://creativecommons.org/licenses/by/4.0/, legal code https://creativecommons.org/licenses/by/4.0/legalcode
 - **Disclaimer of Warranties**: The original work is licensed without warranties of any kind, as set forth in Section 5 (Disclaimer of Warranties and Limitation of Liability) of the Creative Commons Attribution 4.0 International Public License (https://creativecommons.org/licenses/by/4.0/legalcode).
 - **Modifications / Adaptation Notice**: The Lean 4 modules in `Papers/arxiv_1908_09545.lean` and `Papers/arxiv_1908_09545/*.lean`, together with `README.md`, constitute an AI-generated formalization adapted from the source preprint: mathematical definitions, lemmas, theorems, and proofs were translated into Lean 4, with statement discrepancies documented, illustrated by compiled counterexamples, and repaired as detailed in `## Formalization Notes`. No endorsement by, or affiliation with, the original authors or copyright holders is implied.

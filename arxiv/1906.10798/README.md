@@ -1,5 +1,7 @@
 # `k`-Stretchability of Entanglement, and the Duality of `k`-Separability and `k`-Producibility (*Quantum* 3, 204 (2019); `arXiv:1906.10798`)
 
+> This formalization is of v4 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 ## Source & Attribution
 
 - **Title**: *k-stretchability of entanglement, and the duality of k-separability and k-producibility*
@@ -12,7 +14,7 @@
 
 ## Mathematical Scope
 
-All formalizable mathematical results in `dualPP.tex` (*Quantum* 3, 204 (2019), accepted 2019-11-05; `arXiv:1906.10798`, Sections 2–6 and Appendices A–B) are formalized inside `namespace Papers.arxiv_1906_10798` and verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms or open-conjecture assumptions. Section 2.4 briefly mentions the open conjecture that every general Level III filter class $\mathcal{C}_{\underline{\boldsymbol{\xi}}\text{-sep}}$ is nonempty for $n \ge 4$; this remark is not required by any theorem in the paper and is omitted as unassumed background commentary, while the Section 2.4 theorem characterizing nonempty correlation classes $P_{\mathrm{III}*} \cong (P_{\mathrm{I}})^\partial$ is proved unconditionally.
+All formalizable mathematical results in `dualPP.tex` (*Quantum* 3, 204 (2019), accepted 2019-11-05; `arXiv:1906.10798v4`, Sections 2–6 and Appendices A–B) are formalized inside `namespace Papers.arxiv_1906_10798` and verified **under standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`), with zero custom axioms or open-conjecture assumptions. Section 2.4 briefly mentions the open conjecture that every general Level III filter class $\mathcal{C}_{\underline{\boldsymbol{\xi}}\text{-sep}}$ is nonempty for $n \ge 4$; this remark is not required by any theorem in the paper and is omitted as unassumed background commentary, while the Section 2.4 theorem characterizing nonempty correlation classes $P_{\mathrm{III}*} \cong (P_{\mathrm{I}})^\partial$ is proved unconditionally.
 
 Concrete intended-domain witnesses on multi-qubit Hilbert spaces ($\mathrm{Fin}\, 3 \to \mathrm{Fin}\, 2$ and $\mathrm{Fin}\, 4 \to \mathrm{Fin}\, 2$, including three-qubit GHZ, Bell⊗$|0\rangle$, Bell⊗Bell, and GHZ$_3$⊗$|0\rangle$ product states) verify joint non-vacuity and strict separation of the state classes and correlation/entanglement measures. Several minor algebraic, rounding, saturation, and hypothesis clarifications in the published revision are formalized with sharp hypotheses and documented with compiling Lean witnesses in `## Formalization Notes`.
 

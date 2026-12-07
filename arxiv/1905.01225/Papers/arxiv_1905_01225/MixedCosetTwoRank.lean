@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Abdelmalek Azizi, Mohamed Mahmoud
    Chems-Eddin, Abdelkader Zekhnini, "On the rank of the $2$-class group of some imaginary
-   triquadratic number fields", arXiv:1905.01225v1, https://arxiv.org/abs/1905.01225v1, DOI:
+   triquadratic number fields", arXiv:1905.01225v4, https://arxiv.org/abs/1905.01225v4, DOI:
    https://doi.org/10.1007/s12215-020-00589-0. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -27,7 +27,7 @@ import TauCeti.NumberTheory.NumberField.PrimeIdeal
 
 Formalizes Section 4.2 (the $2$-rank of $\mathrm{Cl}(L_d)$ for composite odd squarefree $d > 2$
 whose prime divisors span multiple residue classes modulo $8$, together with all six numerical
-evaluations of Examples 4.13) of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v1`).
+evaluations of Examples 4.13) of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.01225v4`).
 
 ## Main declarations
 
@@ -51,7 +51,7 @@ evaluations of Examples 4.13) of Azizi–Chems-Eddin–Zekhnini (`arXiv:1905.012
 
 ## Source correspondence
 
-- `main.tex` (`arXiv:1905.01225v1`):
+- `main.tex` (`arXiv:1905.01225v4`):
   - Section 4.2, Theorem 4.12 (, lines 494–535).
   - Section 4.2, Examples 4.13 (lines 539–545).
 -/

@@ -3,7 +3,7 @@ module
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Bishal Deb, Ankita Sarkar, Nupur Kumari,
    Akash Rupela, Piyush Gupta, Balaji Krishnamurthy, "Multimapper: Data Density Sensitive
-   Topological Visualization", arXiv:1903.02755 (v1), https://arxiv.org/abs/1903.02755v1, DOI:
+   Topological Visualization", arXiv:1903.02755 (v2), https://arxiv.org/abs/1903.02755v2, DOI:
    https://doi.org/10.1109/ICDMW.2018.00153. Original paper copyright (c) 2019 the author(s),
    licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without
    warranties (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications:
@@ -44,11 +44,11 @@ and a concrete Mapper violation witness on the unit circle `S¹ ⊆ ℝ²`, unde
 
 Formalizes eq. `(19)` (`\Tower' = \{\Cover_\eps\}_{\eps \in \N, 0.5\eps_0 \le \eps \le \eps_0}`)
 and the edge-violation example in Section `sec:det bad` of
-`main.tex` (`arXiv:1903.02755v1`).
+`main.tex` (`arXiv:1903.02755v2`).
 
 ## Source statement notes
 
-At `main.tex` line 428 (`arXiv:1903.02755v1`), eq. `(19)` claims
+At `main.tex` line 428 (`arXiv:1903.02755v2`), eq. `(19)` claims
 that uniform-grid covers indexed by all integers `0.5 ε₀ ≤ ε ≤ ε₀` form a cover tower. For
 `ε₀ = 4`, `ε = 3`, and overlap `0 < g < 1`, bin `1` at scale `3` is not contained in any bin at
 scale `4` (`not_exists_coverMap_uniformGridCover1D_three_four`); restricting to exact divisors

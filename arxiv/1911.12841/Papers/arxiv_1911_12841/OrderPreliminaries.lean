@@ -3,7 +3,7 @@ module
 /-
 Source paper attribution (adapted work):
 Adapted (AI-generated Lean 4 formalization) from: Alberto Del Pia, Dion Gijswijt, Jeff Linderoth,
-and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v2),
+and Haoran Zhu, "Integer packing sets form a well-quasi-ordering", arXiv:1911.12841 (v3),
 https://arxiv.org/abs/1911.12841. Original paper copyright (c) 2019 Alberto Del Pia, Dion Gijswijt,
 Jeff Linderoth, and Haoran Zhu, licensed under Creative Commons Attribution 4.0 International
 (CC BY 4.0) (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
@@ -22,7 +22,7 @@ public import Mathlib.Order.WellQuasiOrder
 
 This module formalizes the order-theoretic preliminaries from Section 2 and the well-quasi-ordering
 theorem for decreasing sequences from Section 3 of Alberto Del Pia, Dion Gijswijt, Jeff Linderoth,
-and Haoran Zhu, *Integer packing sets form a well-quasi-ordering* (`arXiv:1911.12841v2`), under
+and Haoran Zhu, *Integer packing sets form a well-quasi-ordering* (`arXiv:1911.12841v3`), under
 standard Lean axioms:
 
 1. **Quasi-order equivalence, monotone sequences, and the finite basis property**: mutual domination
@@ -84,7 +84,7 @@ All declarations in this module live in `namespace Papers.arxiv_1911_12841`:
 
 ## Source correspondence
 
-- `IPS_WQO.tex` (`arXiv:1911.12841v2`), Section 2:
+- `IPS_WQO.tex` (`arXiv:1911.12841v3`), Section 2:
   - Quasi-order equivalence, increasing/decreasing sequences, and finite basis property (lines
     291–296): `QuasiEquiv`, `quasiEquiv_def`, `quasiEquiv_iff`, `QuasiEquiv.refl`,
     `QuasiEquiv.symm`, `QuasiEquiv.trans`, `equivalence_quasiEquiv`, `IsIncreasingSeq`,
@@ -101,7 +101,7 @@ All declarations in this module live in `namespace Papers.arxiv_1911_12841`:
   - Word quasi-order $X^*$ and Lemma 4 (Higman's lemma, lines 318–321): `WordStarOrder`,
     `wordStarOrder_def`, `wordStarOrder_iff`, `wordStarOrder_iff_sublistForall₂`,
     `instIsPreorderWordStarOrder`, `wellQuasiOrdered_wordStarOrder`.
-- `IPS_WQO.tex` (`arXiv:1911.12841v2`), Section 3:
+- `IPS_WQO.tex` (`arXiv:1911.12841v3`), Section 3:
   - Claim 1 and tail index (lines 344–349): `exists_tail_quasiEquiv`, `decreasingSeqTail`,
     `decreasingSeqTail_spec`, `decreasingSeqTail_min`, `decreasingSeqTail_le`.
   - Lemma 5 (lines 337–354): `DecreasingSeq`, `instCoeFunDecreasingSeq`,

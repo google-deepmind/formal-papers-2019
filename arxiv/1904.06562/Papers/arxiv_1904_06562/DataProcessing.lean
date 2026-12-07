@@ -2,8 +2,8 @@ module
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Yu Cao, Jianfeng Lu, "Tensorization of the
-   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v1),
-   https://arxiv.org/abs/1904.06562v1, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
+   strong data processing inequality for quantum chi-square divergences", arXiv:1904.06562 (v2),
+   https://arxiv.org/abs/1904.06562v2, DOI: https://doi.org/10.22331/q-2019-10-28-199. Original
    paper copyright (c) 2019 the author(s), licensed under CC BY 4.0
    (https://creativecommons.org/licenses/by/4.0/), provided without warranties (see
    https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
@@ -21,7 +21,7 @@ import TauCeti.Analysis.Matrix.Spectrum
 
 Proof of the data processing inequality (DPI) for quantum $\chi^2_{\kappa}$ divergences from Yu
 Cao and Jianfeng Lu, *Tensorization of the strong data processing inequality for quantum chi-square
-divergences* (`arXiv:1904.06562v1`, Eq. `eqn::spi`):
+divergences* (`arXiv:1904.06562v2`, Eq. `eqn::spi`):
 
 - `chiSquareDiv_map_le_of_posDef`: DPI for positive definite reference states $\sigma$ and
   $\mathcal{E}(\sigma)$.
@@ -30,7 +30,7 @@ divergences* (`arXiv:1904.06562v1`, Eq. `eqn::spi`):
 
 ## Source correspondence
 
-Cites `main.tex` (`arXiv:1904.06562v1`):
+Cites `main.tex` (`arXiv:1904.06562v2`):
 -  (lines 256–265, 725): `chiSquareDiv_map_le_of_posDef`, `chiSquareDiv_map_le`.
 
 ## Formalization Notes

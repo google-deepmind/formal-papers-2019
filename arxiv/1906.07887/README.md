@@ -1,5 +1,7 @@
 # Tutorial on Algebraic Deletion Correction Codes (`arXiv:1906.07887v1`)
 
+> This formalization is of v1 of the paper on arXiv — see [`formalization.yaml`](formalization.yaml) for details. The author(s) may have revised or updated the work since then on arXiv or elsewhere, e.g. a journal publication. Any remarks here refer only to our attempt to formalize this specific version.
+
 Lean 4 formalization of Kedar Tatwawadi and Shubham Chandak, *Tutorial on algebraic deletion correction codes* (`arXiv:1906.07887v1`), verified under standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`) inside `namespace Papers.arxiv_1906_07887`.
 
 ## Formalization Notes
