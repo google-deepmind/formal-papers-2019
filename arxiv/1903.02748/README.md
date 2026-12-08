@@ -6,12 +6,13 @@ Lean 4 formalization of Ben Nagy and David Michael Roberts, *(Re)constructing Co
 
 ## Formalization Notes
 
-The notes below record verified discrepancies and indexing clarifications between the compiled TeX
-source `code_loops_sandbox.tex` (`arXiv:1903.02748`, manuscript dated 10 March 2020, compiled lines
-`1–516` ending at `\end{document}`) and the mathematical formulas proved in Lean 4 under standard
-Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
+No mathematical errors were identified in the compiled TeX source `code_loops_sandbox.tex`
+(`arXiv:1903.02748v2`, manuscript dated 10 March 2020, compiled lines `1–516` ending at
+`\end{document}`); the cocycle definitions and all results built from them hold under standard Lean
+axioms (`propext`, `Classical.choice`, `Quot.sound`). The notes below record two minor
+typographical/indexing slips in the manuscript.
 
-### 1. Row/Column Transpose in the Section 2 Displayed $4 \times 4$ Cocycle Table
+### 1. Corner-Label Typo ($v\setminus w$ vs. $w\setminus v$) in the Section 2 Displayed $4 \times 4$ Cocycle Table
 
 - **Source location**: `code_loops_sandbox.tex` (`arXiv:1903.02748`),
   Section 2 (*Extensions and cocycles*), lines 129–155 (table at lines 147–153).
@@ -24,27 +25,28 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
   With this section and product rule,
   $s(1,0) s(0,1) s(1,1)^{-1} = i j k^{-1} = 1$, so $d((1,0), (0,1)) = 0$, whereas
   $s(0,1) s(1,0) s(1,1)^{-1} = j i k^{-1} = (-k) k^{-1} = -1$, so $d((0,1), (1,0)) = 1$.
-  In the displayed $4 \times 4$ table (`lines 147–153`), however, row $v = 10$, column $w = 01$ has
-  entry $1$ and row $v = 01$, column $w = 10$ has entry $0$. Across all $16$ pairs
-  $(v, w) \in V_4 \times V_4$, the displayed table coincides with the transpose $(v, w) \mapsto
-  d(w, v)$.
-- **Formalization and counterexample in Lean**:
+  Across all $16$ pairs $(v, w) \in V_4 \times V_4$, the displayed $4 \times 4$ table
+  (`lines 147–153`) matches $d(v, w)$ cell for cell when $v$ indexes columns and $w$ indexes rows;
+  thus the table is exact once its corner label is read as $w\setminus v$ rather than
+  $v\setminus w$ (a single-pair axis-label typo rather than an error in the cocycle itself).
+- **Formalization in Lean**:
   - [`QuaternionCocycle.lean`](Papers/arxiv_1903_02748/QuaternionCocycle.lean) formalizes both the
     formula-derived cocycle `Papers.arxiv_1903_02748.quatCocycle` (satisfying
-    `quatSignHom_quatCocycle`) and the verbatim displayed $4 \times 4$ table
+    `quatSignHom_quatCocycle`) and the displayed $4 \times 4$ table read row-first as
     `Papers.arxiv_1903_02748.quatDisplayedTable`.
-  - The counterexample theorems `Papers.arxiv_1903_02748.quatDisplayedTable_ne_quatCocycle_apply`
-    and `Papers.arxiv_1903_02748.quatSignHom_quatDisplayedTable_ne` verify the mismatch at
-    $v = (1, 0)$, $w = (0, 1)$, and `Papers.arxiv_1903_02748.quatDisplayedTable_eq_swap` proves
-    `quatDisplayedTable v w = quatCocycle w v` for all $v, w \in V_4$.
-  - Furthermore, `Papers.arxiv_1903_02748.areCoboundaryEquiv_quatCocycle_quatDisplayedTable` and
+  - `Papers.arxiv_1903_02748.quatDisplayedTable_eq_swap` proves
+    `quatDisplayedTable v w = quatCocycle w v` for all $v, w \in V_4$ (with
+    `Papers.arxiv_1903_02748.quatDisplayedTable_ne_quatCocycle_apply` and
+    `Papers.arxiv_1903_02748.quatSignHom_quatDisplayedTable_ne` recording that the row-first reading
+    differs from $d(v, w)$ at $v = (1, 0)$, $w = (0, 1)$).
+  - Even if read row-first, `Papers.arxiv_1903_02748.areCoboundaryEquiv_quatCocycle_quatDisplayedTable` and
     `Papers.arxiv_1903_02748.isNormalizedCocycle_quatDisplayedTable` prove that
     `quatDisplayedTable` differs from `quatCocycle` by the normalized $2$-coboundary of
     $(v_1, v_2) \mapsto v_1 v_2$ (corresponding to replacing $s(1,1) = k$ with $-k = j i$), so its
     central extension still yields a group isomorphism
     `Papers.arxiv_1903_02748.quatDisplayedCentralTwistEquiv` onto `QuaternionGroup 2`.
 
-### 2. Loop Upper Bound Indexing in Algorithm 1
+### 2. Loop Upper Bound Typo in Algorithm 1
 
 - **Source location**: `code_loops_sandbox.tex` (`arXiv:1903.02748`),
   Section 5 (*Griess's algorithm and its output*), Algorithm 1, line 467 (with input basis at line
@@ -75,11 +77,11 @@ Lean axioms (`propext`, `Classical.choice`, `Quot.sound`).
 ## Scope
 
 - **Compiled source scope**: Formalized directly from compiled lines `1–516` (up to `\end{document}`) of `code_loops_sandbox.tex` (`arXiv:1903.02748`, dated 10 March 2020; trailing post-`\end{document}` bibliography text at lines `517–644` excluded).
-- **Formalization notes summary**: Both the row/column transpose in the displayed $4 \times 4$ cocycle table of Section 2 (resolved up to a normalized $2$-coboundary in [`QuaternionCocycle.lean`](Papers/arxiv_1903_02748/QuaternionCocycle.lean)) and the $0$-indexed loop upper bound in Algorithm 1 (line 467, formalized via `i : Fin k` in [`GriessAlgorithm.lean`](Papers/arxiv_1903_02748/GriessAlgorithm.lean)) are documented in `## Formalization Notes`.
+- **Formalization notes summary**: Two minor manuscript typos—the $v\setminus w$ vs. $w\setminus v$ corner label on the Section 2 displayed $4 \times 4$ cocycle table ([`QuaternionCocycle.lean`](Papers/arxiv_1903_02748/QuaternionCocycle.lean)) and the $0$-indexed loop upper bound in Algorithm 1 (line 467, formalized via `i : Fin k` in [`GriessAlgorithm.lean`](Papers/arxiv_1903_02748/GriessAlgorithm.lean))—are documented in `## Formalization Notes`.
 
 ## Modules
 
-- [`QuaternionCocycle.lean`](Papers/arxiv_1903_02748/QuaternionCocycle.lean) — Section 2 reconstruction of $Q_8$ from $V_4$ and $\mathbb{F}_2$ (Eq. (1)), plus transpose analysis of the displayed $4 \times 4$ cocycle table.
+- [`QuaternionCocycle.lean`](Papers/arxiv_1903_02748/QuaternionCocycle.lean) — Section 2 reconstruction of $Q_8$ from $V_4$ and $\mathbb{F}_2$ (Eq. (1)), plus axis-orientation verification of the displayed $4 \times 4$ cocycle table.
 - [`CodesAndGolay.lean`](Papers/arxiv_1903_02748/CodesAndGolay.lean) — Example 2 Hamming `(8, 4)` code, Example 3 explicit 12-vector Golay basis `golayCode`, `golayCode = golayV ⊕ golayW`, `golayW = golayW₁Sub ⊕ golayW₂Sub`, Example 4 subcode `m16Code`, and basis weight-divisibility lemmas.
 - [`GriessAlgorithm.lean`](Papers/arxiv_1903_02748/GriessAlgorithm.lean) — Algorithm 1 stages `(D1)–(D4)` for arbitrary bit choices $\rho$, slice consistency, coboundary shift against `Loop.griessCanonicalStep`, iterative prefix tower `griessPrefixCocycle`, and coincidence with `Loop.griessCocycle` when $\rho \equiv 0$.
 - [`MoufangM16.lean`](Papers/arxiv_1903_02748/MoufangM16.lean) — Central twisted extensions (Eq. (2), Lemma 1), Moufang identities, Example 1 and Figure 2 cocycle `m16Cocycle`, Chein's $M_{16}(C_2 \times C_4)$, splitting $M|_U \simeq \mathbb{F}_2 \times U$, and Example 4 realization of `MoufangM16` and `CheinM16` as code loops over `m16Code`.

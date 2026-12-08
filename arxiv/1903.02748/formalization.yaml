@@ -56,7 +56,7 @@ status:
   sorry_in_definitions: 0
 
 fidelity:
-  divergences: "See README.md (## Formalization Notes): Section 2 displayed 4x4 cocycle table transpose (resolved up to a normalized 2-coboundary) and Algorithm 1 0-indexed loop upper bound."
+  divergences: "See README.md (## Formalization Notes): minor manuscript typos only (v\\w vs w\\v corner label in Section 2 displayed 4x4 table, and 0-indexed loop upper bound in Algorithm 1)."
 
 review:
   status: "agent-reviewed"

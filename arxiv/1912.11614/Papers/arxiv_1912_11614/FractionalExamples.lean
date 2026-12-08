@@ -43,35 +43,46 @@ transform applied to fractional derivatives and Quantum Statistics Distributions
 * `Papers.arxiv_1912_11614.constDist`,
   `Papers.arxiv_1912_11614.toLizorkin_constDist_eq_zero`,
   `Papers.arxiv_1912_11614.tendsto_fracDerivMultiplier_zero`,
+  `Papers.arxiv_1912_11614.tendsto_constDist_mollified_zero`,
+  `Papers.arxiv_1912_11614.tendsto_constDist_mollified_order_zero`,
   `Papers.arxiv_1912_11614.lizorkinDistFracDeriv_constDist`: vanishing of $\partial^\alpha c$ for
-  $\alpha > 0$ via both Lizorkin quotient collapse and the genuine $\lim_{k \to 0}(ik)^\alpha = 0$
-  frequency-space limit (contrasted with $\alpha = 0$), plus integer-order derivatives of $x^n$
-  and $x^{-n}$.
+  $\alpha > 0$ via Lizorkin quotient collapse, punctured-neighborhood multiplier vanishing, and
+  Gaussian-mollified Fourier-inversion convergence in $\mathcal{S}^\prime(\mathbb{R}, \mathbb{C})$
+  (contrasted with $\alpha = 0$ recovering `constDist c`), plus distributional and pointwise
+  integer-order derivatives of $x^n$ and $x^{-n}$.
 
 ## Source correspondence
 
-* `Generalized_Fourier_Fresnel.tex` (`arXiv:1912.11614v1`), Section IV (Eqs. (40)–(47)):
-  * Eq. (40): `heavisideHalfDerivPos`, `heavisideHalfDerivDist`,
-    `fourierPhysCLM_heavisideHalfDerivDist`, `fourierPhysLizorkinEquiv_half_heavisideReal`,
-    `lizorkinDistFracDeriv_half_heavisideReal`.
-  * Eq. (41): `derivCLM_heavisideReal`, `lizorkinDistFracDeriv_half_delta_zero`,
-    `hasDerivAt_heavisideHalfDerivPos`,
+* `Generalized_Fourier_Fresnel.tex` (`arXiv:1912.11614v1`), Section IV (Eqs. (40)–(47),
+  `Generalized_Fourier_Fresnel.tex:237-287`):
+  * Eq. (40) (`Generalized_Fourier_Fresnel.tex:239-245`): `heavisideHalfDerivPos`,
+    `heavisideHalfDerivDist`, `fourierPhysCLM_heavisideHalfDerivDist`,
+    `fourierPhysLizorkinEquiv_half_heavisideReal`, `lizorkinDistFracDeriv_half_heavisideReal`.
+  * Eq. (41) (`Generalized_Fourier_Fresnel.tex:247-251`): `derivCLM_heavisideReal`,
+    `lizorkinDistFracDeriv_half_delta_zero`, `hasDerivAt_heavisideHalfDerivPos`,
     `derivCLM_heavisideHalfDerivDist_apply_of_tsupport_subset_Ioi`.
-  * Eqs. (42)–(43): `fourierPhysCLM_constDist`, `toLizorkin_constDist_eq_zero`,
-    `tendsto_fracDerivMultiplier_zero`, `lizorkinDistFracDeriv_constDist`.
-  * Eqs. (44)–(45), (47): `fourierPhysCLM_monomialDist`, `iteratedDeriv_real_pow`,
-    `iteratedDeriv_real_zpow_neg`.
+  * Eqs. (42)–(43) (`Generalized_Fourier_Fresnel.tex:252-261`): `fourierPhysCLM_constDist`,
+    `toLizorkin_constDist_eq_zero`, `tendsto_fracDerivMultiplier_zero`,
+    `tendsto_constDist_mollified_zero`, `tendsto_constDist_mollified_order_zero`,
+    `lizorkinDistFracDeriv_constDist`.
+  * Eqs. (44)–(45), (47) (`Generalized_Fourier_Fresnel.tex:262-287`):
+    `fourierPhysCLM_monomialDist`, `smul_coord_pow_iterated_derivCLM_delta_zero`,
+    `iterated_derivCLM_monomialDist`, `iteratedDeriv_real_pow`, `iteratedDeriv_real_zpow_neg`.
 
 ## Formalization notes
 
-* In Eq. (41), $\partial(1/\sqrt{\pi x})$ is written $-2/\sqrt{\pi}\,x^{-3/2}$ instead of
-  $-1/(2\sqrt{\pi})\,x^{-3/2}$, and the global distributional derivative of
-  $\Theta(x)/\sqrt{\pi x}$ requires Hadamard finite-part regularization at $x = 0$;
+* In Eq. (41) (`Generalized_Fourier_Fresnel.tex:249-251`), $\partial(1/\sqrt{\pi x})$ is written
+  $-2/\sqrt{\pi}\,x^{-3/2}$ instead of $-1/(2\sqrt{\pi})\,x^{-3/2}$, and the global distributional
+  derivative of $\Theta(x)/\sqrt{\pi x}$ requires Hadamard finite-part regularization at $x = 0$;
   `lizorkinDistFracDeriv_half_delta_zero` establishes $\partial^{1/2}\delta_0 = \partial(\Theta(x)/
   \sqrt{\pi x})$ globally in $\mathcal{Z}^\prime(\mathbb{R}, \mathbb{C})$, while
   `hasDerivAt_heavisideHalfDerivPos` and
   `derivCLM_heavisideHalfDerivDist_apply_of_tsupport_subset_Ioi` identify it with
   $-(1/(2\sqrt{\pi})) x^{-3/2}$ on $(0, \infty)$.
+* In Eq. (45) (`Generalized_Fourier_Fresnel.tex:272`), the prefactor outside
+  $\mathcal{F}^{-1}(\cdots)$ is printed as $n! / m!$ instead of $n! / (n - m)!$;
+  `iterated_derivCLM_monomialDist` and `iteratedDeriv_real_pow` prove the exact identity with
+  $n! / (n - m)!$ both in $\mathcal{S}^\prime(\mathbb{R}, \mathbb{C})$ and pointwise.
 -/
 
 public section
@@ -874,6 +885,256 @@ theorem lizorkinDistFracDeriv_constDist (c : ℂ) {α : ℝ} (_hα : 0 < α) :
     lizorkinDistFracDeriv α (TemperedDistribution.toLizorkin (constDist c)) = 0 := by
   rw [toLizorkin_constDist_eq_zero, map_zero]
 
+private lemma norm_fracDerivMultiplier_of_pos_order {α : ℝ} (hα : 0 < α) (k : ℝ) :
+    ‖fracDerivMultiplier α k‖ = |k| ^ α := by
+  rcases eq_or_ne k 0 with rfl | hk
+  · simp [Real.zero_rpow hα.ne']
+  · rcases lt_or_gt_of_ne hk with hlt | hgt
+    · have hm : 0 < -k := neg_pos.mpr hlt
+      have hk_eq : k = -(-k) := (neg_neg k).symm
+      conv_lhs => rw [hk_eq]
+      rw [fracDerivMultiplier_of_neg α hm, norm_mul, Complex.norm_real, abs_of_neg hlt,
+        Complex.norm_exp]
+      have hre : (-Complex.I * (α : ℂ) * (Real.pi : ℂ) / 2).re = 0 := by simp
+      rw [hre, Real.exp_zero, mul_one]
+      exact Real.norm_of_nonneg (Real.rpow_nonneg hm.le α)
+    · rw [fracDerivMultiplier_of_pos α hgt, norm_mul, Complex.norm_real, abs_of_pos hgt,
+        Complex.norm_exp]
+      have hre : (Complex.I * (α : ℂ) * (Real.pi : ℂ) / 2).re = 0 := by simp
+      rw [hre, Real.exp_zero, mul_one]
+      exact Real.norm_of_nonneg (Real.rpow_nonneg hgt.le α)
+
+private lemma integrable_rpow_abs_mul_exp_neg_sq {α : ℝ} (hα : 0 < α) :
+    Integrable (fun u : ℝ ↦ |u| ^ α * Real.exp (-(u ^ 2))) := by
+  let N : ℕ := Nat.ceil α
+  have hdom_int : Integrable
+      (fun u : ℝ ↦ (2 + (2 : ℝ) ^ N * (N.factorial : ℝ)) * Real.exp (-(1 / 2 : ℝ) * u ^ 2)) :=
+    (integrable_exp_neg_mul_sq (by norm_num : (0 : ℝ) < 1 / 2)).const_mul _
+  refine hdom_int.mono' ((continuous_abs.rpow_const (fun _ ↦ Or.inr hα.le)).mul
+      (Real.continuous_exp.comp (continuous_neg.comp (continuous_pow 2)))).aestronglyMeasurable
+    (Eventually.of_forall fun u ↦ ?_)
+  have hu_nn : 0 ≤ |u| ^ α := Real.rpow_nonneg (abs_nonneg u) α
+  have hpow : |u| ^ α ≤ 2 + (u ^ 2) ^ N := by
+    by_cases h1 : |u| ≤ 1
+    · have := Real.rpow_le_one (abs_nonneg u) h1 hα.le
+      linarith [pow_nonneg (sq_nonneg u) N]
+    · have hlt : 1 < |u| := lt_of_not_ge h1
+      have hleN : α ≤ (N : ℝ) := Nat.le_ceil α
+      have h1' : |u| ^ α ≤ |u| ^ (N : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le hlt.le hleN
+      rw [Real.rpow_natCast] at h1'
+      have hsq : |u| ^ N ≤ |u| ^ (2 * N) := pow_le_pow_right₀ hlt.le (by omega)
+      have h2n : |u| ^ (2 * N) = (u ^ 2) ^ N := by rw [pow_mul, sq_abs]
+      linarith
+  have hexp_bound : (u ^ 2) ^ N * Real.exp (-(u ^ 2) / 2) ≤ (2 : ℝ) ^ N * (N.factorial : ℝ) := by
+    have hfac := Real.pow_div_factorial_le_exp (u ^ 2 / 2) (by positivity) N
+    have hdiv : (u ^ 2 / 2) ^ N / (N.factorial : ℝ) =
+        ((u ^ 2) ^ N / ((2 : ℝ) ^ N * (N.factorial : ℝ))) := by
+      rw [div_pow]; ring
+    rw [hdiv, div_le_iff₀ (by positivity)] at hfac
+    have hpos : 0 < Real.exp (u ^ 2 / 2) := Real.exp_pos _
+    rw [show -(u ^ 2) / 2 = -(u ^ 2 / 2) by ring, Real.exp_neg, ← div_eq_mul_inv,
+      div_le_iff₀ hpos]
+    calc (u ^ 2) ^ N ≤ Real.exp (u ^ 2 / 2) * ((2 : ℝ) ^ N * (N.factorial : ℝ)) := hfac
+      _ = (2 : ℝ) ^ N * (N.factorial : ℝ) * Real.exp (u ^ 2 / 2) := by ring
+  have hexp_split : Real.exp (-(u ^ 2)) =
+      Real.exp (-(u ^ 2) / 2) * Real.exp (-(1 / 2 : ℝ) * u ^ 2) := by
+    rw [← Real.exp_add]; congr 1; ring
+  rw [Real.norm_of_nonneg (mul_nonneg hu_nn (Real.exp_pos _).le)]
+  calc |u| ^ α * Real.exp (-(u ^ 2))
+      ≤ (2 + (u ^ 2) ^ N) * Real.exp (-(u ^ 2)) := by gcongr
+    _ = 2 * Real.exp (-(u ^ 2)) + ((u ^ 2) ^ N * Real.exp (-(u ^ 2) / 2)) *
+          Real.exp (-(1 / 2 : ℝ) * u ^ 2) := by
+        rw [hexp_split]; ring
+    _ ≤ 2 * Real.exp (-(1 / 2 : ℝ) * u ^ 2) +
+          ((2 : ℝ) ^ N * (N.factorial : ℝ)) * Real.exp (-(1 / 2 : ℝ) * u ^ 2) := by
+        gcongr
+        nlinarith [sq_nonneg u]
+    _ = (2 + (2 : ℝ) ^ N * (N.factorial : ℝ)) * Real.exp (-(1 / 2 : ℝ) * u ^ 2) := by ring
+
+private lemma measurable_fracDerivMultiplier (α : ℝ) : Measurable (fracDerivMultiplier α) := by
+  have hfun : fracDerivMultiplier α =
+      fun k : ℝ ↦ if k = 0 then 0 else
+        Complex.exp ((α : ℂ) * Complex.log (Complex.I * (k : ℂ))) :=
+    funext fun k ↦ fracDerivMultiplier_def α k
+  rw [hfun]
+  refine Measurable.ite (measurableSet_singleton 0) measurable_const ?_
+  exact Complex.continuous_exp.measurable.comp
+    (measurable_const.mul (Complex.measurable_log.comp
+      (measurable_const.mul Complex.continuous_ofReal.measurable)))
+
+private lemma change_of_var_gaussian_mollifier (α : ℝ) (c : ℂ) (φ : 𝓢(ℝ, ℂ))
+    {ε : ℝ} (hε : 0 < ε) :
+    (∫ k : ℝ, (2 * Real.pi * c) * fracDerivMultiplier α k *
+        (((Real.sqrt Real.pi * ε)⁻¹ * Real.exp (-(k / ε) ^ 2) : ℝ) : ℂ) *
+        SchwartzMap.fourierPhysInvCLM ℝ ℂ φ k) =
+      (2 * Real.pi * c / (Real.sqrt Real.pi : ℂ)) *
+        ∫ u : ℝ, fracDerivMultiplier α (ε * u) * ((Real.exp (-(u ^ 2)) : ℝ) : ℂ) *
+          SchwartzMap.fourierPhysInvCLM ℝ ℂ φ (ε * u) := by
+  let g : ℝ → ℂ := fun k ↦ (2 * Real.pi * c) * fracDerivMultiplier α k *
+    (((Real.sqrt Real.pi * ε)⁻¹ * Real.exp (-(k / ε) ^ 2) : ℝ) : ℂ) *
+    SchwartzMap.fourierPhysInvCLM ℝ ℂ φ k
+  have hcomp := Measure.integral_comp_mul_left g ε
+  have heq : (∫ k : ℝ, g k) = (ε : ℂ) * ∫ u : ℝ, g (ε * u) := by
+    have h1 : (∫ k : ℝ, g (ε * k)) = (ε : ℂ)⁻¹ * ∫ k : ℝ, g k := by
+      rw [hcomp, abs_inv, abs_of_pos hε, Complex.real_smul]; push_cast; rfl
+    calc ∫ k : ℝ, g k = (ε : ℂ) * ((ε : ℂ)⁻¹ * ∫ k : ℝ, g k) := by
+          field_simp [Complex.ofReal_ne_zero.mpr hε.ne']
+      _ = (ε : ℂ) * ∫ u : ℝ, g (ε * u) := by rw [h1]
+  rw [heq, ← integral_const_mul, ← integral_const_mul]
+  refine integral_congr_ae (Eventually.of_forall fun u ↦ ?_)
+  dsimp only [g]
+  have hsqrt : (Real.sqrt Real.pi : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr Real.pi_pos)
+  have heps : (ε : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hε.ne'
+  have hdiv : ε * u / ε = u := by field_simp [hε.ne']
+  rw [hdiv]
+  push_cast
+  field_simp [hsqrt, heps]
+
+/-- Genuine `𝓢'(ℝ, ℂ)` mollified Fourier-inversion vanishing for Eq. (43): regularizing
+`𝓕_phys [c] = 2π c δ₀` by the Gaussian approximation `g_ε(k) = (√π ε)⁻¹ exp(-(k/ε)²)` and
+multiplying by `(ik)^α` (`α > 0`), the inverse Fourier pairing against every `φ ∈ 𝓢(ℝ, ℂ)` tends
+to `0` as `ε → 0⁺` (independently of the value of `(ik)^α` at `k = 0`). -/
+theorem tendsto_constDist_mollified_zero {α : ℝ} (hα : 0 < α) (c : ℂ) (φ : 𝓢(ℝ, ℂ)) :
+    Tendsto
+      (fun ε : ℝ ↦ ∫ k : ℝ, (2 * Real.pi * c) * fracDerivMultiplier α k *
+        (((Real.sqrt Real.pi * ε)⁻¹ * Real.exp (-(k / ε) ^ 2) : ℝ) : ℂ) *
+        SchwartzMap.fourierPhysInvCLM ℝ ℂ φ k)
+      (𝓝[>] 0) (𝓝 0) := by
+  let ψ : 𝓢(ℝ, ℂ) := SchwartzMap.fourierPhysInvCLM ℝ ℂ φ
+  let F : ℝ → ℝ → ℂ := fun ε u ↦
+    fracDerivMultiplier α (ε * u) * ((Real.exp (-(u ^ 2)) : ℝ) : ℂ) * ψ (ε * u)
+  have hcongr : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+      (∫ k : ℝ, (2 * Real.pi * c) * fracDerivMultiplier α k *
+        (((Real.sqrt Real.pi * ε)⁻¹ * Real.exp (-(k / ε) ^ 2) : ℝ) : ℂ) * ψ k) =
+        (2 * Real.pi * c / (Real.sqrt Real.pi : ℂ)) * ∫ u : ℝ, F ε u := by
+    filter_upwards [self_mem_nhdsWithin] with ε hε
+    exact change_of_var_gaussian_mollifier α c φ hε
+  rw [tendsto_congr' hcongr]
+  have hF_int : Tendsto (fun ε : ℝ ↦ ∫ u : ℝ, F ε u) (𝓝[>] 0) (𝓝 (∫ _ : ℝ, (0 : ℂ))) := by
+    refine tendsto_integral_filter_of_dominated_convergence
+      (fun u : ℝ ↦ (|u| ^ α * Real.exp (-(u ^ 2))) * SchwartzMap.seminorm ℝ 0 0 ψ)
+      ?_ ?_ ?_ ?_
+    · filter_upwards [self_mem_nhdsWithin] with ε _
+      have hmeas_mul : Measurable (fun u : ℝ ↦ fracDerivMultiplier α (ε * u)) :=
+        (measurable_fracDerivMultiplier α).comp (measurable_const.mul measurable_id)
+      have hmeas_exp : Measurable (fun u : ℝ ↦ ((Real.exp (-(u ^ 2)) : ℝ) : ℂ)) :=
+        Complex.continuous_ofReal.measurable.comp
+          (Real.continuous_exp.comp (continuous_neg.comp (continuous_pow 2))).measurable
+      exact ((hmeas_mul.mul hmeas_exp).mul
+        (ψ.continuous.measurable.comp (measurable_const.mul measurable_id))).aestronglyMeasurable
+    · filter_upwards [Ioo_mem_nhdsGT (zero_lt_one)] with ε hε
+      refine Eventually.of_forall fun u ↦ ?_
+      dsimp only [F]
+      have hψ_le : ‖ψ (ε * u)‖ ≤ SchwartzMap.seminorm ℝ 0 0 ψ := by
+        simpa [iteratedFDeriv_zero_eq_comp] using ψ.le_seminorm ℝ 0 0 (ε * u)
+      have hm_le : ‖fracDerivMultiplier α (ε * u)‖ ≤ |u| ^ α := by
+        rw [norm_fracDerivMultiplier_of_pos_order hα, abs_mul, abs_of_pos hε.1,
+          Real.mul_rpow hε.1.le (abs_nonneg u)]
+        calc ε ^ α * |u| ^ α ≤ 1 * |u| ^ α := by
+              gcongr
+              exact Real.rpow_le_one hε.1.le hε.2.le hα.le
+          _ = |u| ^ α := one_mul _
+      rw [norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
+      exact mul_le_mul (mul_le_mul_of_nonneg_right hm_le (Real.exp_pos _).le)
+        hψ_le (norm_nonneg _) (mul_nonneg (Real.rpow_nonneg (abs_nonneg u) α) (Real.exp_pos _).le)
+    · exact (integrable_rpow_abs_mul_exp_neg_sq hα).mul_const _
+    · refine Eventually.of_forall fun u ↦ ?_
+      dsimp only [F]
+      have hmul : Tendsto (fun ε : ℝ ↦ ε * u) (𝓝[>] 0) (𝓝 0) := by
+        have := ((continuous_id.mul_const u).continuousAt (x := 0)).tendsto
+        simpa using this.mono_left nhdsWithin_le_nhds
+      have hm_lim : Tendsto (fun ε : ℝ ↦ fracDerivMultiplier α (ε * u)) (𝓝[>] 0) (𝓝 0) := by
+        have h := (continuousAt_fracDerivMultiplier_zero hα).tendsto.comp hmul
+        rw [fracDerivMultiplier_zero] at h
+        exact h
+      have hψ_lim : Tendsto (fun ε : ℝ ↦ ψ (ε * u)) (𝓝[>] 0) (𝓝 (ψ 0)) :=
+        ψ.continuous.continuousAt.tendsto.comp hmul
+      convert (hm_lim.mul_const ((Real.exp (-(u ^ 2)) : ℝ) : ℂ)).mul hψ_lim using 2
+      simp
+  simpa using hF_int.const_mul (2 * Real.pi * c / (Real.sqrt Real.pi : ℂ))
+
+/-- Contrast witness in `𝓢'(ℝ, ℂ)` at order `α = 0`: under the same Gaussian mollification of
+`𝓕_phys [c] = 2π c δ₀`, multiplying by `(ik)^0` recovers `constDist c φ` as `ε → 0⁺`. -/
+theorem tendsto_constDist_mollified_order_zero (c : ℂ) (φ : 𝓢(ℝ, ℂ)) :
+    Tendsto
+      (fun ε : ℝ ↦ ∫ k : ℝ, (2 * Real.pi * c) * fracDerivMultiplier 0 k *
+        (((Real.sqrt Real.pi * ε)⁻¹ * Real.exp (-(k / ε) ^ 2) : ℝ) : ℂ) *
+        SchwartzMap.fourierPhysInvCLM ℝ ℂ φ k)
+      (𝓝[>] 0) (𝓝 (constDist c φ)) := by
+  let ψ : 𝓢(ℝ, ℂ) := SchwartzMap.fourierPhysInvCLM ℝ ℂ φ
+  let F : ℝ → ℝ → ℂ := fun ε u ↦
+    fracDerivMultiplier 0 (ε * u) * ((Real.exp (-(u ^ 2)) : ℝ) : ℂ) * ψ (ε * u)
+  have hcongr : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+      (∫ k : ℝ, (2 * Real.pi * c) * fracDerivMultiplier 0 k *
+        (((Real.sqrt Real.pi * ε)⁻¹ * Real.exp (-(k / ε) ^ 2) : ℝ) : ℂ) * ψ k) =
+        (2 * Real.pi * c / (Real.sqrt Real.pi : ℂ)) * ∫ u : ℝ, F ε u := by
+    filter_upwards [self_mem_nhdsWithin] with ε hε
+    exact change_of_var_gaussian_mollifier 0 c φ hε
+  rw [tendsto_congr' hcongr]
+  have hF_int : Tendsto (fun ε : ℝ ↦ ∫ u : ℝ, F ε u) (𝓝[>] 0)
+      (𝓝 (∫ u : ℝ, ((Real.exp (-(u ^ 2)) : ℝ) : ℂ) * ψ 0)) := by
+    refine tendsto_integral_filter_of_dominated_convergence
+      (fun u : ℝ ↦ Real.exp (-(u ^ 2)) * SchwartzMap.seminorm ℝ 0 0 ψ) ?_ ?_ ?_ ?_
+    · filter_upwards [self_mem_nhdsWithin] with ε _
+      have hmeas_mul : Measurable (fun u : ℝ ↦ fracDerivMultiplier 0 (ε * u)) :=
+        (measurable_fracDerivMultiplier 0).comp (measurable_const.mul measurable_id)
+      have hmeas_exp : Measurable (fun u : ℝ ↦ ((Real.exp (-(u ^ 2)) : ℝ) : ℂ)) :=
+        Complex.continuous_ofReal.measurable.comp
+          (Real.continuous_exp.comp (continuous_neg.comp (continuous_pow 2))).measurable
+      exact ((hmeas_mul.mul hmeas_exp).mul
+        (ψ.continuous.measurable.comp (measurable_const.mul measurable_id))).aestronglyMeasurable
+    · filter_upwards [self_mem_nhdsWithin] with ε hε
+      filter_upwards [compl_mem_ae_iff.mpr (measure_singleton (0 : ℝ))] with u hu
+      dsimp only [F]
+      have hne : ε * u ≠ 0 := mul_ne_zero hε.ne' hu
+      have hm1 : fracDerivMultiplier 0 (ε * u) = 1 := by
+        rw [fracDerivMultiplier_of_ne_zero 0 hne]; simp
+      have hψ_le : ‖ψ (ε * u)‖ ≤ SchwartzMap.seminorm ℝ 0 0 ψ := by
+        simpa [iteratedFDeriv_zero_eq_comp] using ψ.le_seminorm ℝ 0 0 (ε * u)
+      rw [hm1, one_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
+      exact mul_le_mul_of_nonneg_left hψ_le (Real.exp_pos _).le
+    · have hexp : (fun u : ℝ ↦ Real.exp (-(u ^ 2)) * SchwartzMap.seminorm ℝ 0 0 ψ) =
+          fun u : ℝ ↦ Real.exp (-1 * u ^ 2) * SchwartzMap.seminorm ℝ 0 0 ψ := by
+        ext u; ring_nf
+      rw [hexp]
+      exact (integrable_exp_neg_mul_sq zero_lt_one).mul_const _
+    · filter_upwards [compl_mem_ae_iff.mpr (measure_singleton (0 : ℝ))] with u hu
+      dsimp only [F]
+      have hm_lim : Tendsto (fun ε : ℝ ↦ fracDerivMultiplier 0 (ε * u)) (𝓝[>] 0) (𝓝 1) := by
+        refine tendsto_const_nhds.congr' ?_
+        filter_upwards [self_mem_nhdsWithin] with ε hε
+        rw [fracDerivMultiplier_of_ne_zero 0 (mul_ne_zero hε.ne' hu)]; simp
+      have hmul : Tendsto (fun ε : ℝ ↦ ε * u) (𝓝[>] 0) (𝓝 0) := by
+        have := ((continuous_id.mul_const u).continuousAt (x := 0)).tendsto
+        simpa using this.mono_left nhdsWithin_le_nhds
+      have hψ_lim : Tendsto (fun ε : ℝ ↦ ψ (ε * u)) (𝓝[>] 0) (𝓝 (ψ 0)) :=
+        ψ.continuous.continuousAt.tendsto.comp hmul
+      convert (hm_lim.mul_const ((Real.exp (-(u ^ 2)) : ℝ) : ℂ)).mul hψ_lim using 2
+      simp
+  have hgauss : (∫ u : ℝ, ((Real.exp (-(u ^ 2)) : ℝ) : ℂ) * ψ 0) =
+      (Real.sqrt Real.pi : ℂ) * ψ 0 := by
+    rw [integral_mul_const, integral_complex_ofReal]
+    have hg := integral_gaussian (1 : ℝ)
+    simp only [div_one] at hg
+    rw [show (fun u : ℝ ↦ Real.exp (-(u ^ 2))) = (fun u : ℝ ↦ Real.exp (-1 * u ^ 2)) by
+      ext u; ring_nf, hg]
+  have hψ0 : ψ 0 = (2 * Real.pi : ℂ)⁻¹ * ∫ x : ℝ, φ x := by
+    dsimp only [ψ]
+    rw [SchwartzMap.fourierPhysInvCLM_apply_eq_integral]
+    simp [Module.finrank_self, Complex.real_smul]
+  have htarget : (2 * Real.pi * c / (Real.sqrt Real.pi : ℂ)) * ((Real.sqrt Real.pi : ℂ) * ψ 0) =
+      constDist c φ := by
+    have hsqrt : (Real.sqrt Real.pi : ℂ) ≠ 0 :=
+      Complex.ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr Real.pi_pos)
+    have hpi : (2 * (Real.pi : ℂ)) ≠ 0 :=
+      mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_pos.ne')
+    rw [hψ0, constDist_apply]
+    field_simp [hsqrt, hpi]
+  rw [← htarget]
+  exact (hF_int.const_mul (2 * Real.pi * c / (Real.sqrt Real.pi : ℂ))).trans (by rw [hgauss])
+
 /-- Fourier transform of the monomial distribution `x^n` (Eq. (44)):
 `𝓕_phys [x^n] = 2π i^n (d^n/dk^n) δ₀`. -/
 theorem fourierPhysCLM_monomialDist (n : ℕ) :
@@ -891,6 +1152,196 @@ theorem fourierPhysCLM_monomialDist (n : ℕ) :
     | zero => simp
     | succ k ihk => rw [Function.iterate_succ_apply', ihk, map_smul, Function.iterate_succ_apply']
   rw [hcomm, smul_comm]
+
+private lemma smul_coord_derivCLM (u : 𝓢'(ℝ, ℂ)) :
+    TemperedDistribution.smulLeftCLM ℂ (fun k : ℝ ↦ (k : ℂ)) (TemperedDistribution.derivCLM ℂ u) =
+      TemperedDistribution.derivCLM ℂ
+        (TemperedDistribution.smulLeftCLM ℂ (fun k : ℝ ↦ (k : ℂ)) u) - u := by
+  ext φ
+  rw [TemperedDistribution.smulLeftCLM_apply_apply, TemperedDistribution.derivCLM_apply_apply,
+    sub_apply, TemperedDistribution.derivCLM_apply_apply,
+    TemperedDistribution.smulLeftCLM_apply_apply]
+  have hderiv : SchwartzMap.derivCLM ℂ ℂ
+      (SchwartzMap.smulLeftCLM ℂ (fun k : ℝ ↦ (k : ℂ)) φ) =
+      φ + SchwartzMap.smulLeftCLM ℂ (fun k : ℝ ↦ (k : ℂ)) (SchwartzMap.derivCLM ℂ ℂ φ) := by
+    ext x
+    have hk : HasDerivAt (fun t : ℝ ↦ (t : ℂ)) 1 x := Complex.ofRealCLM.hasDerivAt
+    have hφ : HasDerivAt (φ : ℝ → ℂ) (SchwartzMap.derivCLM ℂ ℂ φ x) x := φ.hasDerivAt x
+    have hmul : HasDerivAt (fun t : ℝ ↦ (t : ℂ) * φ t)
+        (1 * φ x + (x : ℂ) * SchwartzMap.derivCLM ℂ ℂ φ x) x := hk.mul hφ
+    change deriv (fun t : ℝ ↦ (SchwartzMap.smulLeftCLM ℂ (fun k : ℝ ↦ (k : ℂ)) φ) t) x = _
+    have hfun : (fun t : ℝ ↦ (SchwartzMap.smulLeftCLM ℂ (fun k : ℝ ↦ (k : ℂ)) φ) t) =
+        fun t : ℝ ↦ (t : ℂ) * φ t := by
+      ext t; rw [SchwartzMap.smulLeftCLM_apply_apply hasTemperateGrowth_coord_complex]; rfl
+    rw [hfun, hmul.deriv, one_mul, add_apply,
+      SchwartzMap.smulLeftCLM_apply_apply hasTemperateGrowth_coord_complex, smul_eq_mul]
+  rw [hderiv]
+  simp only [map_neg, map_add]
+  ring
+
+private lemma smul_coord_iterated_derivCLM_delta_zero (n : ℕ) :
+    TemperedDistribution.smulLeftCLM ℂ (fun k : ℝ ↦ (k : ℂ))
+        ((TemperedDistribution.derivCLM ℂ)^[n] (TemperedDistribution.delta (0 : ℝ))) =
+      if n = 0 then 0 else (-(n : ℂ)) •
+        ((TemperedDistribution.derivCLM ℂ)^[n - 1] (TemperedDistribution.delta (0 : ℝ))) := by
+  induction n with
+  | zero =>
+    simp only [Function.iterate_zero_apply, ↓reduceIte]
+    ext φ
+    rw [TemperedDistribution.smulLeftCLM_apply_apply, TemperedDistribution.delta_apply,
+      SchwartzMap.smulLeftCLM_apply_apply hasTemperateGrowth_coord_complex]
+    simp
+  | succ n ihn =>
+    rw [Function.iterate_succ_apply', smul_coord_derivCLM, ihn]
+    simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.add_sub_cancel]
+    by_cases hn : n = 0
+    · subst hn
+      simp [Function.iterate_zero_apply]
+    · simp only [hn, ↓reduceIte, map_smul]
+      have hsucc : n = (n - 1) + 1 := (Nat.succ_pred_eq_of_pos (Nat.pos_of_ne_zero hn)).symm
+      have hstep : TemperedDistribution.derivCLM ℂ
+          ((TemperedDistribution.derivCLM ℂ)^[n - 1] (TemperedDistribution.delta (0 : ℝ))) =
+          (TemperedDistribution.derivCLM ℂ)^[n] (TemperedDistribution.delta (0 : ℝ)) := by
+        conv_rhs => rw [hsucc, Function.iterate_succ_apply']
+      rw [hstep]
+      ext φ
+      simp only [sub_apply, smul_apply, smul_eq_mul, Nat.cast_add, Nat.cast_one]
+      ring
+
+/-- Coordinate power identity for derivatives of the Dirac delta distribution (Eq. (45)):
+`k^m • δ₀^{(n)} = (-1)^m (n! / (n - m)!) • δ₀^{(n - m)}` for `m ≤ n`. -/
+theorem smul_coord_pow_iterated_derivCLM_delta_zero {m n : ℕ} (hmn : m ≤ n) :
+    TemperedDistribution.smulLeftCLM ℂ (fun k : ℝ ↦ (k : ℂ) ^ m)
+        ((TemperedDistribution.derivCLM ℂ)^[n] (TemperedDistribution.delta (0 : ℝ))) =
+      ((-1 : ℂ) ^ m * ((n.factorial / (n - m).factorial : ℕ) : ℂ)) •
+        ((TemperedDistribution.derivCLM ℂ)^[n - m] (TemperedDistribution.delta (0 : ℝ))) := by
+  induction m generalizing n with
+  | zero =>
+    have h1 : (fun k : ℝ ↦ (k : ℂ) ^ 0) = fun _ ↦ (1 : ℂ) := funext fun _ ↦ pow_zero _
+    rw [h1, TemperedDistribution.smulLeftCLM_const (F := ℂ) (1 : ℂ), one_smul, pow_zero,
+      Nat.sub_zero, Nat.div_self (Nat.factorial_pos n), Nat.cast_one, mul_one, one_smul]
+  | succ m ihm =>
+    have hm1 : m ≤ n := by omega
+    have hpow : (fun k : ℝ ↦ (k : ℂ) ^ (m + 1)) =
+        (fun k : ℝ ↦ (k : ℂ)) * (fun k : ℝ ↦ (k : ℂ) ^ m) :=
+      funext fun k ↦ pow_succ' (k : ℂ) m
+    rw [hpow, ← TemperedDistribution.smulLeftCLM_smulLeftCLM_apply
+      hasTemperateGrowth_coord_complex (hasTemperateGrowth_coord_pow m),
+      smul_coord_iterated_derivCLM_delta_zero n]
+    have hn_pos : n ≠ 0 := by omega
+    simp only [hn_pos, ↓reduceIte, map_smul, ihm (by omega : m ≤ n - 1)]
+    rw [show n - 1 - m = n - (m + 1) by omega, smul_smul]
+    congr 1
+    have hdvd1 : (n - (m + 1)).factorial ∣ (n - 1).factorial :=
+      Nat.factorial_dvd_factorial (by omega)
+    have hfacn : n.factorial = n * (n - 1).factorial := by
+      conv_lhs => rw [← Nat.succ_pred_eq_of_pos (Nat.pos_of_ne_zero hn_pos)]
+      rw [Nat.factorial_succ, Nat.pred_eq_sub_one,
+        Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hn_pos)]
+    have hdiv_rel : n * ((n - 1).factorial / (n - (m + 1)).factorial) =
+        n.factorial / (n - (m + 1)).factorial := by
+      have h1 : (n - 1).factorial / (n - (m + 1)).factorial * (n - (m + 1)).factorial =
+          (n - 1).factorial := Nat.div_mul_cancel hdvd1
+      have h2 : n.factorial / (n - (m + 1)).factorial * (n - (m + 1)).factorial =
+          n.factorial := Nat.div_mul_cancel (Nat.factorial_dvd_factorial (by omega))
+      have hpos : 0 < (n - (m + 1)).factorial := Nat.factorial_pos _
+      nlinarith
+    have hcast : ((n : ℂ) * (((n - 1).factorial / (n - (m + 1)).factorial : ℕ) : ℂ)) =
+        ((n.factorial / (n - (m + 1)).factorial : ℕ) : ℂ) := by
+      exact_mod_cast hdiv_rel
+    calc -(n : ℂ) * ((-1 : ℂ) ^ m * (((n - 1).factorial / (n - (m + 1)).factorial : ℕ) : ℂ))
+        = (-1 : ℂ) ^ (m + 1) *
+            ((n : ℂ) * (((n - 1).factorial / (n - (m + 1)).factorial : ℕ) : ℂ)) := by
+          rw [pow_succ]; ring
+      _ = (-1 : ℂ) ^ (m + 1) * ((n.factorial / (n - (m + 1)).factorial : ℕ) : ℂ) := by
+          rw [hcast]
+
+/-- Coordinate power identity for derivatives of the Dirac delta distribution when `n < m`:
+`k^m • δ₀^{(n)} = 0`. -/
+theorem smul_coord_pow_iterated_derivCLM_delta_zero_of_lt {m n : ℕ} (hnm : n < m) :
+    TemperedDistribution.smulLeftCLM ℂ (fun k : ℝ ↦ (k : ℂ) ^ m)
+        ((TemperedDistribution.derivCLM ℂ)^[n] (TemperedDistribution.delta (0 : ℝ))) = 0 := by
+  have hle : n + 1 ≤ m := hnm
+  obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le hle
+  have hpow : (fun k : ℝ ↦ (k : ℂ) ^ (n + 1 + r)) =
+      ((fun k : ℝ ↦ (k : ℂ) ^ n) * (fun k : ℝ ↦ (k : ℂ))) *
+        (fun k : ℝ ↦ (k : ℂ) ^ r) := by
+    ext k; simp only [Pi.mul_apply]; ring
+  rw [hpow,
+    ← TemperedDistribution.smulLeftCLM_smulLeftCLM_apply
+      ((hasTemperateGrowth_coord_pow n).mul hasTemperateGrowth_coord_complex)
+      (hasTemperateGrowth_coord_pow r),
+    ← TemperedDistribution.smulLeftCLM_smulLeftCLM_apply (hasTemperateGrowth_coord_pow n)
+      hasTemperateGrowth_coord_complex,
+    smul_coord_pow_iterated_derivCLM_delta_zero (m := n) (n := n) le_rfl, map_smul, map_smul,
+    smul_coord_iterated_derivCLM_delta_zero (n - n)]
+  simp
+
+/-- Distributional `m`-th derivative of the monomial distribution `x^n` in `𝓢'(ℝ, ℂ)` for `m ≤ n`
+(Eq. (45)): `(d^m/dx^m) x^n = (n! / (n - m)!) x^{n - m}`. -/
+theorem iterated_derivCLM_monomialDist {m n : ℕ} (hmn : m ≤ n) :
+    (TemperedDistribution.derivCLM ℂ)^[m]
+        (TemperedDistribution.smulLeftCLM ℂ (fun x : ℝ ↦ (x : ℂ) ^ n)
+          MeasureTheory.volume.toTemperedDistribution) =
+      (((n.factorial / (n - m).factorial : ℕ) : ℂ)) •
+        (TemperedDistribution.smulLeftCLM ℂ (fun x : ℝ ↦ (x : ℂ) ^ (n - m))
+          MeasureTheory.volume.toTemperedDistribution) := by
+  rw [← TemperedDistribution.fourierPhysInvCLM_fourierPhysCLM ℝ ℂ
+    ((TemperedDistribution.derivCLM ℂ)^[m] _),
+    ← TemperedDistribution.fourierPhysInvCLM_fourierPhysCLM ℝ ℂ (_ • _)]
+  congr 1
+  rw [fourierPhysCLM_iterated_derivCLM, fourierPhysCLM_monomialDist]
+  conv_rhs => rw [map_smul, fourierPhysCLM_monomialDist]
+  have hpow : (fun k : ℝ ↦ (Complex.I * (k : ℂ)) ^ m) =
+      (fun k : ℝ ↦ (k : ℂ) ^ m) * (fun _ : ℝ ↦ Complex.I ^ m) := by
+    ext k; rw [Pi.mul_apply, mul_pow, mul_comm]
+  rw [map_smul, map_smul, hpow,
+    ← TemperedDistribution.smulLeftCLM_smulLeftCLM_apply (hasTemperateGrowth_coord_pow m)
+      (Function.HasTemperateGrowth.const (Complex.I ^ m)),
+    TemperedDistribution.smulLeftCLM_const,
+    smul_coord_pow_iterated_derivCLM_delta_zero hmn]
+  have hI : Complex.I ^ m * Complex.I ^ n * (-1 : ℂ) ^ m = Complex.I ^ (n - m) := by
+    obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hmn
+    rw [show m + d - m = d by omega, pow_add]
+    calc Complex.I ^ m * (Complex.I ^ m * Complex.I ^ d) * (-1 : ℂ) ^ m
+        = (Complex.I ^ 2 * (-1 : ℂ)) ^ m * Complex.I ^ d := by
+          rw [mul_pow, ← pow_mul, pow_mul]; ring
+      _ = Complex.I ^ d := by simp [Complex.I_sq]
+  ext φ
+  simp only [smul_apply, smul_eq_mul]
+  calc (2 * (Real.pi : ℂ)) * (Complex.I ^ n * (Complex.I ^ m *
+          (((-1 : ℂ) ^ m * ((n.factorial / (n - m).factorial : ℕ) : ℂ)) *
+            ((TemperedDistribution.derivCLM ℂ)^[n - m] (TemperedDistribution.delta (0 : ℝ))) φ)))
+      = ((n.factorial / (n - m).factorial : ℕ) : ℂ) * ((2 * (Real.pi : ℂ)) *
+          ((Complex.I ^ m * Complex.I ^ n * (-1 : ℂ) ^ m) *
+            ((TemperedDistribution.derivCLM ℂ)^[n - m]
+              (TemperedDistribution.delta (0 : ℝ))) φ)) := by ring
+    _ = ((n.factorial / (n - m).factorial : ℕ) : ℂ) * ((2 * (Real.pi : ℂ)) *
+          (Complex.I ^ (n - m) *
+            ((TemperedDistribution.derivCLM ℂ)^[n - m]
+              (TemperedDistribution.delta (0 : ℝ))) φ)) := by rw [hI]
+
+/-- Distributional `m`-th derivative of `x^n` in `𝓢'(ℝ, ℂ)` vanishes when `n < m`. -/
+theorem iterated_derivCLM_monomialDist_of_lt {m n : ℕ} (hnm : n < m) :
+    (TemperedDistribution.derivCLM ℂ)^[m]
+        (TemperedDistribution.smulLeftCLM ℂ (fun x : ℝ ↦ (x : ℂ) ^ n)
+          MeasureTheory.volume.toTemperedDistribution) = 0 := by
+  rw [← TemperedDistribution.fourierPhysInvCLM_fourierPhysCLM ℝ ℂ
+    ((TemperedDistribution.derivCLM ℂ)^[m] _)]
+  have hzero : TemperedDistribution.fourierPhysCLM ℝ ℂ
+      ((TemperedDistribution.derivCLM ℂ)^[m]
+        (TemperedDistribution.smulLeftCLM ℂ (fun x : ℝ ↦ (x : ℂ) ^ n)
+          MeasureTheory.volume.toTemperedDistribution)) = 0 := by
+    rw [fourierPhysCLM_iterated_derivCLM, fourierPhysCLM_monomialDist]
+    have hpow : (fun k : ℝ ↦ (Complex.I * (k : ℂ)) ^ m) =
+        (fun k : ℝ ↦ (k : ℂ) ^ m) * (fun _ : ℝ ↦ Complex.I ^ m) := by
+      ext k; rw [Pi.mul_apply, mul_pow, mul_comm]
+    rw [map_smul, map_smul, hpow,
+      ← TemperedDistribution.smulLeftCLM_smulLeftCLM_apply (hasTemperateGrowth_coord_pow m)
+        (Function.HasTemperateGrowth.const (Complex.I ^ m)),
+      TemperedDistribution.smulLeftCLM_const,
+      smul_coord_pow_iterated_derivCLM_delta_zero_of_lt hnm, smul_zero, smul_zero, smul_zero]
+  rw [hzero, map_zero]
 
 /-- Integer-order derivative of `x^n` for `m ≤ n` (Eq. (45)):
 `(d^m/dx^m) x^n = (n! / (n - m)!) x^{n - m}`. -/
