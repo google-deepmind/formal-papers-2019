@@ -59,3 +59,7 @@ conditional conjecture hypotheses.
   functionals, and bounded-fan uniform continuity on
   $\{\alpha : \mathbb{N} \to \mathbb{N} \mid \forall i,\, \alpha_i \le \gamma_i\}$.
 - `## Formalization Notes`: formalization notes record (`None.`).
+
+## Related formalizations
+
+- **cj-xu/TContinuity (Agda formalization by Chuangjie Xu)** ([https://github.com/cj-xu/TContinuity](https://github.com/cj-xu/TContinuity)) — Author's original Agda formalization accompanying arXiv:1904.09794 (LMCS 16(1:22), 2020; HTML listing also at https://cj-xu.github.io/agda/TCont/index.html); this Lean 4 package is an independent AI-generated formalization from the paper.

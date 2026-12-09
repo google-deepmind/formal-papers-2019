@@ -37,6 +37,11 @@ classification:
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
+  - id: "https://github.com/cj-xu/TContinuity"
+    name: "cj-xu/TContinuity (Agda formalization by Chuangjie Xu)"
+    relationship: "independent"
+    url: "https://github.com/cj-xu/TContinuity"
+    note: "Author's original Agda formalization accompanying arXiv:1904.09794 (LMCS 16(1:22), 2020; HTML listing also at https://cj-xu.github.io/agda/TCont/index.html); this Lean 4 package is an independent AI-generated formalization from the paper."
 
 automation:
   methods:
