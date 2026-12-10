@@ -1,14 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Mathlib.Probability.Kernel.MeasurableLIntegral
-public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
-
-import Mathlib.MeasureTheory.Integral.Lebesgue.Add
-import Mathlib.Tactic.NormNum
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -19,6 +9,17 @@ import Mathlib.Tactic.NormNum
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Mathlib.Probability.Kernel.MeasurableLIntegral
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Metric
+
+import Mathlib.MeasureTheory.Integral.Lebesgue.Add
+import Mathlib.Tactic.NormNum
 
 /-!
 # Two-point lower bounds from a common submeasure

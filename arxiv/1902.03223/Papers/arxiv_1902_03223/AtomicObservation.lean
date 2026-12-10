@@ -1,12 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.AtomicNoise
-public import Papers.arxiv_1902_03223.Models
-public import Papers.arxiv_1902_03223.TwoPointLowerBound
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -17,6 +9,15 @@ public import Papers.arxiv_1902_03223.TwoPointLowerBound
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.AtomicNoise
+public import Papers.arxiv_1902_03223.Models
+public import Papers.arxiv_1902_03223.TwoPointLowerBound
 
 /-!
 # Atomic observations in the spiked covariance model
@@ -98,6 +99,7 @@ theorem atomicRawPathLaw_pair_zero_mass {p T : ℕ} (t : Fin T)
   have hs : MeasurableSet {z : Fin p → ℝ | z i = 0 ∧ z j = 0} :=
     (isClosed_eq (continuous_apply i) continuous_const).measurableSet.inter
       (isClosed_eq (continuous_apply j) continuous_const).measurableSet
+  -- Unfold the product path law and express the event as a time-evaluation preimage.
   change (Measure.pi fun _ : Fin T ↦ Measure.pi fun _ : Fin p ↦ atomicNoise)
     (Function.eval t ⁻¹' {z : Fin p → ℝ | z i = 0 ∧ z j = 0}) = _
   rw [← Measure.map_apply (measurable_pi_apply t) hs,
@@ -128,7 +130,8 @@ theorem atomic_path_common_submeasure {p k T : ℕ} {κ : ℝ}
     funext u
     by_cases hu : u = t
     · subst u
-      exact hplane (WithLp.toLp 2 (z t)) hz.1 hz.2
+      obtain ⟨hzi, hzj⟩ := hz
+      exact hplane (WithLp.toLp 2 (z t)) hzi hzj
     · simp only [atomicPathMap, hbefore u hu]
   obtain ⟨ν, hν₀, hν₁, hmass⟩ := exists_common_submeasure_of_map_eq_on
     (atomicRawPathLaw p T) (measurable_atomicPathMap A₀ σ)

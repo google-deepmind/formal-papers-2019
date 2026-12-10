@@ -1,18 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.NoiseInterop
-public import Papers.arxiv_1902_03223.CovarianceMoments
-public import Mathlib.Probability.ConditionalProbability
-
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Analysis.Matrix.Order
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -23,6 +9,21 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.NoiseInterop
+public import Papers.arxiv_1902_03223.CovarianceMoments
+public import Mathlib.Probability.ConditionalProbability
+
+import Mathlib.MeasureTheory.Measure.Real
+import Mathlib.Analysis.Matrix.Order
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-!
 # The actual conditional experiment for Oja's iteration

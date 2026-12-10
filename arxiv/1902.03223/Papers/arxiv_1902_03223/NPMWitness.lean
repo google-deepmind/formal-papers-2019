@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.NPMUpperBound
-public import Papers.arxiv_1902_03223.AtomicObservation
-public import Papers.arxiv_1902_03223.CoordinateRotation
-
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,20 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.NPMUpperBound
+public import Papers.arxiv_1902_03223.BalancedRegimeNonvacuity
+public import Papers.arxiv_1902_03223.AtomicObservation
+public import Papers.arxiv_1902_03223.CoordinateRotation
+
+import Mathlib.Analysis.SpecificLimits.Normed
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.Positivity
 
 /-!
 # Nonvacuous actual-model instances of the finite NPM theorem
@@ -75,12 +77,6 @@ private theorem witness_max_norm (D K : ℝ) (n : ℕ) (hn : 2 ≤ n) :
   rw [npmMaxNormScale_def, max_eq_left hn2, Nat.cast_pow, Real.log_pow]
   norm_num
   ring
-
-theorem tendsto_log_pow_nat_div (j : ℕ) :
-    Tendsto (fun n : ℕ ↦ Real.log (n : ℝ) ^ j / n) atTop (𝓝 0) := by
-  simpa only [Function.comp_def, one_mul, add_zero] using
-    (Real.tendsto_pow_log_div_mul_add_atTop 1 0 j one_ne_zero).comp
-    (tendsto_natCast_atTop_atTop (R := ℝ))
 
 theorem tendsto_witness_bernstein_ratio (D K : ℝ) :
     Tendsto (fun n : ℕ ↦ (npmMaxNormScale 3 1 (n ^ 2) D K 2 1 1 0) ^ 2 *

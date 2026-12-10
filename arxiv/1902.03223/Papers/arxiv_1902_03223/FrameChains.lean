@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.MatrixEvolution
@@ -34,12 +34,6 @@ noncomputable section
 
 open scoped Matrix InnerProductSpace
 
-private theorem euclidean_mul_apply {l m n : ℕ} (A : Matrix (Fin l) (Fin m) ℝ)
-    (B : Matrix (Fin m) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) :
-    (A * B).toEuclideanLin x = A.toEuclideanLin (B.toEuclideanLin x) := by
-  ext i
-  exact (congrFun (Matrix.mulVec_mulVec x.ofLp A B) i).symm
-
 /-- A lower singular-value bound on a frame controls every vector in its range. -/
 theorem frame_image_lower_bound {p k : ℕ} (hk : 0 < k)
     (F : Matrix (Fin p) (Fin p) ℝ) {Y : Matrix (Fin p) (Fin k) ℝ}
@@ -58,6 +52,23 @@ theorem matrix_range_mul_eq {p k r : ℕ} (F : Matrix (Fin p) (Fin p) ℝ)
     LinearMap.range (F * X).toEuclideanLin = LinearMap.range (F * Y).toEuclideanLin :=
   le_antisymm (matrix_range_transport F hrange.le le_rfl)
     (matrix_range_transport F hrange.ge le_rfl)
+
+/-- Cross-overlap of consecutive orthogonal eigenframes controls their projector drift. -/
+private theorem eigenframe_projector_drift_le {p k : ℕ} (hkp : k ≤ p)
+    {Q R : Matrix (Fin p) (Fin p) ℝ}
+    (hQ : Q ∈ Matrix.orthogonalGroup (Fin p) ℝ)
+    (hR : R ∈ Matrix.orthogonalGroup (Fin p) ℝ) {η : ℝ}
+    (hdrift : Matrix.spectralNorm
+      ((Matrix.complCols k hkp R)ᵀ * Matrix.topCols k hkp Q) ≤ η) :
+    Matrix.spectralNorm
+      (Matrix.topCols k hkp Q * (Matrix.topCols k hkp Q)ᵀ -
+        Matrix.topCols k hkp R * (Matrix.topCols k hkp R)ᵀ) ≤ η := by
+  rw [Matrix.spectralNorm_proj_sub_eq_spectralNorm_compl_transpose_mul
+    (Matrix.topCols_isOrthonormalCols k hkp hQ)
+    (Matrix.topCols_isOrthonormalCols k hkp hR)
+    (Matrix.complCols_isOrthonormalCols k hkp hR)
+    (Matrix.topCols_mul_transpose_add_complCols k hkp hR)]
+  exact hdrift
 
 /-- Step 1 of Theorem 20: backward construction yields an initial complement
 whose whole product lies in the chosen terminal range and has the product ceiling. -/
@@ -93,15 +104,8 @@ theorem backward_complement_product {p k : ℕ} (hk : 0 < k) (hkp : k < p)
       have hQlast := hQ (n + 1) le_rfl
       have hUprev := Matrix.topCols_isOrthonormalCols k hkp.le hQprev.mem_orthogonalGroup
       have hUlast := Matrix.topCols_isOrthonormalCols k hkp.le hQlast.mem_orthogonalGroup
-      have hUplast := Matrix.complCols_isOrthonormalCols k hkp.le hQlast.mem_orthogonalGroup
-      have hsumlast := Matrix.topCols_mul_transpose_add_complCols k hkp.le
-        hQlast.mem_orthogonalGroup
-      have hcross := Matrix.spectralNorm_proj_sub_eq_spectralNorm_compl_transpose_mul
-        hUprev hUlast hUplast hsumlast
-      have hprojector : Matrix.spectralNorm
-          (Matrix.topCols k hkp.le (Q n) * (Matrix.topCols k hkp.le (Q n))ᵀ -
-            Matrix.topCols k hkp.le (Q (n + 1)) * (Matrix.topCols k hkp.le (Q (n + 1)))ᵀ) ≤
-          η := hcross.trans_le (hdrift n le_rfl)
+      have hprojector := eigenframe_projector_drift_le hkp.le
+        hQprev.mem_orthogonalGroup hQlast.mem_orthogonalGroup (hdrift n le_rfl)
       have hnearpre : Matrix.spectralNorm
           ((Matrix.topCols k hkp.le (Q n))ᵀ * Ypre) ≤ ε + η := by
         have h := (leading_overlap_transport hUprev hUlast hYpre).trans
@@ -162,18 +166,12 @@ theorem forward_signal_product {p k : ℕ} (hk : 0 < k) (hkp : k < p)
         (fun i hi ↦ hdrift i (by omega))
       have hQprev := hQ n (by omega)
       have hQlast := hQ (n + 1) le_rfl
-      have hUprev := Matrix.topCols_isOrthonormalCols k hkp.le hQprev.mem_orthogonalGroup
-      have hUlast := Matrix.topCols_isOrthonormalCols k hkp.le hQlast.mem_orthogonalGroup
-      have hUplast := Matrix.complCols_isOrthonormalCols k hkp.le hQlast.mem_orthogonalGroup
-      have hsumlast := Matrix.topCols_mul_transpose_add_complCols k hkp.le
-        hQlast.mem_orthogonalGroup
-      have hcross := Matrix.spectralNorm_proj_sub_eq_spectralNorm_compl_transpose_mul
-        hUprev hUlast hUplast hsumlast
       have hprojector : Matrix.spectralNorm
           (Matrix.topCols k hkp.le (Q (n + 1)) * (Matrix.topCols k hkp.le (Q (n + 1)))ᵀ -
             Matrix.topCols k hkp.le (Q n) * (Matrix.topCols k hkp.le (Q n))ᵀ) ≤ η := by
         rw [Matrix.spectralNorm_sub_rev]
-        exact hcross.trans_le (hdrift n le_rfl)
+        exact eigenframe_projector_drift_le hkp.le hQprev.mem_orthogonalGroup
+          hQlast.mem_orthogonalGroup (hdrift n le_rfl)
       have hnear : Matrix.spectralNorm
           (Matrix.topCols k hkp.le (Q (n + 1)) * (Matrix.topCols k hkp.le (Q (n + 1)))ᵀ -
             Wpre * Wpreᵀ) ≤ ε + η := by

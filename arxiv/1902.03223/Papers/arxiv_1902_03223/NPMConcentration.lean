@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.Algorithms
-public import Papers.arxiv_1902_03223.CovarianceConcentration
-public import Papers.arxiv_1902_03223.CovarianceScale
-
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,19 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.Algorithms
+public import Papers.arxiv_1902_03223.CovarianceConcentration
+public import Papers.arxiv_1902_03223.CovarianceScale
+
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Positivity
 
 /-!
 # Block covariance concentration under the complete PCA experiment
@@ -92,6 +93,7 @@ def completeBlockLast {T B : ℕ} (hB : 0 < B) (ℓ : Fin (T / B)) : Fin T :=
 theorem completeBlockLast_val {T B : ℕ} (hB : 0 < B) (ℓ : Fin (T / B)) :
     (completeBlockLast hB ℓ).val = ℓ.val * B + B - 1 := by
   rw [completeBlockLast, completeBlockIndex_val]
+  -- Evaluate the last Fin index of the block as the natural number `B - 1`.
   change ℓ.val * B + (B - 1) = ℓ.val * B + B - 1
   omega
 
@@ -143,6 +145,7 @@ theorem exists_pca_subset_covariance_concentration :
       exact θ.temporal.observationCovariance_spectralNorm_le σ (index i)) t ht
   simp only [hcov] at hp
   refine hp.trans (measureReal_mono fun x hx ↦ ?_)
+  -- Unfold event membership and identify the sampled observations with `X`.
   change ‖(B : ℝ)⁻¹ • ∑ i : Fin B,
     (observationOuter (X i x) - observationCovariance (θ.signal (index i)) σ)‖ ≤ _ at hx ⊢
   apply hx.trans
@@ -197,12 +200,14 @@ theorem exists_pca_subset_covariance_failure :
   have hgood : 1 - Real.exp (-Real.log ((T : ℝ) ^ 2)) ≤
       (θ.law σ).real {x | F x ≤ npmStochasticRadius p k T B C D K κ δ μ σ} := by
     refine hbase.trans (measureReal_mono fun x hx ↦ ?_)
+    -- Express both events using the local centered block-error norm `F`.
     change F x ≤ _ at hx ⊢
     apply hx.trans
     rw [npmStochasticRadius_def]
     gcongr
   have hexp : Real.exp (-Real.log ((T : ℝ) ^ 2)) = 1 / (T : ℝ) ^ 2 := by
     rw [Real.exp_neg, Real.exp_log (sq_pos_of_pos hTpos), one_div]
+  -- Use the local norm function `F` in the bad event.
   change (θ.law σ).real {x | npmStochasticRadius p k T B C D K κ δ μ σ < F x} ≤ _
   rw [show {x | npmStochasticRadius p k T B C D K κ δ μ σ < F x} =
     {x | F x ≤ npmStochasticRadius p k T B C D K κ δ μ σ}ᶜ by ext x; simp,

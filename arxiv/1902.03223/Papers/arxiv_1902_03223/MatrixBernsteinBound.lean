@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import PaperLib.Probability.Concentration.MatrixBernstein.Unbounded
@@ -85,9 +85,11 @@ theorem exists_matrix_bernstein_average :
   have hsqrt := bernstein_sqrt_average hB (norm_nonneg V) hvarnorm hs
   refine (hbern hind hXm hXsym hXmean hV hvar hM hMmem hMle t ht).trans
     (measureReal_mono fun ω hω ↦ ?_)
+  -- Membership in the confidence event unfolds to its defining norm inequality.
   change ‖∑ i : Fin B, X i ω‖ ≤
     C * (Real.sqrt (‖V‖ * (t + Real.log (max 2 V.intrinsicDim))) +
       M * (t + Real.log (max 2 V.intrinsicDim))) at hω
+  -- The target event has the same definitional membership predicate.
   change ‖(B : ℝ)⁻¹ • ∑ i : Fin B, X i ω‖ ≤ _
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hBreal)]
   calc
@@ -99,24 +101,56 @@ theorem exists_matrix_bernstein_average :
         M * (t + Real.log (max 2 V.intrinsicDim)) / B) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (add_le_add hsqrt le_rfl) hC.le
 
+/-- The quadratic Bernstein exponent makes its confidence radius strictly smaller
+than a positive target. Both scale terms are controlled by the same denominator. -/
+theorem bernstein_confidence_radius_lt {C v M t : ℝ}
+    (hC : 1 ≤ C) (hv : 0 ≤ v) (hM : 0 ≤ M) (ht : 0 < t)
+    (hDpos : 0 < v + M * t) :
+    let u := t ^ 2 / (16 * C ^ 2 * (v + M * t))
+    C * (Real.sqrt (v * u) + M * u) < t := by
+  have hCpos : 0 < C := by linarith
+  let u := t ^ 2 / (16 * C ^ 2 * (v + M * t))
+  have hu : 0 ≤ u := by dsimp only [u]; positivity
+  have hDu : (v + M * t) * u = t ^ 2 / (16 * C ^ 2) := by
+    dsimp [u]
+    field_simp [hDpos.ne', hCpos.ne']
+  have hrad : v * u ≤ (t / (4 * C)) ^ 2 := by
+    have hle := mul_le_mul_of_nonneg_right
+      (show v ≤ v + M * t from le_add_of_nonneg_right (mul_nonneg hM ht.le)) hu
+    rw [hDu] at hle
+    convert hle using 1
+    field_simp
+    norm_num
+  have hroot : Real.sqrt (v * u) ≤ t / (4 * C) :=
+    (Real.sqrt_le_sqrt hrad).trans_eq (Real.sqrt_sq (by positivity))
+  have hMu : M * u ≤ t / (16 * C ^ 2) := by
+    have hle := mul_le_mul_of_nonneg_right (show M * t ≤ v + M * t by linarith) hu
+    rw [hDu] at hle
+    have heq : (t ^ 2 / (16 * C ^ 2)) / t = t / (16 * C ^ 2) := by field_simp
+    rw [← heq]
+    apply (le_div_iff₀ ht).mpr
+    nlinarith
+  have hle := mul_le_mul_of_nonneg_left (add_le_add hroot hMu) hCpos.le
+  have heq : C * (t / (4 * C) + t / (16 * C ^ 2)) = t / 4 + t / (16 * C) := by
+    field_simp
+  rw [heq] at hle
+  have hdiv : t / (16 * C) ≤ t / 16 :=
+    div_le_div_of_nonneg_left ht.le (by norm_num) (by nlinarith)
+  linarith
+
 /-- Confidence-parameter Bernstein bounds imply the source's denominator-form
-tail. The threshold is treated with a non-strict event, including at zero. -/
+tail on its positive-denominator domain. The threshold event is non-strict,
+including at zero when the variance scale is positive. -/
 theorem bernstein_confidence_to_tail {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {S : Ω → ℝ} (hS : AEMeasurable S μ)
     {C v M r : ℝ} (hC : 1 ≤ C) (hv : 0 ≤ v) (hM : 0 ≤ M) (hr : 2 ≤ r)
     (hconf : ∀ s : ℝ, 0 < s → 1 - Real.exp (-s) ≤
       μ.real {ω | S ω ≤ C * (Real.sqrt (v * (s + Real.log r)) + M * (s + Real.log r))})
-    {t : ℝ} (ht : 0 ≤ t) :
+    {t : ℝ} (ht : 0 ≤ t) (hDpos : 0 < v + M * t) :
     μ.real {ω | t ≤ S ω} ≤ r * Real.exp (-(t ^ 2 / (16 * C ^ 2 * (v + M * t)))) := by
   have hCpos : 0 < C := by linarith
   have hrpos : 0 < r := by linarith
   have hprob : μ.real {ω | t ≤ S ω} ≤ 1 := by simp
-  have hD : 0 ≤ v + M * t := add_nonneg hv (mul_nonneg hM ht)
-  by_cases hDpos : 0 < v + M * t
-  swap
-  · have hzero : v + M * t = 0 := le_antisymm (not_lt.mp hDpos) hD
-    simp only [hzero, mul_zero, div_zero, neg_zero, Real.exp_zero, mul_one]
-    exact hprob.trans (by linarith)
   let u := t ^ 2 / (16 * C ^ 2 * (v + M * t))
   have hu : 0 ≤ u := by dsimp [u]; positivity
   by_cases hulog : u ≤ Real.log r
@@ -131,33 +165,7 @@ theorem bernstein_confidence_to_tail {Ω : Type*} [MeasurableSpace Ω]
     have htzero : t = 0 := le_antisymm (not_lt.mp hn) ht
     have huzero : u = 0 := by simp [u, htzero]
     linarith
-  have hDu : (v + M * t) * u = t ^ 2 / (16 * C ^ 2) := by
-    dsimp [u]
-    field_simp [hDpos.ne', hCpos.ne']
-  have hrad : v * u ≤ (t / (4 * C)) ^ 2 := by
-    have hle := mul_le_mul_of_nonneg_right
-      (show v ≤ v + M * t from le_add_of_nonneg_right (mul_nonneg hM ht)) hu
-    rw [hDu] at hle
-    convert hle using 1
-    field_simp
-    norm_num
-  have hroot : Real.sqrt (v * u) ≤ t / (4 * C) :=
-    (Real.sqrt_le_sqrt hrad).trans_eq (Real.sqrt_sq (by positivity))
-  have hMu : M * u ≤ t / (16 * C ^ 2) := by
-    have hle := mul_le_mul_of_nonneg_right (show M * t ≤ v + M * t by linarith) hu
-    rw [hDu] at hle
-    have heq : (t ^ 2 / (16 * C ^ 2)) / t = t / (16 * C ^ 2) := by field_simp
-    rw [← heq]
-    apply (le_div_iff₀ htpos).mpr
-    nlinarith
-  have hR : C * (Real.sqrt (v * u) + M * u) < t := by
-    have hle := mul_le_mul_of_nonneg_left (add_le_add hroot hMu) hCpos.le
-    have heq : C * (t / (4 * C) + t / (16 * C ^ 2)) = t / 4 + t / (16 * C) := by
-      field_simp
-    rw [heq] at hle
-    have hdiv : t / (16 * C) ≤ t / 16 :=
-      div_le_div_of_nonneg_left ht (by norm_num) (by nlinarith)
-    linarith
+  have hR := bernstein_confidence_radius_lt hC hv hM htpos hDpos
   have hconfidence := hconf (u - Real.log r) hs
   rw [sub_add_cancel] at hconfidence
   have hsum := measureReal_add_measureReal_compl₀ (μ := μ)
@@ -174,8 +182,9 @@ theorem bernstein_confidence_to_tail {Ω : Type*} [MeasurableSpace Ω]
   exact (measureReal_mono hsub).trans (htail.trans_eq hexp)
 
 /-- Denominator form of source Theorem 13 for actual block averages. The
-canonical effective-rank regularization handles zero variance, and differs from
-the source's nonzero effective rank by at most an absolute factor two. -/
+canonical effective-rank regularization also permits zero variance whenever the
+combined denominator is positive. For nonzero variance its prefactor differs
+from the source's effective rank by at most an absolute factor two. -/
 theorem exists_matrix_bernstein_average_tail :
     ∃ c : ℝ, 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
@@ -187,7 +196,7 @@ theorem exists_matrix_bernstein_average_tail :
         ‖V‖ ≤ (B : ℝ) * v → 0 ≤ M →
         MemOrliczPsi 1 (fun ω ↦ ⨆ i : Fin B, ‖X i ω‖) μ →
         psiOrliczNorm 1 (fun ω ↦ ⨆ i : Fin B, ‖X i ω‖) μ ≤ M →
-        ∀ t : ℝ, 0 ≤ t →
+        ∀ t : ℝ, 0 ≤ t → 0 < v + M * t →
           μ.real {ω | t ≤ ‖(B : ℝ)⁻¹ • ∑ i : Fin B, X i ω‖} ≤
             max 2 V.intrinsicDim * Real.exp (-((B : ℝ) * t ^ 2 / (c * (v + M * t)))) := by
   obtain ⟨C₀, hC₀, hconf⟩ := exists_matrix_bernstein_average
@@ -195,7 +204,7 @@ theorem exists_matrix_bernstein_average_tail :
   have hC : 1 ≤ C := le_max_left _ _
   have hCpos : 0 < C := by linarith
   refine ⟨16 * C ^ 2, by positivity, fun {Ω} _ {μ} _ {p B} X V {v M} hB hind hXm
-    hXsym hXmean hV hvar hvarnorm hM hMmem hMle t ht ↦ ?_⟩
+    hXsym hXmean hV hvar hvarnorm hM hMmem hMle t ht hDpos ↦ ?_⟩
   have hBreal : (0 : ℝ) < B := by exact_mod_cast hB
   have hv : 0 ≤ v := by nlinarith [norm_nonneg V]
   have hS : AEMeasurable (fun ω ↦ ‖(B : ℝ)⁻¹ • ∑ i : Fin B, X i ω‖) μ :=
@@ -214,10 +223,14 @@ theorem exists_matrix_bernstein_average_tail :
     have hnn : 0 ≤ Real.sqrt (v * (s + Real.log (max 2 V.intrinsicDim)) / B) +
         M * (s + Real.log (max 2 V.intrinsicDim)) / B := by positivity
     have hle := hω.trans (mul_le_mul_of_nonneg_right (le_max_right 1 C₀) hnn)
+    -- Expose membership in the enlarged confidence event.
     change ‖(B : ℝ)⁻¹ • ∑ i : Fin B, X i ω‖ ≤ _
     simpa only [div_mul_eq_mul_div] using hle
+  have hDscaled : 0 < v / (B : ℝ) + M / B * t := by
+    rw [show v / (B : ℝ) + M / B * t = (v + M * t) / B by ring]
+    exact div_pos hDpos hBreal
   have htail := bernstein_confidence_to_tail hS hC (div_nonneg hv hBreal.le)
-    (div_nonneg hM hBreal.le) (le_max_left 2 V.intrinsicDim) hconfidence ht
+    (div_nonneg hM hBreal.le) (le_max_left 2 V.intrinsicDim) hconfidence ht hDscaled
   have hexponent : t ^ 2 / (16 * C ^ 2 * (v / B + M / B * t)) =
       (B : ℝ) * t ^ 2 / (16 * C ^ 2 * (v + M * t)) := by
     rw [show v / (B : ℝ) + M / B * t = (v + M * t) / B by ring,
@@ -246,7 +259,13 @@ theorem exists_matrix_bernstein_average_tail_nonzero :
     hvar hvarnorm hM hMmem hMle t ht ↦ ?_⟩
   have hr := hV.one_le_intrinsicDim_of_ne_zero hVzero
   have hmax : max 2 V.intrinsicDim ≤ 2 * V.intrinsicDim := max_le (by linarith) (by linarith)
-  exact (htail X V hB hind hXm hXsym hXmean hV hvar hvarnorm hM hMmem hMle t ht).trans
+  have hv : 0 < v := by
+    have hVpos := norm_pos_iff.mpr hVzero
+    have hBreal : (0 : ℝ) < B := by exact_mod_cast hB
+    nlinarith
+  have hDpos := add_pos_of_pos_of_nonneg hv (mul_nonneg hM ht)
+  exact (htail X V hB hind hXm hXsym hXmean hV hvar hvarnorm hM hMmem hMle
+    t ht hDpos).trans
     (mul_le_mul_of_nonneg_right hmax (Real.exp_pos _).le)
 
 end

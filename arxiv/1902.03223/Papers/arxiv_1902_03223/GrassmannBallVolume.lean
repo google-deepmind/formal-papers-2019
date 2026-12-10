@@ -1,8 +1,19 @@
+module
+
+/- Source paper attribution (adapted work):
+   Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
+   Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
+   https://arxiv.org/abs/1902.03223. Original paper copyright (c) 2019 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   statements and proofs translated and formalized in Lean 4; no endorsement by the original
+   authors is implied. See README.md.
+-/
+
 /-
 Copyright (c) 2026 Minchan Jeong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-module
 
 public import Papers.arxiv_1902_03223.MatrixPreliminaries
 public import Papers.arxiv_1902_03223.GrassmannBallLaw
@@ -16,16 +27,6 @@ import Mathlib.Tactic.Ring
 import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
-
-/- Source paper attribution (adapted work):
-   Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
-   Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
-   https://arxiv.org/abs/1902.03223. Original paper copyright (c) 2019 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
--/
 
 /-!
 # Proposition 11: the exact spectral-ball volume bounds
@@ -47,7 +48,7 @@ open MeasureTheory ProbabilityTheory TauCeti.Probability
 open scoped ENNReal Matrix ComplexOrder Matrix.Norms.L2Operator
 
 /-- The canonical product Lebesgue measure on matrices is additive Haar measure. -/
-instance matrixVolumeIsAddHaarMeasure (m n : ℕ) :
+local instance matrixVolumeIsAddHaarMeasure (m n : ℕ) :
     (volume : Measure (Matrix (Fin m) (Fin n) ℝ)).IsAddHaarMeasure := by
   let e : (Fin m → Fin n → ℝ) ≃L[ℝ] Matrix (Fin m) (Fin n) ℝ :=
     (Matrix.ofLinearEquiv ℝ (m := Fin m) (n := Fin n)).toContinuousLinearEquiv
@@ -234,13 +235,17 @@ theorem grassmannBlock_lintegral_bounds {p k : ℕ} (hk : k ≤ p) {r : ℝ}
   have hlo := setLIntegral_mono' (μ := volume)
     (f := fun _ ↦ ENNReal.ofReal (grassmannBlockNormalizer p k))
     (g := haarBlockPDF p k (p - k)) (measurableSet_matrixSpectralBall k (p - k) r)
-    (fun Z hZ ↦ (grassmannBlockPDF_bounds hk hr0 hr1 hZ).1)
+    (fun Z hZ ↦ by
+      obtain ⟨hlower, _⟩ := grassmannBlockPDF_bounds hk hr0 hr1 hZ
+      exact hlower)
   have hup := setLIntegral_mono' (μ := volume)
     (f := haarBlockPDF p k (p - k))
     (g := fun _ ↦ ENNReal.ofReal
       (grassmannBlockNormalizer p k / (1 - r ^ 2) ^ ((k : ℝ) / 2)))
     (measurableSet_matrixSpectralBall k (p - k) r)
-    (fun Z hZ ↦ (grassmannBlockPDF_bounds hk hr0 hr1 hZ).2)
+    (fun Z hZ ↦ by
+      obtain ⟨_, hupper⟩ := grassmannBlockPDF_bounds hk hr0 hr1 hZ
+      exact hupper)
   rw [matrixSpectralBall_lintegral_const _ _ hr0 hC] at hlo
   rw [matrixSpectralBall_lintegral_const _ _ hr0 (div_nonneg hC hden)] at hup
   constructor
@@ -321,6 +326,7 @@ theorem proposition11_closedBall {p k : ℕ} (hk : k ≤ p)
       (grassmannianMeasure p k hk).real (Metric.closedBall P r) ≤
         grassmannBallConstant p k * r ^ (k * (p - k)) /
           (1 - r ^ 2) ^ ((k : ℝ) / 2) := by
+  -- Unfold `Measure.real` in both bounds before rewriting the closed-ball measure.
   change _ ≤ (grassmannianMeasure p k hk (Metric.closedBall P r)).toReal ∧
     (grassmannianMeasure p k hk (Metric.closedBall P r)).toReal ≤ _
   rw [grassmannian_closedBall_eq_ball hk P hr0.ne']

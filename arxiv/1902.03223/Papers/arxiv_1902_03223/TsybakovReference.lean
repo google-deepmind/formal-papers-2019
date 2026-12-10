@@ -1,15 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.TsybakovFano
-public import PaperLib.InformationTheory.KullbackLeibler.AbsLogRatio
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -20,6 +9,18 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.TsybakovFano
+public import PaperLib.InformationTheory.KullbackLeibler.AbsLogRatio
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # The corrected reference-inclusive Tsybakov bound
@@ -65,7 +66,7 @@ theorem llr_tail_probability_le {X : Type*} [MeasurableSpace X]
     (hfin : klDiv P Q ≠ ⊤) {t : ℝ} (ht : 0 < t) :
     P.real {x | t ≤ llr P Q x} ≤
       ((klDiv P Q).toReal + Real.sqrt (2 * (klDiv P Q).toReal) / 2) / t := by
-  have hllr : Integrable (llr P Q) P := (klDiv_ne_top_iff.mp hfin).2
+  obtain ⟨hac, hllr⟩ := klDiv_ne_top_iff.mp hfin
   have hint : Integrable (fun x ↦ max (llr P Q x) 0) P := by
     have heq : (fun x ↦ max (llr P Q x) 0) =
         fun x ↦ llr P Q x + max (-llr P Q x) 0 := by
@@ -74,7 +75,7 @@ theorem llr_tail_probability_le {X : Type*} [MeasurableSpace X]
       · simp [max_eq_left h, max_eq_right (neg_nonpos.mpr h)]
       · simp [max_eq_right h, max_eq_left (neg_nonneg.mpr h)]
     rw [heq]
-    exact hllr.add (integrable_max_neg_llr_zero (klDiv_ne_top_iff.mp hfin).1)
+    exact hllr.add (integrable_max_neg_llr_zero hac)
   have hmarkov := mul_meas_ge_le_integral_of_nonneg
     (Filter.Eventually.of_forall (fun x ↦ le_max_right (llr P Q x) 0)) hint t
   have heq : {x | t ≤ max (llr P Q x) 0} = {x | t ≤ llr P Q x} := by
@@ -114,8 +115,9 @@ theorem exp_neg_mul_correct_probability_le_reference {X : Type*} [MeasurableSpac
       Real.exp (-t) ≤ (Q.rnDeriv P x).toReal := by
     filter_upwards [ae_restrict_of_ae (exp_neg_llr hac), ae_restrict_mem (hA.inter hF)]
       with x hx hxF
+    obtain ⟨_, hxlt⟩ := hxF
     rw [← hx]
-    exact Real.exp_le_exp.mpr (neg_le_neg hxF.2.le)
+    exact Real.exp_le_exp.mpr (neg_le_neg hxlt.le)
   calc
     _ ≤ Real.exp (-t) * P.real (A ∩ F) :=
       mul_le_mul_of_nonneg_left hprob (Real.exp_nonneg _)
@@ -180,6 +182,59 @@ theorem sum_llr_tails_le {X : Type*} [MeasurableSpace X] {M : ℕ} (hM : 2 ≤ M
         (Real.log M / 2) := by gcongr
     _ = _ := by rw [hroot_eq]; field_simp
 
+/-- Under the reference law, the disjoint nonreference decisions together are bounded
+by the probability of missing the reference label. -/
+private theorem sum_reference_label_probabilities_le {X : Type*} [MeasurableSpace X]
+    {M : ℕ} (Q : Measure X) [IsFiniteMeasure Q]
+    (ξ : X → Fin (M + 1)) (hξ : Measurable ξ) :
+    ∑ j : Fin M, Q.real {x | ξ x = j.succ} ≤ Q.real {x | ξ x ≠ 0} := by
+  let A : Fin (M + 1) → Set X := fun j ↦ {x | ξ x = j}
+  have hA (j : Fin (M + 1)) : MeasurableSet (A j) :=
+    measurableSet_eq_fun hξ measurable_const
+  have hdisj : ((Finset.univ : Finset (Fin M)) : Set (Fin M)).PairwiseDisjoint
+      (fun j ↦ A j.succ) := by
+    intro i _ j _ hij
+    apply Set.disjoint_left.mpr
+    intro x hxi hxj
+    exact hij (Fin.succ_inj.mp (hxi.symm.trans hxj))
+  have hcover : (⋃ j ∈ (Finset.univ : Finset (Fin M)), A j.succ) ⊆ (A 0)ᶜ := by
+    intro x hx
+    simp only [Finset.mem_univ, Set.iUnion_true, Set.mem_iUnion] at hx
+    obtain ⟨j, hj⟩ := hx
+    exact fun h0 ↦ Fin.succ_ne_zero j (hj.symm.trans h0)
+  have hmeasure : ∑ j : Fin M, Q (A j.succ) ≤ Q (A 0)ᶜ := by
+    calc
+      _ = Q (⋃ j ∈ (Finset.univ : Finset (Fin M)), A j.succ) :=
+        (measure_biUnion_finset hdisj (fun j _ ↦ hA j.succ)).symm
+      _ ≤ _ := measure_mono hcover
+  have hreal := ENNReal.toReal_mono (measure_ne_top Q (A 0)ᶜ) hmeasure
+  rw [ENNReal.toReal_sum (fun j _ ↦ measure_ne_top Q (A j.succ))] at hreal
+  exact hreal
+
+/-- The likelihood threshold `log M / 2` yields the stated square-root prefactor. -/
+private theorem tsybakovFactor_le_of_exp_scaled {M : ℕ} (hM : 0 < M) {α r : ℝ}
+    (hpre : Real.exp (-(Real.log M / 2)) * ((M : ℝ) * (1 - r) -
+      M * (2 * α + Real.sqrt (2 * α / Real.log M))) ≤ r) :
+    tsybakovFactor M α ≤ r := by
+  have hMpos : (0 : ℝ) < M := by exact_mod_cast hM
+  let τ := Real.exp (-(Real.log M / 2))
+  have hτeq : τ = (Real.sqrt M)⁻¹ := by
+    dsimp [τ]
+    rw [← Real.log_sqrt hMpos.le, Real.exp_neg, Real.exp_log (Real.sqrt_pos.mpr hMpos)]
+  have hMτ : (M : ℝ) * τ = Real.sqrt M := by
+    rw [hτeq]
+    nth_rw 1 [← Real.sq_sqrt hMpos.le]
+    field_simp
+  have hscaled : Real.sqrt M *
+      (1 - 2 * α - Real.sqrt (2 * α / Real.log M) - r) ≤ r := by
+    calc
+      _ = τ * ((M : ℝ) * (1 - r) -
+          M * (2 * α + Real.sqrt (2 * α / Real.log M))) := by rw [← hMτ]; ring
+      _ ≤ _ := hpre
+  rw [tsybakovFactor_def, div_mul_eq_mul_div]
+  apply (div_le_iff₀ (by positivity : 0 < 1 + Real.sqrt M)).mpr
+  nlinarith
+
 /-- **Corrected Lemma 12, individual-test form.** There are `M+1` tested labels,
 including the reference. Only the other `M` laws enter the average KL bound. -/
 theorem lemma12_reference_inclusive_for_test {X : Type*} [MeasurableSpace X]
@@ -201,36 +256,17 @@ theorem lemma12_reference_inclusive_for_test {X : Type*} [MeasurableSpace X]
   have hvtop : v ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top hv1
   have hmiss (j : Fin (M + 1)) : (P j).real (A j)ᶜ ≤ pMax :=
     ENNReal.toReal_mono hvtop (le_iSup (fun j ↦ P j (A j)ᶜ) j)
-  have hL : 0 < Real.log M := Real.log_pos (by exact_mod_cast (by omega : 1 < M))
-  have hMpos : (0 : ℝ) < M := by exact_mod_cast (by omega : 0 < M)
   let t := Real.log M / 2
   let τ := Real.exp (-t)
   let tail : Fin M → ℝ := fun j ↦ (P j.succ).real {x | t ≤ llr (P j.succ) (P 0) x}
   have hτ : 0 < τ := Real.exp_pos _
   have hterm (j : Fin M) : τ * (1 - tail j - pMax) ≤ (P 0).real (A j.succ) := by
+    obtain ⟨hac, _⟩ := klDiv_ne_top_iff.mp (hfin j)
     have h := exp_neg_mul_correct_probability_le_reference
-      (klDiv_ne_top_iff.mp (hfin j)).1 (hA j.succ) t
+      hac (hA j.succ) t
     exact (mul_le_mul_of_nonneg_left (sub_le_sub_left (hmiss j.succ) _) hτ.le).trans h
-  have hdisj : ((Finset.univ : Finset (Fin M)) : Set (Fin M)).PairwiseDisjoint
-      (fun j ↦ A j.succ) := by
-    intro i _ j _ hij
-    apply Set.disjoint_left.mpr
-    intro x hxi hxj
-    exact hij (Fin.succ_inj.mp (hxi.symm.trans hxj))
-  have hcover : (⋃ j ∈ (Finset.univ : Finset (Fin M)), A j.succ) ⊆ (A 0)ᶜ := by
-    intro x hx
-    simp only [Finset.mem_univ, Set.iUnion_true, Set.mem_iUnion] at hx
-    obtain ⟨j, hj⟩ := hx
-    exact fun h0 ↦ Fin.succ_ne_zero j (hj.symm.trans h0)
-  have hsumRef : ∑ j : Fin M, (P 0).real (A j.succ) ≤ pMax := by
-    have hmeasure : ∑ j : Fin M, P 0 (A j.succ) ≤ P 0 (A 0)ᶜ := by
-      calc
-        _ = P 0 (⋃ j ∈ (Finset.univ : Finset (Fin M)), A j.succ) :=
-          (measure_biUnion_finset hdisj (fun j _ ↦ hA j.succ)).symm
-        _ ≤ _ := measure_mono hcover
-    have hreal := ENNReal.toReal_mono (measure_ne_top (P 0) (A 0)ᶜ) hmeasure
-    rw [ENNReal.toReal_sum (fun j _ ↦ measure_ne_top (P 0) (A j.succ))] at hreal
-    exact hreal.trans (hmiss 0)
+  have hsumRef : ∑ j : Fin M, (P 0).real (A j.succ) ≤ pMax :=
+    (sum_reference_label_probabilities_le (P 0) ξ hξ).trans (hmiss 0)
   have hraw : τ * ((M : ℝ) * (1 - pMax) - ∑ j : Fin M, tail j) ≤ pMax := by
     calc
       _ = ∑ j : Fin M, τ * (1 - tail j - pMax) := by
@@ -244,23 +280,8 @@ theorem lemma12_reference_inclusive_for_test {X : Type*} [MeasurableSpace X]
   have hpre : τ * ((M : ℝ) * (1 - pMax) -
       M * (2 * α + Real.sqrt (2 * α / Real.log M))) ≤ pMax :=
     (mul_le_mul_of_nonneg_left (sub_le_sub_left htails _) hτ.le).trans hraw
-  have hτeq : τ = (Real.sqrt M)⁻¹ := by
-    dsimp [τ, t]
-    rw [← Real.log_sqrt hMpos.le, Real.exp_neg, Real.exp_log (Real.sqrt_pos.mpr hMpos)]
-  have hMτ : (M : ℝ) * τ = Real.sqrt M := by
-    rw [hτeq]
-    nth_rw 1 [← Real.sq_sqrt hMpos.le]
-    field_simp
-  have hscaled : Real.sqrt M *
-      (1 - 2 * α - Real.sqrt (2 * α / Real.log M) - pMax) ≤ pMax := by
-    calc
-      _ = τ * ((M : ℝ) * (1 - pMax) -
-          M * (2 * α + Real.sqrt (2 * α / Real.log M))) := by rw [← hMτ]; ring
-      _ ≤ _ := hpre
-  have hbound : tsybakovFactor M α ≤ pMax := by
-    rw [tsybakovFactor_def, div_mul_eq_mul_div]
-    apply (div_le_iff₀ (by positivity : 0 < 1 + Real.sqrt M)).mpr
-    nlinarith
+  have hbound : tsybakovFactor M α ≤ pMax :=
+    tsybakovFactor_le_of_exp_scaled (by omega) hpre
   have hfinal : ENNReal.ofReal (tsybakovFactor M α) ≤ v :=
     (ENNReal.ofReal_le_ofReal hbound).trans_eq (ENNReal.ofReal_toReal hvtop)
   exact hfinal

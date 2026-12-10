@@ -1,14 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import PaperLib.Topology.Grassmannian.StiefelPacking
-
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -19,6 +9,17 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import PaperLib.Topology.Grassmannian.StiefelPacking
+
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # A genuine rank-one Stiefel path with controlled speed
@@ -108,6 +109,7 @@ private theorem rankOne_scaled_sqrt_lipschitz {m : ℕ}
           abs_of_nonneg (sq_nonneg ‖M‖), abs_sub_comm]
         ring
   have hn : ‖M‖ ^ 2 ≤ ε ^ 2 := pow_le_pow_left₀ (norm_nonneg M) hM 2
+  -- Use `ca` and `cb` for the two scalar Stiefel square-root entries.
   change |ca - cb| ≤ _
   calc
     |ca - cb| ≤ |ca - cb| * (ca + cb) := by
@@ -174,6 +176,7 @@ theorem rankOne_stiefelChart_projector_lipschitz {m : ℕ}
     rw [Matrix.sub_mul, Matrix.transpose_sub, Matrix.mul_sub]
     abel
   have hframe := rankOne_stiefelChart_lipschitz hM hε ha0 ha1 hb0 hb1
+  -- Use the local scaled frames `U` and `V` for their projector difference.
   change ‖U * Uᵀ - V * Vᵀ‖ ≤ _
   calc
     ‖U * Uᵀ - V * Vᵀ‖ = ‖(U - V) * Uᵀ + V * (U - V)ᵀ‖ := congrArg norm hdecomp

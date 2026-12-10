@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import PaperLib.Analysis.Matrix.SingularSubspacePerturbation
-public import PaperLib.MeasureTheory.Geometric.ProjectionGrassmannian
-public import PaperLib.Statistics.Minimax.LowerBounds.LeCamMixture
-public import Mathlib.MeasureTheory.Constructions.Pi
-public import TauCeti.Analysis.Matrix.Sqrt
-
-import Mathlib.Tactic.FunProp
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,19 @@ import Mathlib.Tactic.FunProp
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import PaperLib.Analysis.Matrix.SingularSubspacePerturbation
+public import PaperLib.MeasureTheory.Geometric.ProjectionGrassmannian
+public import PaperLib.Statistics.Minimax.LowerBounds.LeCamMixture
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import TauCeti.Analysis.Matrix.Sqrt
+
+import Mathlib.Tactic.FunProp
 
 /-!
 # Statistical model for robust streaming PCA
@@ -99,12 +100,16 @@ theorem signalProjection_def {p k : ℕ} (A : SignalMatrix p k) :
 
 /-- The temporal uncertainty set of Definition 1, with `k > 0` guarding the source's
 one-based singular-value index. No isotropic-spike assumption is imposed. -/
-def InTemporalUncertainty {p k T : ℕ} (δ Γ μ : ℝ)
-    (A : Fin T → SignalMatrix p k) : Prop :=
-  0 < k ∧
-  (∀ t, δ ≤ (signalCovariance (A t)).singularValue (k - 1)) ∧
-  (∀ t, (signalCovariance (A t)).singularValue 0 ≤ μ * δ) ∧
-  ∀ t u : Fin T, t.val + 1 = u.val →
+structure InTemporalUncertainty {p k T : ℕ} (δ Γ μ : ℝ)
+    (A : Fin T → SignalMatrix p k) : Prop where
+  /-- The signal has a positive target rank. -/
+  rank_pos : 0 < k
+  /-- The last signal singular value is bounded below by the gap. -/
+  gap : ∀ t, δ ≤ (signalCovariance (A t)).singularValue (k - 1)
+  /-- The leading signal singular value has the source's upper bound. -/
+  spectral_bound : ∀ t, (signalCovariance (A t)).singularValue 0 ≤ μ * δ
+  /-- Adjacent covariances obey the per-observation drift budget. -/
+  step_drift : ∀ t u : Fin T, t.val + 1 = u.val →
     Matrix.spectralNorm (signalCovariance (A u) - signalCovariance (A t)) ≤ Γ
 
 theorem inTemporalUncertainty_iff {p k T : ℕ} (δ Γ μ : ℝ)
@@ -113,18 +118,23 @@ theorem inTemporalUncertainty_iff {p k T : ℕ} (δ Γ μ : ℝ)
       (∀ t, δ ≤ (signalCovariance (A t)).singularValue (k - 1)) ∧
       (∀ t, (signalCovariance (A t)).singularValue 0 ≤ μ * δ) ∧
       ∀ t u : Fin T, t.val + 1 = u.val →
-        Matrix.spectralNorm (signalCovariance (A u) - signalCovariance (A t)) ≤ Γ := Iff.rfl
+        Matrix.spectralNorm (signalCovariance (A u) - signalCovariance (A t)) ≤ Γ := by
+  constructor
+  · intro h
+    exact ⟨h.rank_pos, h.gap, h.spectral_bound, h.step_drift⟩
+  · rintro ⟨hk, hgap, hupper, hdrift⟩
+    exact ⟨hk, hgap, hupper, hdrift⟩
 
 /-- The positive spectral gap forces every signal matrix to have exactly `k` columns
 in its range; thus the loss targets a genuine point of the rank-`k` Grassmannian. -/
 theorem InTemporalUncertainty.rank_eq {p k T : ℕ} {δ Γ μ : ℝ}
     {A : Fin T → SignalMatrix p k} (hA : InTemporalUncertainty δ Γ μ A)
     (hδ : 0 < δ) (t : Fin T) : (A t).rank = k := by
-  have hpos := lt_of_lt_of_le hδ (hA.2.1 t)
+  have hpos := lt_of_lt_of_le hδ (hA.gap t)
   have hlow := (Matrix.singularValue_pos_iff (signalCovariance (A t)) (k - 1)).mp hpos
   rw [signalCovariance, Matrix.rank_self_mul_transpose] at hlow
   have hupp : (A t).rank ≤ k := by simpa using Matrix.rank_le_card_width (A t)
-  have hk := hA.1
+  have hk := hA.rank_pos
   omega
 
 /-- The actual signal projection has rank `k` under the model's gap assumption. -/

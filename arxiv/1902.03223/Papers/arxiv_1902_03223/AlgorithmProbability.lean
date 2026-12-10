@@ -1,15 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Mathlib.MeasureTheory.Measure.Prod
-public import Mathlib.MeasureTheory.Measure.Real
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
-
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -20,6 +9,18 @@ import Mathlib.Tactic.Linarith
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
 
 /-!
 # Combining observation and initialization failure probabilities
@@ -36,6 +37,12 @@ public section
 open MeasureTheory Set
 open scoped ENNReal
 
+/-- Almost-sure event containment preserves real-valued probabilities. -/
+theorem probabilityReal_mono_ae {X : Type*} [MeasurableSpace X]
+    (P : Measure X) [IsProbabilityMeasure P] {s t : Set X}
+    (h : ∀ᵐ x ∂P, x ∈ s → x ∈ t) : P.real s ≤ P.real t := by
+  exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono_ae h)
+
 /-- An actual joint event has probability at most the sum of the data and
 conditional-initialization failure budgets. -/
 theorem product_failure_le {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
@@ -50,7 +57,7 @@ theorem product_failure_le {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
     by_cases hx : x ∈ E
     · have hsubset : Prod.mk x ⁻¹' C ⊆ {y | (x, y) ∈ B} := by
         intro y hy
-        exact hy.1
+        exact hy.left
       exact (measure_mono hsubset).trans (hinit x hx)
     · have hempty : Prod.mk x ⁻¹' C = ∅ := by
         ext y
@@ -64,7 +71,7 @@ theorem product_failure_le {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
       _ = β := by simp
   have hsubset : B ⊆ (Eᶜ ×ˢ (Set.univ : Set Y)) ∪ C := by
     intro xy hxy
-    by_cases hx : xy.1 ∈ E
+    by_cases hx : xy.fst ∈ E
     · exact Or.inr ⟨hxy, hx, Set.mem_univ _⟩
     · exact Or.inl ⟨hx, Set.mem_univ _⟩
   calc

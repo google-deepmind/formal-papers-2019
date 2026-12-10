@@ -1,8 +1,19 @@
+module
+
+/- Source paper attribution (adapted work):
+   Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
+   Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
+   https://arxiv.org/abs/1902.03223. Original paper copyright (c) 2019 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   statements and proofs translated and formalized in Lean 4; no endorsement by the original
+   authors is implied. See README.md.
+-/
+
 /-
 Copyright (c) 2026 Minchan Jeong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-module
 
 public import Papers.arxiv_1902_03223.CoordinateRotation
 public import Papers.arxiv_1902_03223.Models
@@ -16,16 +27,6 @@ public import TauCeti.Analysis.Matrix.MeasurableSpace
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Linarith
-
-/- Source paper attribution (adapted work):
-   Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
-   Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
-   https://arxiv.org/abs/1902.03223. Original paper copyright (c) 2019 the author(s), licensed
-   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
--/
 
 /-!
 # The noisy power method and Oja's iteration

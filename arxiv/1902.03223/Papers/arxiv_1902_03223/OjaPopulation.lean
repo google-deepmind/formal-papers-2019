@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.NPMGeometry
@@ -117,14 +117,7 @@ theorem oja_population_product_perturbation {p B : ℕ} (hB : 0 < B)
   have hfactor : ∀ X : Matrix (Fin p) (Fin p) ℝ,
       ‖X‖ ≤ a + b → ‖1 + (B : ℝ)⁻¹ • X‖ ≤ 1 + (a + b) / B := by
     intro X hX
-    calc
-      ‖1 + (B : ℝ)⁻¹ • X‖ ≤ ‖(1 : Matrix (Fin p) (Fin p) ℝ)‖ +
-          ‖(B : ℝ)⁻¹ • X‖ := norm_add_le _ _
-      _ ≤ 1 + (a + b) / B := by
-        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hinv]
-        simpa [div_eq_mul_inv, mul_comm] using
-          add_le_add (Matrix.l2_opNorm_one_le (n := Fin p) (𝕜 := ℝ))
-            (mul_le_mul_of_nonneg_left hX hinv)
+    simpa only [div_eq_mul_inv, mul_comm] using matrix_one_add_smul_norm_le X hinv hX
   have hdiff : ∀ i < B,
       ‖(1 + (B : ℝ)⁻¹ • C i) - (1 + (B : ℝ)⁻¹ • Send)‖ ≤
         (B : ℝ)⁻¹ * (b + Γ * ((B - 1 - i : ℕ) : ℝ)) := by
@@ -164,7 +157,9 @@ theorem positive_affine_power_eigendecomp {p : ℕ}
     (hQ : Matrix.IsAbsSortedEigendecomp M Q d) (hM : M.PosSemidef)
     {c : ℝ} (hc : 0 ≤ c) (B : ℕ) :
     Matrix.IsAbsSortedEigendecomp ((1 + c • M) ^ B) Q (fun i ↦ (1 + c * d i) ^ B) := by
-  have hd (i : Fin p) := (hQ.posSemidef_eq_singularValue hM i).1
+  have hd (i : Fin p) : 0 ≤ d i := by
+    obtain ⟨hdi, _⟩ := hQ.posSemidef_eq_singularValue hM i
+    exact hdi
   let D := Matrix.diagonal (fun i ↦ 1 + c * d i)
   have hdiag : D = 1 + c • Matrix.diagonal d := by
     ext i j
@@ -186,8 +181,10 @@ theorem positive_affine_power_eigendecomp {p : ℕ}
     rfl
   · intro i j hij
     have hanti := hQ.antitone_abs hij
+    -- Antitonicity is stated for the absolute values of the eigenvalue function.
     change |d j| ≤ |d i| at hanti
     rw [abs_of_nonneg (hd i), abs_of_nonneg (hd j)] at hanti
+    -- Expose the absolute values of the transformed eigenvalues.
     change |(1 + c * d j) ^ B| ≤ |(1 + c * d i) ^ B|
     have hi : 0 ≤ 1 + c * d i := add_nonneg zero_le_one (mul_nonneg hc (hd i))
     have hj : 0 ≤ 1 + c * d j := add_nonneg zero_le_one (mul_nonneg hc (hd j))
@@ -201,10 +198,11 @@ theorem positive_affine_power_singularValue {p : ℕ}
     {c : ℝ} (hc : 0 ≤ c) (B : ℕ) (i : Fin p) :
     ((1 + c • M) ^ B).singularValue i = (1 + c * M.singularValue i) ^ B := by
   have h := (positive_affine_power_eigendecomp hQ hM hc B).abs_eigenvalue_eq_singularValue i
-  have hd := hQ.posSemidef_eq_singularValue hM i
+  obtain ⟨hd_nonneg, hd_value⟩ := hQ.posSemidef_eq_singularValue hM i
+  -- The transformed eigenvalue function is definitionally an affine power.
   change |(1 + c * d i) ^ B| = _ at h
-  rw [abs_of_nonneg (pow_nonneg (add_nonneg zero_le_one (mul_nonneg hc hd.1)) _),
-    hd.2] at h
+  rw [abs_of_nonneg (pow_nonneg (add_nonneg zero_le_one (mul_nonneg hc hd_nonneg)) _),
+    hd_value] at h
   exact h.symm
 
 /-- Oja's powered endpoint covariance has the original signal projector, the

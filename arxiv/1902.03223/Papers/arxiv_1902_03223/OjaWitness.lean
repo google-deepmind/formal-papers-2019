@@ -1,8 +1,19 @@
+module
+
+/- Source paper attribution (adapted work):
+   Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
+   Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
+   https://arxiv.org/abs/1902.03223. Original paper copyright (c) 2019 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   statements and proofs translated and formalized in Lean 4; no endorsement by the original
+   authors is implied. See README.md.
+-/
+
 /-
 Copyright (c) 2026 Minchan Jeong. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-module
 
 public import Papers.arxiv_1902_03223.OjaTheoremFive
 public import Papers.arxiv_1902_03223.NPMWitness
@@ -12,15 +23,6 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
-
-/- Source paper attribution (adapted work):
-   Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
-   Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
-   https://arxiv.org/abs/1902.03223. Original paper copyright (c) 2019 the author(s), licensed
-   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
-   statements and proofs translated and formalized in Lean 4; no endorsement by the original
-   authors is implied. See README.md.
--/
 
 /-!
 # Nonvacuous finite Oja instances
@@ -86,21 +88,6 @@ theorem ojaWitness_log_level (n : ℕ) (hn : 0 < n) :
     Real.log_mul (by norm_num) (pow_ne_zero 4 hn0), Real.log_pow]
   norm_num
 
-private theorem tendsto_log_cubic_polynomial_div {u : ℕ → ℝ} {v : ℝ}
-    (hu : Tendsto u atTop (𝓝 v)) (A C D : ℝ) :
-    Tendsto (fun n : ℕ ↦ ((A * Real.log (n : ℝ) + u n) ^ 2 *
-      (C * Real.log (n : ℝ) + D)) / n) atTop (𝓝 0) := by
-  have h2 := ((hu.const_mul (2 * A * C)).add_const (A ^ 2 * D)).mul
-    (tendsto_log_pow_nat_div 2)
-  have h1 := ((hu.const_mul (2 * A * D)).add ((hu.pow 2).const_mul C)).mul
-    (tendsto_log_pow_nat_div 1)
-  have h0 := ((hu.pow 2).const_mul D).mul (tendsto_log_pow_nat_div 0)
-  have h := ((((tendsto_log_pow_nat_div 3).const_mul (A ^ 2 * C)).add h2).add h1).add h0
-  simp only [mul_zero, zero_add] at h
-  apply h.congr
-  intro n
-  ring
-
 /-- Despite the growing logarithmic truncation threshold, the actual variance scale
 divided by the block size tends to zero. -/
 theorem tendsto_ojaWitness_variance_ratio (K : ℝ) :
@@ -108,7 +95,7 @@ theorem tendsto_ojaWitness_variance_ratio (K : ℝ) :
   let u (n : ℕ) := 24 * Real.log 6 + 1 + ojaBiasScale 3 1 (n ^ 2) K 2 1 1 0
   have hu : Tendsto u atTop (𝓝 (24 * Real.log 6 + 1)) := by
     simpa only [add_zero] using (tendsto_ojaWitness_bias K).const_add (24 * Real.log 6 + 1)
-  have h := (tendsto_log_cubic_polynomial_div hu 96 4 (Real.log 3)).const_mul
+  have h := (tendsto_balanced_log_cubic_div hu 96 4 (Real.log 3)).const_mul
     (2 * Real.exp 1 ^ 2)
   simp only [mul_zero] at h
   apply h.congr'

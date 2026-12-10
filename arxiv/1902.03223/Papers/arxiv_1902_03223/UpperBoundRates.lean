@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.LowerBoundRates
-public import Mathlib.Algebra.Order.Floor.Ring
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.LowerBoundRates
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Exact integer block choices for the upper bounds
@@ -138,6 +139,14 @@ theorem balancedBlockLength_le_twice {v Γ : ℝ} (hv : 0 < v) (hΓ : 0 < Γ)
   have h := (balancedBlockLength_bounds hv hΓ).2.le
   linarith
 
+/-- In the nontrivial rounding regime, the block drift costs at most twice the cube root. -/
+theorem balancedBlockLength_drift_le_twice {v Γ : ℝ} (hv : 0 < v) (hΓ : 0 < Γ)
+    (hround : Γ ^ 2 ≤ v) :
+    (balancedBlockLength v Γ : ℝ) * Γ ≤ 2 * Real.signedCbrt (Γ * v) := by
+  have h := mul_le_mul_of_nonneg_right
+    (balancedBlockLength_le_twice hv hΓ hround) hΓ.le
+  simpa only [mul_assoc, div_mul_cancel₀ _ hΓ.ne'] using h
+
 /-- Choosing the learning rate after the integer block gives an exact reciprocal relation. -/
 theorem balancedBlockLength_reciprocal {v Γ : ℝ} (hv : 0 < v) (hΓ : 0 < Γ) :
     0 < (1 / (balancedBlockLength v Γ : ℝ)) ∧
@@ -179,8 +188,7 @@ theorem balancedBlockLength_npm_budget {w Γ C : ℝ}
       (2 * C + 6) * Real.signedCbrt (Γ * w) := by
   have hs := mul_le_mul_of_nonneg_left (balancedBlockLength_sqrt_le hw hΓ)
     (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hC)
-  have hd := mul_le_mul_of_nonneg_right (balancedBlockLength_le_twice hw hΓ hround) hΓ.le
-  rw [mul_assoc, div_mul_cancel₀ _ hΓ.ne'] at hd
+  have hd := balancedBlockLength_drift_le_twice hw hΓ hround
   nlinarith
 
 /-- An explicit cubic condition on the original scalar parameters discharges the

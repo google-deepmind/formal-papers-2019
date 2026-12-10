@@ -1,18 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.GaussianHardFamily
-public import Papers.arxiv_1902_03223.GaussianBudget
-public import Papers.arxiv_1902_03223.AtomicLowerBound
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -23,6 +9,21 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.GaussianHardFamily
+public import Papers.arxiv_1902_03223.GaussianBudget
+public import Papers.arxiv_1902_03223.AtomicLowerBound
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # The minimax lower bound of Theorem 1
@@ -175,12 +176,14 @@ theorem theoremOne_iid {p k T : ℕ}
   · have hatomic := theoremOne_shortWindow_iid hk (by omega) hT hδ hΓ hΓδ.le hμ
       hκ (by linarith : 2 ≤ κ ^ 2) hregime
     apply (ENNReal.ofReal_le_ofReal ?_).trans hatomic
+    -- Use the drift ratio `g` and noise budget `b` in the atomic rate comparison.
     change lowerBoundRate T g b / 10000 ≤ lowerBoundRate T g b / 16
     nlinarith
   have hstationary := theoremOne_stationary_component hk hpk hT hδ hΓ hμ hκ hκsq hσpos
   by_cases hΓ0 : Γ = 0
   · have hg0 : g = 0 := by simp [g, hΓ0]
     apply (ENNReal.ofReal_le_ofReal ?_).trans hstationary
+    -- Use the local drift ratio `g` and noise budget `b` in the stationary comparison.
     change lowerBoundRate T g b / 10000 ≤ (3 : ℝ) / 12800 * min 1 (Real.sqrt (b / T))
     rw [hg0, lowerBoundRate_def]
     simp only [zero_mul, Real.signedCbrt_zero, zero_add]
@@ -198,11 +201,13 @@ theorem theoremOne_iid {p k T : ℕ}
   rcases le_total (min 1 (Real.signedCbrt (g * b))) (min 1 (Real.sqrt (b / T))) with hle | hle
   · rw [max_eq_right hle] at hsum
     apply (ENNReal.ofReal_le_ofReal ?_).trans hstationary
+    -- Use the local drift ratio `g` and noise budget `b` in the stationary comparison.
     change lowerBoundRate T g b / 10000 ≤ (3 : ℝ) / 12800 * min 1 (Real.sqrt (b / T))
     rw [lowerBoundRate_def]
     nlinarith
   · rw [max_eq_left hle] at hsum
     apply (ENNReal.ofReal_le_ofReal ?_).trans hdrift
+    -- Use the local drift ratio `g` and noise budget `b` in the drifting comparison.
     change lowerBoundRate T g b / 10000 ≤ (3 : ℝ) / 12800 * min 1 (Real.signedCbrt (g * b))
     rw [lowerBoundRate_def]
     nlinarith
@@ -257,7 +262,7 @@ theorem theoremOne_for_estimator {p k T : ℕ}
     ∃ θ : IidPCAParameter p k T δ Γ μ κ,
       ENNReal.ofReal
         (lowerBoundRate T (Γ / δ) ((p : ℝ) * σ ^ 2 * (σ ^ 2 + δ) / δ ^ 2) / 20000) ≤
-        ∫⁻ Q, terminalLoss hT θ.1 Q ∂(K ∘ₘ θ.1.law σ) := by
+        ∫⁻ Q, terminalLoss hT θ.val Q ∂(K ∘ₘ θ.val.law σ) := by
   let r := lowerBoundRate T (Γ / δ) ((p : ℝ) * σ ^ 2 * (σ ^ 2 + δ) / δ ^ 2)
   have hr : 0 ≤ r := lowerBoundRate_nonneg T (div_nonneg hΓ hδ.le) (by positivity)
   by_cases hr0 : r = 0
@@ -266,6 +271,7 @@ theorem theoremOne_for_estimator {p k T : ℕ}
       (by linarith : 2 ≤ κ ^ 2) (g := 0) (by norm_num) (by norm_num)
       (by simpa using hΓ) σ
     refine ⟨θ₀, ?_⟩
+    -- Use the local scalar `r` for the full lower-bound rate.
     change ENNReal.ofReal (r / 20000) ≤ _
     simp [hr0]
   have hrpos : 0 < r := lt_of_le_of_ne hr (Ne.symm hr0)
@@ -274,8 +280,8 @@ theorem theoremOne_for_estimator {p k T : ℕ}
   have hsup : ENNReal.ofReal (r / 10000) ≤
       ⨆ θ : IidPCAParameter p k T δ Γ μ κ,
         Statistics.MinimaxBounds.randomizedRisk
-          (fun η : IidPCAParameter p k T δ Γ μ κ ↦ η.1.law σ)
-          (fun η ↦ terminalLoss hT η.1) K θ :=
+          (fun η : IidPCAParameter p k T δ Γ μ κ ↦ η.val.law σ)
+          (fun η ↦ terminalLoss hT η.val) K θ :=
     hmain.trans (iInf₂_le K (inferInstance : IsMarkovKernel K))
   have hstrict : ENNReal.ofReal (r / 20000) < ENNReal.ofReal (r / 10000) :=
     (ENNReal.ofReal_lt_ofReal_iff (by positivity)).mpr (by linarith)

@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.OjaBlockBound
-
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,19 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.OjaBlockBound
+
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # The incomplete final Oja block
@@ -38,6 +39,24 @@ noncomputable section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal Matrix Matrix.Norms.L2Operator
+
+/-- Rescaling a shorter segment gives an exponential failure bound at least as strong. -/
+theorem short_product_exponent_le {B q : ℕ} (hq : 0 < q) (hqB : q ≤ B)
+    {M : ℝ} (hM : 0 < M) :
+    -(q : ℝ) / (2 * (((q : ℝ) / B) * M) ^ 2) ≤ -(B : ℝ) / (2 * M ^ 2) := by
+  have hqR : (0 : ℝ) < q := by exact_mod_cast hq
+  have hqBR : (q : ℝ) ≤ B := by exact_mod_cast hqB
+  have hBR : (0 : ℝ) < B := hqR.trans_le hqBR
+  let c : ℝ := (q : ℝ) / B
+  rw [neg_div, neg_div]
+  apply neg_le_neg
+  have hid : (q : ℝ) / (2 * (c * M) ^ 2) =
+      ((B : ℝ) / q) * ((B : ℝ) / (2 * M ^ 2)) := by
+    dsimp only [c]
+    field_simp
+  rw [hid]
+  have hratio : 1 ≤ (B : ℝ) / q := (le_div_iff₀ hqR).mpr (by simpa)
+  exact le_mul_of_one_le_left (by positivity) hratio
 
 /-- A shorter product at the original step has at most the full-block fluctuation
 radius. The random matrices and their actual expectation remain unchanged. -/
@@ -75,20 +94,11 @@ theorem short_near_identity_product_failure {Ω : Type*} [MeasurableSpace Ω]
     filter_upwards [hdev i hi] with ω hω
     simp only [Y, integral_smul, ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos hc]
     exact mul_le_mul_of_nonneg_left hω hc.le
-  have hexp : -(q : ℝ) / (2 * (c * M) ^ 2) ≤ -(B : ℝ) / (2 * M ^ 2) := by
-    rw [neg_div, neg_div]
-    apply neg_le_neg
-    have hid : (q : ℝ) / (2 * (c * M) ^ 2) =
-        ((B : ℝ) / q) * ((B : ℝ) / (2 * M ^ 2)) := by
-      dsimp only [c]
-      field_simp
-    rw [hid]
-    have hratio : 1 ≤ (B : ℝ) / q := (le_div_iff₀ hqR).mpr (by simpa)
-    exact le_mul_of_one_le_left (by positivity) hratio
+  have hexp := short_product_exponent_le hq hqB hM
   have hπ' : (p : ℝ) * Real.exp (-(q : ℝ) / (2 * (c * M) ^ 2)) ≤ π₀ :=
     (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp) (by positivity)).trans hπ
   have htail := near_identity_product_failure hp hq Y hYind hYint
-    (mul_nonneg hc.le ha) (mul_nonneg hc.le hM.le) hYmean hYdev hπ'
+    (mul_nonneg hc.le ha) (mul_pos hc hM) hYmean hYdev hπ'
   have hfac : (q : ℝ)⁻¹ * c = (B : ℝ)⁻¹ := by
     dsimp only [c]
     field_simp
@@ -259,27 +269,25 @@ theorem conditional_ojaSuffix_independent_integrable {p k T B : ℕ} {κ : ℝ}
     simpa only [selectedObservationOuter_of_lt _ hi] using
       integrable_conditional_observationOuter A σ ν (ojaSuffixIndex T B ⟨i, hi⟩)
 
-/-- Product expectation factorization at an arbitrary fixed learning rate. -/
-theorem integral_affine_reverseProd {Ω : Type*} [MeasurableSpace Ω]
-    {ν : Measure Ω} [IsProbabilityMeasure ν] {p q : ℕ}
-    (Z : ℕ → Ω → Matrix (Fin p) (Fin p) ℝ)
-    (hind : iIndepFun (fun i : Fin q ↦ Z i) ν)
-    (hint : ∀ i < q, Integrable (Z i) ν) (ζ : ℝ) :
-    (∫ ω, Matrix.reverseProd (fun i ↦ 1 + ζ • Z i ω) q ∂ν) =
-      Matrix.reverseProd (fun i ↦ 1 + ζ • ∫ ω, Z i ω ∂ν) q := by
-  let Y (i : ℕ) (ω : Ω) := 1 + ζ • Z i ω
-  have hYind : iIndepFun (fun i : Fin q ↦ Y i) ν :=
-    hind.comp (fun _ A ↦ 1 + ζ • A) (fun _ ↦ by fun_prop)
-  have hYint : ∀ i < q, Integrable (Y i) ν :=
-    fun i hi ↦ (integrable_const _).add ((hint i hi).fun_smul_eNorm ζ)
-  have hfactor := (integral_reverseProd_eq hYind hYint).2
-  change (∫ ω, Matrix.reverseProd (fun i ↦ Y i ω) q ∂ν) = _
-  rw [hfactor]
-  apply reverseProd_congr_lt
-  intro i hi
-  dsimp only [Y]
-  rw [integral_add (integrable_const _) ((hint i hi).fun_smul_eNorm ζ),
-    integral_const, integral_smul, probReal_univ, one_smul]
+/-- The last incomplete segment has the same backward covariance-lag bound. -/
+theorem ojaSuffix_covariance_drift_le {p k T B : ℕ} {δ Γ μ κ : ℝ}
+    (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ) (hT : 0 < T) (i : Fin (T % B)) :
+    ‖observationCovariance (θ.signal (ojaSuffixIndex T B i)) σ -
+        observationCovariance (θ.signal (terminalIndex T hT)) σ‖ ≤
+      Γ * ((T % B - 1 - i.val : ℕ) : ℝ) := by
+  have hmod := Nat.mod_add_div T B
+  rw [Nat.mul_comm B (T / B)] at hmod
+  rw [norm_sub_rev, ← Matrix.spectralNorm_eq_l2OpNorm]
+  have hord : (ojaSuffixIndex T B i).val ≤ (terminalIndex T hT).val := by
+    rw [ojaSuffixIndex_val, terminalIndex_val]
+    omega
+  have hlag : (terminalIndex T hT).val - (ojaSuffixIndex T B i).val =
+      T % B - 1 - i.val := by
+    rw [ojaSuffixIndex_val, terminalIndex_val]
+    omega
+  simpa only [hlag, mul_comm] using
+    θ.temporal.observationCovariance_drift_le σ (ojaSuffixIndex T B i)
+      (terminalIndex T hT) hord
 
 /-- The actual suffix expectation is close to the true terminal population power. -/
 theorem conditional_ojaSuffix_mean_sub_le {p k T B : ℕ} {δ Γ μ κ K : ℝ}
@@ -317,25 +325,11 @@ theorem conditional_ojaSuffix_mean_sub_le {p k T B : ℕ} {δ Γ μ κ K : ℝ}
   have hnorm (t : Fin T) : ‖observationCovariance (θ.signal t) σ‖ ≤ μ * δ + σ ^ 2 := by
     rw [← Matrix.spectralNorm_eq_l2OpNorm]
     exact θ.temporal.observationCovariance_spectralNorm_le σ t
-  have hmod := Nat.mod_add_div T B
-  rw [Nat.mul_comm B (T / B)] at hmod
   have hdrift (i : ℕ) (hi : i < T % B) :
       ‖S i - observationCovariance (θ.signal (terminalIndex T hT0)) σ‖ ≤
         Γ * ((T % B - 1 - i : ℕ) : ℝ) := by
-    rw [hS i hi, norm_sub_rev, ← Matrix.spectralNorm_eq_l2OpNorm]
-    have hord : (index ⟨i, hi⟩).val ≤ (terminalIndex T hT0).val := by
-      dsimp only [index]
-      rw [ojaSuffixIndex_val, terminalIndex_val]
-      change (T / B) * B + i ≤ T - 1
-      omega
-    have hlag : (terminalIndex T hT0).val - (index ⟨i, hi⟩).val = T % B - 1 - i := by
-      dsimp only [index]
-      rw [ojaSuffixIndex_val, terminalIndex_val]
-      change T - 1 - ((T / B) * B + i) = T % B - 1 - i
-      omega
-    simpa only [hlag, mul_comm] using
-      θ.temporal.observationCovariance_drift_le σ (index ⟨i, hi⟩)
-        (terminalIndex T hT0) hord
+    rw [hS i hi]
+    exact ojaSuffix_covariance_drift_le θ σ hT0 ⟨i, hi⟩
   obtain ⟨hind, hint⟩ := conditional_ojaSuffix_independent_integrable (B := B)
     hp hT hκ θ.signal σ θ.noise
   have hmean := integral_affine_reverseProd Z hind hint (B : ℝ)⁻¹
@@ -441,41 +435,12 @@ theorem conditional_ojaSuffixError_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
   have hmean := conditional_ojaSuffix_mean_sub_le (by omega) hT hκ hB hΓ θ σ hsubg hq
   apply le_trans (measureReal_mono (μ := conditionalPathLaw θ.noise
     (truncationRadius κ p T)) ?_) htail
-  intro z hz
-  change ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
-    ‖ojaSuffixError θ σ hB hT0 (samplingPathMap θ.signal σ z)‖ at hz
-  rw [ojaSuffixError_def, ojaBlockErrorRadius_def] at hz
-  have htri := norm_add_le
-    (ojaSuffix B (samplingPathMap θ.signal σ z) -
-      ∫ z', ojaSuffix B (samplingPathMap θ.signal σ z')
+  simpa only [ojaSuffixError_def, ojaBlockErrorRadius_def] using
+    norm_sub_failure_subset (fun z ↦ ojaSuffix B (samplingPathMap θ.signal σ z))
+      (∫ z', ojaSuffix B (samplingPathMap θ.signal σ z')
         ∂conditionalPathLaw θ.noise (truncationRadius κ p T))
-    ((∫ z', ojaSuffix B (samplingPathMap θ.signal σ z')
-        ∂conditionalPathLaw θ.noise (truncationRadius κ p T)) -
-      ojaSuffixPopulation θ σ hB hT0)
-  rw [sub_add_sub_cancel] at htri
-  change ojaStochasticRadius p k T B K κ δ μ σ (1 / (T : ℝ) ^ 2) < _
-  linarith
-
-/-- Counting the actual complete blocks before the union bound. -/
-theorem conditional_ojaBlocks_failure_card {p k T B : ℕ} {δ Γ μ κ K : ℝ}
-    (hp : 3 ≤ p) (hT : 2 ≤ T) (hκ : 0 < κ) (hB : 0 < B) (hΓ : 0 ≤ Γ)
-    (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ)
-    (hsubg : ∀ t, IsSubgaussianCovVec (fun x : Observation p ↦ x)
-      (singleObservationLaw (θ.signal t) σ (θ.noise t)) (K * κ))
-    (hπ : (p : ℝ) * Real.exp (-(B : ℝ) /
-      (2 * ojaCenteredNormScale p k T K κ δ μ σ ^ 2)) ≤ 1 / (T : ℝ) ^ 2) :
-    (conditionalPathLaw θ.noise (truncationRadius κ p T)).real {z |
-      ∃ ℓ : Fin (T / B), ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
-        ‖ojaBlockError θ σ hB ℓ (samplingPathMap θ.signal σ z)‖} ≤
-          ((T / B : ℕ) : ℝ) * (1 / (T : ℝ) ^ 2) := by
-  have hbox := (pathCoordinateBox_pos (by omega) hT hκ θ.noise).ne'
-  have := isProbabilityMeasure_conditionalPathLaw θ.noise hbox
-  simp only [Set.ofPred_exists]
-  apply (measureReal_iUnion_fintype_le _).trans
-  calc
-    _ ≤ ∑ _ : Fin (T / B), 1 / (T : ℝ) ^ 2 := Finset.sum_le_sum fun ℓ _ ↦
-      conditional_ojaBlockError_failure hp hT hκ hB hΓ θ σ hsubg hπ ℓ
-    _ = _ := by simp
+      (ojaSuffixPopulation θ σ hB hT0)
+      (r := ojaStochasticRadius p k T B K κ δ μ σ (1 / (T : ℝ) ^ 2)) hmean
 
 /-- Complete blocks and the possibly incomplete suffix together use at most `T`
 nonempty segments, so their joint conditional failure budget is still `1/T`. -/
@@ -503,7 +468,7 @@ theorem conditional_ojaSegments_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
     have hΛ := ojaBlockErrorRadius_nonneg (B := B) (K := K) (κ := κ) (k := k) (T := T)
       (p := p) ha hΓ
     simp only [ojaSuffixError_eq_zero θ σ hB hT0 hzero, norm_zero, not_lt.mpr hΛ, or_false]
-    exact conditional_ojaBlocks_failure hp hT hκ hB hΓ θ σ hsubg hπ
+    exact conditional_ojaBlocks_failure hp hT hκ hB hδ hμ hΓ θ σ hsubg hπ
   have hB2 : 1 < B := by
     by_contra hn
     have hB1 : B = 1 := by omega
@@ -511,7 +476,7 @@ theorem conditional_ojaSegments_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
     exact hzero trivial
   have hcount : ((T / B : ℕ) : ℝ) + 1 ≤ (T : ℝ) := by
     exact_mod_cast Nat.succ_le_of_lt (Nat.div_lt_self hT0 hB2)
-  have hblocks := conditional_ojaBlocks_failure_card hp hT hκ hB hΓ θ σ hsubg hπ
+  have hblocks := conditional_ojaBlocks_failure_card hp hT hκ hB hδ hμ hΓ θ σ hsubg hπ
   have hsuffix := conditional_ojaSuffixError_failure hp hT hκ hB hδ hμ hΓ θ σ hsubg hπ
   rw [Set.ofPred_or]
   apply (measureReal_union_le _ _).trans
@@ -566,6 +531,7 @@ theorem pca_ojaSegments_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
   rw [PCAParameter.law_def, observationPathLaw_eq_sampling_map, Measure.real,
     Measure.map_apply (measurable_samplingPathMap θ.signal σ)
       (measurableSet_ojaSegments_failure θ σ hB (by omega) _)]
+  -- Fold `Measure.real` and the map preimage into the sampling-path event.
   change (standardizedPathLaw θ.noise).real {z |
     (∃ ℓ : Fin (T / B), ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
       ‖ojaBlockError θ σ hB ℓ (samplingPathMap θ.signal σ z)‖) ∨

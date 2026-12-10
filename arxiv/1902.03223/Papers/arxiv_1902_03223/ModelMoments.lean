@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.NoiseInterop
-public import PaperLib.Probability.Moments.SubgaussianCovariance
-public import PaperLib.Probability.Moments.OrliczCondExp
-public import TauCeti.Analysis.Matrix.Sqrt
-
-import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-import Mathlib.Probability.Independence.Integration
-import Mathlib.Tactic.FunProp
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.FunProp
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.NoiseInterop
+public import PaperLib.Probability.Moments.SubgaussianCovariance
+public import PaperLib.Probability.Moments.OrliczCondExp
+public import TauCeti.Analysis.Matrix.Sqrt
+
+import Mathlib.MeasureTheory.SpecificCodomains.WithLp
+import Mathlib.Probability.Independence.Integration
+import Mathlib.Tactic.FunProp
 
 /-!
 # Actual moments of the spiked covariance observation law
@@ -110,6 +111,7 @@ theorem covMatrix_coordinateNoiseLaw {p : ℕ} {κ : ℝ} (ν : Fin p → Coordi
     rw [covariance_eq_sub ((hasSubgaussianMGF_coordinateNoise_eval ν i).memLp 2)
       ((hasSubgaussianMGF_coordinateNoise_eval ν i).memLp 2)]
     simp only [Pi.mul_apply, Matrix.one_apply_eq]
+    -- Unfold the pointwise products of coordinate random variables in the covariance.
     change (∫ z : Observation p, z i * z i ∂coordinateNoiseLaw ν) -
       (∫ z : Observation p, z i ∂coordinateNoiseLaw ν) *
       (∫ z : Observation p, z i ∂coordinateNoiseLaw ν) = 1
@@ -129,6 +131,7 @@ theorem covMatrix_map_matrix {p : ℕ} {μ : Measure (Observation p)} [IsProbabi
   rw [TauCeti.covMatrix_apply, covariance_map_fun
     (PiLp.continuous_apply 2 _ i).aestronglyMeasurable
     (PiLp.continuous_apply 2 _ j).aestronglyMeasurable hm.aemeasurable]
+  -- Evaluate the matrix linear map coordinatewise as finite row sums.
   change cov[fun z : Observation p ↦ ∑ a, C i a * z a,
     fun z : Observation p ↦ ∑ b, C j b * z b; μ] = _
   rw [covariance_fun_sum_fun_sum
@@ -167,6 +170,7 @@ theorem covMatrix_singleObservationLaw {p k : ℕ} {κ : ℝ}
     (A : SignalMatrix p k) (σ : ℝ) (ν : Fin p → CoordinateNoise κ) :
     TauCeti.covMatrix (singleObservationLaw A σ ν) = observationCovariance A σ := by
   rw [singleObservationLaw_def, observationMap_def]
+  -- Identify the observation map with the linear map of the covariance square root.
   change TauCeti.covMatrix ((coordinateNoiseLaw ν).map
     (CFC.sqrt (observationCovariance A σ)).toEuclideanLin) = _
   rw [covMatrix_map_matrix (memLp_coordinateNoiseLaw ν 2), covMatrix_coordinateNoiseLaw,

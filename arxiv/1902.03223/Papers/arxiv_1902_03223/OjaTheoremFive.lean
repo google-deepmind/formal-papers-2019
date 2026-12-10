@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.OjaConvergence
-public import Papers.arxiv_1902_03223.OjaRates
-public import Papers.arxiv_1902_03223.OjaSpectralRates
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.OjaConvergence
+public import Papers.arxiv_1902_03223.OjaRates
+public import Papers.arxiv_1902_03223.OjaSpectralRates
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Theorem 5 with explicit finite parameter conditions
@@ -63,6 +64,60 @@ theorem ojaRateCoefficient_def (a b δ : ℝ) :
     ojaRateCoefficient a b δ =
       4 * (Real.exp a * (40 * Real.exp (a + b) + 4) + 10 * Real.exp (a + b) * δ) := by rfl
 
+/-- The powered signal gap is bounded by the total population scale, including retained bias. -/
+theorem ojaSpectralGap_le_total_scale {B : ℕ} {δ μ σ b : ℝ} (hB : 0 < B)
+    (hδ : 0 ≤ δ) (hμ : 1 ≤ μ) (hb : 0 ≤ b) :
+    ojaSpectralGap B δ σ ≤ δ * Real.exp (μ * δ + σ ^ 2 + b) := by
+  apply (ojaSpectralGap_bounds hB (σ := σ) hδ).2.trans
+  apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hδ
+  have hmul := mul_le_mul_of_nonneg_right hμ hδ
+  nlinarith
+
+/-- Budget, drift, and burn-in bounds control the actual terminal Oja radius. -/
+theorem oja_terminal_radius_le_of_budget {p k T B : ℕ} {a b δ Γ w g noise Λ η : ℝ}
+    (hp : 0 < p) (hk : 0 < k) (hT : 0 < T) (hδ : 0 < δ) (hΛ : 0 < Λ)
+    (hgap : δ ≤ g) (hreg : AmplificationRegime g noise Λ (4 * Λ / g) η)
+    (hbudget : Λ ≤ 10 * Real.exp (a + b) * Real.signedCbrt (Γ * w))
+    (hdrift : (B : ℝ) * Γ ≤ 2 * Real.signedCbrt (Γ * w))
+    (hburn : Real.log (6 * Real.exp 1 * T * Real.sqrt ((p : ℝ) * k)) /
+      Real.log ((7 / 10 : ℝ) * (904 / 625)) ≤ ((T / B : ℕ) : ℝ)) :
+    4 * (Real.exp a * (4 * Λ / g + 2 * ((B : ℝ) * Γ) / δ +
+      6 * Real.exp 1 * (amplificationGain g noise Λ (4 * Λ / g) η)⁻¹ ^ (T / B) * T *
+        Real.sqrt ((p : ℝ) * k)) + Λ) ≤
+      ojaRateCoefficient a b δ * Real.signedCbrt (Γ * w) / δ +
+        4 * Real.exp a * (7 / 10 : ℝ) ^ (T / B) := by
+  have hpR : (0 : ℝ) < p := by exact_mod_cast hp
+  have hkR : (0 : ℝ) < k := by exact_mod_cast hk
+  have hTR : (0 : ℝ) < T := by exact_mod_cast hT
+  have hc : 0 < 6 * Real.exp 1 * T * Real.sqrt ((p : ℝ) * k) := by positivity
+  have htail : 6 * Real.exp 1 *
+      (amplificationGain g noise Λ (4 * Λ / g) η)⁻¹ ^ (T / B) * T *
+        Real.sqrt ((p : ℝ) * k) ≤ (7 / 10 : ℝ) ^ (T / B) := by
+    have h := amplification_initialization_tail_burnin hreg hc (T / B) hburn
+    convert h using 1
+    ring
+  have hepsilon : 4 * Λ / g ≤
+      40 * Real.exp (a + b) * Real.signedCbrt (Γ * w) / δ := by
+    calc
+      _ ≤ 4 * Λ / δ := div_le_div_of_nonneg_left (by positivity) hδ hgap
+      _ ≤ _ := div_le_div_of_nonneg_right (by nlinarith) hδ.le
+  have hDriftRate : 2 * ((B : ℝ) * Γ) / δ ≤
+      4 * Real.signedCbrt (Γ * w) / δ :=
+    div_le_div_of_nonneg_right (by linarith) hδ.le
+  calc
+    _ ≤ 4 * (Real.exp a *
+        (40 * Real.exp (a + b) * Real.signedCbrt (Γ * w) / δ +
+          4 * Real.signedCbrt (Γ * w) / δ + (7 / 10 : ℝ) ^ (T / B)) +
+        10 * Real.exp (a + b) * Real.signedCbrt (Γ * w)) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add (mul_le_mul_of_nonneg_left
+          (add_le_add (add_le_add hepsilon hDriftRate) htail) (Real.exp_pos a).le) hbudget)
+        (by norm_num)
+    _ = _ := by
+      rw [ojaRateCoefficient_def]
+      field_simp
+      ring
+
 /-- Theorem 5 for the actual terminal estimator, with the source's balanced integer
 block, the cube-root rate, and a genuine `0.7` geometric tail. Every premise is an
 explicit original-parameter condition; no error event or spectral decomposition
@@ -98,17 +153,7 @@ theorem theoremFive_balanced :
     dsimp only [b]
     rw [ojaBiasScale_def]
     exact ojaTruncationBias_nonneg ha p T
-  have hpR : (1 : ℝ) < p := by exact_mod_cast (show 1 < p by omega)
-  have hT1 : (1 : ℝ) ≤ T := by exact_mod_cast (show 1 ≤ T by omega)
-  have hlog : 0 < Real.log ((p : ℝ) * (T : ℝ) ^ 2) :=
-    Real.log_pos (hpR.trans_le
-      (le_mul_of_one_le_right (by positivity) (one_le_pow₀ hT1)))
-  have hw : 0 < w := by
-    dsimp only [w]
-    rw [ojaVarianceScale_def]
-    have hM := ojaCenteredNormScale_pos (p := p) (k := k) (T := T) (K := K) (κ := κ)
-      (σ := σ) hδ hμ
-    positivity
+  have hw : 0 < w := ojaVarianceScale_pos (by omega) (by omega) hδ hμ
   have hB : 0 < B := balancedBlockLength_pos hw hΓ
   let Λ := ojaBudget a b w Γ B
   let g := ojaSpectralGap B δ σ
@@ -122,24 +167,14 @@ theorem theoremFive_balanced :
     balancedBlockLength_oja_budget_le hw hΓ hround hbias hsmall
   have hblockDrift : (B : ℝ) * Γ ≤ δ / 4 := ojaBudget_block_drift_le ha hb hΓ.le hΛsmall
   have hBsize : 2 * ojaCenteredNormScale p k T K κ δ μ σ ^ 2 *
-      Real.log ((p : ℝ) * (T : ℝ) ^ 2) ≤ (B : ℝ) := by
-    have h := balancedBlockLength_oja_size hw hΓ hsize
-    have heq : w / Real.exp 1 ^ 2 = 2 * ojaCenteredNormScale p k T K κ δ μ σ ^ 2 *
-        Real.log ((p : ℝ) * (T : ℝ) ^ 2) := by
-      dsimp only [w]
-      rw [ojaVarianceScale_def]
-      field_simp
-    rwa [heq] at h
+      Real.log ((p : ℝ) * (T : ℝ) ^ 2) ≤ (B : ℝ) :=
+    balancedBlockLength_oja_model_size hw hΓ hsize
   have hBthreshold : Real.log (29 / 17 : ℝ) * (δ + σ ^ 2) /
       (δ - Real.log (29 / 17 : ℝ)) ≤ (B : ℝ) :=
     balancedBlockLength_ge_of_cubic hw hΓ hspectral
   have hgbounds := ojaSpectralGap_bounds hB (σ := σ) hδ.le
-  have hgUpper : g ≤ δ * Real.exp (a + b) := by
-    apply hgbounds.2.trans
-    apply mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hδ.le
-    have hmul := mul_le_mul_of_nonneg_right hμ hδ.le
-    dsimp only [a]
-    nlinarith
+  have hgUpper : g ≤ δ * Real.exp (a + b) :=
+    ojaSpectralGap_le_total_scale hB hδ.le hμ hb
   have hreg : AmplificationRegime g noise Λ ε η :=
     ojaBudget_amplification_regime hδ hB hb hw hΓ.le hgbounds.1 hgUpper
       (ojaNoiseLevel_pos B σ).le (ojaSpectralGap_gap_noise hB hδlog hBthreshold) hΛsmall
@@ -147,42 +182,14 @@ theorem theoremFive_balanced :
     ojaBlockErrorRadius_le_ojaBudget p k T B K κ δ μ σ ha hΓ.le
   have hprob := hfull hp hkp hT hκ hB hδ hμ hΓ.le hL hblockDrift θ σ hBsize
     hradius hreg (le_refl η)
-  have hk : 0 < k := ((inTemporalUncertainty_iff δ Γ μ θ.signal).mp θ.temporal).1
-  have hTR : (0 : ℝ) < T := by exact_mod_cast (show 0 < T by omega)
-  have hkR : (0 : ℝ) < k := by exact_mod_cast hk
-  have hc : 0 < 6 * Real.exp 1 * T * Real.sqrt ((p : ℝ) * k) := by positivity
-  have htail : 6 * Real.exp 1 * (amplificationGain g noise Λ ε η)⁻¹ ^ (T / B) * T *
-      Real.sqrt ((p : ℝ) * k) ≤ (7 / 10 : ℝ) ^ (T / B) := by
-    have h := amplification_initialization_tail_burnin hreg hc (T / B) hburn
-    convert h using 1
-    ring
-  have hepsilon : ε ≤ 40 * Real.exp (a + b) * Real.signedCbrt (Γ * w) / δ := by
-    calc
-      _ ≤ 4 * Λ / δ := div_le_div_of_nonneg_left (by positivity) hδ hgbounds.1
-      _ ≤ _ := div_le_div_of_nonneg_right (by nlinarith) hδ.le
-  have hDriftRate : 2 * ((B : ℝ) * Γ) / δ ≤
-      4 * Real.signedCbrt (Γ * w) / δ := by
-    have h := mul_le_mul_of_nonneg_right (balancedBlockLength_le_twice hw hΓ hround) hΓ.le
-    rw [mul_assoc, div_mul_cancel₀ _ hΓ.ne'] at h
-    exact div_le_div_of_nonneg_right (by linarith) hδ.le
   have hthreshold : 4 * (Real.exp a *
       (ε + 2 * ((B : ℝ) * Γ) / δ + 6 * Real.exp 1 *
         (amplificationGain g noise Λ ε η)⁻¹ ^ (T / B) * T * Real.sqrt ((p : ℝ) * k)) + Λ) ≤
       ojaRateCoefficient a b δ * Real.signedCbrt (Γ * w) / δ +
-        4 * Real.exp a * (7 / 10 : ℝ) ^ (T / B) := by
-    calc
-      _ ≤ 4 * (Real.exp a *
-          (40 * Real.exp (a + b) * Real.signedCbrt (Γ * w) / δ +
-            4 * Real.signedCbrt (Γ * w) / δ + (7 / 10 : ℝ) ^ (T / B)) +
-          10 * Real.exp (a + b) * Real.signedCbrt (Γ * w)) :=
-        mul_le_mul_of_nonneg_left
-          (add_le_add (mul_le_mul_of_nonneg_left
-            (add_le_add (add_le_add hepsilon hDriftRate) htail) (Real.exp_pos a).le) hΛbound)
-          (by norm_num)
-      _ = _ := by
-        rw [ojaRateCoefficient_def]
-        field_simp
-        ring
+        4 * Real.exp a * (7 / 10 : ℝ) ^ (T / B) :=
+    oja_terminal_radius_le_of_budget (by omega) θ.temporal.rank_pos (by omega)
+      hδ hΛpos hgbounds.1 hreg hΛbound
+      (balancedBlockLength_drift_le_twice hw hΓ hround) hburn
   apply (measureReal_mono (μ := initializedObservationLaw θ σ) ?_).trans hprob
   intro z hz
   exact hthreshold.trans_lt hz

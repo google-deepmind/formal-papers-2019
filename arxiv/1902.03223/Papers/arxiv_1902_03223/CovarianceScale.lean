@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.Models
-
-import TauCeti.Analysis.Matrix.Trace.Rank
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.Models
+
+import TauCeti.Analysis.Matrix.Trace.Rank
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Full-model covariance scales and temporal drift
@@ -42,7 +43,7 @@ theorem InTemporalUncertainty.signalCovariance_spectralNorm_le {p k T : ℕ}
     {δ Γ μ : ℝ} {A : Fin T → SignalMatrix p k} (hA : InTemporalUncertainty δ Γ μ A)
     (t : Fin T) : Matrix.spectralNorm (signalCovariance (A t)) ≤ μ * δ := by
   rw [← Matrix.singularValue_zero_eq_spectralNorm]
-  exact ((inTemporalUncertainty_iff δ Γ μ A).mp hA).2.2.1 t
+  exact hA.spectral_bound t
 
 /-- The full observation covariance has operator scale at most `μδ+σ²`. -/
 theorem InTemporalUncertainty.observationCovariance_spectralNorm_le {p k T : ℕ}
@@ -105,7 +106,7 @@ theorem InTemporalUncertainty.signalCovariance_drift_le {p k T : ℕ}
       intro u hu
       have hn : s.val + n < T := by omega
       let v : Fin T := ⟨s.val + n, hn⟩
-      have hstep := ((inTemporalUncertainty_iff δ Γ μ A).mp hA).2.2.2 v u
+      have hstep := hA.step_drift v u
         (by dsimp [v]; omega)
       have hprev := ih v rfl
       have hsplit : signalCovariance (A u) - signalCovariance (A s) =
@@ -141,6 +142,7 @@ private theorem sum_block_time_lags (B : ℕ) :
         apply Finset.sum_congr rfl
         intro j _
         congr 1
+        -- Evaluate the reversed Fin index as the natural number `B - (j.val + 1)`.
         change B - 1 - j.val = B - (j.val + 1)
         omega
       _ = _ := Equiv.sum_comp e (fun j : Fin B ↦ (j.val : ℝ))

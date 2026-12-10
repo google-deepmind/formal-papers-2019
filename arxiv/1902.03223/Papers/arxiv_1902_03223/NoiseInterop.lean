@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.Models
-public import PaperLib.Probability.Concentration.HansonWright.Orlicz
-
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,19 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.Models
+public import PaperLib.Probability.Concentration.HansonWright.Orlicz
+
+import Mathlib.MeasureTheory.Measure.Real
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
 
 /-!
 # Sub-Gaussian coordinates and the truncation event
@@ -158,16 +159,16 @@ theorem standardizedPathLaw_truncation_tail {p T : ℕ} {κ : ℝ}
     rw [heq]
     exact (ν t i).standard.abs_tail hρ
   have hevent : {z : Fin T → Fin p → ℝ | ∃ t i, ρ ≤ |z t i|} =
-      ⋃ j : Fin T × Fin p, {z | ρ ≤ |z j.1 j.2|} := by
+      ⋃ j : Fin T × Fin p, {z | ρ ≤ |z j.fst j.snd|} := by
     ext z
     simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Prod.exists]
   rw [hevent]
   calc
-    (standardizedPathLaw ν).real (⋃ j : Fin T × Fin p, {z | ρ ≤ |z j.1 j.2|})
-        ≤ ∑ j : Fin T × Fin p, (standardizedPathLaw ν).real {z | ρ ≤ |z j.1 j.2|} :=
+    (standardizedPathLaw ν).real (⋃ j : Fin T × Fin p, {z | ρ ≤ |z j.fst j.snd|})
+        ≤ ∑ j : Fin T × Fin p, (standardizedPathLaw ν).real {z | ρ ≤ |z j.fst j.snd|} :=
       measureReal_iUnion_fintype_le _
     _ ≤ ∑ _ : Fin T × Fin p, 2 * Real.exp (-((ρ / κ) ^ 2)) :=
-      Finset.sum_le_sum fun j _ ↦ htail j.1 j.2
+      Finset.sum_le_sum fun j _ ↦ htail j.fst j.snd
     _ = _ := by simp [mul_assoc]
 
 /-- The source's coordinate truncation radius. -/

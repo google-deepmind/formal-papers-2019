@@ -1,13 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.NPMTheoremThree
-
-import TauCeti.Analysis.InnerProductSpace.Projection.Gap
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -18,6 +9,16 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.NPMTheoremThree
+
+import TauCeti.Analysis.InnerProductSpace.Projection.Gap
+import Mathlib.Tactic.Positivity
 
 /-!
 # Expected error of the actual NPM estimator
@@ -47,7 +48,7 @@ theorem npmLoss_le_one {p k T : ℕ} {δ Γ μ κ : ℝ} (hkp : k ≤ p)
     (B : ℕ) (hL : 0 < T / B) (hδ : 0 < δ) (hT : 0 < T)
     (θ : PCAParameter p k T δ Γ μ κ) (z : ObservationPath p T × SignalMatrix p k) :
     npmLoss hkp B hL hδ hT θ z ≤ 1 := by
-  have hQ := npmIterate_isOrthonormalCols_of_pos hkp B z.1 z.2 hL
+  have hQ := npmIterate_isOrthonormalCols_of_pos hkp B z.fst z.snd hL
   rw [npmLoss_eq_norm, ← signalProjection_eq_frameProjection hQ,
     signalProjection_def, signalProjection_def, ← Submodule.projectionGap_def]
   exact Submodule.projectionGap_le_one _ _
@@ -109,12 +110,14 @@ theorem theoremThree_expectation :
   rw [hcompl, probReal_univ] at hsum
   have htail : (initializedObservationLaw θ σ).real {z | R < npmLoss hkp.le B hL hδ hT θ z} ≤
       2 / (T : ℝ) + Real.exp (-(p : ℝ) / 2) := by
+    -- Use the local finite-sample radius `R` in the theorem's success guarantee.
     change 1 - 2 / (T : ℝ) - Real.exp (-(p : ℝ) / 2) ≤
       (initializedObservationLaw θ σ).real {z | npmLoss hkp.le B hL hδ hT θ z ≤ R} at hgood
     linarith
   have h := bounded_loss_expectation_le_of_tail (initializedObservationLaw θ σ)
     (measurable_npmLoss hkp.le B hL hδ hT θ) (npmLoss_nonneg hkp.le B hL hδ hT θ)
     (npmLoss_le_one hkp.le B hL hδ hT θ) hR htail
+  -- Use the local finite-sample radius `R` in the expected-loss bound.
   change (∫ z, npmLoss hkp.le B hL hδ hT θ z ∂initializedObservationLaw θ σ) ≤
     R + 2 / (T : ℝ) + Real.exp (-(p : ℝ) / 2)
   linarith

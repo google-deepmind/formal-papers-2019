@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.OjaConcentration
-public import Papers.arxiv_1902_03223.OjaPopulation
-
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.OjaConcentration
+public import Papers.arxiv_1902_03223.OjaPopulation
+
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Uniform Oja block approximation
@@ -39,15 +40,6 @@ noncomputable section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal Matrix Matrix.Norms.L2Operator
-
-/-- Equality of the factors actually used by a reverse product suffices. -/
-theorem reverseProd_congr_lt {p : ℕ} {F G : ℕ → Matrix (Fin p) (Fin p) ℝ}
-    (n : ℕ) (h : ∀ i < n, F i = G i) : Matrix.reverseProd F n = Matrix.reverseProd G n := by
-  induction n with
-  | zero => simp only [Matrix.reverseProd_zero]
-  | succ n ih =>
-    rw [Matrix.reverseProd_succ, Matrix.reverseProd_succ, h n (by omega),
-      ih (fun i hi ↦ h i (by omega))]
 
 /-- The actual Oja product of one consecutive block of observations. -/
 def ojaBlock {p T : ℕ} (B : ℕ) (x : ObservationPath p T) (ℓ : ℕ) :
@@ -107,7 +99,6 @@ theorem integral_conditional_ojaSubsetProduct_eq {p k T B : ℕ} {κ : ℝ}
   have := isProbabilityMeasure_conditionalPathLaw ν hbox
   let Z (i : ℕ) (z : Fin T → Fin p → ℝ) :=
     selectedObservationOuter index i (samplingPathMap A σ z)
-  let Y (i : ℕ) (z : Fin T → Fin p → ℝ) := 1 + (B : ℝ)⁻¹ • Z i z
   have hind : iIndepFun (fun i : Fin B ↦ Z i)
       (conditionalPathLaw ν (truncationRadius κ p T)) := by
     have h := iIndepFun.precomp index.injective
@@ -118,22 +109,27 @@ theorem integral_conditional_ojaSubsetProduct_eq {p k T B : ℕ} {κ : ℝ}
     intro i hi
     simpa only [Z, selectedObservationOuter_of_lt index hi] using
       integrable_conditional_observationOuter A σ ν (index ⟨i, hi⟩)
-  have hYind : iIndepFun (fun i : Fin B ↦ Y i)
-      (conditionalPathLaw ν (truncationRadius κ p T)) :=
-    hind.comp (fun _ M ↦ 1 + (B : ℝ)⁻¹ • M) (fun _ ↦ by fun_prop)
-  have hYint : ∀ i < B, Integrable (Y i)
-      (conditionalPathLaw ν (truncationRadius κ p T)) :=
-    fun i hi ↦ (integrable_const _).add ((hint i hi).fun_smul_eNorm (B : ℝ)⁻¹)
-  have hfactor := (integral_reverseProd_eq hYind hYint).2
-  simp only [ojaSubsetProduct_def]
-  change (∫ z, Matrix.reverseProd (fun i ↦ Y i z) B
-    ∂conditionalPathLaw ν (truncationRadius κ p T)) = _
-  rw [hfactor]
-  apply reverseProd_congr_lt
-  intro i hi
-  dsimp only [Y]
-  rw [integral_add (integrable_const _) ((hint i hi).fun_smul_eNorm (B : ℝ)⁻¹),
-    integral_const, integral_smul, probReal_univ, one_smul]
+  simpa only [ojaSubsetProduct_def, Z] using
+    integral_affine_reverseProd Z hind hint (B : ℝ)⁻¹
+
+/-- The exact lag within a complete block controls its covariance displacement. -/
+theorem completeBlock_covariance_drift_le {p k T B : ℕ} {δ Γ μ κ : ℝ}
+    (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ) (hB : 0 < B)
+    (ℓ : Fin (T / B)) (i : Fin B) :
+    ‖observationCovariance (θ.signal (completeBlockIndex hB ℓ i)) σ -
+        observationCovariance (θ.signal (completeBlockLast hB ℓ)) σ‖ ≤
+      Γ * ((B - 1 - i.val : ℕ) : ℝ) := by
+  rw [norm_sub_rev, ← Matrix.spectralNorm_eq_l2OpNorm]
+  have hord : (completeBlockIndex hB ℓ i).val ≤ (completeBlockLast hB ℓ).val := by
+    rw [completeBlockIndex_val, completeBlockLast_val]
+    omega
+  have hlag : (completeBlockLast hB ℓ).val - (completeBlockIndex hB ℓ i).val =
+      B - 1 - i.val := by
+    rw [completeBlockIndex_val, completeBlockLast_val]
+    omega
+  simpa only [hlag, mul_comm] using
+    θ.temporal.observationCovariance_drift_le σ (completeBlockIndex hB ℓ i)
+      (completeBlockLast hB ℓ) hord
 
 /-- The actual conditional Oja block mean differs from the endpoint population
 power by the temporal drift and the retained truncation bias. -/
@@ -171,20 +167,8 @@ theorem conditional_ojaBlock_mean_sub_le {p k T B : ℕ} {δ Γ μ κ K : ℝ}
   have hdrift (i : ℕ) (hi : i < B) :
       ‖S i - observationCovariance (θ.signal (completeBlockLast hB ℓ)) σ‖ ≤
         Γ * ((B - 1 - i : ℕ) : ℝ) := by
-    rw [hS i hi, norm_sub_rev, ← Matrix.spectralNorm_eq_l2OpNorm]
-    have hord : (index ⟨i, hi⟩).val ≤ (completeBlockLast hB ℓ).val := by
-      dsimp only [index]
-      rw [completeBlockIndex_val, completeBlockLast_val]
-      change ℓ.val * B + i ≤ ℓ.val * B + B - 1
-      omega
-    have hlag : (completeBlockLast hB ℓ).val - (index ⟨i, hi⟩).val = B - 1 - i := by
-      dsimp only [index]
-      rw [completeBlockIndex_val, completeBlockLast_val]
-      change (ℓ.val * B + B - 1) - (ℓ.val * B + i) = B - 1 - i
-      omega
-    simpa only [hlag, mul_comm] using
-      θ.temporal.observationCovariance_drift_le σ (index ⟨i, hi⟩)
-        (completeBlockLast hB ℓ) hord
+    rw [hS i hi]
+    exact completeBlock_covariance_drift_le θ σ hB ℓ ⟨i, hi⟩
   simp only [ojaBlock_eq_subsetProduct hB ℓ]
   rw [integral_conditional_ojaSubsetProduct_eq hp hT hκ, ojaBlockPopulation_def]
   apply oja_population_product_perturbation hB C S _ ha hb hΓ
@@ -227,7 +211,8 @@ theorem ojaBlockErrorRadius_def (p k T B : ℕ) (K κ δ Γ μ σ : ℝ) :
 
 /-- One actual complete block obeys the explicit finite error bound under conditioning. -/
 theorem conditional_ojaBlockError_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
-    (hp : 3 ≤ p) (hT : 2 ≤ T) (hκ : 0 < κ) (hB : 0 < B) (hΓ : 0 ≤ Γ)
+    (hp : 3 ≤ p) (hT : 2 ≤ T) (hκ : 0 < κ) (hB : 0 < B)
+    (hδ : 0 < δ) (hμ : 1 ≤ μ) (hΓ : 0 ≤ Γ)
     (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ)
     (hsubg : ∀ t, IsSubgaussianCovVec (fun x : Observation p ↦ x)
       (singleObservationLaw (θ.signal t) σ (θ.noise t)) (K * κ))
@@ -240,26 +225,19 @@ theorem conditional_ojaBlockError_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
           1 / (T : ℝ) ^ 2 := by
   have hbox := (pathCoordinateBox_pos (by omega) hT hκ θ.noise).ne'
   have := isProbabilityMeasure_conditionalPathLaw θ.noise hbox
-  have htail := conditional_pca_oja_subset_product_failure hp hT hκ hB θ σ
+  have htail := conditional_pca_oja_subset_product_failure hp hT hκ hB hδ hμ θ σ
     (completeBlockIndex hB ℓ) hsubg hπ
   simp only [← ojaBlock_eq_subsetProduct hB ℓ] at htail
   have hmean := conditional_ojaBlock_mean_sub_le (by omega) hT hκ hB hΓ θ σ hsubg ℓ
   apply le_trans (measureReal_mono (μ := conditionalPathLaw θ.noise
     (truncationRadius κ p T)) ?_) htail
-  intro z hz
-  change ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
-    ‖ojaBlockError θ σ hB ℓ (samplingPathMap θ.signal σ z)‖ at hz
-  rw [ojaBlockError_def, ojaBlockErrorRadius_def] at hz
-  have htri := norm_add_le
-    (ojaBlock B (samplingPathMap θ.signal σ z) ℓ.val -
-      ∫ z', ojaBlock B (samplingPathMap θ.signal σ z') ℓ.val
+  simpa only [ojaBlockError_def, ojaBlockErrorRadius_def] using
+    norm_sub_failure_subset
+      (fun z ↦ ojaBlock B (samplingPathMap θ.signal σ z) ℓ.val)
+      (∫ z', ojaBlock B (samplingPathMap θ.signal σ z') ℓ.val
         ∂conditionalPathLaw θ.noise (truncationRadius κ p T))
-    ((∫ z', ojaBlock B (samplingPathMap θ.signal σ z') ℓ.val
-        ∂conditionalPathLaw θ.noise (truncationRadius κ p T)) -
-      ojaBlockPopulation θ σ hB ℓ)
-  rw [sub_add_sub_cancel] at htri
-  change ojaStochasticRadius p k T B K κ δ μ σ (1 / (T : ℝ) ^ 2) < _
-  linarith
+      (ojaBlockPopulation θ σ hB ℓ)
+      (r := ojaStochasticRadius p k T B K κ δ μ σ (1 / (T : ℝ) ^ 2)) hmean
 
 /-- The source's block-size condition supplies the actual tail-probability condition. -/
 theorem oja_block_size_tail_condition {p T B : ℕ} {M : ℝ}
@@ -281,21 +259,32 @@ theorem oja_block_size_tail_condition {p T B : ℕ} {M : ℝ}
       rw [Real.exp_neg, Real.exp_log (by positivity)]
       field_simp
 
-/-- Positivity of the derived matrix bound needs no positive observation noise. -/
-theorem ojaCenteredNormScale_pos {p k T : ℕ} {K κ δ μ σ : ℝ}
-    (hδ : 0 < δ) (hμ : 1 ≤ μ) : 0 < ojaCenteredNormScale p k T K κ δ μ σ := by
-  have ha : 0 < μ * δ + σ ^ 2 :=
-    add_pos_of_pos_of_nonneg (mul_pos (lt_of_lt_of_le zero_lt_one hμ) hδ) (sq_nonneg σ)
-  have hb : 0 ≤ ojaBiasScale p k T K κ δ μ σ := by
-    rw [ojaBiasScale_def]
-    exact ojaTruncationBias_nonneg ha.le p T
-  rw [ojaCenteredNormScale_def]
-  have hraw : 0 ≤ (p : ℝ) * truncationRadius κ p T ^ 2 := by positivity
-  positivity
+/-- Counting the actual complete blocks before the union bound. -/
+theorem conditional_ojaBlocks_failure_card {p k T B : ℕ} {δ Γ μ κ K : ℝ}
+    (hp : 3 ≤ p) (hT : 2 ≤ T) (hκ : 0 < κ) (hB : 0 < B)
+    (hδ : 0 < δ) (hμ : 1 ≤ μ) (hΓ : 0 ≤ Γ)
+    (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ)
+    (hsubg : ∀ t, IsSubgaussianCovVec (fun x : Observation p ↦ x)
+      (singleObservationLaw (θ.signal t) σ (θ.noise t)) (K * κ))
+    (hπ : (p : ℝ) * Real.exp (-(B : ℝ) /
+      (2 * ojaCenteredNormScale p k T K κ δ μ σ ^ 2)) ≤ 1 / (T : ℝ) ^ 2) :
+    (conditionalPathLaw θ.noise (truncationRadius κ p T)).real {z |
+      ∃ ℓ : Fin (T / B), ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
+        ‖ojaBlockError θ σ hB ℓ (samplingPathMap θ.signal σ z)‖} ≤
+          ((T / B : ℕ) : ℝ) * (1 / (T : ℝ) ^ 2) := by
+  have hbox := (pathCoordinateBox_pos (by omega) hT hκ θ.noise).ne'
+  have := isProbabilityMeasure_conditionalPathLaw θ.noise hbox
+  simp only [Set.ofPred_exists]
+  apply (measureReal_iUnion_fintype_le _).trans
+  calc
+    _ ≤ ∑ _ : Fin (T / B), 1 / (T : ℝ) ^ 2 := Finset.sum_le_sum fun ℓ _ ↦
+      conditional_ojaBlockError_failure hp hT hκ hB hδ hμ hΓ θ σ hsubg hπ ℓ
+    _ = _ := by simp
 
 /-- Union over the actual complete blocks under the genuine conditional path law. -/
 theorem conditional_ojaBlocks_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
-    (hp : 3 ≤ p) (hT : 2 ≤ T) (hκ : 0 < κ) (hB : 0 < B) (hΓ : 0 ≤ Γ)
+    (hp : 3 ≤ p) (hT : 2 ≤ T) (hκ : 0 < κ) (hB : 0 < B)
+    (hδ : 0 < δ) (hμ : 1 ≤ μ) (hΓ : 0 ≤ Γ)
     (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ)
     (hsubg : ∀ t, IsSubgaussianCovVec (fun x : Observation p ↦ x)
       (singleObservationLaw (θ.signal t) σ (θ.noise t)) (K * κ))
@@ -304,25 +293,20 @@ theorem conditional_ojaBlocks_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
     (conditionalPathLaw θ.noise (truncationRadius κ p T)).real {z |
       ∃ ℓ : Fin (T / B), ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
         ‖ojaBlockError θ σ hB ℓ (samplingPathMap θ.signal σ z)‖} ≤ 1 / (T : ℝ) := by
-  have hbox := (pathCoordinateBox_pos (by omega) hT hκ θ.noise).ne'
-  have := isProbabilityMeasure_conditionalPathLaw θ.noise hbox
   have hTR : (0 : ℝ) < T := by exact_mod_cast (show 0 < T by omega)
-  rw [show {z | ∃ ℓ : Fin (T / B), ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
-      ‖ojaBlockError θ σ hB ℓ (samplingPathMap θ.signal σ z)‖} =
-      ⋃ ℓ : Fin (T / B), {z | ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
-        ‖ojaBlockError θ σ hB ℓ (samplingPathMap θ.signal σ z)‖} by ext z; simp]
+  apply (conditional_ojaBlocks_failure_card hp hT hκ hB hδ hμ hΓ θ σ hsubg hπ).trans
   calc
-    _ ≤ ∑ ℓ : Fin (T / B),
-        (conditionalPathLaw θ.noise (truncationRadius κ p T)).real
-          {z | ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
-            ‖ojaBlockError θ σ hB ℓ (samplingPathMap θ.signal σ z)‖} :=
-      measureReal_iUnion_fintype_le _
-    _ ≤ ∑ _ : Fin (T / B), 1 / (T : ℝ) ^ 2 := Finset.sum_le_sum fun ℓ _ ↦
-      conditional_ojaBlockError_failure hp hT hκ hB hΓ θ σ hsubg hπ ℓ
-    _ = ((T / B : ℕ) : ℝ) * (1 / (T : ℝ) ^ 2) := by simp
     _ ≤ (T : ℝ) * (1 / (T : ℝ) ^ 2) :=
       mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.div_le_self T B) (by positivity)
     _ = 1 / (T : ℝ) := by field_simp
+
+/-- Measurability of a uniform upper bound on all actual complete-block errors. -/
+theorem measurableSet_ojaBlocks_bound {p k T B : ℕ} {δ Γ μ κ : ℝ}
+    (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ) (hB : 0 < B) (r : ℝ) :
+    MeasurableSet {x | ∀ ℓ : Fin (T / B), ‖ojaBlockError θ σ hB ℓ x‖ ≤ r} := by
+  simp only [Set.ofPred_forall]
+  exact MeasurableSet.iInter fun ℓ ↦ measurableSet_le
+    (continuous_ojaBlockError θ σ hB ℓ).norm.measurable measurable_const
 
 /-- Measurability of the simultaneous bad-block event for the actual observation stream. -/
 theorem measurableSet_ojaBlocks_failure {p k T B : ℕ} {δ Γ μ κ : ℝ}
@@ -334,7 +318,8 @@ theorem measurableSet_ojaBlocks_failure {p k T B : ℕ} {δ Γ μ κ : ℝ}
 
 /-- Actual finite-stream Lemma 4, after removing the coordinate conditioning. -/
 theorem pca_ojaBlocks_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
-    (hp : 3 ≤ p) (hT : 2 ≤ T) (hκ : 0 < κ) (hB : 0 < B) (hΓ : 0 ≤ Γ)
+    (hp : 3 ≤ p) (hT : 2 ≤ T) (hκ : 0 < κ) (hB : 0 < B)
+    (hδ : 0 < δ) (hμ : 1 ≤ μ) (hΓ : 0 ≤ Γ)
     (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ)
     (hsubg : ∀ t, IsSubgaussianCovVec (fun x : Observation p ↦ x)
       (singleObservationLaw (θ.signal t) σ (θ.noise t)) (K * κ))
@@ -343,7 +328,7 @@ theorem pca_ojaBlocks_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
     (θ.law σ).real {x | ∃ ℓ : Fin (T / B),
       ojaBlockErrorRadius p k T B K κ δ Γ μ σ < ‖ojaBlockError θ σ hB ℓ x‖} ≤
         2 / (T : ℝ) := by
-  have hcond := conditional_ojaBlocks_failure hp hT hκ hB hΓ θ σ hsubg hπ
+  have hcond := conditional_ojaBlocks_failure hp hT hκ hB hδ hμ hΓ θ σ hsubg hπ
   have hs := measurableSet_pathCoordinateBox p T (truncationRadius κ p T)
   have hgood : 1 - 1 / (T : ℝ) ≤ (standardizedPathLaw θ.noise).real
       (pathCoordinateBox p T (truncationRadius κ p T)) := by
@@ -361,6 +346,7 @@ theorem pca_ojaBlocks_failure {p k T B : ℕ} {δ Γ μ κ K : ℝ}
   rw [PCAParameter.law_def, observationPathLaw_eq_sampling_map, Measure.real,
     Measure.map_apply (measurable_samplingPathMap θ.signal σ)
       (measurableSet_ojaBlocks_failure θ σ hB _)]
+  -- Fold `Measure.real` and the map preimage into the sampling-path event.
   change (standardizedPathLaw θ.noise).real {z | ∃ ℓ : Fin (T / B),
     ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
       ‖ojaBlockError θ σ hB ℓ (samplingPathMap θ.signal σ z)‖} ≤ 2 / (T : ℝ)
@@ -381,7 +367,7 @@ theorem exists_pca_oja_block_bound :
   obtain ⟨K, hK, hsubg⟩ := exists_isSubgaussianCovVec_singleObservationLaw
   refine ⟨K, hK, ?_⟩
   intro p k T B δ Γ μ κ hp hT hκ hB hδ hμ hΓ θ σ hsize
-  exact pca_ojaBlocks_failure hp hT hκ hB hΓ θ σ
+  exact pca_ojaBlocks_failure hp hT hκ hB hδ hμ hΓ θ σ
     (fun t ↦ hsubg hκ (θ.signal t) σ (θ.noise t))
     (oja_block_size_tail_condition (by omega) (by omega)
       (ojaCenteredNormScale_pos hδ hμ) hsize)

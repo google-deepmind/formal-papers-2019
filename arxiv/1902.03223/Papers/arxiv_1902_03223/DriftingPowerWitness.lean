@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.DriftingPowerMethod
@@ -41,6 +41,37 @@ noncomputable section
 
 open MeasureTheory TauCeti.Probability
 open scoped Matrix ENNReal
+
+/-- The explicit amplification regime reaches error threshold one half after 21 blocks. -/
+private theorem driftingPowerWitness_threshold :
+    (1 / 4 : ℝ) + 6 * Real.exp 1 *
+      (amplificationGain 1 1 (1 / 16) (1 / 4) (1 / 20))⁻¹ ^ 21 * 2 * Real.sqrt 3 <
+      1 / 2 := by
+  let β := amplificationGain 1 1 (1 / 16) (1 / 4) (1 / 20)
+  have hβ : 0 < β := by
+    have hb := amplificationGain_gt_ten_sevenths amplificationRegime_witness
+    dsimp [β]
+    linarith
+  have hβinv : β⁻¹ ≤ (7 / 10 : ℝ) :=
+    (amplificationGain_inv_lt amplificationRegime_witness).le
+  have hroot : Real.sqrt 3 ≤ 2 := by
+    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
+  calc
+    _ ≤ 1 / 4 + 6 * 3 * (7 / 10 : ℝ) ^ 21 * 2 * 2 := by
+      gcongr
+      · exact Real.exp_one_lt_three.le
+    _ < _ := by norm_num
+
+/-- The actual Gaussian tail estimate for dimension three is strictly below one. -/
+private theorem driftingPowerWitness_failure_lt_one :
+    (2 : ℝ)⁻¹ + Real.exp (-(3 : ℝ) / 2) < 1 := by
+  have hexp : (2 : ℝ) < Real.exp (3 / 2) := by
+    linarith [Real.add_one_le_exp (3 / 2)]
+  have hinv : (Real.exp (3 / 2))⁻¹ < (2 : ℝ)⁻¹ :=
+    (inv_lt_inv₀ (Real.exp_pos _) (by norm_num)).mpr hexp
+  rw [show -(3 : ℝ) / 2 = -(3 / 2) by ring, Real.exp_neg]
+  norm_num at hinv ⊢
+  linarith
 
 /-- All standing scalar and matrix hypotheses of Theorem 20 hold simultaneously
 for a positive-definite covariance and the actual Gaussian initialization. The
@@ -81,21 +112,6 @@ theorem drifting_power_method_joint_witness :
     norm_num
   refine ⟨A, Q, d, hA, observationCovariance_posDef A (by norm_num),
     amplificationRegime_witness, hQ, hsignal', hnoise', hdrift, ?_⟩
-  let β := amplificationGain 1 1 (1 / 16) (1 / 4) (1 / 20)
-  have hβ : 0 < β := by
-    have hb := amplificationGain_gt_ten_sevenths amplificationRegime_witness
-    dsimp [β]
-    linarith
-  have hβinv : β⁻¹ ≤ (7 / 10 : ℝ) :=
-    (amplificationGain_inv_lt amplificationRegime_witness).le
-  have hroot : Real.sqrt 3 ≤ 2 := by
-    nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3), Real.sqrt_nonneg 3]
-  have hthreshold : (1 / 4 : ℝ) + 6 * Real.exp 1 * β⁻¹ ^ 21 * 2 * Real.sqrt 3 < 1 / 2 := by
-    calc
-      _ ≤ 1 / 4 + 6 * 3 * (7 / 10 : ℝ) ^ 21 * 2 * 2 := by
-        gcongr
-        · exact Real.exp_one_lt_three.le
-      _ < _ := by norm_num
   have hprob := drifting_power_method (by decide : 0 < 1) (by decide : 1 < 3)
     (fun _ ↦ observationCovariance A 1) (fun _ ↦ Q) (fun _ ↦ 0) (fun _ ↦ d)
     amplificationRegime_witness 20 (fun _ _ ↦ hQ) (fun _ _ ↦ by norm_num; exact hsignal')
@@ -103,17 +119,9 @@ theorem drifting_power_method_joint_witness :
     (fun _ _ ↦ by rw [Matrix.spectralNorm_zero]; norm_num) (fun _ _ ↦ hdrift)
     (by norm_num : (0 : ℝ) < 2)
   simp only [add_zero, Nat.cast_ofNat, Nat.cast_one, mul_one] at hprob
-  have hfailure : (2 : ℝ)⁻¹ + Real.exp (-(3 : ℝ) / 2) < 1 := by
-    have hexp : (2 : ℝ) < Real.exp (3 / 2) := by
-      linarith [Real.add_one_le_exp (3 / 2)]
-    have hinv : (Real.exp (3 / 2))⁻¹ < (2 : ℝ)⁻¹ :=
-      (inv_lt_inv₀ (Real.exp_pos _) (by norm_num)).mpr hexp
-    rw [show -(3 : ℝ) / 2 = -(3 / 2) by ring, Real.exp_neg]
-    norm_num at hinv ⊢
-    linarith
-  apply lt_of_le_of_lt _ hfailure
+  apply lt_of_le_of_lt _ driftingPowerWitness_failure_lt_one
   apply le_trans _ hprob
-  exact measureReal_mono (fun G hG ↦ hthreshold.trans hG)
+  exact measureReal_mono (fun G hG ↦ driftingPowerWitness_threshold.trans hG)
 
 end
 

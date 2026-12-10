@@ -1,14 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import PaperLib.Analysis.Matrix.MagnitudeDavisKahan
-
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -19,6 +9,17 @@ import Mathlib.Tactic.NormNum
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import PaperLib.Analysis.Matrix.MagnitudeDavisKahan
+
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.NormNum
 
 /-!
 # Covariance eigenspace drift
@@ -44,6 +45,70 @@ private theorem covariance_diagonal_norm_le {n : ℕ} (d : Fin n → ℝ) {c : �
   rw [spectralNorm_eq_l2OpNorm, l2_opNorm_diagonal]
   exact (pi_norm_le_iff_of_nonneg hc).mpr fun i ↦ by simpa only [Real.norm_eq_abs] using hd i
 
+/-- A positive lower bound on a diagonal's entries gives the same lower bound on
+right multiplication, in spectral norm. -/
+private theorem covariance_diagonal_product_norm_lower {r k : ℕ}
+    (X : Matrix (Fin r) (Fin k) ℝ) (d : Fin k → ℝ) {α : ℝ}
+    (hα : 0 < α) (hd : ∀ i, α ≤ d i) :
+    α * spectralNorm X ≤ spectralNorm (X * diagonal d) := by
+  let Dinv := diagonal (fun i ↦ (d i)⁻¹)
+  have hDinv : diagonal d * Dinv = 1 := by
+    rw [diagonal_mul_diagonal]
+    convert diagonal_one with i
+    exact mul_inv_cancel₀ (ne_of_gt (lt_of_lt_of_le hα (hd i)))
+  have hDnorm : spectralNorm Dinv ≤ α⁻¹ :=
+    covariance_diagonal_norm_le _ (inv_nonneg.mpr hα.le) fun i ↦ by
+      rw [abs_inv, abs_of_nonneg (hα.le.trans (hd i))]
+      exact inv_anti₀ hα (hd i)
+  have hX : spectralNorm X ≤ spectralNorm (X * diagonal d) * α⁻¹ := calc
+    spectralNorm X = spectralNorm ((X * diagonal d) * Dinv) := by
+      rw [Matrix.mul_assoc, hDinv, Matrix.mul_one]
+    _ ≤ spectralNorm (X * diagonal d) * spectralNorm Dinv := spectralNorm_mul_le _ _
+    _ ≤ spectralNorm (X * diagonal d) * α⁻¹ :=
+      mul_le_mul_of_nonneg_left hDnorm (spectralNorm_nonneg _)
+  have hm := mul_le_mul_of_nonneg_right hX hα.le
+  rwa [mul_assoc, inv_mul_cancel₀ hα.ne', mul_one, mul_comm] at hm
+
+/-- The overlap of the two spectral subspaces solves a Sylvester equation whose
+residual is the covariance perturbation restricted to those subspaces. -/
+theorem covariance_sylvester_residual {p k : ℕ} (hkp : k ≤ p)
+    {M N U V : Matrix (Fin p) (Fin p) ℝ} {lam mu : Fin p → ℝ}
+    (hU : IsAbsSortedEigendecomp M U lam)
+    (hV : IsAbsSortedEigendecomp (M + N) V mu) :
+    ((complCols k hkp V)ᵀ * topCols k hkp U) *
+        diagonal (fun i : Fin k ↦ lam (Fin.castLE hkp i)) -
+      diagonal (fun j : Fin (p - k) ↦ mu ⟨k + j.val, by omega⟩) *
+        ((complCols k hkp V)ᵀ * topCols k hkp U) =
+      (complCols k hkp V)ᵀ * ((M - (M + N)) * topCols k hkp U) := by
+  rw [Matrix.sub_mul, Matrix.mul_sub, ← Matrix.mul_assoc (complCols k hkp V)ᵀ,
+    Matrix.mul_assoc (complCols k hkp V)ᵀ M, hU.mul_topCols hkp,
+    ← Matrix.mul_assoc (complCols k hkp V)ᵀ (M + N),
+    hV.complCols_transpose_mul hkp, Matrix.mul_assoc, Matrix.mul_assoc]
+
+/-- Orthogonal restriction does not enlarge the Sylvester residual. -/
+theorem covariance_sylvester_residual_norm_le {p k : ℕ} (hkp : k ≤ p)
+    {M N U V : Matrix (Fin p) (Fin p) ℝ} {lam mu : Fin p → ℝ}
+    (hU : IsAbsSortedEigendecomp M U lam)
+    (hV : IsAbsSortedEigendecomp (M + N) V mu) :
+    spectralNorm
+      (((complCols k hkp V)ᵀ * topCols k hkp U) *
+          diagonal (fun i : Fin k ↦ lam (Fin.castLE hkp i)) -
+        diagonal (fun j : Fin (p - k) ↦ mu ⟨k + j.val, by omega⟩) *
+          ((complCols k hkp V)ᵀ * topCols k hkp U)) ≤ spectralNorm N := by
+  rw [covariance_sylvester_residual hkp hU hV]
+  calc
+    _ ≤ spectralNorm ((M - (M + N)) * topCols k hkp U) :=
+      (spectralNorm_mul_le _ _).trans <| mul_le_of_le_one_left
+        (spectralNorm_nonneg _) (by
+          rw [spectralNorm_transpose]
+          exact (complCols_isOrthonormalCols k hkp
+            hV.mem_orthogonalGroup).spectralNorm_le_one)
+    _ ≤ spectralNorm (M - (M + N)) :=
+      (spectralNorm_mul_le _ _).trans <| mul_le_of_le_one_right
+        (spectralNorm_nonneg _) (topCols_isOrthonormalCols k hkp
+          hU.mem_orthogonalGroup).spectralNorm_le_one
+    _ = spectralNorm N := by rw [spectralNorm_sub_rev, add_sub_cancel_left]
+
 /-- Lemma 7 on the covariance domain, with the necessary positive-denominator guard. -/
 theorem covariance_davisKahan {p k : ℕ} (hk : 0 < k) (hkp : k < p)
     {M N U V : Matrix (Fin p) (Fin p) ℝ} {lam mu : Fin p → ℝ}
@@ -68,59 +133,26 @@ theorem covariance_davisKahan {p k : ℕ} (hk : 0 < k) (hkp : k < p)
     dsimp only [α]
     linarith
   have htop (i : Fin k) : α ≤ lam (Fin.castLE hkp.le i) := by
-    rw [(hU.posSemidef_eq_singularValue hM (Fin.castLE hkp.le i)).2]
+    obtain ⟨_, hvalue⟩ := hU.posSemidef_eq_singularValue hM (Fin.castLE hkp.le i)
+    rw [hvalue]
     exact M.singularValue_antitone (by simp only [Fin.val_castLE]; omega)
   have hbot (j : Fin (p - k)) : |mu ⟨k + j.val, by omega⟩| ≤ β + ε := by
-    rw [abs_of_nonneg (hV.posSemidef_eq_singularValue hMN _).1,
-      (hV.posSemidef_eq_singularValue hMN _).2]
-    have hw := (abs_sub_le_iff.mp (abs_singularValue_sub_le (M + N) M k)).1
+    obtain ⟨hμnonneg, hμvalue⟩ :=
+      hV.posSemidef_eq_singularValue hMN ⟨k + j.val, by omega⟩
+    rw [abs_of_nonneg hμnonneg, hμvalue]
+    obtain ⟨hw, _⟩ := abs_sub_le_iff.mp (abs_singularValue_sub_le (M + N) M k)
     rw [add_sub_cancel_left] at hw
     have ho := (M + N).singularValue_antitone (Nat.le_add_right k j.val)
     exact ho.trans (by dsimp only [β, ε]; linarith)
-  let D₁inv := diagonal (fun i : Fin k ↦ (lam (Fin.castLE hkp.le i))⁻¹)
-  have hD₁inv : D₁ * D₁inv = 1 := by
-    rw [diagonal_mul_diagonal]
-    convert diagonal_one with i
-    exact mul_inv_cancel₀ (ne_of_gt (lt_of_lt_of_le hα (htop i)))
-  have hD₁norm : spectralNorm D₁inv ≤ α⁻¹ :=
-    covariance_diagonal_norm_le _ (inv_nonneg.mpr hα.le) fun i ↦ by
-      rw [abs_inv, abs_of_nonneg (hα.le.trans (htop i))]
-      exact inv_anti₀ hα (htop i)
-  have hXD₁ : α * spectralNorm X ≤ spectralNorm (X * D₁) := by
-    have hX : spectralNorm X ≤ spectralNorm (X * D₁) * α⁻¹ := calc
-      spectralNorm X = spectralNorm ((X * D₁) * D₁inv) := by
-        rw [Matrix.mul_assoc, hD₁inv, Matrix.mul_one]
-      _ ≤ spectralNorm (X * D₁) * spectralNorm D₁inv := spectralNorm_mul_le _ _
-      _ ≤ spectralNorm (X * D₁) * α⁻¹ :=
-        mul_le_mul_of_nonneg_left hD₁norm (spectralNorm_nonneg _)
-    have hm := mul_le_mul_of_nonneg_right hX hα.le
-    rwa [mul_assoc, inv_mul_cancel₀ hα.ne', mul_one, mul_comm] at hm
+  have hXD₁ : α * spectralNorm X ≤ spectralNorm (X * D₁) :=
+    covariance_diagonal_product_norm_lower X _ hα htop
   have hD₂X : spectralNorm (D₂ * X) ≤ (β + ε) * spectralNorm X :=
     (spectralNorm_mul_le _ _).trans <| mul_le_mul_of_nonneg_right
       (covariance_diagonal_norm_le _
         (add_nonneg (singularValue_nonneg M k) (spectralNorm_nonneg N)) hbot)
       (spectralNorm_nonneg _)
-  have hres : X * D₁ - D₂ * X =
-      (complCols k hkp.le V)ᵀ * ((M - (M + N)) * topCols k hkp.le U) := by
-    dsimp only [X, D₁, D₂]
-    rw [Matrix.sub_mul, Matrix.mul_sub, ← Matrix.mul_assoc (complCols k hkp.le V)ᵀ,
-      Matrix.mul_assoc (complCols k hkp.le V)ᵀ M, hU.mul_topCols hkp.le,
-      ← Matrix.mul_assoc (complCols k hkp.le V)ᵀ (M + N),
-      hV.complCols_transpose_mul hkp.le, Matrix.mul_assoc, Matrix.mul_assoc]
-  have hup : spectralNorm (X * D₁ - D₂ * X) ≤ ε := by
-    rw [hres]
-    calc
-      _ ≤ spectralNorm ((M - (M + N)) * topCols k hkp.le U) :=
-        (spectralNorm_mul_le _ _).trans <| mul_le_of_le_one_left
-          (spectralNorm_nonneg _) (by
-            rw [spectralNorm_transpose]
-            exact (complCols_isOrthonormalCols k hkp.le
-              hV.mem_orthogonalGroup).spectralNorm_le_one)
-      _ ≤ spectralNorm (M - (M + N)) :=
-        (spectralNorm_mul_le _ _).trans <| mul_le_of_le_one_right
-          (spectralNorm_nonneg _) (topCols_isOrthonormalCols k hkp.le
-            hU.mem_orthogonalGroup).spectralNorm_le_one
-      _ = ε := by rw [spectralNorm_sub_rev, add_sub_cancel_left]
+  have hup : spectralNorm (X * D₁ - D₂ * X) ≤ ε :=
+    covariance_sylvester_residual_norm_le hkp.le hU hV
   have htri : spectralNorm (X * D₁) ≤
       spectralNorm (X * D₁ - D₂ * X) + spectralNorm (D₂ * X) := by
     simpa only [sub_add_cancel] using
@@ -130,6 +162,7 @@ theorem covariance_davisKahan {p k : ℕ} (hk : 0 < k) (hkp : k < p)
     (topCols_isOrthonormalCols k hkp.le hV.mem_orthogonalGroup)
     (complCols_isOrthonormalCols k hkp.le hV.mem_orthogonalGroup)
     (topCols_mul_transpose_add_complCols k hkp.le hV.mem_orthogonalGroup)]
+  -- The overlap and the three spectral scales are the local abbreviations defined above.
   change spectralNorm X ≤ ε / (α - β - ε)
   apply (le_div_iff₀ (sub_pos.mpr hgap)).mpr
   nlinarith

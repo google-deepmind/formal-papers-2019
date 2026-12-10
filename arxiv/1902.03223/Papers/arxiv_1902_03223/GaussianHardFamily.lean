@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.PackedPaths
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,19 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.PackedPaths
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Gaussian hard families in the paper's actual statistical model
@@ -81,13 +82,13 @@ theorem terminal_gaussian_packing_lower_bound (m q T : ℕ) (hm : 2 ≤ m) (hT :
   have hβbudget : β ≤ Real.log N / 4 :=
     hbudget.trans (div_le_div_of_nonneg_right (log_packing_le hcard) (by norm_num))
   have hseparation : ∀ i j, i ≠ j → (3 / 16 : ℝ) * ε ≤
-      ‖signalProjection ((θ i).1.signal (terminalIndex T hT)) -
-        signalProjection ((θ j).1.signal (terminalIndex T hT))‖ := by
+      ‖signalProjection ((θ i).val.signal (terminalIndex T hT)) -
+        signalProjection ((θ j).val.signal (terminalIndex T hT))‖ := by
     intro i j hij
     simp only [θ, gaussianIidPCAParameter_val, gaussianPCAParameter_signal]
     rw [isotropic_projection_distance (hU i _) (hU j _) hδ]
     simpa only [U, terminalFramePath_terminal] using hsep i j hij
-  have hkl : ∀ i, klDiv ((θ i).1.law σ) Q ≤ ENNReal.ofReal β := by
+  have hkl : ∀ i, klDiv ((θ i).val.law σ) Q ≤ ENNReal.ofReal β := by
     intro i
     simp only [θ, gaussianIidPCAParameter_val, Q]
     rw [klDiv_isotropic_gaussian_paths (U i) V (hU i) hV (hA i) hB hδ.le hσ hκ hκsq]
@@ -109,6 +110,27 @@ theorem constantFrame_temporal {p k T : ℕ} {U : SignalMatrix p k}
   apply isotropic_inTemporalUncertainty (fun _ ↦ hU) hk hδ hμ
   intro t u htu
   simpa using hΓ
+
+/-- For stationary isotropic Gaussian signals, a one-step projector bound accumulates
+linearly over the actual independent observation law. -/
+private theorem stationary_isotropic_gaussian_kl_le {p k T : ℕ}
+    {U V : SignalMatrix p k} (hU : U.IsOrthonormalCols) (hV : V.IsOrthonormalCols)
+    {δ Γ μ κ σ b : ℝ}
+    (hA : InTemporalUncertainty δ Γ μ (fun _ : Fin T ↦ Real.sqrt δ • U))
+    (hB : InTemporalUncertainty δ Γ μ (fun _ : Fin T ↦ Real.sqrt δ • V))
+    (hδ : 0 ≤ δ) (hσ : 0 < σ) (hκ : 0 < κ) (hκsq : (8 : ℝ) / 3 ≤ κ ^ 2)
+    (hbound : ‖U * Uᵀ - V * Vᵀ‖ ^ 2 ≤ b) :
+    klDiv ((gaussianPCAParameter _ hA hκ hκsq).law σ)
+        ((gaussianPCAParameter _ hB hκ hκsq).law σ) ≤
+      ENNReal.ofReal (δ ^ 2 / (4 * σ ^ 2 * (σ ^ 2 + δ)) * (T : ℝ) * b) := by
+  rw [klDiv_isotropic_gaussian_paths (fun _ ↦ U) (fun _ ↦ V)
+    (fun _ ↦ hU) (fun _ ↦ hV) hA hB hδ hσ hκ hκsq]
+  apply ENNReal.ofReal_le_ofReal
+  have hcoeff : 0 ≤ δ ^ 2 / (4 * σ ^ 2 * (σ ^ 2 + δ)) := by positivity
+  simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+    mul_assoc] using
+    mul_le_mul_of_nonneg_left
+      (mul_le_mul_of_nonneg_left hbound (Nat.cast_nonneg T)) hcoeff
 
 /-- The stationary Gaussian family supplies the finite-sample part, including zero drift. -/
 theorem stationary_gaussian_packing_lower_bound (m q T : ℕ) (hm : 2 ≤ m) (hT : 0 < T)
@@ -147,26 +169,18 @@ theorem stationary_gaussian_packing_lower_bound (m q T : ℕ) (hm : 2 ≤ m) (hT
   have hβbudget : β ≤ Real.log N / 4 :=
     hbudget.trans (div_le_div_of_nonneg_right (log_packing_le hcard) (by norm_num))
   have hseparation : ∀ i j, i ≠ j → (3 / 16 : ℝ) * ε ≤
-      ‖signalProjection ((θ i).1.signal (terminalIndex T hT)) -
-        signalProjection ((θ j).1.signal (terminalIndex T hT))‖ := by
+      ‖signalProjection ((θ i).val.signal (terminalIndex T hT)) -
+        signalProjection ((θ j).val.signal (terminalIndex T hT))‖ := by
     intro i j hij
     simp only [θ, gaussianIidPCAParameter_val, gaussianPCAParameter_signal]
     rw [isotropic_projection_distance (hU i) (hU j) hδ]
     exact hsep i j hij
-  have hkl : ∀ i, klDiv ((θ i).1.law σ) Q ≤ ENNReal.ofReal β := by
+  have hkl : ∀ i, klDiv ((θ i).val.law σ) Q ≤ ENNReal.ofReal β := by
     intro i
     simp only [θ, gaussianIidPCAParameter_val, Q]
-    rw [klDiv_isotropic_gaussian_paths (fun _ ↦ U i) (fun _ ↦ V)
-      (fun _ ↦ hU i) (fun _ ↦ hV) (hA i) hB hδ.le hσ hκ hκsq]
-    apply ENNReal.ofReal_le_ofReal
-    have hanchor : ‖U i * (U i)ᵀ - V * Vᵀ‖ ^ 2 ≤ 2 * ε ^ 2 := by
-      simpa only [one_smul] using oneDirectionFrame_anchor_bound q (hM i) hε
-        (a := 1) (by norm_num) le_rfl
-    have hcoeff : 0 ≤ δ ^ 2 / (4 * σ ^ 2 * (σ ^ 2 + δ)) := by positivity
-    simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-      β, mul_assoc] using
-      mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_left hanchor (Nat.cast_nonneg T)) hcoeff
+    apply stationary_isotropic_gaussian_kl_le (hU i) hV (hA i) hB hδ.le hσ hκ hκsq
+    simpa only [one_smul] using oneDirectionFrame_anchor_bound q (hM i) hε
+      (a := 1) (by norm_num) le_rfl
   have h := iidPcaMinimaxRisk_ge_separation_div_eight hT hδ hN θ
     (by positivity : 0 ≤ (3 / 16 : ℝ) * ε) hβ hβbudget hseparation Q hkl
   have heq : ((3 / 16 : ℝ) * ε) / 8 = 3 * ε / 128 := by ring

@@ -1,18 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.Models
-public import Papers.arxiv_1902_03223.RatioBounds
-public import PaperLib.Analysis.Matrix.MagnitudeDavisKahan
-
-import Papers.arxiv_1902_03223.CovarianceScale
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -23,6 +9,21 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.Models
+public import Papers.arxiv_1902_03223.RatioBounds
+public import PaperLib.Analysis.Matrix.MagnitudeDavisKahan
+
+import Papers.arxiv_1902_03223.CovarianceScale
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Actual covariance eigenspaces for the noisy power method
@@ -43,8 +44,10 @@ theorem observationCovariance_eigendecomp {p k : ℕ} (A : SignalMatrix p k) (σ
     {Q : Matrix (Fin p) (Fin p) ℝ} {d : Fin p → ℝ}
     (hQ : Matrix.IsAbsSortedEigendecomp (signalCovariance A) Q d) :
     Matrix.IsAbsSortedEigendecomp (observationCovariance A σ) Q (fun i ↦ d i + σ ^ 2) := by
-  have hd (i : Fin p) := (hQ.posSemidef_eq_singularValue
-    (signalCovariance_posSemidef A) i).1
+  have hd (i : Fin p) : 0 ≤ d i := by
+    obtain ⟨hnonneg, _⟩ := hQ.posSemidef_eq_singularValue
+      (signalCovariance_posSemidef A) i
+    exact hnonneg
   rw [Matrix.isAbsSortedEigendecomp_def]
   refine ⟨hQ.mem_orthogonalGroup, ?_, ?_⟩
   · have hdiag : Matrix.diagonal (fun i ↦ d i + σ ^ 2) =
@@ -54,10 +57,12 @@ theorem observationCovariance_eigendecomp {p k : ℕ} (A : SignalMatrix p k) (σ
     rw [hdiag, Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul,
       Matrix.mul_one, hQ.mul_transpose, ← hQ.decomp, observationCovariance_def]
   · intro i j hij
+    -- Expand antitonicity of the shifted diagonal into an absolute-value comparison.
     change |d j + σ ^ 2| ≤ |d i + σ ^ 2|
     rw [abs_of_nonneg (add_nonneg (hd i) (sq_nonneg σ)),
       abs_of_nonneg (add_nonneg (hd j) (sq_nonneg σ))]
     have hanti := hQ.antitone_abs hij
+    -- Unfold antitonicity of the original absolute eigenvalue sequence.
     change |d j| ≤ |d i| at hanti
     rw [abs_of_nonneg (hd i), abs_of_nonneg (hd j)] at hanti
     linarith
@@ -136,10 +141,13 @@ theorem exists_observation_eigendecomp {p k : ℕ} (hk : 0 < k) (hkp : k < p)
   have hvalue (i : Fin p) :
       (observationCovariance A σ).singularValue i.val =
         (signalCovariance A).singularValue i.val + σ ^ 2 := by
-    rw [← (hshift.posSemidef_eq_singularValue (observationCovariance_posSemidef A σ) i).2,
-      (hQ.posSemidef_eq_singularValue hS i).2]
+    obtain ⟨_, hshiftValue⟩ :=
+      hshift.posSemidef_eq_singularValue (observationCovariance_posSemidef A σ) i
+    obtain ⟨_, hsignalValue⟩ := hQ.posSemidef_eq_singularValue hS i
+    rw [← hshiftValue, hsignalValue]
   refine ⟨Q, fun i ↦ d i + σ ^ 2, hshift, ?_, ?_, ?_⟩
   · rw [hvalue ⟨k - 1, by omega⟩]
+    -- Evaluate the Fin index `k - 1` in the shifted singular-value identity.
     change δ + σ ^ 2 ≤ (signalCovariance A).singularValue (k - 1) + σ ^ 2
     linarith
   · rw [hvalue ⟨k, hkp⟩, Matrix.singularValue_eq_zero_of_rank_le hrS, zero_add]
@@ -175,7 +183,7 @@ theorem covariance_eigenframe_drift {p k : ℕ} (hk : 0 < k) (hkp : k < p)
   have hslo : (4 / 3 : ℝ) ≤ Real.sqrt 2 := by nlinarith
   have hshi : Real.sqrt 2 ≤ 2 := by nlinarith
   have hinv : 1 / Real.sqrt 2 ≤ (3 / 4 : ℝ) := by
-    apply (div_le_iff₀ hs0).2
+    apply (div_le_iff₀ hs0).mpr
     linarith
   have hpert : Matrix.spectralNorm (M - N) ≤ (1 - 1 / Real.sqrt 2) * g := by
     calc
@@ -228,7 +236,7 @@ theorem InTemporalUncertainty.projection_drift_le {p k T : ℕ} {δ Γ μ D : �
     (hk : 0 < k) (hkp : k < p) (hδ : 0 < δ) (s t : Fin T) (hst : s.val ≤ t.val)
     (hD : ((t.val - s.val : ℕ) : ℝ) * Γ ≤ D) (hsmall : D ≤ δ / 4) :
     ‖signalProjection (A t) - signalProjection (A s)‖ ≤ 2 * D / δ := by
-  have hstrength := ((inTemporalUncertainty_iff δ Γ μ A).mp hA).2.1
+  have hstrength := hA.gap
   obtain ⟨Qs, ds, hQs, _, htailS, hprojS⟩ :=
     exists_observation_eigendecomp hk hkp hδ (A s) (hstrength s) 0
   obtain ⟨Qt, dt, hQt, hgapT, htailT, hprojT⟩ :=
@@ -249,7 +257,7 @@ theorem npm_amplification_regime {δ noise Λ D : ℝ}
   have hΛ : 0 < Λ := lt_of_lt_of_le (mul_pos (by norm_num) hD) hdrift
   refine ⟨hδ, hnoise.le, div_pos (mul_pos (by norm_num) hΛ) hδ,
     (div_pos (mul_pos (by norm_num) hD) hδ).le, rfl, hbudget, ?_, hgap⟩
-  apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).2
+  apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).mpr
   rw [div_mul_eq_mul_div, div_le_div_iff_of_pos_right hδ]
   nlinarith
 
@@ -262,7 +270,7 @@ theorem npm_amplification_regime_nonneg {δ noise Λ D : ℝ}
     AmplificationRegime δ noise Λ (4 * Λ / δ) (2 * D / δ) := by
   refine ⟨hδ, hnoise, div_pos (mul_pos (by norm_num) hΛ) hδ,
     div_nonneg (mul_nonneg (by norm_num) hD) hδ.le, rfl, hbudget, ?_, hgap⟩
-  apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).2
+  apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 5)).mpr
   rw [div_mul_eq_mul_div, div_le_div_iff_of_pos_right hδ]
   nlinarith
 

@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.Algorithms
-public import PaperLib.Probability.RandomMatrix.GaussianComparison
-public import TauCeti.Probability.Distributions.MatrixNormal.Rank
-
-import Mathlib.Tactic.FunProp
-import Mathlib.MeasureTheory.Measure.Prod
-import TauCeti.MeasureTheory.Measure.Matrix
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,19 @@ import TauCeti.MeasureTheory.Measure.Matrix
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.Algorithms
+public import PaperLib.Probability.RandomMatrix.GaussianComparison
+public import TauCeti.Probability.Distributions.MatrixNormal.Rank
+
+import Mathlib.Tactic.FunProp
+import Mathlib.MeasureTheory.Measure.Prod
+import TauCeti.MeasureTheory.Measure.Matrix
 
 /-!
 # Genuine Gaussian initialization and almost-sure output rank

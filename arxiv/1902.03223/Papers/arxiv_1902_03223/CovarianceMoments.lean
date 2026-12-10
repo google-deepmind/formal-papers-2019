@@ -1,18 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.SubGaussianModel
-public import PaperLib.Analysis.Matrix.LinearPerturbation
-public import PaperLib.Analysis.Matrix.Loewner.Integral
-
-import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
-
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.NoncommRing
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -23,6 +9,21 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.SubGaussianModel
+public import PaperLib.Analysis.Matrix.LinearPerturbation
+public import PaperLib.Analysis.Matrix.Loewner.Integral
+
+import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
+
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.NoncommRing
+import Mathlib.Tactic.Positivity
 
 /-!
 # Matrix moments for covariance estimation
@@ -73,6 +74,7 @@ theorem observationOuter_toEuclideanLin {p : ℕ} (x u : Observation p) :
 theorem inner_observationOuter_sq {p : ℕ} (x u : Observation p) :
     ⟪u, ((observationOuter x) ^ 2).toEuclideanLin u⟫ = ‖x‖ ^ 2 * ⟪x, u⟫ ^ 2 := by
   rw [sq, Matrix.toEuclideanLin, Matrix.toLpLin_mul_same, LinearMap.comp_apply]
+  -- Express the composed Euclidean linear maps as two applications of the outer product.
   change ⟪u, (observationOuter x).toEuclideanLin ((observationOuter x).toEuclideanLin u)⟫ = _
   simp only [observationOuter_toEuclideanLin, inner_smul_right,
     real_inner_self_eq_norm_sq]
@@ -88,23 +90,26 @@ theorem integral_norm_sq_mul_inner_sq_le (hX : IsSubgaussianCovVec X μ K)
     (u : Observation p) :
     (∫ ω, ‖X ω‖ ^ 2 * ⟪X ω, u⟫ ^ 2 ∂μ) ≤
       2 * K ^ 4 * (TauCeti.covMatrix (μ.map X)).trace * (∫ ω, ⟪X ω, u⟫ ^ 2 ∂μ) := by
-  have hK : 0 < K := hX.1
-  have hnm := hX.2.1.aestronglyMeasurable.norm
+  have hproperties := hX
+  obtain ⟨hK, hLp, hmean, hdirectional⟩ := hproperties
+  obtain ⟨hinnerMem, hinnerBound⟩ := hdirectional u
+  have hnm := hLp.aestronglyMeasurable.norm
   have him : AEStronglyMeasurable (fun ω ↦ ⟪X ω, u⟫) μ :=
-    hX.2.1.aestronglyMeasurable.inner aestronglyMeasurable_const
+    hLp.aestronglyMeasurable.inner aestronglyMeasurable_const
   have hm := memOrliczPsi_one_mul_of_memOrliczPsi_two hnm him
-    hX.memOrliczPsi_two_norm (hX.2.2.2 u).1
+    hX.memOrliczPsi_two_norm hinnerMem
   have hmoment := integral_sq_le_of_memOrliczPsi_one (hnm.mul him) hm
   have hprod := psiOrliczNorm_one_mul_le_mul_psiOrliczNorm_two hnm him
-    hX.memOrliczPsi_two_norm (hX.2.2.2 u).1
-  have hbound := hprod.trans (mul_le_mul hX.psiOrliczNorm_two_norm_le (hX.2.2.2 u).2
+    hX.memOrliczPsi_two_norm hinnerMem
+  have hbound := hprod.trans (mul_le_mul hX.psiOrliczNorm_two_norm_le hinnerBound
     (psiOrliczNorm_nonneg 2 _ μ) (by positivity))
   have hsq := pow_le_pow_left₀ (psiOrliczNorm_nonneg 1 _ μ) hbound 2
   have htrace : 0 ≤ (TauCeti.covMatrix (μ.map X)).trace := by
-    rw [← integral_norm_sq_eq_trace_covMatrix hX.2.1 hX.2.2.1]
+    rw [← integral_norm_sq_eq_trace_covMatrix hLp hmean]
     exact integral_nonneg fun _ ↦ sq_nonneg _
   have hsecond : 0 ≤ ∫ ω, ⟪X ω, u⟫ ^ 2 ∂μ := integral_nonneg fun _ ↦ sq_nonneg _
   simp only [mul_pow, Real.sq_sqrt htrace, Real.sq_sqrt hsecond] at hsq
+  -- Unfold the scalar product function in the Orlicz second-moment estimate.
   change (∫ ω, (‖X ω‖ * ⟪X ω, u⟫) ^ 2 ∂μ) ≤
     2 * psiOrliczNorm 1 (fun ω ↦ ‖X ω‖ * ⟪X ω, u⟫) μ ^ 2 at hmoment
   simp only [mul_pow] at hmoment
@@ -125,13 +130,22 @@ theorem integral_observationOuter (hX : MemLp X 2 μ) (hmean : ∫ ω, X ω ∂�
     covMatrix_map_apply_eq_integral_mul hX hmean]
   rfl
 
+/-- Centering an outer product by its actual covariance gives zero matrix mean. -/
+theorem integral_centered_observationOuter (hX : IsSubgaussianCovVec X μ K) :
+    (∫ ω, observationOuter (X ω) - TauCeti.covMatrix (μ.map X) ∂μ) = 0 := by
+  obtain ⟨_, hLp, hmean, _⟩ := hX
+  rw [integral_sub (integrable_observationOuter hLp) (integrable_const _),
+    integral_observationOuter hLp hmean, integral_const, probReal_univ, one_smul, sub_self]
+
 theorem integrable_observationOuter_sq (hX : IsSubgaussianCovVec X μ K) :
     Integrable (fun ω ↦ (observationOuter (X ω)) ^ 2) μ := by
+  have hproperties := hX
+  obtain ⟨_, hLp, _, _⟩ := hproperties
   have hsq_m : AEStronglyMeasurable (fun ω ↦ ‖X ω‖ ^ 2) μ :=
-    (continuous_pow 2).comp_aestronglyMeasurable hX.2.1.aestronglyMeasurable.norm
+    (continuous_pow 2).comp_aestronglyMeasurable hLp.aestronglyMeasurable.norm
   have hfour := (hX.memOrliczPsi_one_norm_sq.memLp zero_lt_one hsq_m 2).integrable_sq
   have houter := (continuous_observationOuter p).comp_aestronglyMeasurable
-    hX.2.1.aestronglyMeasurable
+    hLp.aestronglyMeasurable
   exact hfour.mono' ((continuous_pow 2).comp_aestronglyMeasurable houter)
     (ae_of_all μ fun ω ↦ by
       simpa only [norm_observationOuter] using norm_pow_le' (observationOuter (X ω)) (by omega))
@@ -189,11 +203,13 @@ theorem inner_integral_matrix {Y : Ω → Matrix (Fin p) (Fin p) ℝ}
 theorem integral_observationOuter_sq_le (hX : IsSubgaussianCovVec X μ K) :
     (∫ ω, (observationOuter (X ω)) ^ 2 ∂μ) ≤
       (2 * K ^ 4 * (TauCeti.covMatrix (μ.map X)).trace) • TauCeti.covMatrix (μ.map X) := by
+  have hproperties := hX
+  obtain ⟨_, hLp, hmean, _⟩ := hproperties
   have htrace : 0 ≤ (TauCeti.covMatrix (μ.map X)).trace := by
-    rw [← integral_norm_sq_eq_trace_covMatrix hX.2.1 hX.2.2.1]
+    rw [← integral_norm_sq_eq_trace_covMatrix hLp hmean]
     exact integral_nonneg fun _ ↦ sq_nonneg _
   have hcov : (TauCeti.covMatrix (μ.map X)).PosSemidef := by
-    rw [← integral_observationOuter hX.2.1 hX.2.2.1]
+    rw [← integral_observationOuter hLp hmean]
     exact Matrix.PosSemidef.integral (ae_of_all μ fun ω ↦ observationOuter_posSemidef (X ω))
   have hquad (u : Observation p) :
       ⟪u, (∫ ω, (observationOuter (X ω)) ^ 2 ∂μ).toEuclideanLin u⟫ ≤
@@ -204,7 +220,7 @@ theorem integral_observationOuter_sq_le (hX : IsSubgaussianCovVec X μ K) :
         (fun ω ↦ ‖X ω‖ ^ 2 * ⟪X ω, u⟫ ^ 2) by
         funext ω; exact inner_observationOuter_sq (X ω) u,
       map_smul, LinearMap.smul_apply, inner_smul_right,
-      ← integral_inner_sq_eq_quadForm_covMatrix hX.2.1 hX.2.2.1 u]
+      ← integral_inner_sq_eq_quadForm_covMatrix hLp hmean u]
     exact integral_norm_sq_mul_inner_sq_le hX u
   rw [Matrix.le_iff, Matrix.posSemidef_iff_dotProduct_mulVec]
   refine ⟨(hcov.smul (by positivity)).isHermitian.sub
@@ -218,18 +234,22 @@ theorem integral_observationOuter_sq_le (hX : IsSubgaussianCovVec X μ K) :
 theorem integral_centered_observationOuter_sq_le (hX : IsSubgaussianCovVec X μ K) :
     (∫ ω, (observationOuter (X ω) - TauCeti.covMatrix (μ.map X)) ^ 2 ∂μ) ≤
       (2 * K ^ 4 * (TauCeti.covMatrix (μ.map X)).trace) • TauCeti.covMatrix (μ.map X) := by
-  have hcenter := integral_matrix_sq_sub_mean_le (integrable_observationOuter hX.2.1)
+  have hproperties := hX
+  obtain ⟨_, hLp, hmean, _⟩ := hproperties
+  have hcenter := integral_matrix_sq_sub_mean_le (integrable_observationOuter hLp)
     (integrable_observationOuter_sq hX) (ae_of_all μ fun ω ↦
       Matrix.isHermitian_iff_isSymm.mp (observationOuter_posSemidef (X ω)).isHermitian)
-  rw [integral_observationOuter hX.2.1 hX.2.2.1] at hcenter
+  rw [integral_observationOuter hLp hmean] at hcenter
   exact hcenter.trans (integral_observationOuter_sq_le hX)
 
 /-- The operator norm of the matrix variance has the trace-times-operator-norm scale. -/
 theorem norm_integral_centered_observationOuter_sq_le (hX : IsSubgaussianCovVec X μ K) :
     ‖∫ ω, (observationOuter (X ω) - TauCeti.covMatrix (μ.map X)) ^ 2 ∂μ‖ ≤
       2 * K ^ 4 * (TauCeti.covMatrix (μ.map X)).trace * ‖TauCeti.covMatrix (μ.map X)‖ := by
+  have hproperties := hX
+  obtain ⟨_, hLp, hmean, _⟩ := hproperties
   have htrace : 0 ≤ (TauCeti.covMatrix (μ.map X)).trace := by
-    rw [← integral_norm_sq_eq_trace_covMatrix hX.2.1 hX.2.2.1]
+    rw [← integral_norm_sq_eq_trace_covMatrix hLp hmean]
     exact integral_nonneg fun _ ↦ sq_nonneg _
   have hpsd : (∫ ω, (observationOuter (X ω) - TauCeti.covMatrix (μ.map X)) ^ 2 ∂μ).PosSemidef := by
     apply Matrix.PosSemidef.integral (ae_of_all μ fun ω ↦ ?_)
@@ -263,8 +283,10 @@ theorem centered_observationOuter_orlicz_bound (hX : IsSubgaussianCovVec X μ K)
       psiOrliczNorm 1 (fun ω ↦ ‖observationOuter (X ω) - TauCeti.covMatrix (μ.map X)‖) μ ≤
         K ^ 2 * (TauCeti.covMatrix (μ.map X)).trace +
           ‖TauCeti.covMatrix (μ.map X)‖ / Real.log 2 := by
+  have hproperties := hX
+  obtain ⟨_, hLp, _, _⟩ := hproperties
   have hsq_m : AEStronglyMeasurable (fun ω ↦ ‖X ω‖ ^ 2) μ :=
-    (continuous_pow 2).comp_aestronglyMeasurable hX.2.1.aestronglyMeasurable.norm
+    (continuous_pow 2).comp_aestronglyMeasurable hLp.aestronglyMeasurable.norm
   have hc : MemOrliczPsi 1 (fun _ : Ω ↦ ‖TauCeti.covMatrix (μ.map X)‖) μ := by
     rw [memOrliczPsi_iff, eOrliczPsiNorm_const zero_lt_one]
     exact ENNReal.ofReal_ne_top

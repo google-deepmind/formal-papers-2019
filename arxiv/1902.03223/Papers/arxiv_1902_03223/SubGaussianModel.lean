@@ -1,13 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.ModelMoments
-
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -18,6 +9,16 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.ModelMoments
+
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Positivity
 
 /-!
 # Covariance-adaptive sub-Gaussian bounds for the complete observation model
@@ -106,12 +107,13 @@ theorem isSubgaussianCovVec_map_linear {p : ℕ} {μ : Measure (Observation p)}
     (L : Observation p →L[ℝ] Observation p) :
     IsSubgaussianCovVec (fun z : Observation p ↦ z) (μ.map L) K := by
   rw [isSubgaussianCovVec_iff] at hμ ⊢
-  refine ⟨hμ.1, ?_, ?_, ?_⟩
-  · exact (memLp_map_measure_iff (by fun_prop) (by fun_prop)).mpr (L.comp_memLp' hμ.2.1)
+  obtain ⟨hK, hLp, hmean, hdirectional⟩ := hμ
+  refine ⟨hK, ?_, ?_, ?_⟩
+  · exact (memLp_map_measure_iff (by fun_prop) (by fun_prop)).mpr (L.comp_memLp' hLp)
   · rw [integral_map (by fun_prop) (by fun_prop), L.integral_comp_comm
-      (hμ.2.1.integrable one_le_two), hμ.2.2.1, map_zero]
+      (hLp.integrable one_le_two), hmean, map_zero]
   · intro u
-    have hbase := hμ.2.2.2 (L.adjoint u)
+    have hbase := hdirectional (L.adjoint u)
     have hfun : (fun x : Observation p ↦ ⟪x, u⟫) ∘ L =
         (fun z : Observation p ↦ ⟪z, L.adjoint u⟫) := by
       funext z
@@ -143,10 +145,10 @@ theorem isSubgaussianCovVec_of_map {Ω : Type*} [MeasurableSpace Ω]
     (h : IsSubgaussianCovVec (fun x : Observation p ↦ x) (μ.map X) K) :
     IsSubgaussianCovVec X μ K := by
   rw [isSubgaussianCovVec_iff] at h ⊢
-  refine ⟨h.1, ?_, ?_, ?_⟩
-  · exact (memLp_map_measure_iff (by fun_prop) hX.aemeasurable).mp h.2.1
-  · have hmean := h.2.2.1
-    rw [integral_map hX.aemeasurable
+  obtain ⟨hK, hLp, hmean, hdirectional⟩ := h
+  refine ⟨hK, ?_, ?_, ?_⟩
+  · exact (memLp_map_measure_iff (by fun_prop) hX.aemeasurable).mp hLp
+  · rw [integral_map hX.aemeasurable
       (show AEStronglyMeasurable (fun x : Observation p ↦ x) (μ.map X) from
         measurable_id.aestronglyMeasurable)] at hmean
     exact hmean
@@ -156,7 +158,7 @@ theorem isSubgaussianCovVec_of_map {Ω : Type*} [MeasurableSpace Ω]
     have hsecond : (∫ x : Observation p, ⟪x, u⟫ ^ 2 ∂μ.map X) =
         ∫ ω, ⟪X ω, u⟫ ^ 2 ∂μ := integral_map hX.aemeasurable (by fun_prop)
     simpa only [memOrliczPsi_iff, psiOrliczNorm_def, hnorm, hsecond,
-      Function.comp_def] using h.2.2.2 u
+      Function.comp_def] using hdirectional u
 
 /-- Time evaluation under the full sampling law has the prescribed actual observation law. -/
 theorem hasLaw_observationPath_eval {p k T : ℕ} {κ : ℝ}

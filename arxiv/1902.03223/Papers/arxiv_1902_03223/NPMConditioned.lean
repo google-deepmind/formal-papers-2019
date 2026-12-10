@@ -1,14 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.NPMTracking
-public import Papers.arxiv_1902_03223.NPMConcentration
-
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -19,6 +9,17 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.NPMTracking
+public import Papers.arxiv_1902_03223.NPMConcentration
+
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Positivity
 
 /-!
 # Actual-model NPM initialization guarantee on its sampling event
@@ -56,6 +57,36 @@ theorem lastSampledIndex_val {T B : ℕ} (hB : 0 < B) (hL : 0 < T / B) :
       rw [Nat.add_mul, Nat.one_mul]
     _ = T / B * B - 1 := by rw [Nat.sub_add_cancel hLone]
 
+/-- Successive complete blocks have ordered endpoints separated by exactly one block. -/
+theorem completeBlockLast_succ_spacing {T B : ℕ} (hB : 0 < B)
+    (ℓ ℓ' : Fin (T / B)) (hnext : ℓ'.val = ℓ.val + 1) :
+    (completeBlockLast hB ℓ).val ≤ (completeBlockLast hB ℓ').val ∧
+      (completeBlockLast hB ℓ').val - (completeBlockLast hB ℓ).val = B := by
+  rw [completeBlockLast_val, completeBlockLast_val, hnext, Nat.add_mul, Nat.one_mul]
+  omega
+
+/-- Temporal covariance control gives the corresponding bound between actual noise-shifted
+leading eigenframes, with the original positive eigengap and explicit perturbation guard. -/
+theorem InTemporalUncertainty.observation_eigenframe_drift_le
+    {p k T : ℕ} {δ Γ μ D : ℝ} {A : Fin T → SignalMatrix p k}
+    (hA : InTemporalUncertainty δ Γ μ A) (hk : 0 < k) (hkp : k < p) (hδ : 0 < δ)
+    (σ : ℝ) (s t : Fin T) (hst : s.val ≤ t.val)
+    {Q R : Matrix (Fin p) (Fin p) ℝ} {d e : Fin p → ℝ}
+    (hQ : Matrix.IsAbsSortedEigendecomp (observationCovariance (A s) σ) Q d)
+    (hR : Matrix.IsAbsSortedEigendecomp (observationCovariance (A t) σ) R e)
+    (hD : (((t.val - s.val : ℕ) : ℝ) * Γ) ≤ D) (hsmall : D ≤ δ / 4) :
+    Matrix.spectralNorm ((Matrix.complCols k hkp.le R)ᵀ * Matrix.topCols k hkp.le Q) ≤
+      2 * D / δ := by
+  obtain ⟨_, _, _, hgap, htail, _⟩ :=
+    exists_observation_eigendecomp hk hkp hδ (A s) (hA.gap s) σ
+  have hgap' : δ ≤ (observationCovariance (A s) σ).singularValue (k - 1) -
+      (observationCovariance (A s) σ).singularValue k := by rw [htail]; linarith
+  have hcov : Matrix.spectralNorm (observationCovariance (A s) σ -
+      observationCovariance (A t) σ) ≤ D := by
+    rw [Matrix.spectralNorm_sub_rev]
+    exact (hA.observationCovariance_drift_le σ s t hst).trans hD
+  exact covariance_eigenframe_drift hk hkp hQ hR hδ hgap' hcov hsmall
+
 /-- The actual Gaussian initialization guarantee on the high-probability block event. -/
 theorem npm_conditional_initialization_failure {p k T B : ℕ} {δ Γ μ κ Λ : ℝ}
     (hk : 0 < k) (hkp : k < p) (hδ : 0 < δ) (hΓ : 0 ≤ Γ) (hΛ : 0 < Λ)
@@ -76,11 +107,8 @@ theorem npm_conditional_initialization_failure {p k T B : ℕ} {δ Γ μ κ Λ :
   let block (i : ℕ) : Fin (T / B) := ⟨min i n, by rw [hn]; omega⟩
   let endpoint (i : ℕ) : Fin T := completeBlockLast hB (block i)
   have hblockval (i : ℕ) (hi : i ≤ n) : (block i).val = i := min_eq_left hi
-  have hendval (i : ℕ) (hi : i ≤ n) : (endpoint i).val = i * B + B - 1 := by
-    change (completeBlockLast hB (block i)).val = _
-    rw [completeBlockLast_val, hblockval i hi]
   have hframes (t : Fin T) := exists_observation_eigendecomp hk hkp hδ (θ.signal t)
-    (((inTemporalUncertainty_iff δ Γ μ θ.signal).mp θ.temporal).2.1 t) σ
+    (θ.temporal.gap t) σ
   choose Q d hQ hgap htail hprojection using hframes
   let M (i : ℕ) := observationCovariance (θ.signal (endpoint i)) σ
   let Qm (i : ℕ) := Q (endpoint i)
@@ -97,23 +125,11 @@ theorem npm_conditional_initialization_failure {p k T B : ℕ} {δ Γ μ κ Λ :
       Matrix.spectralNorm ((Matrix.complCols k hkp.le (Qm (i + 1)))ᵀ *
         Matrix.topCols k hkp.le (Qm i)) ≤ 2 * ((B : ℝ) * Γ) / δ := by
     have hi' : i ≤ n := by omega
-    have horder : (endpoint i).val ≤ (endpoint (i + 1)).val := by
-      rw [hendval i hi', hendval (i + 1) hi, Nat.add_mul, Nat.one_mul]
-      omega
-    have hdiff : (endpoint (i + 1)).val - (endpoint i).val = B := by
-      rw [hendval i hi', hendval (i + 1) hi, Nat.add_mul, Nat.one_mul]
-      omega
-    have hD : Matrix.spectralNorm (M i - M (i + 1)) ≤ (B : ℝ) * Γ := by
-      rw [Matrix.spectralNorm_sub_rev]
-      have h := θ.temporal.observationCovariance_drift_le σ (endpoint i) (endpoint (i + 1))
-        horder
-      simpa only [hdiff] using h
-    have hgap' : δ ≤ (M i).singularValue (k - 1) - (M i).singularValue k := by
-      have h := hgap (endpoint i)
-      rw [show (M i).singularValue k = σ ^ 2 from htail (endpoint i)]
-      linarith
-    exact covariance_eigenframe_drift hk hkp (hQ (endpoint i)) (hQ (endpoint (i + 1)))
-      hδ hgap' hD hsmall
+    have hspacing := completeBlockLast_succ_spacing hB (block i) (block (i + 1))
+      (by rw [hblockval i hi', hblockval (i + 1) hi])
+    apply θ.temporal.observation_eigenframe_drift_le hk hkp hδ σ
+      (endpoint i) (endpoint (i + 1)) hspacing.1 (hQ _) (hQ _) ?_ hsmall
+    simpa only [endpoint, hspacing.2] using (le_refl ((B : ℝ) * Γ))
   have hsum (i : ℕ) : M i + E i = npmBlock B x i := by dsimp only [E]; abel
   have hprevious := npm_fixed_data_failure_rational hk hkp B x M Qm E dm hreg n
     (fun i _ ↦ hQ (endpoint i)) (fun i _ ↦ hgap (endpoint i))
@@ -178,6 +194,7 @@ theorem npm_conditional_terminal_failure {p k T B : ℕ} {δ Γ μ κ Λ : ℝ}
   have hprevious := npm_conditional_initialization_failure hk hkp hδ hΓ hΛ hbudget
     hdrift hB hL θ σ hgapnoise x hgood hτ
   refine (measureReal_mono fun G hG ↦ ?_).trans hprevious
+  -- Unfold membership in the terminal-error event.
   change 4 * Λ / δ + 2 * ((B : ℝ) * Γ) / δ +
     6 * Real.exp 1 * (625 / 904 : ℝ) ^ (T / B) * τ *
       Real.sqrt ((p : ℝ) * k) < npmLoss hkp.le B hL hδ hT θ (x, G) at hG
@@ -189,6 +206,7 @@ theorem npm_conditional_terminal_failure {p k T B : ℕ} {δ Γ μ κ Λ : ℝ}
       Matrix.toEuclideanCLM (n := Fin p) (𝕜 := ℝ)
         (npmIterate hkp.le B x G (T / B) * (npmIterate hkp.le B x G (T / B))ᵀ))
   rw [sub_add_sub_cancel] at htriangle
+  -- Unfold the earlier-time failure event before applying the triangle bound.
   change 4 * Λ / δ +
     6 * Real.exp 1 * (625 / 904 : ℝ) ^ (T / B) * τ *
       Real.sqrt ((p : ℝ) * k) < _

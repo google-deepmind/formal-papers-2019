@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import PaperLib.Analysis.Matrix.SingularSubspacePerturbation
-public import Mathlib.Data.Matrix.Basis
-
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,19 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import PaperLib.Analysis.Matrix.SingularSubspacePerturbation
+public import Mathlib.Data.Matrix.Basis
+
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
 
 /-!
 # Explicit rotation of one coordinate direction
@@ -41,6 +42,9 @@ open scoped Matrix.Norms.L2Operator
 def coordinateFrame {p k : ℕ} (e : Fin k ↪ Fin p) : Matrix (Fin p) (Fin k) ℝ :=
   fun i j ↦ (Pi.single (e j) 1 : Fin p → ℝ) i
 
+theorem coordinateFrame_apply {p k : ℕ} (e : Fin k ↪ Fin p) (i : Fin p) (j : Fin k) :
+    coordinateFrame e i j = (Pi.single (e j) 1 : Fin p → ℝ) i := by rfl
+
 /-- Replace one frame column by `c eₐ + g e_b`, where `b` is an unused coordinate. -/
 def rotatedCoordinateFrame {p k : ℕ} (e : Fin k ↪ Fin p) (a : Fin k)
     (b : Fin p) (c g : ℝ) : Matrix (Fin p) (Fin k) ℝ :=
@@ -48,11 +52,19 @@ def rotatedCoordinateFrame {p k : ℕ} (e : Fin k ↪ Fin p) (a : Fin k)
     (Pi.single (e a) c : Fin p → ℝ) i + (Pi.single b g : Fin p → ℝ) i
     else coordinateFrame e i j
 
+theorem rotatedCoordinateFrame_apply {p k : ℕ} (e : Fin k ↪ Fin p) (a : Fin k)
+    (b : Fin p) (c g : ℝ) (i : Fin p) (j : Fin k) :
+    rotatedCoordinateFrame e a b c g i j =
+      if j = a then
+        (Pi.single (e a) c : Fin p → ℝ) i + (Pi.single b g : Fin p → ℝ) i
+      else coordinateFrame e i j := by rfl
+
 /-- The coordinate frame has orthonormal columns. -/
 theorem coordinateFrame_isOrthonormalCols {p k : ℕ} (e : Fin k ↪ Fin p) :
     (coordinateFrame e).IsOrthonormalCols := by
   rw [Matrix.isOrthonormalCols_iff]
   ext i j
+  -- The Gram entry is the dot product of two unchanged coordinate columns.
   change (Pi.single (e i) (1 : ℝ)) ⬝ᵥ Pi.single (e j) 1 = (1 : Matrix _ _ ℝ) i j
   simp [Pi.single_apply, Matrix.one_apply, e.injective.eq_iff, eq_comm]
 
@@ -63,12 +75,14 @@ theorem rotatedCoordinateFrame_isOrthonormalCols {p k : ℕ} (e : Fin k ↪ Fin 
     (rotatedCoordinateFrame e a b c g).IsOrthonormalCols := by
   rw [Matrix.isOrthonormalCols_iff]
   ext i j
+  -- Expand the Gram entry into its two column functions.
   change ((fun l ↦ rotatedCoordinateFrame e a b c g l i) ⬝ᵥ
     (fun l ↦ rotatedCoordinateFrame e a b c g l j)) = (1 : Matrix _ _ ℝ) i j
   by_cases hi : i = a <;> by_cases hj : j = a
   · subst i
     subst j
     simp only [rotatedCoordinateFrame, ite_true, Matrix.one_apply_eq]
+    -- The rotated column is supported on the selected coordinate plane.
     change ((Pi.single (e a) c : Fin p → ℝ) + Pi.single b g) ⬝ᵥ
       ((Pi.single (e a) c : Fin p → ℝ) + Pi.single b g) = 1
     simp only [add_dotProduct, dotProduct_add, single_dotProduct]
@@ -76,17 +90,20 @@ theorem rotatedCoordinateFrame_isOrthonormalCols {p k : ℕ} (e : Fin k ↪ Fin 
     nlinarith [hunit]
   · subst i
     simp only [rotatedCoordinateFrame, ite_true, ite_eq_right hj]
+    -- The rotated column is supported on the selected coordinate plane.
     change ((Pi.single (e a) c : Fin p → ℝ) + Pi.single b g) ⬝ᵥ
       Pi.single (e j) 1 = (1 : Matrix _ _ ℝ) a j
     rw [add_dotProduct, single_dotProduct, single_dotProduct]
     simp [e.injective.eq_iff, Ne.symm (houtside j), Ne.symm hj]
   · subst j
     simp only [rotatedCoordinateFrame, ite_true, ite_eq_right hi]
+    -- Express the unchanged coordinate column and rotated column explicitly.
     change (Pi.single (e i) 1 : Fin p → ℝ) ⬝ᵥ
       ((Pi.single (e a) c : Fin p → ℝ) + Pi.single b g) = (1 : Matrix _ _ ℝ) i a
     rw [dotProduct_add, dotProduct_single, dotProduct_single]
     simp [e.injective.eq_iff, Ne.symm (houtside i), hi]
   · simp only [rotatedCoordinateFrame, ite_eq_right hi, ite_eq_right hj]
+    -- The Gram entry is the dot product of two unchanged coordinate columns.
     change (Pi.single (e i) (1 : ℝ)) ⬝ᵥ Pi.single (e j) 1 = (1 : Matrix _ _ ℝ) i j
     simp [Pi.single_apply, Matrix.one_apply, e.injective.eq_iff, eq_comm]
 
@@ -102,6 +119,7 @@ def coordinatePlaneProjector {p : ℕ} (a b : Fin p) : Matrix (Fin p) (Fin p) �
 /-- The explicit projector difference is self-adjoint. -/
 theorem planeProjectorDifference_isSelfAdjoint {p : ℕ} (a b : Fin p) (c g : ℝ) :
     IsSelfAdjoint (planeProjectorDifference a b c g) := by
+  -- The matrix star operation is conjugate transpose.
   change (planeProjectorDifference a b c g).conjTranspose = _
   simp only [planeProjectorDifference, Matrix.conjTranspose_add, Matrix.conjTranspose_single,
     star_trivial]
@@ -124,10 +142,14 @@ theorem planeProjectorDifference_sq {p : ℕ} (a b : Fin p) (hab : a ≠ b)
     by_cases hja : j = a <;> by_cases hjb : j = b
   all_goals subst_vars
   all_goals have hba := hab.symm
-  all_goals simp_all [Matrix.single_apply, coordinatePlaneProjector, Matrix.diagonal_apply,
-    smul_eq_mul]
+  all_goals simp_all only [ne_eq, not_true_eq_false, not_false_eq_true, neg_mul, mul_neg, neg_neg,
+    Matrix.add_apply, Matrix.single_apply_same, and_true, Matrix.single_apply_of_ne, add_zero,
+    and_false, and_self, coordinatePlaneProjector, Matrix.smul_apply, Matrix.diagonal_apply_eq,
+    or_false, ↓reduceIte, smul_eq_mul, mul_one, zero_add, Matrix.diagonal_apply_ne, mul_zero,
+    Matrix.single_apply, true_and, false_and, Matrix.diagonal_apply, mul_ite, or_true, or_self,
+    ite_self]
   all_goals try split_ifs
-  all_goals try simp_all
+  all_goals try simp_all only [not_true_eq_false, not_false_eq_true, add_zero, not_and]
   all_goals nlinarith [hpoly]
 
 /-- A nonempty coordinate-plane projector has operator norm exactly one. -/
@@ -174,10 +196,14 @@ theorem coordinateFrame_projector_sub_rotated {p k : ℕ} (e : Fin k ↪ Fin p)
   · by_cases hia : i = e a <;> by_cases hib : i = b <;>
       by_cases hja : j = e a <;> by_cases hjb : j = b
     all_goals subst_vars
-    all_goals simp_all [coordinateFrame, rotatedCoordinateFrame, planeProjectorDifference,
-      Matrix.single_apply]
+    all_goals simp_all only [ne_eq, EmbeddingLike.apply_eq_iff_eq, forall_eq, not_false_eq_true,
+      coordinateFrame, Pi.single_eq_same, mul_one, rotatedCoordinateFrame, ↓reduceIte,
+      Pi.single_eq_of_ne, add_zero, planeProjectorDifference, neg_mul, Matrix.add_apply,
+      Matrix.single_apply_same, and_false, Matrix.single_apply_of_ne, and_true, and_self, mul_zero,
+      zero_add, zero_sub, sub_self, Matrix.single_apply, true_and, false_and, not_true_eq_false,
+      neg_inj, zero_mul]
     all_goals try split_ifs
-    all_goals try simp_all
+    all_goals try simp_all only [not_true_eq_false, not_false_eq_true, add_zero, not_and]
     all_goals nlinarith [hunit]
   · intro l _ hla
     simp [rotatedCoordinateFrame, hla]

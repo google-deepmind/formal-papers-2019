@@ -1,13 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.NPMConcentration
-
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -18,6 +9,16 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.NPMConcentration
+
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Positivity
 
 /-!
 # Lemma 2: simultaneous block covariance concentration
@@ -65,7 +66,9 @@ theorem exists_npm_block_error_bound :
     refine (measureReal_mono fun x hx ↦ ?_).trans
       (hfailure hp hTtwo hκ hB θ σ (completeBlockIndex hB ℓ))
     have hpoint := norm_npmBlockError_le θ σ hB ℓ x
+    -- Read block-failure membership using the local combined radius `r`.
     change r < ‖npmBlockError θ σ hB ℓ x‖ at hx
+    -- Unfold the comparison failure event to its stochastic-radius inequality.
     change npmStochasticRadius p k T B C D K κ δ μ σ < _
     dsimp only [r] at hx
     linarith
@@ -87,6 +90,7 @@ theorem exists_npm_block_error_bound :
       _ = 1 / (T : ℝ) := by field_simp
   have hsum := measureReal_add_measureReal_compl (μ := θ.law σ) hmeas
   rw [probReal_univ] at hsum
+  -- Use `E` for the simultaneous success event over every complete block.
   change 1 - 1 / (T : ℝ) ≤ (θ.law σ).real E
   linarith
 

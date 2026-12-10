@@ -1,14 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import PaperLib.Statistics.Minimax.LowerBounds.FanoYangBarron
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -19,6 +9,17 @@ import Mathlib.Tactic.Linarith
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import PaperLib.Statistics.Minimax.LowerBounds.FanoYangBarron
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
 
 /-!
 # Lemma 12: the distinction between alternatives and tested hypotheses
@@ -113,6 +114,7 @@ theorem tsybakovFactor_two_gt_half : (1 : ℝ) / 2 < tsybakovFactor 2 (1 / 10000
       1 - 2 * (1 / 10000 : ℝ) - Real.sqrt (2 * (1 / 10000 : ℝ) / Real.log 2) := by
     linarith
   rw [tsybakovFactor_def]
+  -- Evaluate the natural label count `2` as a real number in the factor.
   change (1 : ℝ) / 2 < Real.sqrt 2 / (1 + Real.sqrt 2) *
     (1 - 2 * (1 / 10000 : ℝ) - Real.sqrt (2 * (1 / 10000 : ℝ) / Real.log 2))
   calc

@@ -1,9 +1,5 @@
 module
 
-/-
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -12,6 +8,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import PaperLib.Analysis.Matrix.SingularSubspacePerturbation

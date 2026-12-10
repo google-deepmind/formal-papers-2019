@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.GaussianLowerBound
-public import Papers.arxiv_1902_03223.IsotropicSignal
-
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import TauCeti.Analysis.Matrix.Frobenius
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Module
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.GaussianLowerBound
+public import Papers.arxiv_1902_03223.IsotropicSignal
+
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import TauCeti.Analysis.Matrix.Frobenius
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.Ring
 
 /-!
 # Relative entropy of isotropic spiked covariances
@@ -76,6 +77,7 @@ theorem spiked_covariance_inv {p : ℕ} {P : Matrix (Fin p) (Fin p) ℝ}
     (hP : P * P = P) {a δ : ℝ} (ha : a ≠ 0) (had : a + δ ≠ 0) :
     (a • 1 + δ • P)⁻¹ = a⁻¹ • 1 - (δ / (a * (a + δ))) • P := by
   let b := δ / (a * (a + δ))
+  -- Use the local scalar `b` for the projector coefficient in the proposed inverse.
   change (a • 1 + δ • P)⁻¹ = a⁻¹ • 1 - b • P
   have hcoef : a⁻¹ * δ - b * a - b * δ = 0 := by dsimp [b]; field_simp; ring
   apply Matrix.inv_eq_left_inv

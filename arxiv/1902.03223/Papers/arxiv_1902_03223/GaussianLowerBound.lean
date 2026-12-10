@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.GaussianNoise
-public import PaperLib.InformationTheory.KullbackLeibler.MultivariateGaussian
-public import PaperLib.InformationTheory.KullbackLeibler.FanoMethod
-public import PaperLib.Statistics.HighDimensional.MetricFano
-
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.NormNum
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.GaussianNoise
+public import PaperLib.InformationTheory.KullbackLeibler.MultivariateGaussian
+public import PaperLib.InformationTheory.KullbackLeibler.FanoMethod
+public import PaperLib.Statistics.HighDimensional.MetricFano
+
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
 
 /-!
 # Gaussian path likelihoods and the Fano reduction
@@ -136,6 +137,7 @@ theorem pcaMinimaxRisk_ge_of_finite_family {p k T r : ℕ} {δ Γ μ κ σ α β
   have hmeas : Measurable fun y : PrincipalSubspace p k ↦
       edist ((θ i).target hδ hT) y := by fun_prop
   rw [← Measure.lintegral_bind K.aemeasurable hmeas.aemeasurable]
+  -- Identify binding the observation law through `K` with the composed measure.
   change (∫⁻ y, edist ((θ i).target hδ hT) y ∂(K ∘ₘ (θ i).law σ)) ≤ _
   simp_rw [← terminalLoss_eq_edist hT hδ (θ i)]
   simpa only [Statistics.MinimaxBounds.randomizedRisk_def] using
@@ -149,35 +151,36 @@ theorem iidPcaMinimaxRisk_ge_of_finite_family {p k T r : ℕ} {δ Γ μ κ σ α
     (θ : Fin r → IidPCAParameter p k T δ Γ μ κ)
     (hα : 0 ≤ α) (hβ : 0 ≤ β)
     (hsep : ∀ i j, i ≠ j → α ≤
-      ‖signalProjection ((θ i).1.signal (terminalIndex T hT)) -
-        signalProjection ((θ j).1.signal (terminalIndex T hT))‖)
+      ‖signalProjection ((θ i).val.signal (terminalIndex T hT)) -
+        signalProjection ((θ j).val.signal (terminalIndex T hT))‖)
     (Q : Measure (ObservationPath p T)) [IsProbabilityMeasure Q]
-    (hkl : ∀ i, klDiv ((θ i).1.law σ) Q ≤ ENNReal.ofReal β) :
+    (hkl : ∀ i, klDiv ((θ i).val.law σ) Q ≤ ENNReal.ofReal β) :
     ENNReal.ofReal ((α / 2) * max (1 - (β + Real.log 2) / Real.log r) 0) ≤
       iidPcaMinimaxRisk p k T δ Γ μ κ σ hT := by
   rw [iidPcaMinimaxRisk_def, Statistics.MinimaxBounds.randomizedMinimaxRisk_def]
   refine le_iInf fun K ↦ le_iInf fun hK ↦ ?_
   let : IsMarkovKernel K := hK
   have hsep' : ∀ i j, i ≠ j → ENNReal.ofReal α ≤
-      edist ((θ i).1.target hδ hT) ((θ j).1.target hδ hT) := by
+      edist ((θ i).val.target hδ hT) ((θ j).val.target hδ hT) := by
     intro i j hij
     simpa [edist_dist, Subtype.dist_eq, dist_eq_norm, PCAParameter.target_val] using
       ENNReal.ofReal_le_ofReal (hsep i j hij)
   have hfano := fano_fin_anchor_kernel_max_erisk_ge
-    (ν := fun i ↦ (θ i).1.law σ) (θ := fun i ↦ (θ i).1.target hδ hT) (ρ := edist)
+    (ν := fun i ↦ (θ i).val.law σ) (θ := fun i ↦ (θ i).val.target hδ hT) (ρ := edist)
     hr (fun x y ↦ edist_comm x y) (fun x y z ↦ edist_triangle x y z)
     (fun _ ↦ by fun_prop) hα hβ hsep' Q hkl K
   apply hfano.trans
   refine iSup_le fun i ↦ ?_
   have hmeas : Measurable fun y : PrincipalSubspace p k ↦
-      edist ((θ i).1.target hδ hT) y := by fun_prop
+      edist ((θ i).val.target hδ hT) y := by fun_prop
   rw [← Measure.lintegral_bind K.aemeasurable hmeas.aemeasurable]
-  change (∫⁻ y, edist ((θ i).1.target hδ hT) y ∂(K ∘ₘ (θ i).1.law σ)) ≤ _
-  simp_rw [← terminalLoss_eq_edist hT hδ (θ i).1]
+  -- Identify binding the observation law through `K` with the composed measure.
+  change (∫⁻ y, edist ((θ i).val.target hδ hT) y ∂(K ∘ₘ (θ i).val.law σ)) ≤ _
+  simp_rw [← terminalLoss_eq_edist hT hδ (θ i).val]
   simpa only [Statistics.MinimaxBounds.randomizedRisk_def] using
     le_iSup (fun η ↦ Statistics.MinimaxBounds.randomizedRisk
-      (fun θ : IidPCAParameter p k T δ Γ μ κ ↦ θ.1.law σ)
-      (fun θ ↦ terminalLoss hT θ.1) K η) (θ i)
+      (fun θ : IidPCAParameter p k T δ Γ μ κ ↦ θ.val.law σ)
+      (fun θ ↦ terminalLoss hT θ.val) K η) (θ i)
 
 /-- A four-point-or-larger packing and a quarter-log KL budget leave a fixed
 positive Fano factor. -/
@@ -250,10 +253,10 @@ theorem iidPcaMinimaxRisk_ge_separation_div_eight {p k T r : ℕ}
     (θ : Fin r → IidPCAParameter p k T δ Γ μ κ)
     (hα : 0 ≤ α) (hβ : 0 ≤ β) (hbudget : β ≤ Real.log r / 4)
     (hsep : ∀ i j, i ≠ j → α ≤
-      ‖signalProjection ((θ i).1.signal (terminalIndex T hT)) -
-        signalProjection ((θ j).1.signal (terminalIndex T hT))‖)
+      ‖signalProjection ((θ i).val.signal (terminalIndex T hT)) -
+        signalProjection ((θ j).val.signal (terminalIndex T hT))‖)
     (Q : Measure (ObservationPath p T)) [IsProbabilityMeasure Q]
-    (hkl : ∀ i, klDiv ((θ i).1.law σ) Q ≤ ENNReal.ofReal β) :
+    (hkl : ∀ i, klDiv ((θ i).val.law σ) Q ≤ ENNReal.ofReal β) :
     ENNReal.ofReal (α / 8) ≤ iidPcaMinimaxRisk p k T δ Γ μ κ σ hT := by
   have hfactor := fano_factor_ge_quarter hr hbudget
   apply le_trans (ENNReal.ofReal_le_ofReal ?_)

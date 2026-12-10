@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.SignalAmplification
@@ -35,12 +35,6 @@ public section
 noncomputable section
 
 open scoped Matrix InnerProductSpace
-
-private theorem euclidean_mul_apply {l m n : ℕ} (A : Matrix (Fin l) (Fin m) ℝ)
-    (B : Matrix (Fin m) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) :
-    (A * B).toEuclideanLin x = A.toEuclideanLin (B.toEuclideanLin x) := by
-  ext i
-  exact (congrFun (Matrix.mulVec_mulVec x.ofLp A B) i).symm
 
 private theorem inner_transpose {p k : ℕ} (A : Matrix (Fin p) (Fin k) ℝ)
     (x : EuclideanSpace ℝ (Fin k)) (y : EuclideanSpace ℝ (Fin p)) :
@@ -78,7 +72,7 @@ theorem exists_complement_preimage_frame {p k : ℕ} (hkp : k ≤ p)
       rintro _ ⟨w, rfl⟩
       rw [inner_transpose, ← euclidean_mul_apply, hBN]
       simp
-    have hb := hBo.2.2.2 (N.toEuclideanLin z) hmem
+    have hb := hBo.right.right.right (N.toEuclideanLin z) hmem
     rw [Matrix.transpose_transpose, hszero, zero_mul] at hb
     exact norm_eq_zero.mp (le_antisymm hb (norm_nonneg _))
   have hzero : Ypᵀ * (F * N) = 0 := by

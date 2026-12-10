@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.UpperBoundRates
-public import Papers.arxiv_1902_03223.OjaBlockBound
-public import Papers.arxiv_1902_03223.RatioBounds
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.UpperBoundRates
+public import Papers.arxiv_1902_03223.OjaBlockBound
+public import Papers.arxiv_1902_03223.RatioBounds
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Integer block budgets for the actual Oja iteration
@@ -46,6 +47,20 @@ theorem ojaVarianceScale_def (p k T : ℕ) (K κ δ μ σ : ℝ) :
     ojaVarianceScale p k T K κ δ μ σ =
       2 * Real.exp 1 ^ 2 * ojaCenteredNormScale p k T K κ δ μ σ ^ 2 *
         Real.log ((p : ℝ) * (T : ℝ) ^ 2) := by rfl
+
+/-- Positive signal strength and a nontrivial dimension give a positive product weight. -/
+theorem ojaVarianceScale_pos {p k T : ℕ} {K κ δ μ σ : ℝ}
+    (hp : 1 < p) (hT : 0 < T) (hδ : 0 < δ) (hμ : 1 ≤ μ) :
+    0 < ojaVarianceScale p k T K κ δ μ σ := by
+  have hpR : (1 : ℝ) < p := by exact_mod_cast hp
+  have hT1 : (1 : ℝ) ≤ T := by exact_mod_cast hT
+  have hlog : 0 < Real.log ((p : ℝ) * (T : ℝ) ^ 2) :=
+    Real.log_pos (hpR.trans_le
+      (le_mul_of_one_le_right (by positivity) (one_le_pow₀ hT1)))
+  have hM := ojaCenteredNormScale_pos (p := p) (k := k) (T := T) (K := K) (κ := κ)
+    (σ := σ) hδ hμ
+  rw [ojaVarianceScale_def]
+  positivity
 
 /-- A finite error budget with an explicit reserve for temporal eigenspace drift. -/
 def ojaBudget (a b w Γ : ℝ) (B : ℕ) : ℝ :=
@@ -110,6 +125,21 @@ theorem balancedBlockLength_oja_size {w Γ : ℝ} (hw : 0 < w) (hΓ : 0 < Γ)
   apply (div_le_iff₀ he).mpr
   have h := mul_le_mul_of_nonneg_right hsize hw.le
   nlinarith
+
+/-- The scalar balanced-size inequality gives the actual finite product-concentration block. -/
+theorem balancedBlockLength_oja_model_size {p k T : ℕ} {K κ δ μ σ Γ : ℝ}
+    (hw : 0 < ojaVarianceScale p k T K κ δ μ σ) (hΓ : 0 < Γ)
+    (hsize : Γ ^ 2 * ojaVarianceScale p k T K κ δ μ σ ^ 2 ≤ Real.exp 1 ^ 6) :
+    2 * ojaCenteredNormScale p k T K κ δ μ σ ^ 2 *
+      Real.log ((p : ℝ) * (T : ℝ) ^ 2) ≤
+        (balancedBlockLength (ojaVarianceScale p k T K κ δ μ σ) Γ : ℝ) := by
+  have h := balancedBlockLength_oja_size hw hΓ hsize
+  have heq : ojaVarianceScale p k T K κ δ μ σ / Real.exp 1 ^ 2 =
+      2 * ojaCenteredNormScale p k T K κ δ μ σ ^ 2 *
+        Real.log ((p : ℝ) * (T : ℝ) ^ 2) := by
+    rw [ojaVarianceScale_def]
+    field_simp
+  rwa [heq] at h
 
 /-- The integer block budget retains the bias and the source cube-root rate. -/
 theorem balancedBlockLength_oja_budget {a b w Γ : ℝ}

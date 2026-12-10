@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.Models
@@ -97,8 +97,7 @@ theorem isotropic_inTemporalUncertainty {p k T : ℕ} {U : Fin T → SignalMatri
     (hdrift : ∀ t u : Fin T, t.val + 1 = u.val →
       δ * Matrix.spectralNorm (U u * (U u)ᵀ - U t * (U t)ᵀ) ≤ Γ) :
     InTemporalUncertainty δ Γ μ (fun t ↦ Real.sqrt δ • U t) := by
-  rw [inTemporalUncertainty_iff]
-  refine ⟨hk, ?_, ?_, ?_⟩
+  refine { rank_pos := hk, gap := ?_, spectral_bound := ?_, step_drift := ?_ }
   · intro t
     rw [isotropic_signalCovariance_singularValue (hU t) hδ (Nat.sub_lt hk (by decide))]
   · intro t
@@ -107,6 +106,29 @@ theorem isotropic_inTemporalUncertainty {p k T : ℕ} {U : Fin T → SignalMatri
   · intro t u htu
     rw [isotropic_covariance_drift (U u) (U t) hδ]
     exact hdrift t u htu
+
+/-- Switching between two actual orthonormal frames preserves temporal admissibility
+whenever their scaled projector distance fits the drift budget. -/
+theorem isotropic_switch_inTemporalUncertainty {p k T : ℕ}
+    {U V : SignalMatrix p k} (hU : U.IsOrthonormalCols) (hV : V.IsOrthonormalCols)
+    (hk : 0 < k) {δ Γ μ : ℝ} (hδ : 0 ≤ δ) (hμ : 1 ≤ μ) (τ : Fin T)
+    (hdrift : δ * Matrix.spectralNorm (U * Uᵀ - V * Vᵀ) ≤ Γ) :
+    InTemporalUncertainty δ Γ μ
+      (fun t : Fin T ↦ Real.sqrt δ • if t = τ then V else U) := by
+  have hΓ : 0 ≤ Γ := (mul_nonneg hδ (Matrix.spectralNorm_nonneg _)).trans hdrift
+  have hreverse : δ * Matrix.spectralNorm (V * Vᵀ - U * Uᵀ) ≤ Γ := by
+    rwa [Matrix.spectralNorm_sub_rev]
+  apply isotropic_inTemporalUncertainty
+    (fun t ↦ by
+      by_cases ht : t = τ
+      · simpa only [ite_eq_left ht] using hV
+      · simpa only [ite_eq_right ht] using hU) hk hδ hμ
+  intro t u _
+  by_cases ht : t = τ <;> by_cases hu : u = τ
+  · simpa [ht, hu, Matrix.spectralNorm_eq_l2OpNorm] using hΓ
+  · simpa only [ite_eq_left ht, ite_eq_right hu] using hdrift
+  · simpa only [ite_eq_right ht, ite_eq_left hu] using hreverse
+  · simpa [ht, hu, Matrix.spectralNorm_eq_l2OpNorm] using hΓ
 
 /-- The exact positive square root of an isotropic spiked covariance. This identity
 is needed to compare observations from the atomic hard instances, whose noise is
@@ -141,8 +163,10 @@ theorem isotropic_observationCovariance_sqrt {p k : ℕ} {U : SignalMatrix p k}
     dsimp [a, b]
     nlinarith [sq_abs σ]
   apply CFC.sqrt_unique (hb := hBpos.nonneg)
+  -- Expand the square of the proposed positive square root using the local scalar names.
   change (a • (1 : Matrix (Fin p) (Fin p) ℝ) + b • P) * (a • 1 + b • P) = _
   rw [observationCovariance_def, signalCovariance_sqrt_smul U hδ]
+  -- Write the covariance in terms of its actual signal projector `P`.
   change (a • (1 : Matrix (Fin p) (Fin p) ℝ) + b • P) * (a • 1 + b • P) =
     δ • P + σ ^ 2 • 1
   simp only [add_mul, mul_add, Matrix.smul_mul, Matrix.mul_smul, smul_smul,

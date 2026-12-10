@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import PaperLib.Topology.Grassmannian.StiefelPacking
-public import PaperLib.Analysis.Matrix.SubmatrixNorms
-public import PaperLib.NumericalAnalysis.LinearAlgebra.Sparsity.Frobenius
-public import Mathlib.Data.Matrix.Block
-
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import PaperLib.Topology.Grassmannian.StiefelPacking
+public import PaperLib.Analysis.Matrix.SubmatrixNorms
+public import PaperLib.NumericalAnalysis.LinearAlgebra.Sparsity.Frobenius
+public import Mathlib.Data.Matrix.Block
+
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Positivity
 
 /-!
 # Padding a varying signal frame by fixed orthogonal directions
@@ -78,6 +79,7 @@ theorem padFrame_projector_sub {n r : ℕ} (q : ℕ) (U V : Matrix (Fin n) (Fin 
       (Matrix.fromBlocks (U * Uᵀ - V * Vᵀ) 0 0 (0 : Matrix (Fin q) (Fin q) ℝ)).submatrix
         finSumFinEquiv.symm finSumFinEquiv.symm := by
   rw [padFrame_projector, padFrame_projector]
+  -- Move the common coordinate reindexing outside the difference of padded projectors.
   change ((Matrix.fromBlocks (U * Uᵀ) 0 0 (1 : Matrix (Fin q) (Fin q) ℝ)) -
     Matrix.fromBlocks (V * Vᵀ) 0 0 1).submatrix
     finSumFinEquiv.symm finSumFinEquiv.symm = _

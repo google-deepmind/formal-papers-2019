@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.ProductContraction
@@ -69,6 +69,7 @@ theorem gaussian_square_minSingularValue_tail {k : ℕ} (hk : 0 < k) {τ : ℝ}
     apply measure_congr
     filter_upwards [ProbabilityTheory.ae_posDef_mul_transpose_stdGaussianMatrix
       (m := m + 1) (n := m + 1) le_rfl] with G hG
+    -- Unfold membership in the inverse image of the Wishart eigenvalue event `S`.
     change G.singularValue m < ρ ↔
       (gaussianGram G : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ).PosDef ∧
       wishartMinEigenvalue (gaussianGram G) < ρ ^ 2
@@ -124,7 +125,9 @@ theorem gaussian_initial_norm_tail {p k : ℕ} (hkp : k ≤ p) :
   have hsub : {G : Matrix (Fin p) (Fin k) ℝ | 3 * Real.sqrt p < Matrix.spectralNorm G} ⊆
       {G | Real.sqrt p + Real.sqrt k + Real.sqrt p ≤ Matrix.spectralNorm G} := by
     intro G hG
+    -- Read source-event membership as the corresponding spectral-norm inequality.
     change 3 * Real.sqrt p < Matrix.spectralNorm G at hG
+    -- Read comparison-event membership as its spectral-norm threshold.
     change Real.sqrt p + Real.sqrt k + Real.sqrt p ≤ Matrix.spectralNorm G
     linarith
   have htail := measureReal_spectralNorm_gt_stdGaussianMatrix_le p k (Real.sqrt_nonneg p)

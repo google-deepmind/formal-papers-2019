@@ -1,13 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.GrassmannModel
-
-import Mathlib.Tactic.Abel
-import Mathlib.Tactic.Linarith
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -18,6 +9,16 @@ import Mathlib.Tactic.Linarith
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.GrassmannModel
+
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
 
 /-!
 # Principal rotation
@@ -166,19 +167,22 @@ theorem exists_principalRotation {p k : ℕ} {U V : SignalMatrix p k}
       ∀ i : Fin k, ¬0 < Matrix.principalAngle U V i → θ i = 0 := by
     intro i hi
     have hi' := le_of_not_gt hi
-    exact le_antisymm ((hθ i).2.trans hi') (hθ i).1
+    obtain ⟨hθlower, hθupper⟩ := hθ i
+    exact le_antisymm (hθupper.trans hi') hθlower
   let G := principalRotationFrame (U * Q) W
   have horth (θ : Fin k → ℝ)
       (hθ : ∀ i : Fin k, 0 ≤ θ i ∧ θ i ≤ Matrix.principalAngle U V i) :
       (G θ).IsOrthonormalCols :=
     principalRotationFrame_orthonormal hB hBW hW (hzero θ hθ)
   refine ⟨G, ?_, ?_, horth, ?_⟩
-  · change principalRotationFrame (U * Q) W (fun _ ↦ 0) *
+  · -- Unfold the local frame-family abbreviation `G` at the zero-angle endpoint.
+    change principalRotationFrame (U * Q) W (fun _ ↦ 0) *
         (principalRotationFrame (U * Q) W (fun _ ↦ 0))ᵀ = _
     rw [principalRotationFrame_zero, Matrix.transpose_mul]
     simp only [Matrix.mul_assoc]
     rw [← Matrix.mul_assoc Q Qᵀ, hQQ', Matrix.one_mul]
-  · change principalRotationFrame (U * Q) W (fun i ↦ Matrix.principalAngle U V i) *
+  · -- Unfold `G` at the endpoint whose angles are the principal angles of `U` and `V`.
+    change principalRotationFrame (U * Q) W (fun i ↦ Matrix.principalAngle U V i) *
         (principalRotationFrame (U * Q) W (fun i ↦ Matrix.principalAngle U V i))ᵀ = _
     rw [principalRotationFrame_def, ← hfinish, Matrix.transpose_mul]
     simp only [Matrix.mul_assoc]

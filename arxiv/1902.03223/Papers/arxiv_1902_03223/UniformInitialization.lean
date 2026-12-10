@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.DriftingPowerMethod
@@ -45,7 +45,7 @@ theorem normalizeFrame_mul_orthogonal {p k : ℕ} (hkp : k ≤ p)
     (hG : G ∈ Matrix.fullColRankMatrixSet p k) :
     normalizeFrame hkp ((U : Matrix (Fin p) (Fin p) ℝ) * G) =
       (U : Matrix (Fin p) (Fin p) ℝ) * normalizeFrame hkp G := by
-  have hUU := (Matrix.mem_orthogonalGroup_iff' (Fin p) ℝ).mp U.2
+  have hUU := (Matrix.mem_orthogonalGroup_iff' (Fin p) ℝ).mp U.property
   have hdet := Matrix.isUnit_det_of_left_inverse hUU
   have hUG : (U : Matrix (Fin p) (Fin p) ℝ) * G ∈
       Matrix.fullColRankMatrixSet p k := by
@@ -80,71 +80,100 @@ private theorem stiefel_frame_extension {p k : ℕ} (hkp : k ≤ p)
   simpa only [Matrix.stiefelProj_apply, U, Matrix.transpose_apply, Matrix.submatrix_apply,
     id_eq] using congrArg (fun A ↦ A j i) hQV
 
-/-- QR of an actual standard Gaussian matrix has the canonical uniform Stiefel law. -/
-theorem map_normalizeFrame_stdGaussianMatrix {p k : ℕ} (hkp : k ≤ p) :
-    (stdGaussianMatrix p k).map (normalizeFrame hkp) = Matrix.stiefelHaarProb p k hkp := by
-  let ν := (stdGaussianMatrix p k).map (normalizeFrame hkp)
-  let σ := Matrix.orthogonalHaarProb p
+private theorem normalizedGaussian_orthonormal {p k : ℕ} (hkp : k ≤ p) :
+    ∀ᵐ V ∂(stdGaussianMatrix p k).map (normalizeFrame hkp), V.IsOrthonormalCols := by
+  have hset : MeasurableSet {V : SignalMatrix p k | V.IsOrthonormalCols} := by
+    simp only [Matrix.isOrthonormalCols_iff]
+    exact (isClosed_eq (continuous_id.matrix_transpose.matrix_mul continuous_id)
+      continuous_const).measurableSet
+  exact (ae_map_iff (measurable_normalizeFrame hkp).aemeasurable hset).mpr
+    (ae_of_all _ (normalizeFrame_isOrthonormalCols hkp))
+
+/-- Gaussian QR retains the ambient orthogonal invariance of the Gaussian input law. -/
+theorem map_normalizeFrame_stdGaussianMatrix_invariant {p k : ℕ} (hkp : k ≤ p)
+    (Q : Matrix.orthogonalGroup (Fin p) ℝ) :
+    ((stdGaussianMatrix p k).map (normalizeFrame hkp)).map
+        (fun V ↦ (Q : Matrix (Fin p) (Fin p) ℝ) * V) =
+      (stdGaussianMatrix p k).map (normalizeFrame hkp) := by
   have hnorm := measurable_normalizeFrame hkp
-  have : IsProbabilityMeasure ν :=
-    (Measure.isProbabilityMeasure_map_iff hnorm.aemeasurable).mpr inferInstance
-  have : σ.IsMulRightInvariant := by
-    dsimp only [σ]
+  have hm : Measurable (fun V : SignalMatrix p k ↦
+      (Q : Matrix (Fin p) (Fin p) ℝ) * V) :=
+    (continuous_const.matrix_mul continuous_id).measurable
+  have hmp := measurePreserving_mul_left_stdGaussianMatrix (n := k)
+    ((Matrix.mem_orthogonalGroup_iff' (Fin p) ℝ).mp Q.property)
+  rw [Measure.map_map hm hnorm]
+  have hae : ((fun V : SignalMatrix p k ↦
+      (Q : Matrix (Fin p) (Fin p) ℝ) * V) ∘ normalizeFrame hkp) =ᵐ[
+        stdGaussianMatrix p k]
+      (normalizeFrame hkp ∘ fun G ↦ (Q : Matrix (Fin p) (Fin p) ℝ) * G) := by
+    filter_upwards [ae_fullRank_stdGaussianMatrix hkp] with G hG
+    exact (normalizeFrame_mul_orthogonal hkp Q hG).symm
+  rw [Measure.map_congr hae, ← Measure.map_map hnorm hmp.measurable, hmp.map_eq]
+
+/-- Averaging the orbit of any orthonormal frame gives the same Stiefel Haar integral. -/
+theorem orthogonal_orbit_lintegral {p k : ℕ} (hkp : k ≤ p)
+    {V : SignalMatrix p k} (hV : V.IsOrthonormalCols)
+    (f : SignalMatrix p k → ℝ≥0∞) (hf : Measurable f) :
+    (∫⁻ Q, f ((Q : Matrix (Fin p) (Fin p) ℝ) * V) ∂Matrix.orthogonalHaarProb p) =
+      ∫⁻ W, f W ∂Matrix.stiefelHaarProb p k hkp := by
+  have : (Matrix.orthogonalHaarProb p).IsMulRightInvariant := by
     rw [MeasureTheory.eq_orthogonalHaarProbMeasure_of_isMulLeftInvariant p
       (Matrix.orthogonalHaarProb p)]
     infer_instance
-  have hνorth : ∀ᵐ V ∂ν, V.IsOrthonormalCols := by
-    have hset : MeasurableSet {V : SignalMatrix p k | V.IsOrthonormalCols} := by
-      simp only [Matrix.isOrthonormalCols_iff]
-      exact (isClosed_eq (continuous_id.matrix_transpose.matrix_mul continuous_id)
-        continuous_const).measurableSet
-    exact (ae_map_iff hnorm.aemeasurable hset).mpr
-      (ae_of_all _ (normalizeFrame_isOrthonormalCols hkp))
-  have hinv (Q : Matrix.orthogonalGroup (Fin p) ℝ) :
-      ν.map (fun V ↦ (Q : Matrix (Fin p) (Fin p) ℝ) * V) = ν := by
+  obtain ⟨Q₀, hQ₀⟩ := stiefel_frame_extension hkp hV
+  rw [← hQ₀]
+  simp_rw [← Matrix.stiefelProj_mul]
+  -- The orbit is right translation by the orthogonal extension, followed by Stiefel projection.
+  change ∫⁻ Q, (f ∘ Matrix.stiefelProj hkp) (Q * Q₀) ∂Matrix.orthogonalHaarProb p = _
+  rw [← lintegral_map (hf.comp (Matrix.measurable_stiefelProj hkp))
+    (measurable_mul_const Q₀), map_mul_right_eq_self (Matrix.orthogonalHaarProb p) Q₀]
+  rw [Matrix.stiefelHaarProb_def, lintegral_map hf (Matrix.measurable_stiefelProj hkp)]
+  rfl
+
+/-- An invariant frame law is unchanged by averaging its integrals over the orthogonal group. -/
+theorem invariant_frame_lintegral_average {p k : ℕ} (ν : Measure (SignalMatrix p k))
+    (hinv : ∀ Q : Matrix.orthogonalGroup (Fin p) ℝ,
+      ν.map (fun V ↦ (Q : Matrix (Fin p) (Fin p) ℝ) * V) = ν)
+    (f : SignalMatrix p k → ℝ≥0∞) (hf : Measurable f) :
+    ∫⁻ V, f V ∂ν = ∫⁻ Q, (∫⁻ V, f ((Q : Matrix (Fin p) (Fin p) ℝ) * V) ∂ν)
+      ∂Matrix.orthogonalHaarProb p := by
+  have heq (Q : Matrix.orthogonalGroup (Fin p) ℝ) :
+      ∫⁻ V, f ((Q : Matrix (Fin p) (Fin p) ℝ) * V) ∂ν = ∫⁻ V, f V ∂ν := by
     have hm : Measurable (fun V : SignalMatrix p k ↦
         (Q : Matrix (Fin p) (Fin p) ℝ) * V) :=
       (continuous_const.matrix_mul continuous_id).measurable
-    have hmp := measurePreserving_mul_left_stdGaussianMatrix (n := k)
-      ((Matrix.mem_orthogonalGroup_iff' (Fin p) ℝ).mp Q.2)
-    change ((stdGaussianMatrix p k).map (normalizeFrame hkp)).map _ = _
-    rw [Measure.map_map hm hnorm]
-    have hae : ((fun V : SignalMatrix p k ↦
-        (Q : Matrix (Fin p) (Fin p) ℝ) * V) ∘ normalizeFrame hkp) =ᵐ[
-          stdGaussianMatrix p k]
-        (normalizeFrame hkp ∘ fun G ↦ (Q : Matrix (Fin p) (Fin p) ℝ) * G) := by
-      filter_upwards [ae_fullRank_stdGaussianMatrix hkp] with G hG
-      exact (normalizeFrame_mul_orthogonal hkp Q hG).symm
-    rw [Measure.map_congr hae, ← Measure.map_map hnorm hmp.measurable, hmp.map_eq]
-  change ν = Matrix.stiefelHaarProb p k hkp
+    rw [← lintegral_map hf hm, hinv Q]
+  simp_rw [heq, lintegral_const, measure_univ, mul_one]
+
+/-- Orthogonal invariance uniquely determines a probability measure supported on Stiefel frames. -/
+theorem stiefelHaarProb_eq_of_invariant {p k : ℕ} (hkp : k ≤ p)
+    (ν : Measure (SignalMatrix p k)) [IsProbabilityMeasure ν]
+    (hνorth : ∀ᵐ V ∂ν, V.IsOrthonormalCols)
+    (hinv : ∀ Q : Matrix.orthogonalGroup (Fin p) ℝ,
+      ν.map (fun V ↦ (Q : Matrix (Fin p) (Fin p) ℝ) * V) = ν) :
+    ν = Matrix.stiefelHaarProb p k hkp := by
   refine Measure.ext_of_lintegral _ fun f hf ↦ ?_
   have hact : Measurable (fun z : SignalMatrix p k × Matrix.orthogonalGroup (Fin p) ℝ ↦
-      f ((z.2 : Matrix (Fin p) (Fin p) ℝ) * z.1)) :=
+      f ((z.snd : Matrix (Fin p) (Fin p) ℝ) * z.fst)) :=
     hf.comp ((continuous_subtype_val.comp continuous_snd).matrix_mul
       continuous_fst).measurable
-  have havg : ∫⁻ V, f V ∂ν =
-      ∫⁻ Q, (∫⁻ V, f ((Q : Matrix (Fin p) (Fin p) ℝ) * V) ∂ν) ∂σ := by
-    have heq (Q : Matrix.orthogonalGroup (Fin p) ℝ) :
-        ∫⁻ V, f ((Q : Matrix (Fin p) (Fin p) ℝ) * V) ∂ν = ∫⁻ V, f V ∂ν := by
-      have hm : Measurable (fun V : SignalMatrix p k ↦
-          (Q : Matrix (Fin p) (Fin p) ℝ) * V) :=
-        (continuous_const.matrix_mul continuous_id).measurable
-      rw [← lintegral_map hf hm, hinv Q]
-    simp_rw [heq, lintegral_const, measure_univ, mul_one]
   have horbit : ∀ᵐ V ∂ν,
-      (∫⁻ Q, f ((Q : Matrix (Fin p) (Fin p) ℝ) * V) ∂σ) =
+      (∫⁻ Q, f ((Q : Matrix (Fin p) (Fin p) ℝ) * V) ∂Matrix.orthogonalHaarProb p) =
         ∫⁻ W, f W ∂Matrix.stiefelHaarProb p k hkp := by
     filter_upwards [hνorth] with V hV
-    obtain ⟨Q₀, hQ₀⟩ := stiefel_frame_extension hkp hV
-    rw [← hQ₀]
-    simp_rw [← Matrix.stiefelProj_mul]
-    change ∫⁻ Q, (f ∘ Matrix.stiefelProj hkp) (Q * Q₀) ∂σ = _
-    rw [← lintegral_map (hf.comp (Matrix.measurable_stiefelProj hkp))
-      (measurable_mul_const Q₀), map_mul_right_eq_self σ Q₀]
-    rw [Matrix.stiefelHaarProb_def, lintegral_map hf (Matrix.measurable_stiefelProj hkp)]
-    rfl
-  rw [havg, (lintegral_lintegral_swap hact.aemeasurable).symm,
+    exact orthogonal_orbit_lintegral hkp hV f hf
+  rw [invariant_frame_lintegral_average ν hinv f hf,
+    (lintegral_lintegral_swap hact.aemeasurable).symm,
     lintegral_congr_ae horbit, lintegral_const, measure_univ, mul_one]
+
+/-- QR of an actual standard Gaussian matrix has the canonical uniform Stiefel law. -/
+theorem map_normalizeFrame_stdGaussianMatrix {p k : ℕ} (hkp : k ≤ p) :
+    (stdGaussianMatrix p k).map (normalizeFrame hkp) = Matrix.stiefelHaarProb p k hkp := by
+  have : IsProbabilityMeasure ((stdGaussianMatrix p k).map (normalizeFrame hkp)) :=
+    (Measure.isProbabilityMeasure_map_iff
+      (measurable_normalizeFrame hkp).aemeasurable).mpr inferInstance
+  exact stiefelHaarProb_eq_of_invariant hkp _ (normalizedGaussian_orthonormal hkp)
+    (map_normalizeFrame_stdGaussianMatrix_invariant hkp)
 
 /-- Initial QR normalization does not alter the final product subspace whenever
 the raw initial matrix and the multiplied matrix both have full column rank. -/

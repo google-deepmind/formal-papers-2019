@@ -1,9 +1,5 @@
 module
 
-/-
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -12,6 +8,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -82,12 +87,12 @@ theorem noise_le : noise ≤ (17 / 12 : ℝ) * δ := by
 
 /-- The tolerance square root is positive. -/
 theorem sqrt_epsilon_pos : 0 < Real.sqrt (1 - ε ^ 2) := by
-  apply Real.sqrt_pos.2
+  apply Real.sqrt_pos.mpr
   nlinarith [h.epsilon_le, h.epsilon_pos]
 
 /-- The combined-tolerance square root is positive. -/
 theorem sqrt_combined_pos : 0 < Real.sqrt (1 - (ε + η) ^ 2) := by
-  apply Real.sqrt_pos.2
+  apply Real.sqrt_pos.mpr
   nlinarith [h.combined_le_three_tenths, h.epsilon_pos, h.eta_nonneg]
 
 /-- A rational lower bound for the cosine of the combined tolerance. -/
@@ -118,7 +123,7 @@ theorem budget_div_epsilon : Λ / ε = δ / 4 := by
 
 /-- Any positive denominator at least the tolerance bounds this budget ratio. -/
 theorem budget_div_le {x : ℝ} (hx : ε ≤ x) (hxpos : 0 < x) : Λ / x ≤ δ / 4 := by
-  apply (div_le_iff₀ hxpos).2
+  apply (div_le_iff₀ hxpos).mpr
   rw [h.budget_eq]
   have hm := mul_le_mul_of_nonneg_left hx h.gap_pos.le
   nlinarith
@@ -162,10 +167,11 @@ theorem amplificationGain_lower {δ noise Λ ε η : ℝ}
   have hmarg : (904 / 625 : ℝ) * (noise + Λ) ≤ q ^ 2 * (δ + noise) - q * Λ := by
     nlinarith
   have hden : 0 < noise + Λ := add_pos_of_nonneg_of_pos h.noise_nonneg h.budget_pos
+  -- Unfold the amplification gain and name its combined-tolerance square root `q`.
   change (904 / 625 : ℝ) ≤
     (1 - (ε + η) ^ 2) * (δ + noise - Λ / q) / (noise + Λ)
   rw [← hqsq]
-  apply (le_div_iff₀ hden).2
+  apply (le_div_iff₀ hden).mpr
   calc
     (904 / 625 : ℝ) * (noise + Λ) ≤ q ^ 2 * (δ + noise) - q * Λ := hmarg
     _ = q ^ 2 * (δ + noise - Λ / q) := by field_simp [hqpos.ne']
@@ -185,7 +191,7 @@ theorem amplificationGain_inv_lt {δ noise Λ ε η : ℝ}
   have hb := amplificationGain_gt_ten_sevenths h
   have hp : 0 < amplificationGain δ noise Λ ε η := by linarith
   rw [inv_eq_one_div]
-  apply (div_lt_iff₀ hp).2
+  apply (div_lt_iff₀ hp).mpr
   linarith
 
 /-- Lemma 17(ii), first comparison, retaining `a ≥ δ + noise`. -/
@@ -207,7 +213,7 @@ theorem complement_ratio_comparison {δ noise Λ ε η a : ℝ}
   have hd2 : 0 < noise + Λ / Real.sqrt (1 - ε ^ 2) :=
     add_pos_of_nonneg_of_pos h.noise_nonneg (div_pos h.budget_pos hvpos)
   apply mul_le_mul_of_nonneg_left _ (div_pos h.epsilon_pos hvpos).le
-  apply (div_le_div_iff₀ hd1 hd2).2
+  apply (div_le_div_iff₀ hd1 hd2).mpr
   rw [h.budget_div_epsilon]
   have hm := mul_le_mul_of_nonneg_left hquot
     (by linarith [h.noise_nonneg] : 0 ≤ (3 / 4 : ℝ) * a + (1 / 4 : ℝ) * noise)
@@ -228,12 +234,12 @@ theorem complement_ratio_margin {δ noise Λ ε η a : ℝ}
   have hratio : (13 / 10 : ℝ) ≤
       ((3 / 4 : ℝ) * a + (1 / 4 : ℝ) * noise) /
         ((1 / 4 : ℝ) * a + (3 / 4 : ℝ) * noise) := by
-    apply (le_div_iff₀ hden).2
+    apply (le_div_iff₀ hden).mpr
     linarith [h.gap_noise]
   calc
     (ε + η) / Real.sqrt (1 - (ε + η) ^ 2) <
         ((13 / 10 : ℝ) * ε) / Real.sqrt (1 - ε ^ 2) :=
-      (div_lt_div_iff₀ h.sqrt_combined_pos h.sqrt_epsilon_pos).2 h.angular_margin
+      (div_lt_div_iff₀ h.sqrt_combined_pos h.sqrt_epsilon_pos).mpr h.angular_margin
     _ = ε / Real.sqrt (1 - ε ^ 2) * (13 / 10 : ℝ) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left hratio
       (div_pos h.epsilon_pos h.sqrt_epsilon_pos).le
@@ -254,12 +260,12 @@ theorem signal_ratio_margin {δ noise Λ ε η a : ℝ}
     add_pos_of_nonneg_of_pos h.noise_nonneg (div_pos h.budget_pos hrpos)
   have hratio : (13 / 10 : ℝ) ≤
       (a - Λ / Real.sqrt (1 - (ε + η) ^ 2)) / (noise + Λ / (ε + η)) := by
-    apply (le_div_iff₀ hden).2
+    apply (le_div_iff₀ hden).mpr
     linarith [h.gap_noise]
   calc
     Real.sqrt (1 - ε ^ 2) / ε <
         ((13 / 10 : ℝ) * Real.sqrt (1 - (ε + η) ^ 2)) / (ε + η) := by
-      apply (div_lt_div_iff₀ h.epsilon_pos hrpos).2
+      apply (div_lt_div_iff₀ h.epsilon_pos hrpos).mpr
       nlinarith [h.angular_margin]
     _ = (13 / 10 : ℝ) * (Real.sqrt (1 - (ε + η) ^ 2) / (ε + η)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right hratio
@@ -326,6 +332,7 @@ theorem amplificationGain_eq_floor_div_ceiling {δ noise Λ ε η : ℝ}
   have hsq : 1 - (ε + η) ^ 2 = q ^ 2 :=
     (Real.sq_sqrt (by nlinarith [h.combined_le_three_tenths,
       h.epsilon_pos, h.eta_nonneg] : 0 ≤ 1 - (ε + η) ^ 2)).symm
+  -- Unfold the amplification gain and use the local square root `q` on both sides.
   change (1 - (ε + η) ^ 2) * (δ + noise - Λ / q) / (noise + Λ) =
     (q * (δ + noise) - Λ) / ((noise + Λ) / q)
   rw [hsq]

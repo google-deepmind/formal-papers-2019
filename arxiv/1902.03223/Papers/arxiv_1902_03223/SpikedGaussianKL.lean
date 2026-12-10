@@ -1,15 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.GaussianGeometry
-
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -20,6 +9,18 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.GaussianGeometry
+
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Lemma 10: general shared-spectrum spiked Gaussian relative entropy
@@ -83,7 +84,8 @@ theorem diagonalSpikedCovariance_inv {p k : ℕ} {U : SignalMatrix p k}
     ext i j
     by_cases hij : i = j
     · subst j
-      simp [D, C, Matrix.diagonal_mul_diagonal]
+      simp only [D, C, Matrix.diagonal_mul_diagonal, Matrix.sub_apply,
+        Matrix.smul_apply, Matrix.diagonal_apply_eq, Matrix.zero_apply, smul_eq_mul]
       field_simp [had i]
       ring
     · simp [D, C, Matrix.diagonal_mul_diagonal, hij]
@@ -102,6 +104,7 @@ theorem diagonalSpikedCovariance_inv {p k : ℕ} {U : SignalMatrix p k}
         abel
       _ = a • 1 := by rw [hzero]; simp
   apply Matrix.inv_eq_left_inv
+  -- Unfold the spiked covariance and the two local diagonal matrices.
   change (a⁻¹ • (1 - U * C * Uᵀ)) * (a • 1 + U * D * Uᵀ) = 1
   rw [Matrix.smul_mul, hproduct, smul_smul, inv_mul_cancel₀ ha.ne', one_smul]
 
@@ -151,12 +154,14 @@ theorem diagonalSpikedCovariance_trace_inverse_mul {p k : ℕ}
     rw [hentry i]
     ring
   rw [diagonalSpikedCovariance_inv hV ha hd, diagonalSpikedCovariance_def]
+  -- Express the two covariance factors through the local diagonal spike matrices.
   change ((a⁻¹ • (1 - V * C * Vᵀ)) * (a • 1 + U * D * Uᵀ)).trace =
     p + a⁻¹ * ∑ i : Fin k, d i / (a + d i) * (d i - Y i i)
   simp only [Matrix.smul_mul, Matrix.sub_mul, Matrix.one_mul, Matrix.mul_add,
     Matrix.mul_smul, Matrix.mul_one, Matrix.trace_smul, Matrix.trace_sub,
     Matrix.trace_add, Matrix.trace_one, Fintype.card_fin, smul_eq_mul,
     orthonormal_frame_trace hU, orthonormal_frame_trace hV, frame_cross_trace]
+  -- Scalar multiplication of real traces is ordinary multiplication.
   change a * (a⁻¹ * (p - C.trace)) + a⁻¹ * (D.trace - (C * Y).trace) = _
   rw [← hbalance]
   field_simp [ha.ne']

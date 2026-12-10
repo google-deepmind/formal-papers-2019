@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.OjaTrajectory
@@ -71,11 +71,11 @@ theorem oja_suffix_loss_le {p k T B n : ℕ} {δ Γ μ κ Λ : ℝ}
               (ojaIterate hkp.le (B : ℝ)⁻¹ x G ((T / B) * B) *
                 (ojaIterate hkp.le (B : ℝ)⁻¹ x G ((T / B) * B))ᵀ)‖ +
           2 * ((B : ℝ) * Γ) / δ) + Λ) := by
-  have htemporal := (inTemporalUncertainty_iff δ Γ μ θ.signal).mp θ.temporal
+  have htemporal := θ.temporal
   let t := terminalIndex T hT
   let s := completeBlockLast hB (completeBlockAt hblocks n)
   obtain ⟨R, d, hR, _, _, hprojection⟩ :=
-    exists_observation_eigendecomp htemporal.1 hkp hδ (θ.signal t) (htemporal.2.1 t) σ
+    exists_observation_eigendecomp htemporal.rank_pos hkp hδ (θ.signal t) (htemporal.gap t) σ
   have hMa := θ.temporal.observationCovariance_spectralNorm_le σ t
   have ha : 0 ≤ μ * δ + σ ^ 2 := (Matrix.spectralNorm_nonneg _).trans hMa
   have hprefix : 0 < (T / B) * B := Nat.mul_pos (by omega) hB
@@ -84,7 +84,7 @@ theorem oja_suffix_loss_le {p k T B n : ℕ} {δ Γ μ κ Λ : ℝ}
         ≤ Λ := by
     simpa only [ojaSuffixError_def, ojaSuffixPopulation_def,
       Matrix.spectralNorm_eq_l2OpNorm, t] using herror
-  have hbound := positive_affine_power_suffix_stability htemporal.1 hkp hB
+  have hbound := positive_affine_power_suffix_stability htemporal.rank_pos hkp hB
     (Nat.mod_lt T hB).le hR (observationCovariance_posSemidef (θ.signal t) σ)
     (ojaIterate_isOrthonormalCols_of_pos hkp.le _ x G hprefix)
     (ojaIterate_isOrthonormalCols_of_pos hkp.le _ x G hT)
@@ -94,7 +94,7 @@ theorem oja_suffix_loss_le {p k T B n : ℕ} {δ Γ μ κ Λ : ℝ}
       (completeBlockLast hB (completeBlockAt hblocks n)).val : ℕ) : ℝ) * Γ ≤
         (B : ℝ) * Γ := by
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast hlag.2) hΓ
-  have hdrift := θ.temporal.projection_drift_le htemporal.1 hkp hδ s t hlag.1 hD hsmall
+  have hdrift := θ.temporal.projection_drift_le htemporal.rank_pos hkp hδ s t hlag.1 hD hsmall
   have hprior : Matrix.spectralNorm
       (Matrix.topCols k hkp.le R * (Matrix.topCols k hkp.le R)ᵀ -
         ojaIterate hkp.le (B : ℝ)⁻¹ x G ((T / B) * B) *

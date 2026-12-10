@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.OjaContinuation
@@ -40,6 +40,38 @@ noncomputable section
 
 open MeasureTheory TauCeti.Probability
 open scoped Matrix Matrix.Norms.L2Operator ENNReal
+
+/-- Combining the data and independent Gaussian-initialization budgets under
+ their actual product law gives the same finite failure bound for both horizons. -/
+theorem oja_joint_failure_le {p k T : ℕ} {δ Γ μ κ : ℝ}
+    (hT : 0 < T) (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ)
+    {good : Set (ObservationPath p T)}
+    {bad : Set (ObservationPath p T × SignalMatrix p k)}
+    (hgood : MeasurableSet good) (hbad : MeasurableSet bad)
+    (hdata : (θ.law σ).real goodᶜ ≤ 2 / (T : ℝ))
+    (hinit : ∀ x ∈ good, (stdGaussianMatrix p k).real {G | (x, G) ∈ bad} ≤
+      (T : ℝ)⁻¹ + Real.exp (-(p : ℝ) / 2)) :
+    (initializedObservationLaw θ σ).real bad ≤
+      3 / (T : ℝ) + Real.exp (-(p : ℝ) / 2) := by
+  have hTR : (0 : ℝ) < T := by exact_mod_cast hT
+  have hjoint := product_failure_real_le (θ.law σ) (stdGaussianMatrix p k)
+    hgood hbad (by positivity : 0 ≤ 2 / (T : ℝ))
+    (by positivity : 0 ≤ (T : ℝ)⁻¹ + Real.exp (-(p : ℝ) / 2)) hdata hinit
+  rw [initializedObservationLaw_def]
+  exact hjoint.trans_eq (by ring)
+
+/-- A uniform actual-block bound supplies each deterministic perturbation hypothesis. -/
+theorem oja_block_error_of_uniform_bound {p k T B n : ℕ} {δ Γ μ κ r Λ : ℝ}
+    (hB : 0 < B) (hblocks : T / B = n + 1)
+    (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ) (x : ObservationPath p T)
+    (hgood : ∀ ℓ : Fin (T / B), ‖ojaBlockError θ σ hB ℓ x‖ ≤ r) (hbudget : r ≤ Λ)
+    {i : ℕ} (hi : i ≤ n) :
+    Matrix.spectralNorm
+      (Matrix.reverseProd (fun j ↦ ojaMultiplier (B : ℝ)⁻¹ (streamAt x (i * B + j))) B -
+        ojaBlockPopulation θ σ hB (completeBlockAt hblocks i)) ≤ Λ := by
+  have h := (hgood (completeBlockAt hblocks i)).trans hbudget
+  simpa only [ojaBlockError_def, ojaBlock_def,
+    completeBlockAt_val_of_le hblocks hi, Matrix.spectralNorm_eq_l2OpNorm] using h
 
 /-- Theorem 20 applied to one fixed observed data path. This is the deterministic
 interface used below after deriving the full-model uniform block event. The
@@ -132,7 +164,6 @@ theorem exists_oja_complete_blocks_bound :
   have hTpos : 0 < T := by omega
   have hTR : (0 : ℝ) < T := by exact_mod_cast hTpos
   have hblocks : T / B = n + 1 := by rw [horizon, Nat.mul_div_cancel _ hB]
-  have htemporal := (inTemporalUncertainty_iff δ Γ μ θ.signal).mp θ.temporal
   obtain ⟨Q, d, hQ, hgap, htail, hdrift, hprojection⟩ :=
     exists_oja_population_trajectory hkp hB hδ hTpos horizon hblocks θ σ hsmall
   let M := fun i ↦ ojaBlockPopulation θ σ hB (completeBlockAt hblocks i)
@@ -144,20 +175,12 @@ theorem exists_oja_complete_blocks_bound :
     ‖ojaBlockError θ σ hB ℓ x‖ ≤ r}
   let bad : Set (ObservationPath p T × SignalMatrix p k) :=
     {z | c < ojaLoss hkp.le B hδ hTpos θ z}
-  have hgood : MeasurableSet good := by
-    dsimp only [good]
-    simp only [Set.ofPred_forall]
-    exact MeasurableSet.iInter fun ℓ ↦ measurableSet_le
-      (continuous_ojaBlockError θ σ hB ℓ).norm.measurable measurable_const
+  have hgood : MeasurableSet good := measurableSet_ojaBlocks_bound θ σ hB r
   have hbad : MeasurableSet bad :=
     measurableSet_lt measurable_const (measurable_ojaLoss hkp.le B hδ hTpos θ)
-  have hcompl : goodᶜ = {x | ∃ ℓ : Fin (T / B),
-      ojaBlockErrorRadius p k T B K κ δ Γ μ σ < ‖ojaBlockError θ σ hB ℓ x‖} := by
-    ext x
-    simp only [good, r, Set.mem_compl_iff, Set.mem_ofPred_eq, not_forall, not_le]
   have hdata : (θ.law σ).real goodᶜ ≤ 2 / (T : ℝ) := by
-    rw [hcompl]
-    exact hblocksFailure hp hT hκ hB hδ hμ hΓ θ σ hsize
+    simpa only [good, r, Set.compl_ofPred, not_forall, not_le] using
+      hblocksFailure hp hT hκ hB hδ hμ hΓ θ σ hsize
   have hloss (x : ObservationPath p T) (G : SignalMatrix p k) :
       ojaLoss hkp.le B hδ hTpos θ (x, G) = Matrix.spectralNorm
         (Matrix.topCols k hkp.le (Q n) * (Matrix.topCols k hkp.le (Q n))ᵀ -
@@ -171,20 +194,12 @@ theorem exists_oja_complete_blocks_bound :
     have herror (i : ℕ) (hi : i ≤ n) : Matrix.spectralNorm
         (Matrix.reverseProd
             (fun j ↦ ojaMultiplier (B : ℝ)⁻¹ (streamAt x (i * B + j))) B - M i) ≤ Λ := by
-      have h := (hx (completeBlockAt hblocks i)).trans hbudget
-      simpa only [r, M, ojaBlockError_def, ojaBlock_def,
-        completeBlockAt_val_of_le hblocks hi, Matrix.spectralNorm_eq_l2OpNorm] using h
-    have hprob := oja_fixed_data_failure_bound htemporal.1 hkp hB x M Q d hreg n
+      exact oja_block_error_of_uniform_bound hB hblocks θ σ x hx hbudget hi
+    have hprob := oja_fixed_data_failure_bound θ.temporal.rank_pos hkp hB x M Q d hreg n
       (fun i _ ↦ hQ i) (fun i _ ↦ hgap i) (fun i _ ↦ htail i) herror
       (fun i hi ↦ (hdrift i hi).trans hη) hTR
     simpa only [bad, Set.mem_ofPred_eq, hloss, c] using hprob
-  have hjoint := product_failure_real_le (θ.law σ) (stdGaussianMatrix p k)
-    hgood hbad (by positivity : 0 ≤ 2 / (T : ℝ))
-    (by positivity : 0 ≤ (T : ℝ)⁻¹ + Real.exp (-(p : ℝ) / 2)) hdata hinit
-  rw [initializedObservationLaw_def]
-  have hsum : 2 / (T : ℝ) + ((T : ℝ)⁻¹ + Real.exp (-(p : ℝ) / 2)) =
-      3 / (T : ℝ) + Real.exp (-(p : ℝ) / 2) := by ring
-  simpa only [bad, c] using hjoint.trans_eq hsum
+  exact oja_joint_failure_le hTpos θ σ hgood hbad hdata hinit
 
 /-- For fixed data with both complete-block and final-suffix bounds, Gaussian
 initialization controls the implemented output after all `T` observations. -/
@@ -213,7 +228,7 @@ theorem oja_fixed_data_terminal_failure {p k T B n : ℕ} {δ Γ μ κ Λ ε η 
           (amplificationGain (ojaSpectralGap B δ σ) (ojaNoiseLevel B σ) Λ ε η)⁻¹ ^
             (n + 1) * τ * Real.sqrt ((p : ℝ) * k)) + Λ) <
         ojaLoss hkp.le B hδ hT θ (x, G)} ≤ τ⁻¹ + Real.exp (-(p : ℝ) / 2) := by
-  have hk := ((inTemporalUncertainty_iff δ Γ μ θ.signal).mp θ.temporal).1
+  have hk := θ.temporal.rank_pos
   let c := ε + 6 * Real.exp 1 *
     (amplificationGain (ojaSpectralGap B δ σ) (ojaNoiseLevel B σ) Λ ε η)⁻¹ ^
       (n + 1) * τ * Real.sqrt ((p : ℝ) * k)
@@ -230,7 +245,9 @@ theorem oja_fixed_data_terminal_failure {p k T B n : ℕ} {δ Γ μ κ Λ ε η 
       G ∈ bad → G ∈ badPrefix := by
     filter_upwards [ae_fullRank_stdGaussianMatrix hkp.le] with G hG
     intro hbad
+    -- Membership in the terminal bad event is its defining loss inequality.
     change b < ojaLoss hkp.le B hδ hT θ (x, G) at hbad
+    -- Membership in the prefix bad event is its defining spectral inequality.
     change c < _
     by_contra hn
     have hprior := le_of_not_gt hn
@@ -277,6 +294,7 @@ theorem exists_oja_full_horizon_bound :
   have hTpos : 0 < T := by omega
   have hTR : (0 : ℝ) < T := by exact_mod_cast hTpos
   obtain ⟨n, hblocks⟩ := Nat.exists_eq_succ_of_ne_zero hL.ne'
+  -- Natural-number successor and addition by one are definitionally equal.
   change T / B = n + 1 at hblocks
   obtain ⟨Q, d, hQ, hgap, htail, hdrift, hprojection⟩ :=
     exists_oja_population_trajectory_at_last_block hkp hB hδ hblocks θ σ hsmall
@@ -292,43 +310,27 @@ theorem exists_oja_full_horizon_bound :
   let bad : Set (ObservationPath p T × SignalMatrix p k) :=
     {z | c < ojaLoss hkp.le B hδ hTpos θ z}
   have hgood : MeasurableSet good := by
-    dsimp only [good]
-    simp only [Set.ofPred_and, Set.ofPred_forall]
-    exact (MeasurableSet.iInter fun ℓ ↦ measurableSet_le
-      (continuous_ojaBlockError θ σ hB ℓ).norm.measurable measurable_const).inter
+    simp only [good, Set.ofPred_and]
+    exact (measurableSet_ojaBlocks_bound θ σ hB r).inter
       (measurableSet_le (continuous_ojaSuffixError θ σ hB hTpos).norm.measurable measurable_const)
   have hbad : MeasurableSet bad :=
     measurableSet_lt measurable_const (measurable_ojaLoss hkp.le B hδ hTpos θ)
-  have hcompl : goodᶜ = {x |
-      (∃ ℓ : Fin (T / B), ojaBlockErrorRadius p k T B K κ δ Γ μ σ <
-        ‖ojaBlockError θ σ hB ℓ x‖) ∨
-      ojaBlockErrorRadius p k T B K κ δ Γ μ σ < ‖ojaSuffixError θ σ hB hTpos x‖} := by
-    ext x
-    simp only [good, r, Set.mem_compl_iff, Set.mem_ofPred_eq, not_and_or,
-      not_forall, not_le]
   have hdata : (θ.law σ).real goodᶜ ≤ 2 / (T : ℝ) := by
-    rw [hcompl]
-    exact hsegments hp hT hκ hB hδ hμ hΓ θ σ hsize
+    simpa only [good, r, Set.compl_ofPred, not_and_or, not_forall, not_le] using
+      hsegments hp hT hκ hB hδ hμ hΓ θ σ hsize
   have hinit (x : ObservationPath p T) (hx : x ∈ good) :
       (stdGaussianMatrix p k).real {G | (x, G) ∈ bad} ≤
         (T : ℝ)⁻¹ + Real.exp (-(p : ℝ) / 2) := by
+    obtain ⟨hblocksGood, hsuffixGood⟩ := hx
     have herror (i : ℕ) (hi : i ≤ n) : Matrix.spectralNorm
         (Matrix.reverseProd
           (fun j ↦ ojaMultiplier (B : ℝ)⁻¹ (streamAt x (i * B + j))) B - M i) ≤ Λ := by
-      have h := (hx.1 (completeBlockAt hblocks i)).trans hbudget
-      simpa only [r, M, ojaBlockError_def, ojaBlock_def,
-        completeBlockAt_val_of_le hblocks hi, Matrix.spectralNorm_eq_l2OpNorm] using h
+      exact oja_block_error_of_uniform_bound hB hblocks θ σ x hblocksGood hbudget hi
     have hprob := oja_fixed_data_terminal_failure hkp hB hδ hTpos hΓ hblocks θ σ hsmall x
       M Q d hreg (fun i _ ↦ hQ i) (fun i _ ↦ hgap i) (fun i _ ↦ htail i) herror
-      (fun i hi ↦ (hdrift i hi).trans hη) hprojection (hx.2.trans hbudget) hTR
+      (fun i hi ↦ (hdrift i hi).trans hη) hprojection (hsuffixGood.trans hbudget) hTR
     simpa only [bad, Set.mem_ofPred_eq, c, hblocks] using hprob
-  have hjoint := product_failure_real_le (θ.law σ) (stdGaussianMatrix p k)
-    hgood hbad (by positivity : 0 ≤ 2 / (T : ℝ))
-    (by positivity : 0 ≤ (T : ℝ)⁻¹ + Real.exp (-(p : ℝ) / 2)) hdata hinit
-  rw [initializedObservationLaw_def]
-  have hsum : 2 / (T : ℝ) + ((T : ℝ)⁻¹ + Real.exp (-(p : ℝ) / 2)) =
-      3 / (T : ℝ) + Real.exp (-(p : ℝ) / 2) := by ring
-  simpa only [bad, c] using hjoint.trans_eq hsum
+  exact oja_joint_failure_le hTpos θ σ hgood hbad hdata hinit
 
 end
 

@@ -1,15 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.GrassmannModel
-public import PaperLib.Probability.RandomMatrix.HaarBlockLaw
-public import PaperLib.Analysis.Matrix.MagnitudeDavisKahan
-
-import Mathlib.MeasureTheory.Group.Measure
-import Mathlib.Tactic.Abel
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -20,6 +9,18 @@ import Mathlib.Tactic.Abel
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.GrassmannModel
+public import PaperLib.Probability.RandomMatrix.HaarBlockLaw
+public import PaperLib.Analysis.Matrix.MagnitudeDavisKahan
+
+import Mathlib.MeasureTheory.Group.Measure
+import Mathlib.Tactic.Abel
 
 /-!
 # Grassmannian balls and actual Haar block laws
@@ -136,6 +137,7 @@ private theorem orthConjProj_matrix {p k : ℕ}
     (A : Matrix (Fin p) (Fin p) ℝ) (hA : P.val = Matrix.toEuclideanCLM (𝕜 := ℝ) A) :
     (orthConjProj Q P).val = Matrix.toEuclideanCLM (𝕜 := ℝ) (Q.val * A * Q.valᵀ) := by
   rw [coe_orthConjProj, orthogonalMap_eq_matrix, orthogonalMap_symm_eq_matrix, hA]
+  -- View composition of continuous linear maps as multiplication of endomorphisms.
   change Matrix.toEuclideanCLM (𝕜 := ℝ) Q.val *
       (Matrix.toEuclideanCLM (𝕜 := ℝ) A * Matrix.toEuclideanCLM (𝕜 := ℝ) Q.valᵀ) = _
   rw [← map_mul, ← map_mul, Matrix.mul_assoc]
@@ -211,6 +213,7 @@ theorem dist_stdCoord_orthConj_complementaryCoord {p k : ℕ} (hk : k ≤ p)
     congr 1
   simp only [Subtype.dist_eq, dist_eq_norm]
   rw [stdCoordProj_eq_frameProjector, orthConjProj_complementaryCoord_eq]
+  -- Use the local frames `U` and `V` for the coordinate and complementary projectors.
   change ‖Matrix.toEuclideanCLM (𝕜 := ℝ) (U * Uᵀ) -
     (1 - Matrix.toEuclideanCLM (𝕜 := ℝ) (V * Vᵀ))‖ = _
   rw [hcomp, ← map_sub, hnorm,

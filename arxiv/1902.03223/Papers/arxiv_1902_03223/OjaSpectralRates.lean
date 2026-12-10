@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.OjaTrajectory
-public import Mathlib.Algebra.Ring.GeomSum
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,19 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.OjaTrajectory
+public import Mathlib.Algebra.Ring.GeomSum
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Finite spectral parameters for Oja's method
@@ -87,6 +88,7 @@ theorem ojaSpectralGap_bounds {B : ℕ} (hB : 0 < B) {δ σ : ℝ} (hδ : 0 ≤ 
           _ ≤ _ := hupexp
       _ = _ := by simp
   rw [ojaSpectralGap_def, ojaNoiseLevel_def]
+  -- Express the powered signal and noise eigenvalues through the local bases `u`, `v`.
   change δ ≤ u ^ B - v ^ B ∧ u ^ B - v ^ B ≤ δ * Real.exp (δ + σ ^ 2)
   constructor
   · calc
@@ -101,7 +103,9 @@ theorem ojaSpectralGap_bounds {B : ℕ} (hB : 0 < B) {δ σ : ℝ} (hδ : 0 ≤ 
 
 /-- A positive signal gap stays positive at every nonempty finite block size. -/
 theorem ojaSpectralGap_pos {B : ℕ} (hB : 0 < B) {δ σ : ℝ} (hδ : 0 < δ) :
-    0 < ojaSpectralGap B δ σ := hδ.trans_le (ojaSpectralGap_bounds hB hδ.le).1
+    0 < ojaSpectralGap B δ σ := by
+  obtain ⟨hlower, _⟩ := ojaSpectralGap_bounds hB hδ.le
+  exact hδ.trans_le hlower
 
 /-- An explicit finite threshold achieves any strictly smaller exponential signal/noise
 ratio. This proves the needed finite-block statement rather than assuming its limit. -/

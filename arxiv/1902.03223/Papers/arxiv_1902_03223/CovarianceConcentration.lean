@@ -1,15 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.CovarianceMoments
-public import Papers.arxiv_1902_03223.MatrixBernsteinBound
-
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -20,6 +9,18 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.CovarianceMoments
+public import Papers.arxiv_1902_03223.MatrixBernsteinBound
+
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Positivity
 
 /-!
 # Covariance concentration from the actual vector distribution
@@ -36,6 +37,53 @@ noncomputable section
 
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal Matrix MatrixOrder Matrix.Norms.L2Operator
+
+/-- The actual sum of centered second moments is positive semidefinite and has
+its Bernstein variance norm controlled by trace and spectral covariance bounds. -/
+theorem covariance_variance_sum_bounds {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {p B : ℕ}
+    (X : Fin B → Ω → Observation p) {K R S : ℝ} (hR : 0 ≤ R)
+    (hX : ∀ i, IsSubgaussianCovVec (X i) μ K)
+    (htrace : ∀ i, (TauCeti.covMatrix (μ.map (X i))).trace ≤ R)
+    (hnorm : ∀ i, ‖TauCeti.covMatrix (μ.map (X i))‖ ≤ S) :
+    let V := ∑ i : Fin B, ∫ ω,
+      (observationOuter (X i ω) - TauCeti.covMatrix (μ.map (X i))) ^ 2 ∂μ
+    V.PosSemidef ∧ ‖V‖ ≤ (B : ℝ) * (2 * K ^ 4 * R * S) := by
+  let Y (i : Fin B) (ω : Ω) : Matrix (Fin p) (Fin p) ℝ :=
+    observationOuter (X i ω) - TauCeti.covMatrix (μ.map (X i))
+  let V : Matrix (Fin p) (Fin p) ℝ := ∑ i : Fin B, ∫ ω, (Y i ω) ^ 2 ∂μ
+  have hYsymm (i : Fin B) (ω : Ω) : (Y i ω).IsSymm :=
+    Matrix.isHermitian_iff_isSymm.mp ((observationOuter_posSemidef (X i ω)).isHermitian.sub
+      (TauCeti.isHermitian_covMatrix (μ.map (X i))))
+  have hV : V.PosSemidef := by
+    apply Matrix.posSemidef_sum Finset.univ
+    intro i _
+    apply Matrix.PosSemidef.integral (ae_of_all μ fun ω ↦ ?_)
+    simpa only [sq, Matrix.conjTranspose_eq_transpose_of_trivial, (hYsymm i ω).eq] using
+      Matrix.posSemidef_conjTranspose_mul_self (Y i ω)
+  have hvar_i (i : Fin B) : ‖∫ ω, (Y i ω) ^ 2 ∂μ‖ ≤ 2 * K ^ 4 * R * S := by
+    exact (norm_integral_centered_observationOuter_sq_le (hX i)).trans
+      (mul_le_mul (mul_le_mul_of_nonneg_left (htrace i) (by positivity)) (hnorm i)
+        (norm_nonneg _) (by positivity))
+  refine ⟨hV, ?_⟩
+  calc
+    ‖V‖ ≤ ∑ i : Fin B, ‖∫ ω, (Y i ω) ^ 2 ∂μ‖ := norm_sum_le _ _
+    _ ≤ ∑ _i : Fin B, 2 * K ^ 4 * R * S := Finset.sum_le_sum fun i _ ↦ hvar_i i
+    _ = (B : ℝ) * (2 * K ^ 4 * R * S) := by simp
+
+/-- Scalar covariance envelopes preserve the centered outer-product Orlicz bound. -/
+theorem centered_observationOuter_orlicz_bound_of_covariance_bounds
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {p : ℕ} {X : Ω → Observation p} {K R S : ℝ} (hX : IsSubgaussianCovVec X μ K)
+    (htrace : (TauCeti.covMatrix (μ.map X)).trace ≤ R)
+    (hnorm : ‖TauCeti.covMatrix (μ.map X)‖ ≤ S) :
+    MemOrliczPsi 1 (fun ω ↦ ‖observationOuter (X ω) - TauCeti.covMatrix (μ.map X)‖) μ ∧
+      psiOrliczNorm 1 (fun ω ↦ ‖observationOuter (X ω) - TauCeti.covMatrix (μ.map X)‖) μ ≤
+        K ^ 2 * R + S / Real.log 2 := by
+  obtain ⟨hmem, hbound⟩ := centered_observationOuter_orlicz_bound hX
+  exact ⟨hmem, hbound.trans (add_le_add
+    (mul_le_mul_of_nonneg_left htrace (sq_nonneg _))
+    (div_le_div_of_nonneg_right hnorm (Real.log_pos (by norm_num : (1 : ℝ) < 2)).le))⟩
 
 /-- Independent centered sub-Gaussian observations obey a covariance Bernstein bound. The
 matrix variance and maximum-norm Orlicz hypotheses are proved from vector-level assumptions. -/
@@ -70,44 +118,26 @@ theorem exists_covariance_average_concentration :
   have hM : 0 ≤ M := by dsimp only [M]; positivity
   have hYm (i : Fin B) : AEMeasurable (Y i) μ :=
     ((continuous_observationOuter p).measurable.comp_aemeasurable (hXm i)).sub_const _
-  have hYsm (i : Fin B) : AEStronglyMeasurable (Y i) μ :=
-    ((continuous_observationOuter p).comp_aestronglyMeasurable
-      (hX i).2.1.aestronglyMeasurable).sub aestronglyMeasurable_const
+  have hYsm (i : Fin B) : AEStronglyMeasurable (Y i) μ := by
+    obtain ⟨_, hLp, _, _⟩ := hX i
+    exact ((continuous_observationOuter p).comp_aestronglyMeasurable
+      hLp.aestronglyMeasurable).sub aestronglyMeasurable_const
   have hYsymm (i : Fin B) (ω : Ω) : (Y i ω).IsSymm :=
     Matrix.isHermitian_iff_isSymm.mp ((observationOuter_posSemidef (X i ω)).isHermitian.sub
       (TauCeti.isHermitian_covMatrix (μ.map (X i))))
-  have hYmean (i : Fin B) : (∫ ω, Y i ω ∂μ) = 0 := by
-    dsimp only [Y]
-    rw [integral_sub (integrable_observationOuter (hX i).2.1) (integrable_const _),
-      integral_observationOuter (hX i).2.1 (hX i).2.2.1, integral_const, probReal_univ,
-      one_smul, sub_self]
+  have hYmean (i : Fin B) : (∫ ω, Y i ω ∂μ) = 0 :=
+    integral_centered_observationOuter (hX i)
   have hYind : iIndepFun Y μ := hind.comp
     (fun i z ↦ observationOuter z - TauCeti.covMatrix (μ.map (X i)))
     (fun _ ↦ (continuous_observationOuter p).measurable.sub_const _)
-  have hV : V.PosSemidef := by
-    apply Matrix.posSemidef_sum Finset.univ
-    intro i _
-    apply Matrix.PosSemidef.integral (ae_of_all μ fun ω ↦ ?_)
-    simpa only [sq, Matrix.conjTranspose_eq_transpose_of_trivial, (hYsymm i ω).eq] using
-      Matrix.posSemidef_conjTranspose_mul_self (Y i ω)
-  have hvar_i (i : Fin B) : ‖∫ ω, (Y i ω) ^ 2 ∂μ‖ ≤ v := by
-    exact (norm_integral_centered_observationOuter_sq_le (hX i)).trans
-      (mul_le_mul (mul_le_mul_of_nonneg_left (htrace i) (by positivity)) (hnorm i)
-        (norm_nonneg _) (by positivity))
-  have hvar : ‖V‖ ≤ (B : ℝ) * v := by
-    calc
-      ‖V‖ ≤ ∑ i : Fin B, ‖∫ ω, (Y i ω) ^ 2 ∂μ‖ := norm_sum_le _ _
-      _ ≤ ∑ _i : Fin B, v := Finset.sum_le_sum fun i _ ↦ hvar_i i
-      _ = (B : ℝ) * v := by simp
+  obtain ⟨hV, hvar⟩ := covariance_variance_sum_bounds X hR hX htrace hnorm
   have hpsi (i : Fin B) :
       MemOrliczPsi 1 (fun ω ↦ ‖Y i ω‖) μ ∧
         psiOrliczNorm 1 (fun ω ↦ ‖Y i ω‖) μ ≤ K ^ 2 * R + S / Real.log 2 := by
-    obtain ⟨hmem, hbound⟩ := centered_observationOuter_orlicz_bound (hX i)
-    exact ⟨hmem, hbound.trans (add_le_add
-      (mul_le_mul_of_nonneg_left (htrace i) (sq_nonneg _))
-      (div_le_div_of_nonneg_right (hnorm i) hlog2.le))⟩
+    exact centered_observationOuter_orlicz_bound_of_covariance_bounds
+      (hX i) (htrace i) (hnorm i)
   obtain ⟨hmaxmem, hmaxnorm⟩ := hmax Y hB (by positivity : 0 ≤ K ^ 2 * R + S / Real.log 2)
-    hYsm (fun i ↦ (hpsi i).1) (fun i ↦ (hpsi i).2)
+    hYsm (fun i ↦ (hpsi i).left) (fun i ↦ (hpsi i).right)
   have hp := hbern Y V hB hYind hYm (fun i ↦ ae_of_all μ (hYsymm i)) hYmean hV le_rfl
     hvar hM hmaxmem hmaxnorm t ht
   have hdim : V.intrinsicDim ≤ (p : ℝ) := by simpa using hV.intrinsicDim_le_card
@@ -115,6 +145,7 @@ theorem exists_covariance_average_concentration :
     Real.log_le_log (by linarith [le_max_left (2 : ℝ) V.intrinsicDim])
       (max_le_max_left 2 hdim)
   refine hp.trans (measureReal_mono fun ω hω ↦ ?_)
+  -- Unfold event membership and fold the centered matrices into the abbreviation `Y`.
   change ‖(B : ℝ)⁻¹ • ∑ i : Fin B, Y i ω‖ ≤ _ at hω ⊢
   apply hω.trans
   dsimp only [v, M] at hv hM ⊢

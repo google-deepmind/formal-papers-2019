@@ -1,17 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.OjaTruncationBias
-public import Papers.arxiv_1902_03223.MatrixProductTailBound
-public import Papers.arxiv_1902_03223.NPMConcentration
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -22,6 +9,20 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.OjaTruncationBias
+public import Papers.arxiv_1902_03223.MatrixProductTailBound
+public import Papers.arxiv_1902_03223.NPMConcentration
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FunProp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # Oja concentration for the actual finite observation stream
@@ -103,6 +104,18 @@ theorem ojaCenteredNormScale_def (p k T : ℕ) (K κ δ μ σ : ℝ) :
       (μ * δ + σ ^ 2) * ((p : ℝ) * truncationRadius κ p T ^ 2 + 1) +
         ojaBiasScale p k T K κ δ μ σ := by rfl
 
+/-- Positivity of the derived matrix bound needs no positive observation noise. -/
+theorem ojaCenteredNormScale_pos {p k T : ℕ} {K κ δ μ σ : ℝ}
+    (hδ : 0 < δ) (hμ : 1 ≤ μ) : 0 < ojaCenteredNormScale p k T K κ δ μ σ := by
+  have ha : 0 < μ * δ + σ ^ 2 :=
+    add_pos_of_pos_of_nonneg (mul_pos (lt_of_lt_of_le zero_lt_one hμ) hδ) (sq_nonneg σ)
+  have hb : 0 ≤ ojaBiasScale p k T K κ δ μ σ := by
+    rw [ojaBiasScale_def]
+    exact ojaTruncationBias_nonneg ha.le p T
+  rw [ojaCenteredNormScale_def]
+  have hraw : 0 ≤ (p : ℝ) * truncationRadius κ p T ^ 2 := by positivity
+  positivity
+
 /-- The explicit conditional product-concentration radius at failure probability `π₀`. -/
 def ojaStochasticRadius (p k T B : ℕ) (K κ δ μ σ π₀ : ℝ) : ℝ :=
   Real.exp (μ * δ + σ ^ 2 + ojaBiasScale p k T K κ δ μ σ) *
@@ -178,6 +191,7 @@ theorem pca_ae_conditional_outer_deviation_le {p k T : ℕ} {δ Γ μ κ K : ℝ
 theorem conditional_pca_oja_subset_product_failure
     {p k T B : ℕ} {δ Γ μ κ K π₀ : ℝ}
     (hp : 3 ≤ p) (hT : 2 ≤ T) (hκ : 0 < κ) (hB : 0 < B)
+    (hδ : 0 < δ) (hμ : 1 ≤ μ)
     (θ : PCAParameter p k T δ Γ μ κ) (σ : ℝ) (index : Fin B ↪ Fin T)
     (hsubg : ∀ t, IsSubgaussianCovVec (fun x : Observation p ↦ x)
       (singleObservationLaw (θ.signal t) σ (θ.noise t)) (K * κ))
@@ -214,10 +228,8 @@ theorem conditional_pca_oja_subset_product_failure
   have hb : 0 ≤ ojaBiasScale p k T K κ δ μ σ := by
     rw [ojaBiasScale_def]
     exact ojaTruncationBias_nonneg ha p T
-  have hM : 0 ≤ ojaCenteredNormScale p k T K κ δ μ σ := by
-    rw [ojaCenteredNormScale_def]
-    positivity
-  have h := near_identity_product_failure hp hB Z hind hint (add_nonneg ha hb) hM
+  have h := near_identity_product_failure hp hB Z hind hint (add_nonneg ha hb)
+    (ojaCenteredNormScale_pos hδ hμ)
     (fun i hi ↦ by
       rw [hmean i hi]
       exact pca_conditionalObservationMean_norm_le hp0 hT hκ θ σ hsubg (index ⟨i, hi⟩))

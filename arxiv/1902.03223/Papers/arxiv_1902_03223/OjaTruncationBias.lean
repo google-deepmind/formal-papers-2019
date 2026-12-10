@@ -1,16 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.OjaConditioning
-public import Papers.arxiv_1902_03223.SubGaussianModel
-
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -21,6 +9,19 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.OjaConditioning
+public import Papers.arxiv_1902_03223.SubGaussianModel
+
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-!
 # The finite covariance bias caused by truncation
@@ -158,10 +159,12 @@ theorem memLp_two_observationOuter {Ω : Type*} [MeasurableSpace Ω]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {p : ℕ} {X : Ω → Observation p} {K : ℝ}
     (hX : IsSubgaussianCovVec X μ K) :
     MemLp (fun ω ↦ observationOuter (X ω)) 2 μ := by
+  have hproperties := hX
+  obtain ⟨_, hLp, _, _⟩ := hproperties
   have hm := (continuous_observationOuter p).comp_aestronglyMeasurable
-    hX.2.1.aestronglyMeasurable
+    hLp.aestronglyMeasurable
   have hsq_m : AEStronglyMeasurable (fun ω ↦ ‖X ω‖ ^ 2) μ :=
-    (continuous_pow 2).comp_aestronglyMeasurable hX.2.1.aestronglyMeasurable.norm
+    (continuous_pow 2).comp_aestronglyMeasurable hLp.aestronglyMeasurable.norm
   apply (memLp_two_iff_integrable_sq_norm hm).mpr
   simpa only [norm_observationOuter] using
     (hX.memOrliczPsi_one_norm_sq.memLp zero_lt_one hsq_m 2).integrable_sq
@@ -205,12 +208,14 @@ theorem conditionalObservationMean_sub_le {p k T : ℕ} {κ K : ℝ}
     apply isSubgaussianCovVec_of_map hmp.measurable
     rw [hmp.map_eq]
     exact hX
+  have hproperties := hY
+  obtain ⟨_, hYLp, hYmean, _⟩ := hproperties
   have hcov : TauCeti.covMatrix ((standardizedPathLaw ν).map X) =
       observationCovariance (A t) σ := by
     rw [hmp.map_eq, covMatrix_singleObservationLaw]
   have hmean : (∫ z, observationOuter (X z) ∂standardizedPathLaw ν) =
       observationCovariance (A t) σ := by
-    rw [integral_observationOuter hY.2.1 hY.2.2.1, hcov]
+    rw [integral_observationOuter hYLp hYmean, hcov]
   have hfour : (∫ z, ‖observationOuter (X z)‖ ^ 2 ∂standardizedPathLaw ν) ≤
       2 * K ^ 4 * (observationCovariance (A t) σ).trace ^ 2 := by
     have h := hY.integral_norm_pow_four_le

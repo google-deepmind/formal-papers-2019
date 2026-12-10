@@ -1,18 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.PackedFrames
-public import Papers.arxiv_1902_03223.RankOnePath
-public import Papers.arxiv_1902_03223.TerminalRamp
-public import Papers.arxiv_1902_03223.GaussianGeometry
-
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -23,6 +9,21 @@ import Mathlib.Tactic.Ring
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.PackedFrames
+public import Papers.arxiv_1902_03223.RankOnePath
+public import Papers.arxiv_1902_03223.TerminalRamp
+public import Papers.arxiv_1902_03223.GaussianGeometry
+
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 
 /-!
 # Explicit Gaussian hard paths with an integer terminal window
@@ -120,6 +121,7 @@ theorem terminalFramePath_anchor_sum_le {m : ℕ} (q T : ℕ)
         (oneDirectionFrame q (terminalRamp T duration t • M))ᵀ -
       oneDirectionFrame q (0 : Matrix (Fin m) (Fin 1) ℝ) *
         (oneDirectionFrame q (0 : Matrix (Fin m) (Fin 1) ℝ))ᵀ‖ ^ 2
+  -- Express each scalar summand as `f` evaluated at the natural value of its Fin index.
   change (∑ t : Fin T, f t.val) ≤ _
   rw [Fin.sum_univ_eq_sum_range]
   apply fullPath_sum_le T hd.le (by positivity) f

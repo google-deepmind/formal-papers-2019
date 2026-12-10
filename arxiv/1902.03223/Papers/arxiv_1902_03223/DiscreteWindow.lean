@@ -11,6 +11,11 @@ module
 -/
 
 /-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+/-
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 

@@ -1,14 +1,4 @@
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
 module
-
-public import Papers.arxiv_1902_03223.NPMConditioned
-public import Papers.arxiv_1902_03223.NPMBlockBound
-public import Papers.arxiv_1902_03223.AlgorithmProbability
-
-import Mathlib.Tactic.Positivity
 
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
@@ -19,6 +9,17 @@ import Mathlib.Tactic.Positivity
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 -/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+
+public import Papers.arxiv_1902_03223.NPMConditioned
+public import Papers.arxiv_1902_03223.NPMBlockBound
+public import Papers.arxiv_1902_03223.AlgorithmProbability
+
+import Mathlib.Tactic.Positivity
 
 /-!
 # The actual NPM algorithm under the full observation law
@@ -82,6 +83,19 @@ theorem npmErrorBudget_pos {p k T B : ℕ} {C K κ δ Γ μ σ : ℝ}
   rw [npmErrorBudget_def]
   positivity
 
+/-- The NPM budget covers both block sampling error and the required temporal drift reserve. -/
+theorem npmErrorBudget_controls (p k T B : ℕ) (C K κ δ Γ μ σ : ℝ)
+    (hC : 0 ≤ C) (hΓ : 0 ≤ Γ) :
+    2 * C * Real.sqrt (npmVarianceScale p k K κ δ μ σ *
+      Real.log (2 * p * (T : ℝ) ^ 2) / B) + (B : ℝ) * Γ / 2 ≤
+        npmErrorBudget p k T B C K κ δ Γ μ σ ∧
+      (5 / 2 : ℝ) * ((B : ℝ) * Γ) ≤ npmErrorBudget p k T B C K κ δ Γ μ σ := by
+  have hBG : 0 ≤ (B : ℝ) * Γ := mul_nonneg (Nat.cast_nonneg B) hΓ
+  have hs : 0 ≤ 2 * C * Real.sqrt (npmVarianceScale p k K κ δ μ σ *
+      Real.log (2 * p * (T : ℝ) ^ 2) / B) := by positivity
+  rw [npmErrorBudget_def]
+  constructor <;> nlinarith
+
 /-- The finite-probability version of Theorem 3, for the actual iterates and full noise class.
 All hypotheses beyond the source model concern explicit scalar block and signal scales. -/
 theorem theoremThree_finite_failure :
@@ -119,21 +133,12 @@ theorem theoremThree_finite_failure :
     measurableSet_lt measurable_const (measurable_npmLoss hkp.le B hL hδ hT θ)
   have hdata : (θ.law σ).real Eᶜ ≤ 1 / (T : ℝ) := by
     have hgood := hlemma hp hT hκ hΓ hB θ σ hsize
+    -- The local event E is the simultaneous block concentration event.
     change 1 - 1 / (T : ℝ) ≤ (θ.law σ).real E at hgood
     have hsum := measureReal_add_measureReal_compl (μ := θ.law σ) hE
     rw [probReal_univ] at hsum
     linarith
-  have hBG : 0 ≤ (B : ℝ) * Γ := mul_nonneg (Nat.cast_nonneg B) hΓ
-  have hsmall : a ≤ npmErrorBudget p k T B C K κ δ Γ μ σ := by
-    rw [npmErrorBudget_def]
-    dsimp only [a]
-    nlinarith
-  have hdrift : (5 / 2 : ℝ) * ((B : ℝ) * Γ) ≤
-      npmErrorBudget p k T B C K κ δ Γ μ σ := by
-    rw [npmErrorBudget_def]
-    have hs : 0 ≤ 2 * C * Real.sqrt (npmVarianceScale p k K κ δ μ σ *
-        Real.log (2 * p * (T : ℝ) ^ 2) / B) := by positivity
-    nlinarith
+  obtain ⟨hsmall, hdrift⟩ := npmErrorBudget_controls p k T B C K κ δ Γ μ σ hC.le hΓ
   have hinit (x : ObservationPath p T) (hx : x ∈ E) :
       (stdGaussianMatrix p k).real {G | (x, G) ∈ F} ≤
         τ⁻¹ + Real.exp (-(p : ℝ) / 2) := by

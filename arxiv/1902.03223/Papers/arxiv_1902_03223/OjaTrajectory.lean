@@ -1,10 +1,5 @@
 module
 
-/-
-Copyright (c) 2026 Minchan Jeong. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
--/
-
 /- Source paper attribution (adapted work):
    Adapted (AI-generated Lean 4 formalization) from: Daniel Bienstock, Minchan Jeong, Apurv
    Shukla, Se-Young Yun, "Robust Streaming PCA", arXiv:1902.03223 (v4),
@@ -13,6 +8,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
    (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
+-/
+
+/-
+Copyright (c) 2026 Minchan Jeong. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 
 public import Papers.arxiv_1902_03223.OjaBlockBound
@@ -114,11 +114,11 @@ theorem exists_oja_population_trajectory_at_last_block {p k T B n : ℕ} {δ Γ 
         (Matrix.topCols k hkp.le (Q n) * (Matrix.topCols k hkp.le (Q n))ᵀ) =
           signalProjection (θ.signal (completeBlockLast hB (completeBlockAt hblocks n))) := by
   classical
-  have htemporal := (inTemporalUncertainty_iff δ Γ μ θ.signal).mp θ.temporal
+  have htemporal := θ.temporal
   have hBreal : (0 : ℝ) < B := by exact_mod_cast hB
   let t := fun i ↦ completeBlockLast hB (completeBlockAt hblocks i)
-  have hexists (i : ℕ) := exists_observation_eigendecomp htemporal.1 hkp hδ
-    (θ.signal (t i)) (htemporal.2.1 (t i)) σ
+  have hexists (i : ℕ) := exists_observation_eigendecomp htemporal.rank_pos hkp hδ
+    (θ.signal (t i)) (htemporal.gap (t i)) σ
   choose Q e hQ hsignal hnoise hprojection using hexists
   let d := fun i j ↦ (1 + (B : ℝ)⁻¹ * e i j) ^ B
   have hvalue (i : ℕ) (j : Fin p) :
@@ -142,10 +142,10 @@ theorem exists_oja_population_trajectory_at_last_block {p k T B n : ℕ} {δ Γ 
   · intro i
     rw [hvalue i ⟨k, hkp⟩, hnoise i, ojaNoiseLevel_def]
   · intro i hi
-    have hstep := completeBlockAt_endpoint_step hB hblocks hi
-    have hD := θ.temporal.observationCovariance_drift_le σ (t i) (t (i + 1)) hstep.1
-    rw [hstep.2, Matrix.spectralNorm_sub_rev] at hD
-    apply covariance_eigenframe_drift htemporal.1 hkp (hQ i) (hQ (i + 1)) hδ _ hD hsmall
+    obtain ⟨horder, hlength⟩ := completeBlockAt_endpoint_step hB hblocks hi
+    have hD := θ.temporal.observationCovariance_drift_le σ (t i) (t (i + 1)) horder
+    rw [hlength, Matrix.spectralNorm_sub_rev] at hD
+    apply covariance_eigenframe_drift htemporal.rank_pos hkp (hQ i) (hQ (i + 1)) hδ _ hD hsmall
     rw [hnoise i]
     linarith [hsignal i]
   · exact hprojection n
