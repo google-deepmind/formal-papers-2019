@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-1912.08258"
+  description: "Lean 4 formalization of the xor filter data structure of Graf and Lemire (arXiv:1912.08258v3): membership test, mapping (peeling) step, assigning step, correctness of the construction (no false negatives), the exact false-positive probability 2^-k over uniform fingerprint functions, and the capacity and xor+ space formulas."
+  authors:
+    - "Formal Papers Contributor"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Xor Filters: Faster and Smaller Than Bloom and Cuckoo Filters"
+    authors:
+      - "Thomas Mueller Graf"
+      - "Daniel Lemire"
+    id: "arxiv:1912.08258"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "not-contacted"
+    year: 2019
+    url: "https://arxiv.org/abs/1912.08258"
+    source_category: "arxiv"
+    arxiv: "1912.08258"
+    arxiv_version: "v3"
+    submitted_date: "2019-12-17"
+    updated_date: "2020-01-27"
+    doi: "10.1145/3376122"
+    venue: "ACM Journal of Experimental Algorithmics 25, 1-16, 2020"
+
+classification:
+  arxiv:
+    - "cs.DS"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "autonomous"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+
+review:
+  status: "agent-reviewed"
